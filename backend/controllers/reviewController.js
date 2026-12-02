@@ -19,9 +19,30 @@ const loadDecks = (userId, deckId) => {
     return Flashcard.find(filter).populate('documentId', 'title').lean();
 };
 
+/**
+ * Reviews per day in the user's *current* time zone, computed from the review time (so days stay
+ * right when the user's time zone changes). @returns {Promise<Map<day, { count, newStarted }>>}
+ */
+const reviewsByDay = async (user, since) => {
+    const rows = await ReviewLog.aggregate([
+        { $match: { userId: user._id, reviewedAt: { $gte: since } } },
+        {
+            $group: {
+                _id: { $dateToString: { format: '%Y-%m-%d', date: '$reviewedAt', timezone: tzOf(user) } },
+                count: { $sum: 1 },
+                newStarted: { $sum: { $cond: [{ $eq: ['$beforeState', 0] }, 1, 0] } },
+            },
+        },
+    ]);
+    return new Map(rows.map((row) => [row._id, row]));
+};
+
 /** New cards the user has already started today (counts against the daily new-card allowance). */
-const newStartedToday = (user) =>
-    ReviewLog.countDocuments({ userId: user._id, day: dayKey(tzOf(user)), beforeState: 0 });
+const newStartedToday = async (user) => {
+    const now = new Date();
+    const byDay = await reviewsByDay(user, new Date(now.getTime() - 2 * DAY_MS));
+    return byDay.get(dayKey(tzOf(user), now))?.newStarted || 0;
+};
 
 const publicCard = (card, deck, intervals) => ({
     id: card._id,
@@ -139,18 +160,18 @@ export const computeReviewStats = async (user) => {
     }
 
     const since = new Date(now.getTime() - 30 * DAY_MS);
-    const [reviewedToday, newStarted, recent, reviewDays] = await Promise.all([
-        ReviewLog.countDocuments({ userId: user._id, day: today }),
-        ReviewLog.countDocuments({ userId: user._id, day: today, beforeState: 0 }),
+    const [byDay, recent] = await Promise.all([
+        reviewsByDay(user, new Date(now.getTime() - 400 * DAY_MS)),
         ReviewLog.aggregate([
             { $match: { userId: user._id, reviewedAt: { $gte: since }, beforeState: 2 } },
             { $group: { _id: null, total: { $sum: 1 }, recalled: { $sum: { $cond: [{ $gt: ['$rating', 1] }, 1, 0] } } } },
         ]),
-        ReviewLog.distinct('day', { userId: user._id, reviewedAt: { $gte: new Date(now.getTime() - 400 * DAY_MS) } }),
     ]);
+    const reviewedToday = byDay.get(today)?.count || 0;
+    const newStarted = byDay.get(today)?.newStarted || 0;
 
     // Consecutive days with reviews, ending today (or yesterday, so the streak survives until tonight)
-    const days = new Set(reviewDays);
+    const days = new Set(byDay.keys());
     let streak = 0;
     const cursor = new Date(now);
     if (!days.has(dayKey(tz, cursor))) cursor.setUTCDate(cursor.getUTCDate() - 1);

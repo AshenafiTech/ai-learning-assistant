@@ -77,7 +77,7 @@ export const getDashboard = async (req, res, next) => {
             activityDays(Document, userId, 'lastAccessed', timezone),
             activityDays(Quiz, userId, 'completedAt', timezone),
             activityDays(Flashcard, userId, 'cards.lastReviewed', timezone, 'cards'),
-            ReviewLog.distinct('day', { userId }).then(days => days.map(day => ({ _id: day }))),
+            activityDays(ReviewLog, userId, 'reviewedAt', timezone),
         ]);
         const review = await computeReviewStats(req.user);
 
