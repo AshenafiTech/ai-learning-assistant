@@ -62,12 +62,33 @@ const changePassword = async (passwords) => {
     }
 };
 
+const deleteAccount = async (password) => {
+    try {
+        const response = await axiosInstance.delete(API_PATHS.AUTH.DELETE_ACCOUNT, { data: { password } });
+        return response.data;
+    } catch (error) {
+        throw error.response?.data || { message: "Failed to delete account" };
+    }
+};
+
+// Today's AI usage: { day, kinds: { generate: {used, limit, remaining}, chat: {...}, audio: {...} } }
+const getUsage = async () => {
+    try {
+        const response = await axiosInstance.get(API_PATHS.USAGE);
+        return response.data?.data;
+    } catch (error) {
+        throw error.response?.data || { message: "Failed to load usage" };
+    }
+};
+
 const authService = {
     login,
     register,
     getProfile,
     updateProfile,
     changePassword,
+    deleteAccount,
+    getUsage,
 };
 
 export default authService;

@@ -168,7 +168,8 @@ const RegisterPage = () => {
 
         {/* Subtle Footer text */}
         <p className='text-center text-xs text-slate-400 mt-6'>
-          By continuing, you agree to our Terms of Service and Privacy Policy.
+          By continuing, you agree to how we handle your data, described in our{' '}
+          <Link to='/privacy' className='underline underline-offset-2 hover:text-indigo-700'>Privacy Policy</Link>.
         </p>
       </div>
     </div>

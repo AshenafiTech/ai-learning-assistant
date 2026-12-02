@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useId } from "react";
 import { X } from "lucide-react";
 
 const Modal = ({
@@ -9,6 +9,18 @@ const Modal = ({
   centered = false,
   size = "lg",
 }) => {
+  const titleId = useId();
+
+  // Close on Escape
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") onClose?.();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   return (
@@ -24,6 +36,9 @@ const Modal = ({
         ></div>
 
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={titleId}
           className={`relative w-full ${
             size === "lg"
               ? "max-w-4xl"
@@ -36,10 +51,12 @@ const Modal = ({
         >
           {/* Header - Fixed */}
           <div className="flex items-center justify-between px-8 pt-8 pb-4 border-b border-indigo-100/60 shrink-0">
-            <h3 className="text-2xl font-semibold text-slate-900 tracking-tight pr-4">
+            <h3 id={titleId} className="text-2xl font-semibold text-slate-900 tracking-tight pr-4">
               {title}
             </h3>
             <button
+              type="button"
+              aria-label="Close"
               onClick={onClose}
               className="w-9 h-9 flex items-center justify-center rounded-xl text-indigo-600 hover:text-indigo-700 hover:bg-indigo-50 transition-all duration-200 shrink-0"
             >

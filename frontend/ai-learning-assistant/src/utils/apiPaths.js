@@ -13,6 +13,7 @@ export const API_PATHS = {
     GET_PROFILE: "/api/auth/profile",
     UPDATE_PROFILE: "/api/auth/profile",
     CHANGE_PASSWORD: "/api/auth/change-password",
+    DELETE_ACCOUNT: "/api/auth/account",
   },
 
   DOCUMENTS: {
@@ -54,4 +55,6 @@ export const API_PATHS = {
   PROGRESS: {
     GET_DASHBOARD: "/api/progress/dashboard",
   },
+
+  USAGE: "/api/usage",
 };

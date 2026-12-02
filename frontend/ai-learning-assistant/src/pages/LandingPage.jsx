@@ -370,7 +370,10 @@ const LandingPage = () => {
             </div>
           </div>
           <div className="mt-8 pt-8 border-t border-slate-200 text-center text-slate-500">
-            <p>© 2024 Q Study. All rights reserved.</p>
+            <p>
+              © {new Date().getFullYear()} Q Study ·{' '}
+              <Link to='/privacy' className='underline underline-offset-2 hover:text-slate-800'>Privacy</Link>
+            </p>
           </div>
         </div>
       </footer>

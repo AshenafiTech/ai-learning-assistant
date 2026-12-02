@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from "react";
-import { User, Mail, Lock, CalendarDays, Save, KeyRound } from "lucide-react";
+import { User, Mail, Lock, CalendarDays, Save, KeyRound, Trash2, Sparkles, MessageSquare, ShieldCheck } from "lucide-react";
+import { Link } from "react-router-dom";
 import toast from "react-hot-toast";
 import moment from "moment";
 
 import authService from "../../services/authService";
 import { useAuth } from "../../context/AuthContext";
 import Spinner from "../../components/common/Spinner";
+import Modal from "../../components/common/Modal";
 import { getErrorMessage } from "../../utils/errorMessage";
 
 const inputClass =
@@ -16,18 +18,45 @@ const cardClass =
 const primaryBtn =
   "inline-flex items-center justify-center gap-2 h-11 px-6 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white text-sm font-semibold rounded-xl shadow-lg shadow-indigo-500/30 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed";
 
-const Field = ({ label, icon: Icon, ...props }) => (
-  <div>
-    <label className={labelClass}>{label}</label>
-    <div className="relative">
-      <Icon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-indigo-400" strokeWidth={2} />
-      <input className={inputClass} {...props} />
+const Field = ({ label, icon: Icon, id, ...props }) => {
+  const inputId = id || `field-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+  return (
+    <div>
+      <label htmlFor={inputId} className={labelClass}>{label}</label>
+      <div className="relative">
+        <Icon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-indigo-400" strokeWidth={2} aria-hidden="true" />
+        <input id={inputId} className={inputClass} {...props} />
+      </div>
     </div>
-  </div>
-);
+  );
+};
+
+const UsageBar = ({ icon: Icon, label, usage }) => {
+  if (!usage) return null;
+  const pct = usage.limit ? Math.min(100, Math.round((usage.used / usage.limit) * 100)) : 0;
+  return (
+    <div>
+      <div className="flex items-center justify-between text-sm mb-1.5">
+        <span className="inline-flex items-center gap-2 font-medium text-slate-800">
+          <Icon className="w-4 h-4 text-indigo-500" aria-hidden="true" />
+          {label}
+        </span>
+        <span className="text-slate-600">{usage.remaining} of {usage.limit} left</span>
+      </div>
+      <div className="h-2 rounded-full bg-indigo-100 overflow-hidden" role="progressbar" aria-label={label} aria-valuenow={usage.used} aria-valuemin={0} aria-valuemax={usage.limit}>
+        <div className={`h-full rounded-full ${pct >= 90 ? "bg-rose-500" : "bg-indigo-500"}`} style={{ width: `${pct}%` }} />
+      </div>
+    </div>
+  );
+};
 
 const ProfilePage = () => {
-  const { user, updateUser } = useAuth();
+  const { user, updateUser, logout } = useAuth();
+
+  const [usage, setUsage] = useState(null);
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deletePassword, setDeletePassword] = useState("");
+  const [deleting, setDeleting] = useState(false);
 
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -58,6 +87,9 @@ const ProfilePage = () => {
       }
     };
     load();
+    authService.getUsage()
+      .then((data) => { if (!cancelled) setUsage(data); })
+      .catch(() => {});
     return () => {
       cancelled = true;
     };
@@ -112,8 +144,10 @@ const ProfilePage = () => {
 
     setChangingPassword(true);
     try {
-      await authService.changePassword({ currentPassword, newPassword });
-      toast.success("Password changed.");
+      const res = await authService.changePassword({ currentPassword, newPassword });
+      // Other sessions are signed out; keep this one signed in with the fresh token
+      if (res?.data?.token) localStorage.setItem("token", res.data.token);
+      toast.success("Password changed. Other devices have been signed out.");
       setCurrentPassword("");
       setNewPassword("");
       setConfirmPassword("");
@@ -121,6 +155,20 @@ const ProfilePage = () => {
       toast.error(getErrorMessage(error, "Failed to change password."));
     } finally {
       setChangingPassword(false);
+    }
+  };
+
+  const handleDeleteAccount = async (e) => {
+    e.preventDefault();
+    if (!deletePassword) return;
+    setDeleting(true);
+    try {
+      await authService.deleteAccount(deletePassword);
+      toast.success("Your account has been deleted.");
+      logout();
+    } catch (error) {
+      toast.error(getErrorMessage(error, "Failed to delete account."));
+      setDeleting(false);
     }
   };
 
@@ -244,6 +292,69 @@ const ProfilePage = () => {
           </button>
         </div>
       </form>
+
+      {/* AI usage */}
+      {usage?.kinds && (
+        <section className={`${cardClass} space-y-5`} aria-labelledby="usage-heading">
+          <div>
+            <h3 id="usage-heading" className="text-lg font-semibold text-slate-900">AI usage today</h3>
+            <p className="text-sm text-slate-600 mt-1">Daily allowances reset at midnight in your time zone ({usage.timezone}).</p>
+          </div>
+          <UsageBar icon={Sparkles} label="Generations (flashcards, quizzes, summaries)" usage={usage.kinds.generate} />
+          <UsageBar icon={MessageSquare} label="Chat messages and explanations" usage={usage.kinds.chat} />
+        </section>
+      )}
+
+      {/* Danger zone */}
+      <section className={`${cardClass} border-rose-200 space-y-4`} aria-labelledby="danger-heading">
+        <div>
+          <h3 id="danger-heading" className="text-lg font-semibold text-slate-900">Delete account</h3>
+          <p className="text-sm text-slate-600 mt-1">
+            Permanently deletes your account, documents, flashcards, quizzes and chat history. This can't be undone.{" "}
+            <Link to="/privacy" className="inline-flex items-center gap-1 text-indigo-700 underline underline-offset-2">
+              <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />How we handle your data
+            </Link>
+          </p>
+        </div>
+        <div className="flex justify-end">
+          <button
+            type="button"
+            onClick={() => { setDeletePassword(""); setDeleteOpen(true); }}
+            className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl border-2 border-rose-200 text-rose-700 text-sm font-semibold hover:bg-rose-50 focus-visible:outline-2 focus-visible:outline-rose-500"
+          >
+            <Trash2 className="w-4 h-4" aria-hidden="true" />
+            Delete my account
+          </button>
+        </div>
+      </section>
+
+      <Modal isOpen={deleteOpen} onClose={() => !deleting && setDeleteOpen(false)} title="Delete your account?" size="md" centered>
+        <form onSubmit={handleDeleteAccount} className="space-y-5">
+          <p className="text-sm text-slate-700">
+            Everything you've created in Q Study will be deleted, including your uploaded PDFs. Enter your password to confirm.
+          </p>
+          <Field
+            label="Password"
+            id="delete-password"
+            icon={Lock}
+            type="password"
+            value={deletePassword}
+            onChange={(e) => setDeletePassword(e.target.value)}
+            required
+            disabled={deleting}
+            autoComplete="current-password"
+          />
+          <div className="flex justify-end gap-3">
+            <button type="button" onClick={() => setDeleteOpen(false)} disabled={deleting} className="h-11 px-5 rounded-xl border-2 border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50">
+              Cancel
+            </button>
+            <button type="submit" disabled={deleting || !deletePassword} className="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold disabled:opacity-50">
+              <Trash2 className="w-4 h-4" aria-hidden="true" />
+              {deleting ? "Deleting..." : "Delete everything"}
+            </button>
+          </div>
+        </form>
+      </Modal>
     </div>
   );
 };

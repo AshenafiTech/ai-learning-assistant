@@ -4,6 +4,7 @@ import LandingPage from './pages/LandingPage'
 import LoginPage from './pages/Auth/LoginPage'
 import RegisterPage from './pages/Auth/RegisterPage'
 import NotFoundPage from './pages/NotFoundPage'
+import PrivacyPage from './pages/PrivacyPage'
 import DashboardPage from './pages/Dashboard/DashboardPage'
 import DocumentListPage from './pages/Documents/DocumentListPage'
 import DocumentDetailPage from './pages/Documents/DocumentDetailPage'
@@ -41,6 +42,7 @@ const App = () => {
 
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
 
         {/* Protected Routes */}
         <Route element={<Protected />}>

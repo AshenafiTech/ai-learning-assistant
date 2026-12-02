@@ -24,6 +24,12 @@ axiosInstance.interceptors.request.use(
         if (accesToken) {
             config.headers['Authorization'] = `Bearer ${accesToken}`;
         }
+        // Lets the server count daily limits and streaks in the user's own day
+        try {
+            config.headers['X-Timezone'] = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        } catch {
+            // Older browsers: the server falls back to UTC
+        }
         return config;
     },
     (error) => {
