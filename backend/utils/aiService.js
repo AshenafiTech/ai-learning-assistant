@@ -5,11 +5,12 @@ import { httpError } from './httpError.js';
 
 const TEMPERATURE = Number(process.env.AI_TEMPERATURE) || 0.6;
 
-// Primary model plus fallbacks. On the free tier each model has its own daily quota, so when one is
-// exhausted (429) or overloaded (503) requests move to the next model instead of failing.
+// Primary model plus fallbacks. On the free tier each model has its own daily quota (per project:
+// 3.5 Flash Lite ~500 requests, 2.5 Flash Lite only 20), so the largest quotas come first, and when one
+// is exhausted (429) or overloaded (503) requests move to the next model instead of failing.
 const modelIds = () => [
-    process.env.AI_MODEL || 'gemini-2.5-flash-lite',
-    ...(process.env.AI_MODEL_FALLBACKS ?? 'gemini-3.1-flash-lite,gemini-3.5-flash-lite')
+    process.env.AI_MODEL || 'gemini-3.5-flash-lite',
+    ...(process.env.AI_MODEL_FALLBACKS ?? 'gemini-3.1-flash-lite,gemini-2.5-flash-lite,gemini-3.5-flash')
         .split(',').map((id) => id.trim()).filter(Boolean),
 ].filter((id, i, all) => all.indexOf(id) === i);
 

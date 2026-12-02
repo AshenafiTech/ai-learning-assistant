@@ -30,6 +30,7 @@ const sentencesOf = (text) =>
         .split(/\n+/)
         .filter((line) => !/^\s*#{1,6}\s/.test(line))
         .join(' ')
+        .replace(/[\uE000-\uF8FF]/g, '•') // symbol-font bullets in older extractions
         .replace(/\s+/g, ' ')
         .split(/(?<=[.!?።፧])\s+/)
         .map((s) => s.trim())

@@ -66,9 +66,11 @@ chips that open the quote and jump to the page in the in-app PDF viewer. `POST /
 Summaries are saved per document and language (`StudyAsset`), so reopening one costs no AI quota.
 
 ## AI models and quota
-The app uses `AI_MODEL` (default `gemini-2.5-flash-lite`) and falls back through `AI_MODEL_FALLBACKS`
-(default `gemini-3.1-flash-lite,gemini-3.5-flash-lite`) when a model is out of quota (429) or overloaded (503).
-On Gemini's free tier each model allows about 500 requests per day per project. Content scripts (library build,
+The app uses `AI_MODEL` (default `gemini-3.5-flash-lite`) and falls back through `AI_MODEL_FALLBACKS`
+(default `gemini-3.1-flash-lite,gemini-2.5-flash-lite,gemini-3.5-flash`) when a model is out of quota (429) or
+overloaded (503). Gemini's free tier limits each model per project per day (3.5 Flash Lite about 500 requests,
+2.5 Flash Lite only 20), so the biggest quotas go first. `AI_GLOBAL_DAILY_BUDGET` should stay below the chain's
+combined daily capacity. Content scripts (library build,
 translations) should use a separate key from another Google Cloud project via `CONTENT_GEMINI_API_KEY`, so they never
 consume the live app's quota.
 

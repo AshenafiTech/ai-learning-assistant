@@ -182,6 +182,11 @@ describe('retrieval', () => {
 });
 
 describe('citation quotes', () => {
+    it('replaces symbol-font bullets', () => {
+        const [source] = toSources([{ content: 'Threads \uF0A7 share memory with their process.', chunkIndex: 0, pageNumber: 1 }]);
+        expect(citedSources('Threads share memory [S1].', [source])[0].quote).toBe('Threads • share memory with their process.');
+    });
+
     it('quotes sentences, not Markdown headings', () => {
         const [source] = toSources([{ content: '## Photosynthetic membranes\nIn bacteria, light-gathering proteins sit in the cell membrane. Other text follows here.', chunkIndex: 0, pageNumber: 0 }]);
         const [cited] = citedSources('Bacteria keep light-gathering proteins in their membrane [S1].', [source]);
