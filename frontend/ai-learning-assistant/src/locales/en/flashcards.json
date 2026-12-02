@@ -33,5 +33,78 @@
     "description_other": "This permanently deletes {{count}} cards from “{{title}}”.",
     "confirm": "Delete set",
     "success": "Flashcard set deleted."
+  },
+  "deck": {
+    "name": "Set from {{date}}",
+    "nameNumbered": "Set from {{date}} ({{n}})",
+    "cards_one": "{{count}} card",
+    "cards_other": "{{count}} cards",
+    "due": "{{count}} due",
+    "new": "{{count}} new",
+    "caughtUp": "All caught up",
+    "nextReview": "Next review {{time}}",
+    "review": "Review ({{count}})",
+    "studyNew": "Study new cards",
+    "browse": "Browse",
+    "edit": "Edit cards",
+    "delete": "Delete set",
+    "studied": "Studied",
+    "studiedLabel": "{{percent}}% of cards studied",
+    "menuLabel": "Actions for {{title}}"
+  },
+  "list": {
+    "reviewAll": "Review all ({{count}})"
+  },
+  "manager": {
+    "title": "Your flashcard sets",
+    "count_one": "{{count}} set for this document",
+    "count_other": "{{count}} sets for this document",
+    "generate": "Generate Flashcards",
+    "generateNew": "Generate New Set",
+    "generating": "Generating…",
+    "generated": "Flashcards generated.",
+    "generateFailed": "Failed to generate flashcards.",
+    "loading": "Loading flashcard sets",
+    "loadError": "Couldn't load flashcards",
+    "emptyTitle": "No flashcards yet",
+    "emptyDescription": "Generate a set of flashcards from this document, then review them on a spaced-repetition schedule.",
+    "deleteTitle": "Delete flashcard set?",
+    "deleteDescription": "All cards in this set and their review history will be permanently removed. This can't be undone."
+  },
+  "editor": {
+    "title": "Edit cards",
+    "description_one": "{{title}} · {{count}} card",
+    "description_other": "{{title}} · {{count}} cards",
+    "addTitle": "Add a card",
+    "question": "Question",
+    "answer": "Answer",
+    "questionPlaceholder": "e.g. What does a thread share with its process?",
+    "answerPlaceholder": "e.g. Its memory and open files.",
+    "addHint": "Press Ctrl+Enter (⌘+Enter on Mac) to add.",
+    "add": "Add card",
+    "added": "Card added.",
+    "required": "Enter both a question and an answer.",
+    "listLabel": "Cards in this set",
+    "cardNumber": "Card {{n}}",
+    "edit": "Edit",
+    "editLabel": "Edit card {{n}}",
+    "save": "Save",
+    "saved": "Card updated.",
+    "delete": "Delete",
+    "deleteLabel": "Delete card {{n}}",
+    "deleteConfirm": "Delete this card?",
+    "deleted": "Card deleted.",
+    "empty": "This set has no cards yet. Add one above.",
+    "done": "Done",
+    "status": {
+      "new": "New",
+      "due": "Due now",
+      "learning": "Learning",
+      "scheduled": "Due {{time}}"
+    }
+  },
+  "browse": {
+    "description": "Browse mode · use ← → to move between cards",
+    "reviewDue": "Review due ({{count}})"
   }
 }

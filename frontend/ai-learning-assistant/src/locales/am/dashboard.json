@@ -1,23 +1,23 @@
 {
   "greeting": {
-    "morning": "እንደምን አደርክ፣ {{name}}",
-    "afternoon": "እንደምን ዋልክ፣ {{name}}",
-    "evening": "እንደምን አመሻሽ፣ {{name}}"
+    "morning": "እንደምን አደሩ፣ {{name}}",
+    "afternoon": "እንደምን ዋሉ፣ {{name}}",
+    "evening": "እንደምን አመሹ፣ {{name}}"
   },
-  "subtitle": "ዛሬ የምታጠናቸው ነገሮች እዚህ አሉ።",
+  "subtitle": "ዛሬ የሚያጠኗቸው ነገሮች እነዚህ ናቸው።",
   "uploadPdf": "PDF ጫን",
   "continue": {
-    "eyebrow": "ማጥናቱን ቀጥል",
+    "eyebrow": "ማጥናትዎን ይቀጥሉ",
     "lastOpened": "መጨረሻ የተከፈተው {{time}}",
     "action": "ቀጥል",
     "browse": "ሁሉም ሰነዶች"
   },
   "stats": {
     "documents": "ሰነዶች",
-    "documentsHint": "በላይብረሪዎ ውስጥ ያሉ PDFዎች",
+    "documentsHint": "PDFዎች እና የቤተ መጻሕፍት ርዕሶች",
     "flashcards": "ፍላሽ ካርዶች",
     "flashcardsHint": "ከ{{total}} {{reviewed}} ታይተዋል",
-    "flashcardsHintEmpty": "ከሰነድ ካርዶችን አመንጭ",
+    "flashcardsHintEmpty": "ከሰነድ ካርዶችን ያመንጩ",
     "quizzes": "የተጠናቀቁ ፈተናዎች",
     "quizzesValue": "{{completed}} / {{total}}",
     "quizzesHint": "አማካኝ ውጤት {{score}}%",
@@ -25,11 +25,11 @@
     "streak": "ተከታታይ ጥናት",
     "streakValue_one": "{{count}} ቀን",
     "streakValue_other": "{{count}} ቀናት",
-    "streakHintActive": "ዛሬም ቀጥሉበት",
-    "streakHintNone": "ተከታታይ ጥናት ለመጀመር ዛሬ አጥኑ"
+    "streakHintActive": "ዛሬም ይቀጥሉበት",
+    "streakHintNone": "ተከታታይ ጥናት ለመጀመር ዛሬ ያጥኑ"
   },
   "recentDocuments": {
-    "title": " የቅርብ ጊዜ ሰነዶች",
+    "title": "የቅርብ ጊዜ ሰነዶች",
     "empty": "የከፈቷቸው ሰነዶች እዚህ ይታያሉ።",
     "opened": "የተከፈተው {{time}}",
     "failed": "ማንበብ አልተቻለም"
@@ -48,13 +48,30 @@
   "onboarding": {
     "title": "እንኳን ወደ Gobez በደህና መጡ፣ {{name}}",
     "description": "የኮርስ PDFዎችዎን በሶስት ደረጃዎች ወደ የጥናት እቅድ ይለውጡ።",
-    "step1Title": "PDF ጫን",
+    "step1Title": "PDF ይጫኑ",
     "step1Body": "የትምህርት ማስታወሻዎች፣ ወደ PDF የተቀየሩ ስላይዶች ወይም የመማሪያ መጽሐፍ ምዕራፍ (እስከ 10 ሜባ)።",
-    "step2Title": "ጠይቅ እና ማጠቃለያ አግኝ",
+    "step2Title": "ይጠይቁ እና ያጠቃልሉ",
     "step2Body": "ከሰነድዎ ጋር ይወያዩ እና የዋና ዋና ሃሳቦችን ማጠቃለያ ያግኙ።",
-    "step3Title": "ተለማመድ",
-    "step3Body": "ፍላሽ ካርዶችን እና ፈተናዎችን አመንጭ፣ ከዚያ እድገትዎን እዚህ ይከታተሉ።",
+    "step3Title": "ይለማመዱ",
+    "step3Body": "ፍላሽ ካርዶችን እና ፈተናዎችን ያመንጩ፤ ከዚያ እድገትዎን እዚህ ይከታተሉ።",
     "cta": "የመጀመሪያውን PDF ይጫኑ"
   },
-  "error": "ዳሽቦርድዎን መጫን አልቻልንም።"
+  "error": "ዳሽቦርድዎን መጫን አልቻልንም።",
+  "review": {
+    "title": "የዛሬ ክለሳ",
+    "ready_one": "{{count}} ካርድ ዝግጁ",
+    "ready_other": "{{count}} ካርዶች ዝግጁ",
+    "readyNone": "ለአሁን ሁሉንም ጨርሰዋል",
+    "noCards": "ዕለታዊ ክለሳዎን ይጀምሩ",
+    "breakdown": "{{due}} የደረሱ · {{new}} አዲስ",
+    "start": "ክለሳ ይጀምሩ",
+    "browseLibrary": "የተዘጋጀ ርዕስ ያክሉ",
+    "streak_one": "{{count}} ቀን ተከታታይ ክለሳ",
+    "streak_other": "{{count}} ቀናት ተከታታይ ክለሳ",
+    "reviewedToday_one": "ዛሬ {{count}} ካርድ ተከልሷል",
+    "reviewedToday_other": "ዛሬ {{count}} ካርዶች ተከልሰዋል",
+    "retention": "{{percent}}% ያስታወሱት (30 ቀናት)",
+    "forecast": "የሚቀጥሉት 7 ቀናት",
+    "forecastDay": "{{day}}: {{count}} ካርዶች"
+  }
 }

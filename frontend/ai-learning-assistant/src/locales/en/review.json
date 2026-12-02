@@ -1,0 +1,59 @@
+{
+  "title": "Review",
+  "deckTitle": "Review this set",
+  "description": "Cards scheduled for today. Rate how well you remembered each one — Gobez schedules the next review for you.",
+  "progress": "{{done}} of {{total}}",
+  "progressLabel": "Review progress",
+  "remaining": "{{due}} due · {{new}} new",
+  "state": {
+    "new": "New",
+    "learning": "Learning",
+    "review": "Review",
+    "relearning": "Relearning"
+  },
+  "showAnswer": "Show answer",
+  "showAnswerHint": "Space",
+  "question": "Question",
+  "answer": "Answer",
+  "ratingsLabel": "How well did you remember it?",
+  "ratings": {
+    "1": "Again",
+    "2": "Hard",
+    "3": "Good",
+    "4": "Easy"
+  },
+  "ratingHints": {
+    "1": "Forgot it",
+    "2": "Remembered with effort",
+    "3": "Remembered",
+    "4": "Instantly"
+  },
+  "undo": "Undo",
+  "undone": "Last rating undone",
+  "exit": "End session",
+  "keyboardHelp": "Shortcuts: Space shows the answer, 1–4 rate, Z undoes, Esc ends the session.",
+  "saveFailed": "Couldn't save that rating. Check your connection — we'll keep trying.",
+  "empty": {
+    "title": "All caught up!",
+    "description": "Nothing is due right now.",
+    "nextDue": "Next review {{time}}.",
+    "noCards": "You don't have any flashcards yet. Add a ready-made topic from the library or generate flashcards from a document.",
+    "library": "Browse the library",
+    "documents": "Go to documents"
+  },
+  "summary": {
+    "title": "Session complete",
+    "gobezTitle": "Gobez! Session complete",
+    "reviewed_one": "{{count}} card reviewed",
+    "reviewed_other": "{{count}} cards reviewed",
+    "accuracy": "Remembered",
+    "time": "Time",
+    "minutes": "{{count}} min",
+    "nextDue": "Next review {{time}}",
+    "moreDue": "More cards are ready",
+    "continue": "Keep reviewing",
+    "dashboard": "Back to dashboard",
+    "flashcards": "Flashcards"
+  },
+  "error": "Couldn't load your review"
+}

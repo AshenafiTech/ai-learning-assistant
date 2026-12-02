@@ -1,8 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
-import { ArrowLeft, BookOpen, CheckCircle2, ChevronLeft, ChevronRight, Shuffle, Sparkles, Star } from "lucide-react";
+import { ArrowLeft, BookOpen, Brain, CheckCircle2, ChevronLeft, ChevronRight, Shuffle, Sparkles, Star } from "lucide-react";
 import Flashcard from "../../components/flashcards/Flashcard";
 import flashcardService from "../../services/flashcardService";
 import documentService from "../../services/documentService";
@@ -11,8 +12,10 @@ import { queryKeys } from "../../lib/queryClient";
 import { formatDateTime, timeAgo } from "../../lib/format";
 import { cn } from "../../lib/cn";
 import { Badge, Button, EmptyState, ErrorState, PageHeader, Skeleton } from "../../components/ui";
+import { deckCounts } from "../../components/flashcards/deckStats";
 
 const FlashcardPage = () => {
+  const { t } = useTranslation("flashcards");
   const { id: documentId } = useParams();
   const queryClient = useQueryClient();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -89,6 +92,8 @@ const FlashcardPage = () => {
   const invalidateRelated = () => {
     queryClient.invalidateQueries({ queryKey: queryKeys.flashcardSets });
     queryClient.invalidateQueries({ queryKey: queryKeys.dashboard });
+    // "Mark reviewed" schedules the card, so review counts change too
+    queryClient.invalidateQueries({ queryKey: ["review"] });
   };
 
   const handleToggleStar = async (cardId) => {
@@ -180,12 +185,30 @@ const FlashcardPage = () => {
   }
 
   const setCards = selectedSet?.cards || [];
+  const counts = selectedSet ? deckCounts(selectedSet) : null;
+  // Jump into the spaced-repetition session for this set
+  const reviewAction =
+    counts && (counts.due > 0 || counts.fresh > 0) ? (
+      <Button
+        as={Link}
+        to={`/review?deck=${selectedSet._id}`}
+        variant={counts.due > 0 ? "primary" : "soft"}
+        leftIcon={counts.due > 0 ? Brain : Sparkles}
+      >
+        {counts.due > 0 ? t("browse.reviewDue", { count: counts.due }) : t("deck.studyNew")}
+      </Button>
+    ) : null;
   const reviewedCount = setCards.filter((c) => c.reviewCount > 0).length;
   const starredCount = setCards.filter((c) => c.isStarred).length;
 
   return (
     <div className="mx-auto max-w-3xl">
-      <PageHeader back={back} title={documentTitle} description="Study mode · use ← → to navigate" />
+      <PageHeader
+        back={back}
+        title={documentTitle}
+        description={t("browse.description")}
+        actions={reviewAction}
+      />
 
       {sets.length === 0 ? (
         <EmptyState

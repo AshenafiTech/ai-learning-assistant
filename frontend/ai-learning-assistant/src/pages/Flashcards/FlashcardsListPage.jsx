@@ -3,99 +3,34 @@ import { Link } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
-import { Layers, Star, CheckCircle2, ArrowRight, FileText, Trash2 } from "lucide-react";
+import { Brain, FileText, Layers } from "lucide-react";
 
 import flashcardService from "../../services/flashcardService";
+import reviewService from "../../services/reviewService";
 import { queryKeys } from "../../lib/queryClient";
-import { timeAgo } from "../../lib/format";
+import { formatDate } from "../../lib/format";
 import {
   Badge,
   Button,
-  Card,
   ConfirmDialog,
   EmptyState,
   ErrorState,
-  Menu,
   PageHeader,
-  Progress,
   Skeleton,
 } from "../../components/ui";
+import DeckCard from "../../components/flashcards/DeckCard";
+import DeckEditorDialog from "../../components/flashcards/DeckEditorDialog";
 
 const documentOf = (set) => (set.documentId && typeof set.documentId === "object" ? set.documentId : null);
-
-const SetCard = ({ set, onDelete }) => {
-  const { t } = useTranslation("flashcards");
-  const doc = documentOf(set);
-  const cards = set.cards || [];
-  const reviewed = cards.filter((c) => c.reviewCount > 0).length;
-  const starred = cards.filter((c) => c.isStarred).length;
-  const percent = cards.length ? Math.round((reviewed / cards.length) * 100) : 0;
-  const title = doc?.title || t("set.deletedDocument");
-
-  return (
-    <Card as="article" className="relative flex h-full flex-col p-4">
-      <div className="flex items-start gap-3 pr-8">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-info-soft text-info">
-          <Layers className="size-5" aria-hidden="true" />
-        </span>
-        <div className="min-w-0">
-          <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-fg" title={title}>
-            {title}
-          </h3>
-          <p className="mt-0.5 text-xs text-subtle">{t("set.created", { time: timeAgo(set.createdAt) })}</p>
-        </div>
-      </div>
-
-      <div className="absolute right-2 top-2">
-        <Menu
-          label={t("set.menuLabel", { title })}
-          items={[{ label: t("common:actions.delete"), icon: Trash2, tone: "danger", onClick: () => onDelete(set) }]}
-        />
-      </div>
-
-      <div className="mt-4 flex flex-wrap gap-1.5">
-        <Badge>{t("set.cards", { count: cards.length })}</Badge>
-        <Badge tone="success" icon={CheckCircle2}>
-          {t("set.reviewed", { count: reviewed })}
-        </Badge>
-        {starred > 0 && (
-          <Badge tone="warning" icon={Star}>
-            {t("set.starred", { count: starred })}
-          </Badge>
-        )}
-      </div>
-
-      <div className="mt-4">
-        <div className="mb-1.5 flex justify-between text-xs text-muted">
-          <span>{t("set.progress")}</span>
-          <span className="tabular-nums">{percent}%</span>
-        </div>
-        <Progress value={percent} tone="success" label={t("set.progressLabel", { percent })} />
-      </div>
-
-      <div className="mt-auto pt-4">
-        {doc ? (
-          <Button
-            as={Link}
-            to={`/documents/${doc._id}/flashcards?set=${set._id}`}
-            variant="soft"
-            fullWidth
-            rightIcon={ArrowRight}
-          >
-            {t("set.study")}
-          </Button>
-        ) : (
-          <p className="text-center text-xs text-subtle">{t("set.documentGone")}</p>
-        )}
-      </div>
-    </Card>
-  );
-};
 
 const FlashcardsListPage = () => {
   const { t } = useTranslation("flashcards");
   const queryClient = useQueryClient();
   const [toDelete, setToDelete] = useState(null);
+  const [editingId, setEditingId] = useState(null);
+
+  // Total due + new cards (within today's new-card allowance) for "Review all"
+  const { data: stats } = useQuery({ queryKey: queryKeys.reviewStats, queryFn: reviewService.getStats });
 
   const { data: sets = [], isPending, isError, error, refetch } = useQuery({
     queryKey: queryKeys.flashcardSets,
@@ -108,7 +43,7 @@ const FlashcardsListPage = () => {
     onSuccess: () => {
       toast.success(t("delete.success"));
       setToDelete(null);
-      for (const key of [queryKeys.flashcardSets, queryKeys.dashboard, queryKeys.documents]) {
+      for (const key of [queryKeys.flashcardSets, queryKeys.dashboard, queryKeys.documents, ["review"]]) {
         queryClient.invalidateQueries({ queryKey: key });
       }
     },
@@ -145,16 +80,27 @@ const FlashcardsListPage = () => {
   } else {
     content = (
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {sets.map((set) => (
-          <li key={set._id}>
-            <SetCard set={set} onDelete={setToDelete} />
-          </li>
-        ))}
+        {sets.map((set) => {
+          const doc = documentOf(set);
+          return (
+            <li key={set._id}>
+              <DeckCard
+                deck={set}
+                title={doc?.title || t("set.deletedDocument")}
+                subtitle={t("deck.name", { date: formatDate(set.createdAt) })}
+                documentId={doc?._id}
+                onEdit={(deck) => setEditingId(deck._id)}
+                onDelete={setToDelete}
+              />
+            </li>
+          );
+        })}
       </ul>
     );
   }
 
   const deleteCount = toDelete?.cards?.length || 0;
+  const editingDeck = sets.find((set) => set._id === editingId) || null;
 
   return (
     <div>
@@ -163,15 +109,28 @@ const FlashcardsListPage = () => {
         description={t("description")}
         actions={
           !isPending && sets.length > 0 ? (
-            <div className="flex flex-wrap gap-1.5">
-              <Badge>{t("summary.sets", { count: sets.length })}</Badge>
-              <Badge tone="info">{t("summary.cards", { count: totalCards })}</Badge>
-              <Badge tone="success">{t("summary.reviewed", { count: reviewedCards })}</Badge>
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap gap-1.5">
+                <Badge>{t("summary.sets", { count: sets.length })}</Badge>
+                <Badge tone="info">{t("summary.cards", { count: totalCards })}</Badge>
+                <Badge tone="success">{t("summary.reviewed", { count: reviewedCards })}</Badge>
+              </div>
+              {stats?.toStudyNow > 0 && (
+                <Button as={Link} to="/review" leftIcon={Brain}>
+                  {t("list.reviewAll", { count: stats.toStudyNow })}
+                </Button>
+              )}
             </div>
           ) : null
         }
       />
       {content}
+      <DeckEditorDialog
+        open={Boolean(editingDeck)}
+        onClose={() => setEditingId(null)}
+        deck={editingDeck}
+        title={documentOf(editingDeck || {})?.title || t("set.deletedDocument")}
+      />
       <ConfirmDialog
         open={Boolean(toDelete)}
         onClose={() => !deleteMutation.isPending && setToDelete(null)}

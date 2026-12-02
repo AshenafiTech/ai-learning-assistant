@@ -1,6 +1,6 @@
 {
   "title": "ፍላሽካርዶች",
-  "description": "ሁሉም የፍላሽካርድ ስብስቦችዎ፣ በሰነዶች ውስጥ።",
+  "description": "ከሁሉም ሰነዶችዎ የተገኙ የፍላሽ ካርድ ስብስቦች።",
   "summary": {
     "sets_one": "{{count}} ስብስብ",
     "sets_other": "{{count}} ስብስቦች",
@@ -9,29 +9,102 @@
     "reviewed": "{{count}} ተገምግሟል"
   },
   "set": {
-    "created": "ተፈጥሯል {{time}}",
+    "created": "{{time}} የተፈጠረ",
     "cards_one": "{{count}} ካርድ",
     "cards_other": "{{count}} ካርዶች",
     "reviewed": "{{count}} ተገምግሟል",
-    "starred": "{{count}} ተወክሏል",
+    "starred": "{{count}} ኮከብ የተደረገባቸው",
     "progress": "ተገምግሟል",
     "progressLabel": "የካርዶች {{percent}}% ተገምግመዋል",
-    "study": "ስብስቡን አጥና",
-    "deletedDocument": "የጠፋ ሰነድ",
+    "study": "ስብስቡን ያጥኑ",
+    "deletedDocument": "የተሰረዘ ሰነድ",
     "documentGone": "ምንጩ ሰነድ ተሰርዟል።",
     "menuLabel": "ለ {{title}} የሚደረጉ ድርጊቶች"
   },
   "empty": {
-    "title": "እስካሁን ምንም የፍላሽካርድ ስብስቦች የሉም",
-    "description": "ከእርስዎ ሰነዶች አንዱን ይክፈቱ እና ከ«Study Flashcards» ትር ፍላሽካርዶችን ይፍጠሩ።",
-    "action": "ወደ ሰነዶች ሂድ"
+    "title": "እስካሁን ምንም የፍላሽ ካርድ ስብስቦች የሉም",
+    "description": "አንዱን ሰነድዎን ይክፈቱ እና ከ«Study Flashcards» ትር ፍላሽ ካርዶችን ያመንጩ።",
+    "action": "ወደ ሰነዶች ይሂዱ"
   },
-  "error": "የፍላሽካርድ ስብስቦችዎን መጫን አልቻልንም።",
+  "error": "የፍላሽ ካርድ ስብስቦችዎን መጫን አልቻልንም።",
   "delete": {
-    "title": "ይህን የፍላሽካርድ ስብስብ መሰረዝ ይፈልጋሉ?",
+    "title": "ይህን የፍላሽ ካርድ ስብስብ መሰረዝ ይፈልጋሉ?",
     "description_one": "ይህ ከ“{{title}}” ውስጥ {{count}} ካርድ ለዘላለም ይሰርዛል።",
     "description_other": "ይህ ከ“{{title}}” ውስጥ {{count}} ካርዶች ለዘላለም ይሰርዛል።",
     "confirm": "ስብስቡን ሰርዝ",
-    "success": "የፍላሽካርድ ስብስብ ተሰርዟል።"
+    "success": "የፍላሽ ካርድ ስብስብ ተሰርዟል።"
+  },
+  "deck": {
+    "name": "የ{{date}} ስብስብ",
+    "nameNumbered": "የ{{date}} ስብስብ ({{n}})",
+    "cards_one": "{{count}} ካርድ",
+    "cards_other": "{{count}} ካርዶች",
+    "due": "{{count}} የደረሱ",
+    "new": "{{count}} አዲስ",
+    "caughtUp": "ሁሉንም ጨርሰዋል",
+    "nextReview": "ቀጣዩ ክለሳ {{time}}",
+    "review": "ክለሳ ({{count}})",
+    "studyNew": "አዲስ ካርዶችን ያጥኑ",
+    "browse": "አስስ",
+    "edit": "ካርዶችን አርትዕ",
+    "delete": "ስብስብ ሰርዝ",
+    "studied": "የተጠኑ",
+    "studiedLabel": "{{percent}}% ካርዶች ተጠንተዋል",
+    "menuLabel": "ለ{{title}} የሚደረጉ ድርጊቶች"
+  },
+  "list": {
+    "reviewAll": "ሁሉንም ይከልሱ ({{count}})"
+  },
+  "manager": {
+    "title": "የፍላሽ ካርድ ስብስቦችዎ",
+    "count_one": "ለዚህ ሰነድ {{count}} ስብስብ",
+    "count_other": "ለዚህ ሰነድ {{count}} ስብስቦች",
+    "generate": "ፍላሽ ካርዶችን ፍጠር",
+    "generateNew": "አዲስ ስብስብ ፍጠር",
+    "generating": "በመፍጠር ላይ…",
+    "generated": "ፍላሽ ካርዶች ተፈጥረዋል።",
+    "generateFailed": "ፍላሽ ካርዶችን መፍጠር አልተቻለም።",
+    "loading": "የካርድ ስብስቦችን በመጫን ላይ",
+    "loadError": "ካርዶችን መጫን አልተቻለም",
+    "emptyTitle": "ገና ምንም ካርዶች የሉም",
+    "emptyDescription": "ከዚህ ሰነድ የፍላሽ ካርድ ስብስብ ይፍጠሩ፤ ከዚያ በክፍተት መደጋገም ይከልሱ።",
+    "deleteTitle": "የፍላሽ ካርድ ስብስቡን መሰረዝ ይፈልጋሉ?",
+    "deleteDescription": "በዚህ ስብስብ ውስጥ ያሉት ካርዶች በሙሉ እና የክለሳ ታሪካቸው ለዘለቄታው ይሰረዛሉ። ይህ ሊቀለበስ አይችልም።"
+  },
+  "editor": {
+    "title": "ካርዶችን አርትዕ",
+    "description_one": "{{title}} · {{count}} ካርድ",
+    "description_other": "{{title}} · {{count}} ካርዶች",
+    "addTitle": "ካርድ ጨምር",
+    "question": "ጥያቄ",
+    "answer": "መልስ",
+    "questionPlaceholder": "ለምሳሌ፦ ትሬድ (thread) ከፕሮሰሱ ጋር የሚጋራው ምንድን ነው?",
+    "answerPlaceholder": "ለምሳሌ፦ ሜሞሪውን እና ክፍት ፋይሎቹን።",
+    "addHint": "ለመጨመር Ctrl+Enter (በ Mac ላይ ⌘+Enter) ይጫኑ።",
+    "add": "ካርድ ጨምር",
+    "added": "ካርድ ተጨምሯል።",
+    "required": "ጥያቄም መልስም ያስገቡ።",
+    "listLabel": "በዚህ ስብስብ ውስጥ ያሉ ካርዶች",
+    "cardNumber": "ካርድ {{n}}",
+    "edit": "አርትዕ",
+    "editLabel": "ካርድ {{n}} አርትዕ",
+    "save": "አስቀምጥ",
+    "saved": "ካርድ ተዘምኗል።",
+    "delete": "ሰርዝ",
+    "deleteLabel": "ካርድ {{n}} ሰርዝ",
+    "deleteConfirm": "ይህን ካርድ መሰረዝ ይፈልጋሉ?",
+    "deleted": "ካርድ ተሰርዟል።",
+    "empty": "ይህ ስብስብ ገና ካርድ የለውም። ከላይ አንድ ያክሉ።",
+    "done": "ጨርስ",
+    "status": {
+      "new": "አዲስ",
+      "due": "አሁን የደረሰ",
+      "learning": "በመማር ላይ",
+      "scheduled": "{{time}} ይደርሳል"
+    }
+  },
+  "browse": {
+    "description": "የማሰስ ሁነታ · ካርዶችን ለመቀያየር ← → ይጠቀሙ",
+    "reviewDue": "የደረሱትን ይከልሱ ({{count}})"
   }
 }

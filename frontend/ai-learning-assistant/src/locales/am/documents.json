@@ -1,6 +1,6 @@
 {
   "title": "ሰነዶች",
-  "description": "የማጥኛ ጽሁፎችዎ። ለማውራት፣ ማጠቃለያ ለማግኘት እና ለመለማመድ አንዱን ይክፈቱ።",
+  "description": "የጥናት ጽሑፎችዎ። ለመወያየት፣ ለማጠቃለል እና ለመለማመድ አንዱን ይክፈቱ።",
   "uploadPdf": "PDF ጫን",
   "search": {
     "label": "ሰነዶችን ፈልግ",
@@ -16,7 +16,7 @@
   "count_other": "{{count}} ሰነዶች",
   "empty": {
     "title": "እስካሁን ምንም ሰነዶች የሉም",
-    "description": "ከእሱ ጋር ለመወያየት፣ ማጠቃለያ ለማግኘት እና በflashcards እና ጥያቄዎች ለመለማመድ PDF ጫን።"
+    "description": "ከPDF ጋር ለመወያየት፣ ለማጠቃለል እና በፍላሽ ካርዶችና በፈተናዎች ለመለማመድ PDF ይጫኑ።"
   },
   "noResults": {
     "title": "ምንም የሚዛመድ ሰነድ የለም",
@@ -26,8 +26,8 @@
   "error": "ሰነዶችዎን መጫን አልቻልንም።",
   "card": {
     "uploaded": "{{time}} ተጭኗል",
-    "flashcardSets_one": "{{count}} የflashcard ስብስብ",
-    "flashcardSets_other": "{{count}} የflashcard ስብስቦች",
+    "flashcardSets_one": "{{count}} የፍላሽ ካርድ ስብስብ",
+    "flashcardSets_other": "{{count}} የፍላሽ ካርድ ስብስቦች",
     "quizzes_one": "{{count}} ፈተና",
     "quizzes_other": "{{count}} ፈተናዎች",
     "statusFailed": "ማንበብ አልተቻለም",
@@ -35,10 +35,10 @@
     "menuLabel": "ለ {{title}} የሚደረጉ ድርጊቶች"
   },
   "delete": {
-    "title": "ይህን ሰነድ ማጥፋት ይፈልጋሉ?",
-    "description": "“{{title}}” እና ፋይሉ፣ flashcards፣ ፈተናዎች እና የውይይት ታሪክ ለዘለዓለም ይጠፋሉ።",
-    "confirm": "ሰነዱን አጥፊ",
-    "success": "ሰነዱ ጠፍቷል።"
+    "title": "ይህን ሰነድ መሰረዝ ይፈልጋሉ?",
+    "description": "“{{title}}” ከነፋይሉ፣ ፍላሽ ካርዶቹ፣ ፈተናዎቹ እና የውይይት ታሪኩ ጋር ለዘለቄታው ይሰረዛል።",
+    "confirm": "ሰነዱን ሰርዝ",
+    "success": "ሰነዱ ተሰርዟል።"
   },
   "upload": {
     "title": "PDF ጫን",
@@ -46,14 +46,14 @@
     "dropTitle": "PDF እዚህ ጎትተው ይጥሉ",
     "dropHint": "PDF ብቻ፣ እስከ {{size}}",
     "dropActive": "ለመጨመር PDF-ውን ይልቀቁ",
-    "browse": "ፋይሎችን ፈልግ",
+    "browse": "ፋይል ይምረጡ",
     "fileLabel": "PDF ፋይል",
     "removeFile": "ፋይሉን አስወግድ",
     "titleLabel": "ርዕስ",
     "titlePlaceholder": "የሰነዱን ርዕስ ያስገቡ",
-    "titleHint": "በቤተ-መጽሐፍትዎ ውስጥ ይታያል። አሁን መቀየር ይችላሉ።",
+    "titleHint": "በሰነዶችዎ ዝርዝር ውስጥ ይታያል። አሁን መቀየር ይችላሉ።",
     "submit": "ጫን",
-    "uploading": "እየጫነ ነው… {{percent}}%",
+    "uploading": "በመጫን ላይ… {{percent}}%",
     "processing": "PDF-ዎን በማንበብ ላይ…",
     "processingHint": "ጽሁፉን በማውጣት ላይ። ትልልቅ ፋይሎች እስከ አንድ ደቂቃ ሊወስዱ ይችላሉ።",
     "errors": {

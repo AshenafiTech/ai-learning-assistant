@@ -6,14 +6,16 @@
     "dashboard": "ዳሽቦርድ",
     "documents": "ሰነዶች",
     "flashcards": "ፍላሽ ካርዶች",
-    "quizzes": "ጥያቄዎች",
+    "quizzes": "ፈተናዎች",
     "profile": "መገለጫ",
     "privacy": "ግላዊነት",
     "openMenu": "ማውጫ ክፈት",
     "closeMenu": "ማውጫ ዝጋ",
     "collapse": "ጎንዮሽ ማውጫ ሰብስብ",
     "expand": "ጎንዮሽ ማውጫ ዘርጋ",
-    "library": "ቤተ-መጽሐፍት"
+    "library": "ቤተ መጻሕፍት",
+    "review": "ክለሳ",
+    "reviewDue": "{{count}} ካርዶች ለክለሳ ዝግጁ"
   },
   "userMenu": {
     "label": "የመለያ ማውጫ",
@@ -24,19 +26,19 @@
     "label": "ገጽታ",
     "light": "ብርሃናማ",
     "dark": "ጨለማ",
-    "system": "የስርዓቱ"
+    "system": "እንደ መሣሪያው"
   },
   "language": {
     "label": "ቋንቋ"
   },
   "actions": {
-    "cancel": "ተው",
+    "cancel": "ይቅር",
     "confirm": "አረጋግጥ",
     "close": "ዝጋ",
     "save": "አስቀምጥ",
     "saving": "በማስቀመጥ ላይ…",
-    "delete": "አጥፋ",
-    "deleting": "በማጥፋት ላይ…",
+    "delete": "ሰርዝ",
+    "deleting": "በመሰረዝ ላይ…",
     "retry": "ድጋሚ ሞክር",
     "back": "ተመለስ",
     "view": "ተመልከት",

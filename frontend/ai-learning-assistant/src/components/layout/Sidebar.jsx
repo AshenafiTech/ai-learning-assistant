@@ -1,12 +1,16 @@
 import React from "react";
 import { Link, NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { LayoutDashboard, Library, FileText, Layers, ListChecks, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import reviewService from "../../services/reviewService";
+import { queryKeys } from "../../lib/queryClient";
+import { LayoutDashboard, Library, FileText, Layers, ListChecks, PanelLeftClose, PanelLeftOpen, Repeat } from "lucide-react";
 import { cn } from "../../lib/cn";
 import Logo from "./Logo";
 
 const NAV_ITEMS = [
   { to: "/dashboard", icon: LayoutDashboard, key: "dashboard" },
+  { to: "/review", icon: Repeat, key: "review", badge: "review" },
   { to: "/library", icon: Library, key: "library" },
   { to: "/documents", icon: FileText, key: "documents" },
   { to: "/flashcards", icon: Layers, key: "flashcards" },
@@ -16,9 +20,18 @@ const NAV_ITEMS = [
 /** Navigation links; used by both the desktop sidebar and the mobile drawer. */
 export const NavList = ({ collapsed = false, onNavigate }) => {
   const { t } = useTranslation("common");
+  // Cards ready to study, shown as a badge on "Review"
+  const { data: stats } = useQuery({
+    queryKey: queryKeys.reviewStats,
+    queryFn: reviewService.getStats,
+    staleTime: 60 * 1000,
+    refetchInterval: 5 * 60 * 1000,
+  });
+  const reviewCount = stats?.toStudyNow || 0;
+
   return (
     <ul className="space-y-1">
-      {NAV_ITEMS.map(({ to, icon: Icon, key }) => (
+      {NAV_ITEMS.map(({ to, icon: Icon, key, badge }) => (
         <li key={to}>
           <NavLink
             to={to}
@@ -32,8 +45,19 @@ export const NavList = ({ collapsed = false, onNavigate }) => {
               )
             }
           >
-            <Icon className="size-[18px] shrink-0" aria-hidden="true" />
+            <span className="relative shrink-0">
+              <Icon className="size-[18px]" aria-hidden="true" />
+              {badge && reviewCount > 0 && collapsed && (
+                <span aria-hidden="true" className="absolute -right-1.5 -top-1.5 size-2.5 rounded-full bg-accent ring-2 ring-surface" />
+              )}
+            </span>
             <span className={cn(collapsed && "sr-only")}>{t(`nav.${key}`)}</span>
+            {badge && reviewCount > 0 && (
+              <span className={cn("ml-auto rounded-full bg-accent px-1.5 text-xs font-semibold tabular-nums text-white", collapsed && "sr-only")}>
+                {reviewCount > 99 ? "99+" : reviewCount}
+                <span className="sr-only"> — {t("nav.reviewDue", { count: reviewCount })}</span>
+              </span>
+            )}
           </NavLink>
         </li>
       ))}

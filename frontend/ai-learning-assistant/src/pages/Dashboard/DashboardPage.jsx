@@ -12,6 +12,7 @@ import { Badge, Button, Card, CardHeader, ErrorState, PageHeader, Skeleton } fro
 import StatCard from "../../components/dashboard/StatCard";
 import Onboarding from "../../components/dashboard/Onboarding";
 import SuggestedTopics from "../../components/library/SuggestedTopics";
+import TodayReviewCard from "../../components/dashboard/TodayReviewCard";
 
 const greetingKey = () => {
   const hour = new Date().getHours();
@@ -136,6 +137,7 @@ const DashboardPage = () => {
         }
       />
 
+      <TodayReviewCard review={data?.review} />
       {lastOpened && <ContinueCard document={lastOpened} />}
 
       <section aria-label={t("stats.documents")} className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">

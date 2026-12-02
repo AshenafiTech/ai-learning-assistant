@@ -1,39 +1,39 @@
 {
-  "title": "ጥያቄዎች",
-  "description": "ከሁሉም ሰነዶችዎ ላይ ያመነጘጘዋቸው ጥያቄዎች ሁሉ ሁሉ።",
+  "title": "ፈተናዎች",
+  "description": "ከሁሉም ሰነዶችዎ ያመነጯቸው ፈተናዎች በሙሉ።",
   "filters": {
-    "label": "ጥያቄዎችን አጣራ",
+    "label": "ፈተናዎችን አጣራ",
     "all": "ሁሉም",
-    "todo": "የሚሠሩ",
+    "todo": "ያልተሠሩ",
     "completed": "የተጠናቀቁ"
   },
   "row": {
     "questions_one": "{{count}} ጥያቄ",
     "questions_other": "{{count}} ጥያቄዎች",
-    "created": "ተፈጥሯል {{date}}",
-    "completed": "ተጠናቋል {{date}}",
+    "created": "{{date}} የተፈጠረ",
+    "completed": "{{date}} የተጠናቀቀ",
     "notStarted": "አልተጀመረም",
     "score": "ውጤት {{score}}%",
     "start": "ጀምር",
     "viewResults": "ውጤት አሳይ",
     "deletedDocument": "የተሰረዘ ሰነድ",
-    "menuLabel": "ለ {{title}} የሚደረጉ",
+    "menuLabel": "ለ {{title}} የሚደረጉ ድርጊቶች",
     "openDocument": "ሰነድ ክፈት"
   },
   "empty": {
-    "title": "እስካሁን ምንም ጥያቄዎች የሉም",
-    "description": "የተማሩትን ለመፈተሽ አንድ ሰነድ ከፍተው ከ ልምምድ ጥያቄዎች (Practice Quizzes) ትር ላይ ጥያቄ ያመንጩ።",
-    "action": "ወደ ሰነዶች ሂድ"
+    "title": "እስካሁን ምንም ፈተና የለም",
+    "description": "የተማሩትን ለመፈተን አንድ ሰነድ ከፍተው ከ«Practice Quizzes» ትር ፈተና ያመንጩ።",
+    "action": "ወደ ሰነዶች ይሂዱ"
   },
   "emptyFilter": {
-    "todo": "ሁሉንም ጥያቄዎች ጨርሰዋል። ጎበዝ!",
-    "completed": "እስካሁን ያጠናቀቁት ጥያቄ የለም።"
+    "todo": "ሁሉንም ፈተናዎች ጨርሰዋል። ጎበዝ!",
+    "completed": "እስካሁን ያጠናቀቁት ፈተና የለም።"
   },
-  "error": "ጥያቄዎችዎን መጫን አልቻልንም።",
+  "error": "ፈተናዎችዎን መጫን አልቻልንም።",
   "delete": {
-    "title": "ይህንን ጥያቄ ይሰረዝ?",
+    "title": "ይህን ፈተና መሰረዝ ይፈልጋሉ?",
     "description": "“{{title}}” እና ውጤቶቹ ለዘላለም ይሰረዛሉ።",
-    "confirm": "ጥያቄ ሰርዝ",
-    "success": "ጥያቄው ተሰርዟል።"
+    "confirm": "ፈተናውን ሰርዝ",
+    "success": "ፈተናው ተሰርዟል።"
   }
 }

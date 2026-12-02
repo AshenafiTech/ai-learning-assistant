@@ -13,6 +13,14 @@ const toggleStar = (cardId) => api.put(API_PATHS.FLASHCARDS.TOGGLE_STAR(cardId))
 
 const deleteFlashcardSet = (setId) => api.delete(API_PATHS.FLASHCARDS.DELETE_FLASHCARD_SET(setId));
 
-const flashcardService = { getAllFlashcardSets, getFlashcardsForDocument, reviewFlashcard, toggleStar, deleteFlashcardSet };
+// Card editing (keeps each card's review schedule). Each resolves to { data: updatedSet }
+const addCard = (setId, card) => api.post(`/api/flashcards/${setId}/cards`, card);
+const updateCard = (cardId, changes) => api.put(`/api/flashcards/cards/${cardId}`, changes);
+const deleteCard = (cardId) => api.delete(`/api/flashcards/cards/${cardId}`);
+
+const flashcardService = {
+    addCard,
+    updateCard,
+    deleteCard, getAllFlashcardSets, getFlashcardsForDocument, reviewFlashcard, toggleStar, deleteFlashcardSet };
 
 export default flashcardService;

@@ -21,7 +21,8 @@ const LANGUAGE_NAMES = { am: "Amharic (አማርኛ, Ge'ez script)" };
 const MODELS = (process.env.TRANSLATE_MODELS || "gemini-3.5-flash,gemini-3.5-flash-lite").split(",");
 let modelIndex = 0;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const apiKey = process.env.GEMINI_API_KEY;
+// Prefer a separate key (another Google Cloud project) so content work never uses the live app's quota
+const apiKey = process.env.CONTENT_GEMINI_API_KEY || process.env.GEMINI_API_KEY;
 if (!apiKey) {
   console.error("Set GEMINI_API_KEY");
   process.exit(1);
@@ -55,6 +56,21 @@ const unflatten = (flat) => {
 };
 
 const placeholders = (s) => (String(s).match(/{{\s*[\w.]+\s*}}/g) || []).sort().join("|");
+
+// Reviewed Amharic terminology (keep in sync with scripts/amharic-fixes.py)
+const GLOSSARY = [
+  [/ፍላሽካርድ/g, "ፍላሽ ካርድ"],
+  [/ኪዊዝ \(quiz\)/g, "ፈተና"],
+  [/ኪዊዞች/g, "ፈተናዎች"],
+  [/ኪዊዝ/g, "ፈተና"],
+  [/ላይብረሪ/g, "ቤተ መጻሕፍት"],
+  [/ቤተ-መጽሐፍት|ቤተ መጽሐፍት|ቤተ-መጻሕፍት/g, "ቤተ መጻሕፍት"],
+  [/\bflashcards\b/g, "ፍላሽ ካርዶች"],
+];
+const normalize = (s) => GLOSSARY.reduce((text, [pattern, replacement]) => text.replace(pattern, replacement), s.trim());
+
+// Models occasionally emit letters from other scripts (e.g. Georgian, Hebrew) inside Amharic words
+const FOREIGN_SCRIPT = /[\u0370-\u03FF\u0400-\u052F\u0590-\u05FF\u0600-\u06FF\u10A0-\u10FF\u1C90-\u1CBF]/;
 
 async function translateBatch(namespace, entries) {
   const prompt = `You translate the user interface of "Gobez", a study app for university and high-school students, from English into ${LANGUAGE_NAMES[lang]}.
@@ -123,7 +139,8 @@ for (const file of readdirSync(enDir).filter((f) => f.endsWith(".json")).sort())
     const translated = await translateBatch(namespace, batch);
     for (const [key, english] of batch) {
       let value = translated[key];
-      if (typeof value !== "string" || !value.trim() || placeholders(value) !== placeholders(english)) {
+      if (typeof value === "string") value = normalize(value);
+      if (typeof value !== "string" || !value || placeholders(value) !== placeholders(english) || FOREIGN_SCRIPT.test(value)) {
         console.warn(`  ! ${namespace}:${key} — bad or missing translation, kept English`);
         value = english;
       }

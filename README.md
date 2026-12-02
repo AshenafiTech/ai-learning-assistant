@@ -51,6 +51,18 @@ UI strings live in `frontend/ai-learning-assistant/src/locales/<lang>/<namespace
 
 Never commit `.env` files; secrets live in Vercel project environment variables.
 
+## Spaced repetition (FSRS)
+Flashcards are scheduled with FSRS-7 (`ts-fsrs`, 90% target retention). `/review` shows due cards first, then up to
+`NEW_CARDS_PER_DAY` (default 20) new cards; ratings are Again/Hard/Good/Easy (keys 1–4), with undo. Each card stores its
+scheduling state (`cards[].srs`); every review is logged in `ReviewLog` (streaks, retention, forecast, undo, idempotent retries).
+
+## AI models and quota
+The app uses `AI_MODEL` (default `gemini-2.5-flash-lite`) and falls back through `AI_MODEL_FALLBACKS`
+(default `gemini-3.1-flash-lite,gemini-3.5-flash-lite`) when a model is out of quota (429) or overloaded (503).
+On Gemini's free tier each model allows about 500 requests per day per project. Content scripts (library build,
+translations) should use a separate key from another Google Cloud project via `CONTENT_GEMINI_API_KEY`, so they never
+consume the live app's quota.
+
 ## Daily AI limits
 Each account has daily allowances (reset at midnight in the user's time zone, sent by the browser as `X-Timezone`):
 `QUOTA_GENERATE_PER_DAY` (flashcards, quizzes, summaries; default 30), `QUOTA_CHAT_PER_DAY` (chat and explanations; default 100), `QUOTA_AUDIO_PER_DAY` (default 3).
@@ -62,6 +74,7 @@ Each account has daily allowances (reset at midnight in the user's time zone, se
 - End-to-end checks against a running deployment (creates a throwaway account and deletes it afterwards):
   - `cd e2e && npm install`
   - API: `node api.mjs <apiUrl> <file.pdf> --ai` (set `FRONTEND_ORIGIN` when testing a non-production frontend)
+  - Library journey: `node library-flow.mjs <siteUrl> <apiUrl>`; review session: `node review-flow.mjs <siteUrl> <apiUrl>`
   - Browser: `npx playwright install chromium && node ui-smoke.mjs <siteUrl> <file.pdf>` (screenshots in `e2e/shots/`)
 - CI (GitHub Actions) runs backend tests and frontend lint + build on every pull request and push to `main`.
 

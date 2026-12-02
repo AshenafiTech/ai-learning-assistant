@@ -14,7 +14,7 @@
   },
   "stats": {
     "documents": "Documents",
-    "documentsHint": "PDFs in your library",
+    "documentsHint": "PDFs and library topics",
     "flashcards": "Flashcards",
     "flashcardsHint": "{{reviewed}} of {{total}} reviewed",
     "flashcardsHintEmpty": "Generate cards from a document",
@@ -56,5 +56,22 @@
     "step3Body": "Generate flashcards and quizzes, then track your progress here.",
     "cta": "Upload your first PDF"
   },
-  "error": "We couldn't load your dashboard."
+  "error": "We couldn't load your dashboard.",
+  "review": {
+    "title": "Today's review",
+    "ready_one": "{{count}} card ready",
+    "ready_other": "{{count}} cards ready",
+    "readyNone": "All caught up for now",
+    "noCards": "Start your daily review",
+    "breakdown": "{{due}} due · {{new}} new",
+    "start": "Start review",
+    "browseLibrary": "Add a ready-made topic",
+    "streak_one": "{{count}}-day review streak",
+    "streak_other": "{{count}}-day review streak",
+    "reviewedToday_one": "{{count}} reviewed today",
+    "reviewedToday_other": "{{count}} reviewed today",
+    "retention": "{{percent}}% remembered (30 days)",
+    "forecast": "Next 7 days",
+    "forecastDay": "{{day}}: {{count}} cards"
+  }
 }

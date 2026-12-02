@@ -48,3 +48,32 @@ export const formatBytes = (bytes) => {
   }
   return `${n.toFixed(n >= 10 || i === 0 ? 0 : 1)} ${units[i]}`;
 };
+
+const DURATION_UNITS = [
+  ["year", 365 * 24 * 60 * 60 * 1000],
+  ["month", 30 * 24 * 60 * 60 * 1000],
+  ["day", 24 * 60 * 60 * 1000],
+  ["hour", 60 * 60 * 1000],
+  ["minute", 60 * 1000],
+];
+
+/** Compact interval for review buttons: "<1m", "10m", "14h", "4d", "2mo", "1y". */
+export const formatInterval = (ms) => {
+  if (ms == null || !Number.isFinite(ms)) return "";
+  if (ms < 60 * 1000) {
+    return `<${new Intl.NumberFormat(locale(), { style: "unit", unit: "minute", unitDisplay: "narrow" }).format(1)}`;
+  }
+  for (const [unit, size] of DURATION_UNITS) {
+    if (ms >= size) {
+      const value = Math.round(ms / size);
+      // "narrow" months collide with minutes in English ("2m"), so months/years use the short form
+      const unitDisplay = unit === "month" || unit === "year" ? "short" : "narrow";
+      return new Intl.NumberFormat(locale(), { style: "unit", unit, unitDisplay }).format(value);
+    }
+  }
+  return "";
+};
+
+/** Short weekday name ("Mon") for a YYYY-MM-DD day key. */
+export const formatWeekday = (dayKey) =>
+  new Intl.DateTimeFormat(locale(), { weekday: "short", timeZone: "UTC" }).format(new Date(`${dayKey}T12:00:00Z`));

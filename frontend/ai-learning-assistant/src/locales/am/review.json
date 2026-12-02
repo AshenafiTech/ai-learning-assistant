@@ -1,0 +1,59 @@
+{
+  "title": "ክለሳ",
+  "deckTitle": "ይህን ስብስብ ይከልሱ",
+  "description": "ለዛሬ የደረሱ ካርዶች። እያንዳንዱን ምን ያህል እንዳስታወሱት ይምረጡ — Gobez ቀጣዩን ክለሳ ያዘጋጅልዎታል።",
+  "progress": "{{done}} ከ {{total}}",
+  "progressLabel": "የክለሳ እድገት",
+  "remaining": "{{due}} የደረሱ · {{new}} አዲስ",
+  "state": {
+    "new": "አዲስ",
+    "learning": "በመማር ላይ",
+    "review": "ክለሳ",
+    "relearning": "እንደገና በመማር ላይ"
+  },
+  "showAnswer": "መልሱን አሳይ",
+  "showAnswerHint": "ስፔስ",
+  "question": "ጥያቄ",
+  "answer": "መልስ",
+  "ratingsLabel": "ምን ያህል አስታወሱት?",
+  "ratings": {
+    "1": "እንደገና",
+    "2": "ከባድ",
+    "3": "መልካም",
+    "4": "ቀላል"
+  },
+  "ratingHints": {
+    "1": "ረሳሁት",
+    "2": "በጭንቅ አስታወስኩት",
+    "3": "አስታወስኩት",
+    "4": "ወዲያውኑ"
+  },
+  "undo": "ቀልብስ",
+  "undone": "የመጨረሻው ግምገማ ተቀልብሷል",
+  "exit": "ክለሳውን ጨርስ",
+  "keyboardHelp": "አቋራጮች: Space መልስ ያሳያል፣ 1–4 ይገምግማል፣ Z ይቀልብሳል፣ Esc ክለሳውን ያቆማል።",
+  "saveFailed": "ያንን ግምገማ ማስቀመጥ አልተቻለም። ግንኙነትዎን ያረጋግጡ — ለመሞከር እንቀጥላለን።",
+  "empty": {
+    "title": "ሁሉንም ጨርሰዋል!",
+    "description": "አሁን የደረሰ ካርድ የለም።",
+    "nextDue": "ቀጣዩ ክለሳ {{time}}።",
+    "noCards": "እስካሁን ምንም ፍላሽ ካርዶች የሉዎትም። ከቤተ መጻሕፍት ዝግጁ የሆነ ርዕስ ያክሉ ወይም ከሰነድ ፍላሽ ካርዶችን ይፍጠሩ።",
+    "library": "ቤተ መጻሕፍቱን ያስሱ",
+    "documents": "ወደ ሰነዶች ይሂዱ"
+  },
+  "summary": {
+    "title": "ክለሳ ተጠናቀቀ",
+    "gobezTitle": "Gobez! ክለሳ ተጠናቀቀ",
+    "reviewed_one": "{{count}} ካርድ ተከልሷል",
+    "reviewed_other": "{{count}} ካርዶች ተከልሰዋል",
+    "accuracy": "ያስታወሱት",
+    "time": "ጊዜ",
+    "minutes": "{{count}} ደቂቃ",
+    "nextDue": "ቀጣዩ ክለሳ {{time}}",
+    "moreDue": "ተጨማሪ ካርዶች ዝግጁ ናቸው",
+    "continue": "ክለሳውን ይቀጥሉ",
+    "dashboard": "ወደ ዳሽቦርድ ይመለሱ",
+    "flashcards": "ፍላሽ ካርዶች"
+  },
+  "error": "ክለሳዎን መጫን አልተቻለም"
+}

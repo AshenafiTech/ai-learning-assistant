@@ -30,8 +30,8 @@
         "body": "Get a clear summary of the key ideas, or ask for any concept to be explained simply with an example."
       },
       "flashcards": {
-        "title": "Flashcards",
-        "body": "Generate a deck of question-and-answer cards in seconds, then flip, star and review them."
+        "title": "Flashcards with spaced repetition",
+        "body": "Generate a deck in seconds, then review a few cards each day. Gobez schedules every card just before you would forget it."
       },
       "quizzes": {
         "title": "Quizzes with feedback",
@@ -67,9 +67,9 @@
   "roadmap": {
     "title": "Coming soon",
     "items": {
-      "review": "Daily spaced-repetition reviews",
       "citations": "Answers that cite the exact page",
-      "guides": "Study guides, mind maps and audio overviews"
+      "guides": "Study guides, mind maps and audio overviews",
+      "mobile": "Android and iPhone apps"
     }
   },
   "cta": {
