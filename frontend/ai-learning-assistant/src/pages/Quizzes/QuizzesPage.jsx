@@ -96,10 +96,15 @@ const QuizzesPage = () => {
   const filterParam = searchParams.get("filter");
   const filter = FILTERS.includes(filterParam) ? filterParam : "all";
   const setFilter = (value) => {
-    const next = new URLSearchParams(searchParams);
-    if (value === "all") next.delete("filter");
-    else next.set("filter", value);
-    setSearchParams(next, { replace: true });
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (value === "all") next.delete("filter");
+        else next.set("filter", value);
+        return next;
+      },
+      { replace: true }
+    );
   };
 
   const { data: quizzes = [], isPending, isError, error, refetch } = useQuery({

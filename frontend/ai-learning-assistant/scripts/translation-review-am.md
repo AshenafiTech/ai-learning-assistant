@@ -1,4 +1,4 @@
-# Amharic UI strings to review (release M2)
+# Amharic UI strings to review
 
 Edit the Amharic column directly in `src/locales/am/<namespace>.json`. `{{name}}` placeholders must stay unchanged.
 
@@ -54,6 +54,7 @@ Edit the Amharic column directly in `src/locales/am/<namespace>.json`. `{{name}}
 | `nav.closeMenu` | Close navigation | ማውጫ ዝጋ |
 | `nav.collapse` | Collapse sidebar | ጎንዮሽ ማውጫ ሰብስብ |
 | `nav.expand` | Expand sidebar | ጎንዮሽ ማውጫ ዘርጋ |
+| `nav.library` | Library | ቤተ-መጽሐፍት |
 | `userMenu.label` | Account menu | የመለያ ማውጫ |
 | `userMenu.profile` | Profile & settings | መገለጫ እና ቅንብሮች |
 | `userMenu.logout` | Log out | ውጣ |
@@ -234,6 +235,7 @@ Edit the Amharic column directly in `src/locales/am/<namespace>.json`. `{{name}}
 | `nav.howItWorks` | How it works | እንዴት እንደሚሰራ |
 | `nav.signIn` | Sign in | ግባ |
 | `nav.getStarted` | Get started | ጀምር |
+| `nav.library` | Library | ቤተ መጻሕፍት |
 | `hero.eyebrow` | Free to use · English & Amharic | ነጻ አገልግሎት · በእንግሊዝኛ እና በአማርኛ |
 | `hero.title` | Study smart. | በጥበብ አጥኑ። |
 | `hero.subtitle` | Upload your lecture notes or a textbook chapter. Gobez answers your questions about it and turns it into summaries, flashcards and quizzes, so you spend less time rereading and more time remembering. | የመማሪያ ማስታወሻዎችዎን ወይም የመጽሐፍ ምዕራፍ ይጫኑ። Gobez ስለእሱ ለሚነሷቸው ጥያቄዎች መልስ ይሰጣል፤ ማጠቃለያዎችን፣ ፍላሽ ካርዶችን እና ጥያቄዎችን ያዘጋጅልዎታል። በዚህም ብዙ ጊዜ ሳያባክኑ በቀላሉ ያስታውሳሉ። |
@@ -272,6 +274,8 @@ Edit the Amharic column directly in `src/locales/am/<namespace>.json`. `{{name}}
 | `cta.button` | Create your free account | ነጻ መለያዎን ይፍጠሩ |
 | `footer.rights` | © {{year}} Gobez | © {{year}} Gobez |
 | `footer.privacy` | Privacy | ግላዊነት |
+| `library.title` | Nothing to upload yet? Start with 30 ready-made topics | ገና አልጫኑም? አስቀድሞ በተዘጋጁ 30 ርዕሶች ይጀምሩ |
+| `library.body` | Biology, chemistry, physics, maths and Ethiopian history for high school; programming, calculus, statistics and more for university; plus study skills and money basics. Each comes with notes, flashcards and a quiz. | ለከፍተኛ ትምህርት ቤት ባዮሎጂ፣ ኬሚስትሪ፣ ፊዚክስ፣ ሂሳብ እና የኢትዮጵያ ታሪክ፤ ለዩኒቨርሲቲ ደግሞ ፕሮግራሚንግ፣ ካልኩለስ፣ ስታቲስቲክስ እና ሌሎችም፤ እንዲሁም የጥናት ክህሎቶች እና የገንዘብ አያያዝ መሰረታዊ ነገሮች። እያንዳንዱ ማስታወሻዎች፣ ፍላሽ ካርዶች እና ጥያቄዎች አሉት። |
 
 ## legal
 
@@ -297,6 +301,52 @@ Edit the Amharic column directly in `src/locales/am/<namespace>.json`. `{{name}}
 | `notFound.goBack` | Go back | ተመለስ |
 | `notFound.goDashboard` | Go to dashboard | ወደ ዳሽቦርድ ሂድ |
 | `notFound.goHome` | Go home | ወደ መነሻ ገጽ ሂድ |
+
+## library
+
+| Key | English | Amharic |
+|---|---|---|
+| `title` | Library | ላይብረሪ |
+| `description` | Ready-made topics with study notes, flashcards and a quiz. Add one and start studying in seconds — no upload needed. | የጥናት ማስታወሻዎች፣ ፍላሽካርዶች እና ኪዊዝ (quiz) የተዘጋጁላቸው ርዕሶች። አንዱን ይምረጡና በጥቂት ሰከንዶች ውስጥ ማጥናት ይጀምሩ — ፋይል መስቀል አያስፈልግም። |
+| `searchLabel` | Search topics | ርዕሶችን ፈልግ |
+| `searchPlaceholder` | Search topics, e.g. photosynthesis | ርዕሶችን ፈልግ፣ ለምሳሌ ፎቶሲንተሲስ |
+| `audiences.label` | Level | ደረጃ |
+| `audiences.all` | All | ሁሉም |
+| `audiences.high-school` | High school | ሁለተኛ ደረጃ |
+| `audiences.university` | University | ዩኒቨርሲቲ |
+| `audiences.general` | Skills & general | ክህሎት እና ሌሎች |
+| `subjects.label` | Subject | የትምህርት ዓይነት |
+| `subjects.all` | All subjects | ሁሉም የትምህርት ዓይነቶች |
+| `count` | {{count}} topic | {{count}} ርዕስ |
+| `count_other` | {{count}} topics | {{count}} ርዕሶች |
+| `minutes` | {{count}} min | {{count}} ደቂቃ |
+| `includes` | {{cards}} flashcards · {{questions}} questions | {{cards}} ፍላሽካርዶች · {{questions}} ጥያቄዎች |
+| `empty.title` | No topics found | ምንም ርዕስ አልተገኘም |
+| `empty.description` | Try a different search or level. | እባክዎ ሌላ ቃል ወይም ደረጃ ይሞክሩ። |
+| `error` | Couldn't load the library | ላይብረሪውን መጫን አልተቻለም |
+| `topic.back` | Back to library | ወደ ላይብረሪ ተመለስ |
+| `topic.start` | Start studying | ማጥናት ጀምር |
+| `topic.starting` | Adding… | ይጨመራል… |
+| `topic.signUpToStart` | Sign up free to start | ለመጀመር በነፃ ይመዝገቡ |
+| `topic.added` | Added to your documents | ወደ ሰነዶችዎ ተጨምሯል |
+| `topic.opened` | Opening your copy | ቅጂዎ እየተከፈተ ነው |
+| `topic.includesTitle` | What's included | ምን ምን ይዟል |
+| `topic.includeNotes` | Clear study notes | ግልጽ የጥናት ማስታወሻዎች |
+| `topic.includeCards` | {{count}} flashcards | {{count}} ፍላሽካርዶች |
+| `topic.includeQuiz` | A {{count}}-question quiz | {{count}} ጥያቄዎች ያሉት ኪዊዝ (quiz) |
+| `topic.includeAi` | AI chat and explanations about this topic | ስለዚህ ርዕስ AI ውይይት እና ማብራሪያዎች |
+| `topic.notesTitle` | Study notes | የጥናት ማስታወሻዎች |
+| `topic.sampleCardsTitle` | Sample flashcards | የናሙና ፍላሽካርዶች |
+| `topic.showAnswer` | Show answer | መልሱን አሳይ |
+| `topic.notFound` | This topic doesn't exist or is no longer available. | ይህ ርዕስ የለም ወይም ከአሁን በኋላ አይገኝም። |
+| `topic.error` | Couldn't load this topic | ይህንን ርዕስ መጫን አልተቻለም |
+| `topic.sourceTitle` | Source and licence | ምንጭ እና ፈቃድ |
+| `topic.source` | Based on “{{title}}” from {{publisher}}, licensed {{license}}. Notes, flashcards and quiz were written with AI from this source — double-check facts that matter for your exam. | ከ{{publisher}} “{{title}}” የተወሰደ፣ ፈቃዱም {{license}} ነው። ማስታወሻዎች፣ ፍላሽካርዶች እና ኪዊዝ ከዚህ ምንጭ በAI ተዘጋጅተዋል — ለፈተናዎ የሚጠቅሙ ዋና ዋና ሃሳቦችን እባክዎ እንደገና ያረጋግጡ። |
+| `suggested.title` | Start with a ready-made topic | ከተዘጋጁ ርዕሶች አንዱን ይምረጡ |
+| `suggested.description` | No upload needed — notes, flashcards and a quiz are ready. | ፋይል መስቀል አያስፈልግም — ማስታወሻዎች፣ ፍላሽካርዶች እና ኪዊዝ ዝግጁ ናቸው። |
+| `suggested.browse` | Browse the library | ላይብረሪውን አስስ |
+| `public.signIn` | Sign in | ግባ |
+| `public.getStarted` | Get started | ጀምር |
 
 ## profile
 

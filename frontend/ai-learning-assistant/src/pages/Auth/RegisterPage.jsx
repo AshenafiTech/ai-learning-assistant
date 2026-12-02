@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Trans, useTranslation } from "react-i18next";
 import { Mail, Lock, User, AlertCircle } from "lucide-react";
 import toast from "react-hot-toast";
@@ -11,6 +11,7 @@ import AuthLayout from "./AuthLayout";
 const RegisterPage = () => {
   const { t, i18n } = useTranslation("auth");
   const navigate = useNavigate();
+  const location = useLocation();
   const { login } = useAuth();
 
   const [username, setUsername] = useState("");
@@ -33,7 +34,7 @@ const RegisterPage = () => {
       if (token && user) {
         login(user, token);
         toast.success(t("register.welcome"));
-        navigate("/dashboard", { replace: true });
+        navigate(location.state?.from || "/dashboard", { replace: true });
       } else {
         navigate("/login");
       }
@@ -50,7 +51,7 @@ const RegisterPage = () => {
       footer={
         <>
           {t("register.haveAccount")}{" "}
-          <Link to="/login" className="font-medium text-primary-text hover:underline underline-offset-4">
+          <Link to="/login" state={location.state} className="font-medium text-primary-text hover:underline underline-offset-4">
             {t("register.signIn")}
           </Link>
         </>

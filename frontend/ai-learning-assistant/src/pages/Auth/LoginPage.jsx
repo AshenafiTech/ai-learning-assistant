@@ -40,7 +40,7 @@ const LoginPage = () => {
       footer={
         <>
           {t("login.noAccount")}{" "}
-          <Link to="/register" className="font-medium text-primary-text hover:underline underline-offset-4">
+          <Link to="/register" state={location.state} className="font-medium text-primary-text hover:underline underline-offset-4">
             {t("login.createAccount")}
           </Link>
         </>

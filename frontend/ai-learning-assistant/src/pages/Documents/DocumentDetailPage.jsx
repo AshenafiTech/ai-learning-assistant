@@ -1,7 +1,7 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { AlertTriangle, ArrowLeft, BrainCircuit, ExternalLink, FileText, Layers, MessageSquare, Sparkles } from "lucide-react";
+import { AlertTriangle, ArrowLeft, BrainCircuit, ExternalLink, FileText, Layers, Library, MessageSquare, Sparkles } from "lucide-react";
 import documentService from "../../services/documentService";
 import { queryKeys } from "../../lib/queryClient";
 import { formatBytes, formatDate } from "../../lib/format";
@@ -11,6 +11,8 @@ import ChatInterface from "../../components/chat/ChatInterface";
 import AIActions from "../../components/ai/AIActions";
 import FlashcardManager from "../../components/flashcards/FlashcardManager";
 import QuizManager from "../../components/quizzes/QuizManager";
+
+const Markdown = lazy(() => import("../../components/ui/Markdown"));
 
 const getPdfUrl = (filePath) => {
   if (!filePath) return null;
@@ -35,7 +37,30 @@ const Notice = ({ children }) => (
   </div>
 );
 
+/** Study notes for a topic added from the library (instead of a PDF). */
+const LibraryNotes = ({ library }) => (
+  <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-xs">
+    <div className="p-5 sm:p-7">
+      <Suspense fallback={<Skeleton className="h-64" />}>
+        <Markdown className="prose-base">{library.notes}</Markdown>
+      </Suspense>
+    </div>
+    {library.source?.url && (
+      <p className="border-t border-border bg-surface-2/60 px-5 py-3 text-xs text-subtle">
+        Based on{" "}
+        <a href={library.source.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-fg">
+          “{library.source.title}” ({library.source.publisher})
+        </a>
+        , {library.source.license}. Written with AI from this source — double-check facts that matter for your exam.
+      </p>
+    )}
+  </div>
+);
+
 const DocumentContent = ({ document }) => {
+  if (document.sourceType === "library" && document.library) {
+    return <LibraryNotes library={document.library} />;
+  }
   const pdfUrl = getPdfUrl(document.filePath);
   const available = document.fileAvailable !== false && Boolean(pdfUrl);
 
@@ -108,13 +133,20 @@ const DocumentDetailPage = () => {
     );
   }
 
-  const meta = [
-    document.uploadDate || document.createdAt ? `Uploaded ${formatDate(document.uploadDate || document.createdAt)}` : null,
-    document.fileSize ? formatBytes(document.fileSize) : null,
-  ].filter(Boolean);
+  const fromLibrary = document.sourceType === "library";
+  const meta = fromLibrary
+    ? [
+        <Link key="lib" to={`/library/${document.library?.slug || ""}`} className="inline-flex items-center gap-1 hover:text-fg">
+          <Library className="size-3.5" aria-hidden="true" /> From the Gobez library
+        </Link>,
+      ]
+    : [
+        document.uploadDate || document.createdAt ? `Uploaded ${formatDate(document.uploadDate || document.createdAt)}` : null,
+        document.fileSize ? formatBytes(document.fileSize) : null,
+      ].filter(Boolean);
 
   const tabs = [
-    { id: "content", label: "Document Content", icon: FileText, content: <DocumentContent document={document} /> },
+    { id: "content", label: fromLibrary ? "Study Notes" : "Document Content", icon: FileText, content: <DocumentContent document={document} /> },
     { id: "chat", label: "AI Chat", icon: MessageSquare, content: <ChatInterface /> },
     { id: "ai", label: "AI Tools", icon: Sparkles, content: <AIActions /> },
     { id: "flashcards", label: "Study Flashcards", icon: Layers, content: <FlashcardManager documentId={id} /> },
@@ -126,7 +158,16 @@ const DocumentDetailPage = () => {
       <PageHeader
         back={<BackLink />}
         title={document.title}
-        description={meta.length ? meta.join(" · ") : undefined}
+        description={
+          meta.length
+            ? meta.map((item, i) => (
+                <React.Fragment key={i}>
+                  {i > 0 && " · "}
+                  {item}
+                </React.Fragment>
+              ))
+            : undefined
+        }
       />
       {document.status === "failed" && (
         <div className="mb-4">

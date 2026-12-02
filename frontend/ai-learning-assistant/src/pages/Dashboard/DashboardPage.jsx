@@ -11,6 +11,7 @@ import { useAuth } from "../../context/AuthContext";
 import { Badge, Button, Card, CardHeader, ErrorState, PageHeader, Skeleton } from "../../components/ui";
 import StatCard from "../../components/dashboard/StatCard";
 import Onboarding from "../../components/dashboard/Onboarding";
+import SuggestedTopics from "../../components/library/SuggestedTopics";
 
 const greetingKey = () => {
   const hour = new Date().getHours();
@@ -251,6 +252,8 @@ const DashboardPage = () => {
           )}
         </Card>
       </div>
+
+      <SuggestedTopics className="mt-8" />
     </div>
   );
 };

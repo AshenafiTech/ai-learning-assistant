@@ -12,7 +12,8 @@
     "openMenu": "ማውጫ ክፈት",
     "closeMenu": "ማውጫ ዝጋ",
     "collapse": "ጎንዮሽ ማውጫ ሰብስብ",
-    "expand": "ጎንዮሽ ማውጫ ዘርጋ"
+    "expand": "ጎንዮሽ ማውጫ ዘርጋ",
+    "library": "ቤተ-መጽሐፍት"
   },
   "userMenu": {
     "label": "የመለያ ማውጫ",

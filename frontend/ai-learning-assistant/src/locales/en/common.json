@@ -12,7 +12,8 @@
     "openMenu": "Open navigation",
     "closeMenu": "Close navigation",
     "collapse": "Collapse sidebar",
-    "expand": "Expand sidebar"
+    "expand": "Expand sidebar",
+    "library": "Library"
   },
   "userMenu": {
     "label": "Account menu",

@@ -23,9 +23,14 @@ const Tabs = ({ tabs, value, onChange, urlParam, defaultValue, className, listCl
 
   const select = (id) => {
     if (urlParam) {
-      const next = new URLSearchParams(searchParams);
-      next.set(urlParam, id);
-      setSearchParams(next, { replace: true });
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          next.set(urlParam, id);
+          return next;
+        },
+        { replace: true }
+      );
     }
     setInternal(id);
     onChange?.(id);

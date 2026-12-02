@@ -17,6 +17,7 @@ import {
 import Logo from "../components/layout/Logo";
 import { LanguageMenu, ThemeMenu } from "../components/layout/PreferenceMenus";
 import { Badge, Button } from "../components/ui";
+import SuggestedTopics from "../components/library/SuggestedTopics";
 
 const FEATURES = [
   { key: "chat", icon: MessageSquare },
@@ -58,6 +59,9 @@ const LandingPage = () => {
             <a href="#how-it-works" className="hover:text-fg">
               {t("nav.howItWorks")}
             </a>
+            <Link to="/library" className="hover:text-fg">
+              {t("nav.library")}
+            </Link>
           </nav>
           <div className="ml-auto flex items-center gap-1">
             <LanguageMenu />
@@ -158,6 +162,17 @@ const LandingPage = () => {
         </section>
 
         {/* How it works */}
+        {/* Ready-made library */}
+        <section id="library" aria-label={t("nav.library")} className="scroll-mt-20 border-t border-border">
+          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+            <div className="mx-auto mb-10 max-w-2xl text-center">
+              <h2 className="font-display text-3xl font-extrabold tracking-tight text-fg text-balance">{t("library.title")}</h2>
+              <p className="mt-3 text-muted text-pretty">{t("library.body")}</p>
+            </div>
+            <SuggestedTopics count={6} />
+          </div>
+        </section>
+
         <section id="how-it-works" aria-labelledby="steps-title" className="scroll-mt-20 border-t border-border">
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
             <h2 id="steps-title" className="text-center text-3xl font-semibold tracking-tight text-fg">

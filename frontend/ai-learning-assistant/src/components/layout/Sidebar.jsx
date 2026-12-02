@@ -1,12 +1,13 @@
 import React from "react";
 import { Link, NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { LayoutDashboard, FileText, Layers, ListChecks, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { LayoutDashboard, Library, FileText, Layers, ListChecks, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { cn } from "../../lib/cn";
 import Logo from "./Logo";
 
 const NAV_ITEMS = [
   { to: "/dashboard", icon: LayoutDashboard, key: "dashboard" },
+  { to: "/library", icon: Library, key: "library" },
   { to: "/documents", icon: FileText, key: "documents" },
   { to: "/flashcards", icon: Layers, key: "flashcards" },
   { to: "/quizzes", icon: ListChecks, key: "quizzes" },

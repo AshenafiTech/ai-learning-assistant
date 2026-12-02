@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Upload, MessageSquare, Layers } from "lucide-react";
 import { Button, Card } from "../ui";
+import SuggestedTopics from "../library/SuggestedTopics";
 
 const STEPS = [
   { icon: Upload, title: "step1Title", body: "step1Body" },
@@ -36,6 +37,8 @@ const Onboarding = ({ name }) => {
       <Button as={Link} to="/documents?upload=1" leftIcon={Upload} size="lg" className="mt-6">
         {t("onboarding.cta")}
       </Button>
+
+      <SuggestedTopics className="mt-8 border-t border-border pt-6" />
     </Card>
   );
 };

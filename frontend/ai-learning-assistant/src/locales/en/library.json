@@ -1,0 +1,55 @@
+{
+  "title": "Library",
+  "description": "Ready-made topics with study notes, flashcards and a quiz. Add one and start studying in seconds — no upload needed.",
+  "searchLabel": "Search topics",
+  "searchPlaceholder": "Search topics, e.g. photosynthesis",
+  "audiences": {
+    "label": "Level",
+    "all": "All",
+    "high-school": "High school",
+    "university": "University",
+    "general": "Skills & general"
+  },
+  "subjects": {
+    "label": "Subject",
+    "all": "All subjects"
+  },
+  "count": "{{count}} topic",
+  "count_other": "{{count}} topics",
+  "minutes": "{{count}} min",
+  "includes": "{{cards}} flashcards · {{questions}} questions",
+  "empty": {
+    "title": "No topics found",
+    "description": "Try a different search or level."
+  },
+  "error": "Couldn't load the library",
+  "topic": {
+    "back": "Back to library",
+    "start": "Start studying",
+    "starting": "Adding…",
+    "signUpToStart": "Sign up free to start",
+    "added": "Added to your documents",
+    "opened": "Opening your copy",
+    "includesTitle": "What's included",
+    "includeNotes": "Clear study notes",
+    "includeCards": "{{count}} flashcards",
+    "includeQuiz": "A {{count}}-question quiz",
+    "includeAi": "AI chat and explanations about this topic",
+    "notesTitle": "Study notes",
+    "sampleCardsTitle": "Sample flashcards",
+    "showAnswer": "Show answer",
+    "notFound": "This topic doesn't exist or is no longer available.",
+    "error": "Couldn't load this topic",
+    "sourceTitle": "Source and licence",
+    "source": "Based on “{{title}}” from {{publisher}}, licensed {{license}}. Notes, flashcards and quiz were written with AI from this source — double-check facts that matter for your exam."
+  },
+  "suggested": {
+    "title": "Start with a ready-made topic",
+    "description": "No upload needed — notes, flashcards and a quiz are ready.",
+    "browse": "Browse the library"
+  },
+  "public": {
+    "signIn": "Sign in",
+    "getStarted": "Get started"
+  }
+}

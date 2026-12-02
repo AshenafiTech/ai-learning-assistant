@@ -4,7 +4,8 @@
     "features": "Features",
     "howItWorks": "How it works",
     "signIn": "Sign in",
-    "getStarted": "Get started"
+    "getStarted": "Get started",
+    "library": "Library"
   },
   "hero": {
     "eyebrow": "Free to use · English & Amharic",
@@ -79,5 +80,9 @@
   "footer": {
     "rights": "© {{year}} Gobez",
     "privacy": "Privacy"
+  },
+  "library": {
+    "title": "Nothing to upload yet? Start with 30 ready-made topics",
+    "body": "Biology, chemistry, physics, maths and Ethiopian history for high school; programming, calculus, statistics and more for university; plus study skills and money basics. Each comes with notes, flashcards and a quiz."
   }
 }

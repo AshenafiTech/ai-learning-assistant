@@ -1,7 +1,8 @@
 import React, { lazy, Suspense } from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { useAuth } from "./context/AuthContext";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
+import PublicOrAppLayout from "./components/layout/PublicLayout";
 import { PageSpinner } from "./components/ui";
 
 // Each page is its own chunk, so visitors only download what they open
@@ -19,11 +20,14 @@ const QuizzesPage = lazy(() => import("./pages/Quizzes/QuizzesPage"));
 const QuizTakePage = lazy(() => import("./pages/Quizzes/QuizTakePage"));
 const QuizResultPage = lazy(() => import("./pages/Quizzes/QuizResultPage"));
 const ProfilePage = lazy(() => import("./pages/Profile/ProfilePage"));
+const LibraryPage = lazy(() => import("./pages/Library/LibraryPage"));
+const LibraryTopicPage = lazy(() => import("./pages/Library/LibraryTopicPage"));
 
-/** Login/register: signed-in users go straight to the dashboard. */
+/** Login/register: signed-in users continue to where they were going (default: dashboard). */
 const PublicOnly = ({ children }) => {
   const { isAuthenticated } = useAuth();
-  return isAuthenticated ? <Navigate to="/dashboard" replace /> : children;
+  const location = useLocation();
+  return isAuthenticated ? <Navigate to={location.state?.from || "/dashboard"} replace /> : children;
 };
 
 const App = () => {
@@ -36,6 +40,12 @@ const App = () => {
         <Route path="/login" element={<PublicOnly><LoginPage /></PublicOnly>} />
         <Route path="/register" element={<PublicOnly><RegisterPage /></PublicOnly>} />
         <Route path="/privacy" element={<PrivacyPage />} />
+
+        {/* The library works for visitors and signed-in users */}
+        <Route element={<PublicOrAppLayout />}>
+          <Route path="/library" element={<LibraryPage />} />
+          <Route path="/library/:slug" element={<LibraryTopicPage />} />
+        </Route>
 
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<DashboardPage />} />
