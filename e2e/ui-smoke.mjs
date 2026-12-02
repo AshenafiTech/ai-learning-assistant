@@ -28,6 +28,7 @@ const run = async (name, fn) => {
     await fn();
     results.push(`PASS ${name}`);
   } catch (e) {
+    await page.screenshot({ path: shots + `fail-smoke-${name.replace(/\W+/g, '-')}.png` }).catch(() => {});
     results.push(`FAIL ${name}: ${e.message.split('\n')[0].slice(0, 200)}`);
   }
   await page.screenshot({ path: `${shots}${String(step).padStart(2, '0')}-${name.replace(/\W+/g, '_')}.png` }).catch(() => {});
@@ -107,18 +108,19 @@ await run('flashcard study page', async () => {
 await run('quiz generate', async () => {
   await page.goto(docUrl, { waitUntil: 'networkidle' });
   await page.getByText('Practice Quizzes').first().click();
-  await page.getByRole('button', { name: /generate quiz/i }).first().click();
-  // A modal may ask for the number of questions
-  const confirm = page.getByRole('button', { name: /^\s*generate\s*$/i });
-  if (await confirm.count()) await confirm.last().click();
+  // One-tap quick quiz (multiple choice + true/false); it opens the new quiz's start screen
+  await page.getByRole('button', { name: /quick quiz/i }).first().click();
   await page.waitForResponse(r => r.url().includes('/api/ai/generate-quiz'), { timeout: 120000 });
-  await page.waitForTimeout(2000);
+  await page.waitForURL(/quizzes\/[a-f0-9]{24}/, { timeout: 30000 });
 });
 
 await run('take quiz', async () => {
-  await page.getByRole('link', { name: /start quiz/i }).first().click();
-  await page.waitForURL(/quizzes\/[a-f0-9]{24}/, { timeout: 20000 });
-  await page.waitForLoadState('networkidle');
+  await page.getByRole('button', { name: /start practice/i }).click();
+  await page.waitForURL(/attempt=/, { timeout: 20000 });
+  await page.getByText(/Question 1 of \d+/).first().waitFor({ timeout: 20000 });
+  await page.keyboard.press('1');
+  await page.getByRole('button', { name: /^check$/i }).click();
+  await page.getByText(/^(Correct!|Not quite)$/).first().waitFor({ timeout: 20000 });
 });
 
 await run('quizzes page', async () => {

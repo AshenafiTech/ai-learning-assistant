@@ -16,6 +16,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const lang = args.includes("--lang") ? args[args.indexOf("--lang") + 1] : "am";
 const all = args.includes("--all");
+// --only learn,flashcards: translate just these namespaces
+const only = args.includes("--only") ? args[args.indexOf("--only") + 1].split(",") : null;
 const LANGUAGE_NAMES = { am: "Amharic (አማርኛ, Ge'ez script)" };
 // Tried in order; falls back when a model is rate-limited or overloaded
 const MODELS = (process.env.TRANSLATE_MODELS || "gemini-3.5-flash,gemini-3.5-flash-lite").split(",");
@@ -121,7 +123,7 @@ ${JSON.stringify(Object.fromEntries(entries), null, 2)}`;
 const sources = readJson(sourcesFile, {});
 const report = [];
 
-for (const file of readdirSync(enDir).filter((f) => f.endsWith(".json")).sort()) {
+for (const file of readdirSync(enDir).filter((f) => f.endsWith(".json") && (!only || only.includes(f.replace(/\.json$/, "")))).sort()) {
   const namespace = file.replace(/\.json$/, "");
   const en = flatten(readJson(path.join(enDir, file), {}));
   const existing = flatten(readJson(path.join(outDir, file), {}));

@@ -1,0 +1,114 @@
+{
+  "title": "መማር",
+  "back": "ሁሉም የፍላሽ ካርድ ስብስቦች",
+  "deletedDocument": "ሰነዱ ተሰርዟል",
+  "loading": "ስብስቡ በመጫን ላይ",
+  "error": "ይህን ስብስብ መጫን አልተቻለም።",
+  "notFound": {
+    "title": "ስብስቡ አልተገኘም",
+    "description": "ይህ የፍላሽ ካርድ ስብስብ ተሰርዞ ሊሆን ይችላል።",
+    "action": "ወደ ፍላሽ ካርዶች ተመለስ"
+  },
+  "emptyDeck": {
+    "title": "ይህ ስብስብ ምንም ካርዶች የሉትም",
+    "description": "ወደዚህ ስብስብ ጥቂት ካርዶችን ያክሉ፣ ከዚያ ለመማር ይመለሱ።",
+    "action": "ወደ ፍላሽ ካርዶች ተመለስ"
+  },
+  "setup": {
+    "intro": "ከ“አይቼው አላውቅም” ወደ “አውቀዋለሁ”፦ መጀመሪያ ትክክለኛውን መልስ ይምረጡ፤ ከዚያም ከትውስታዎ ይጻፉት። የሳቱት ሁሉ እስኪያውቁት ድረስ ተመልሶ ይመጣል።",
+    "cards": "ካርዶች",
+    "filters": {
+      "all": "ሁሉም ካርዶች",
+      "starred": "ኮከብ የተደረገባቸው ብቻ",
+      "new": "ገና ያልተማሩ"
+    },
+    "count_one": "{{count}} ካርድ",
+    "count_other": "{{count}} ካርዶች",
+    "answerWith": "በምን ይመልሳሉ?",
+    "direction": {
+      "answer": "መልስ",
+      "answerHint": "ጥያቄውን ይመልከቱ፣ መልሱን ይስጡ",
+      "question": "ጥያቄ",
+      "questionHint": "መልሱን ይመልከቱ፣ ጥያቄውን ይስጡ"
+    },
+    "typeOnly": "ይህ ስብስብ ከ4 ያነሱ የተለያዩ መልሶች ስላሉት፣ እያንዳንዱን መልስ መጻፍ ይኖርብዎታል (ባለብዙ ምርጫ 4 አማራጮች ያስፈልጉታል)።",
+    "rounds_one": "እስከ {{count}} ካርድ የሚደርሱ ዙሮች",
+    "rounds_other": "እስከ {{count}} ካርዶች የሚደርሱ ዙሮች",
+    "start": "መማር ይጀምሩ",
+    "nothingSelected": "ከዚህ ምርጫ ጋር የሚዛመድ ካርድ የለም።"
+  },
+  "progress": {
+    "round": "ዙር {{n}}",
+    "learned": "{{learned}} / {{total}} ተምረዋል",
+    "learnedLabel": "የተማሩ ካርዶች",
+    "roundLabel": "በዚህ ዙር ያለዎት እድገት",
+    "exit": "ከመማሪያው ውጣ"
+  },
+  "stage": {
+    "recognize": "ባለብዙ ምርጫ",
+    "recall": "ይጻፉት"
+  },
+  "again": "እንደገና",
+  "prompt": {
+    "question": "ጥያቄ",
+    "answer": "መልስ"
+  },
+  "recognize": {
+    "chooseAnswer": "ትክክለኛውን መልስ ይምረጡ",
+    "chooseQuestion": "የሚዛመደውን ጥያቄ ይምረጡ"
+  },
+  "recall": {
+    "labelAnswer": "መልስዎ",
+    "labelQuestion": "ጥያቄው",
+    "placeholderAnswer": "መልሱን ይጻፉ",
+    "placeholderQuestion": "ጥያቄውን ይጻፉ",
+    "check": "አረጋግጥ",
+    "dontKnow": "አላውቅም"
+  },
+  "feedback": {
+    "correct": "ትክክል!",
+    "correctClose": "ትክክል — ከካርዱ ጋር ያወዳድሩ",
+    "wrong": "ልክ አይደለም",
+    "skipped": "መልሱ እነሆ",
+    "cardAnswer": "ካርዱ የሚለው",
+    "correctAnswer": "ትክክለኛው መልስ",
+    "yourAnswer": "የመለሱት",
+    "iWasRight": "ትክክል ነበርኩ",
+    "continue": "ቀጥል",
+    "comesBack": "ይህ ካርድ በዚህ ዙር በኋላ ተመልሶ ይመጣል።",
+    "announceCorrect": "ትክክል ነው።",
+    "announceClose": "ትክክል ነው። ካርዱ የሚለው፡ {{answer}}",
+    "announceWrong": "ልክ አይደለም። ትክክለኛው መልስ፡ {{answer}}",
+    "announceSkipped": "መልሱ፡ {{answer}}",
+    "announceOverride": "ትክክል ተብሎ ተመዝግቧል።"
+  },
+  "keyboardHelp": "አቋራጮች፦ 1–4 አማራጭ ይመርጣሉ፣ Enter ያረጋግጣል ወይም ይቀጥላል፣ Esc ይወጣል።",
+  "enterKey": "Enter",
+  "checkpoint": {
+    "title": "ዙር {{n}} ተጠናቋል",
+    "learned_one": "ከ{{count}} ካርድ {{learned}} ተምረዋል",
+    "learned_other": "ከ{{count}} ካርዶች {{learned}} ተምረዋል",
+    "listLabel": "የዚህ ዙር ካርዶች",
+    "continue": "ቀጣይ ዙር"
+  },
+  "summary": {
+    "title": "ስብስቡን ተምረዋል",
+    "gobezTitle": "Gobez! ሁሉንም ተምረዋል",
+    "learned_one": "{{count}} ካርድ ተምረዋል።",
+    "learned_other": "{{count}} ካርዶች ተምረዋል።",
+    "learnedLabel": "የተማሩ",
+    "secondTry": "ሁለተኛ ሙከራ የጠየቁ",
+    "firstTry": "በመጀመሪያ ሙከራ ትክክል",
+    "time": "ጊዜ",
+    "seconds_one": "{{count}} ሰከንድ",
+    "seconds_other": "{{count}} ሰከንድ",
+    "minutes_one": "{{count}} ደቂቃ",
+    "minutes_other": "{{count}} ደቂቃ",
+    "missedList": "ሁለተኛ ሙከራ የጠየቁ ካርዶች",
+    "scheduled": "እነዚህ ካርዶች አሁን በክለሳ መርሃ ግብርዎ ውስጥ ተካተዋል።",
+    "learnAgain": "እንደገና ተማር",
+    "review": "የደረሱ ካርዶችን ይከልሱ",
+    "flashcards": "ወደ ፍላሽ ካርዶች ተመለስ"
+  },
+  "saveFailed": "የአንድ ካርድ ውጤት ማስቀመጥ አልተቻለም። ግንኙነትዎን ያረጋግጡ።"
+}

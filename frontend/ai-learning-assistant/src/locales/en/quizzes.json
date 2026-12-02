@@ -1,6 +1,8 @@
 {
   "title": "Quizzes",
   "description": "Every quiz you've generated, across all your documents.",
+  "loading": "Loading quiz",
+  "error": "We couldn't load your quizzes.",
   "filters": {
     "label": "Filter quizzes",
     "all": "All",
@@ -8,16 +10,7 @@
     "completed": "Completed"
   },
   "row": {
-    "questions_one": "{{count}} question",
-    "questions_other": "{{count}} questions",
-    "created": "Created {{date}}",
-    "completed": "Completed {{date}}",
-    "notStarted": "Not started",
-    "score": "Score {{score}}%",
-    "start": "Start",
-    "viewResults": "View results",
     "deletedDocument": "Deleted document",
-    "menuLabel": "Actions for {{title}}",
     "openDocument": "Open document"
   },
   "empty": {
@@ -29,11 +22,260 @@
     "todo": "You've completed every quiz. Nice work!",
     "completed": "You haven't completed a quiz yet."
   },
-  "error": "We couldn't load your quizzes.",
   "delete": {
     "title": "Delete this quiz?",
-    "description": "“{{title}}” and its results will be permanently deleted.",
+    "description": "“{{title}}” and all its attempts will be permanently deleted.",
     "confirm": "Delete quiz",
     "success": "Quiz deleted."
+  },
+  "types": {
+    "mcq": "Multiple choice",
+    "truefalse": "True/false",
+    "short": "Short answer"
+  },
+  "difficulty": {
+    "mixed": "Mixed",
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard"
+  },
+  "mode": {
+    "practice": "Practice",
+    "exam": "Exam"
+  },
+  "card": {
+    "questions_one": "{{count}} question",
+    "questions_other": "{{count}} questions",
+    "topic": "“{{topic}}”",
+    "weakSpots": "Weak spots",
+    "inProgress": "In progress · {{answered}}/{{total}}",
+    "best": "Best {{score}}%",
+    "notStarted": "Not started",
+    "attempts_one": "{{count}} attempt",
+    "attempts_other": "{{count}} attempts",
+    "created": "Created {{date}}",
+    "untitled": "Quiz from {{date}}",
+    "start": "Start",
+    "resume": "Resume",
+    "retake": "Retake",
+    "results": "Results",
+    "delete": "Delete quiz",
+    "menuLabel": "Actions for {{title}}"
+  },
+  "manager": {
+    "title": "Your quizzes",
+    "count_one": "{{count}} quiz for this document",
+    "count_other": "{{count}} quizzes for this document",
+    "emptyTitle": "No quizzes yet",
+    "emptyDescription": "Test yourself on this document. A quick quiz is 10 multiple-choice and true/false questions, or choose your own options."
+  },
+  "generate": {
+    "quick": "Quick quiz",
+    "custom": "Choose options",
+    "title": "New quiz",
+    "description": "Gobez writes the questions from this document.",
+    "count": "Number of questions",
+    "types": "Question types",
+    "typesHint": "Pick at least one.",
+    "shortHint": "Short answers are checked by AI, which uses chat messages.",
+    "difficulty": "Difficulty",
+    "topic": "Topic (optional)",
+    "topicPlaceholder": "e.g. cell respiration, chapter 3",
+    "topicHint": "Leave empty to cover the whole document.",
+    "focus": "Focus",
+    "focusOptions": {
+      "all": {
+        "label": "Whole document",
+        "description": "Questions from everything in it."
+      },
+      "weak": {
+        "label": "My weak spots",
+        "description": "Questions you missed and flashcards you keep forgetting."
+      }
+    },
+    "cost": "Uses 1 of your daily AI generations.",
+    "submit_one": "Generate {{count}} question",
+    "submit_other": "Generate {{count}} questions",
+    "generating": "Generating…",
+    "success": "Your quiz is ready.",
+    "error": "We couldn't generate a quiz. Please try again."
+  },
+  "start": {
+    "best": "Best score {{score}}%",
+    "seeResults": "See results",
+    "unfinished": "Unfinished attempt",
+    "unfinishedDetail": "{{mode}} · {{answered}} of {{total}} answered",
+    "startedAgo": "Started {{time}}",
+    "resume": "Resume",
+    "finishFirst": "Finish or submit this attempt to start a new one.",
+    "chooseMode": "How do you want to take it?",
+    "orStartOver": "Or start over in another mode",
+    "practiceDescription": "Instant feedback and explanations after every question.",
+    "examDescription": "No hints until the end. Add a timer if you like.",
+    "timer": "Timer",
+    "timerOff": "Off",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "shortNote": {
+      "practice": "Short answers are checked by AI when you press Check (1 chat message each).",
+      "exam": "Short answers are checked by AI when you submit (1 chat message in all)."
+    },
+    "start": "Start {{mode}}",
+    "retake": "Retake as {{mode}}",
+    "questionsCount_one": "{{count}} question",
+    "questionsCount_other": "{{count}} questions",
+    "resumedOther": "You already have an unfinished {{mode}} attempt, so we opened it."
+  },
+  "take": {
+    "backToDocument": "Back to document",
+    "allQuizzes": "All quizzes",
+    "exit": "Save and exit",
+    "notFound": "Quiz not found",
+    "notFoundHint": "It may have been deleted.",
+    "attemptNotFound": "Attempt not found",
+    "attemptNotFoundHint": "It may have been deleted along with its quiz.",
+    "loadError": "Couldn't load this quiz",
+    "noQuestions": "This quiz has no questions.",
+    "questionOf": "Question {{n}} of {{total}}",
+    "questionLabel": "Question {{n}}",
+    "answered": "{{done}} of {{total}} answered",
+    "progressLabel": "Questions answered",
+    "yourAnswer": "Your answer",
+    "shortPlaceholder": "Type your answer…",
+    "shortHint": "A sentence or two is enough.",
+    "charCount": "{{count}}/{{max}}",
+    "srCorrectOption": "(correct answer)",
+    "srYourWrongOption": "(your answer, incorrect)",
+    "check": "Check",
+    "checking": "Checking…",
+    "grading": "Gobez is checking your answer…",
+    "checkFailed": "Couldn't check your answer ({{message}}). Your answer is kept, so try again.",
+    "next": "Next",
+    "nextUnanswered": "Next unanswered",
+    "previous": "Previous",
+    "seeResults": "See results",
+    "submit": "Submit",
+    "submitExam": "Submit exam",
+    "finishPractice": "Finish now",
+    "questionsNav": "Questions",
+    "gridLabel": "Question {{n}}, {{status}}",
+    "gridStatus": {
+      "empty": "not answered",
+      "draft": "not checked yet",
+      "answered": "answered",
+      "correct": "correct",
+      "partial": "partly correct",
+      "incorrect": "incorrect"
+    },
+    "keysPractice": "1–4 choose · Enter check / next · ← → move",
+    "keysExam": "1–4 choose · Enter next · ← → move"
+  },
+  "feedback": {
+    "correct": "Correct!",
+    "partial": "Partly correct",
+    "incorrect": "Not quite"
+  },
+  "save": {
+    "saving": "Saving…",
+    "saved": "Saved",
+    "failed_one": "{{count}} answer not saved, retrying",
+    "failed_other": "{{count}} answers not saved, retrying",
+    "retry": "Retry now"
+  },
+  "timer": {
+    "label": "Time left: {{time}}",
+    "oneMinute": "One minute left.",
+    "up": "Time's up. Submit to see your results.",
+    "submitting": "Time's up. Submitting your answers…"
+  },
+  "submit": {
+    "title": "Submit your exam?",
+    "practiceTitle": "Finish practice?",
+    "unanswered_one": "You've answered {{answered}} of {{total}}. {{count}} unanswered question will count as incorrect.",
+    "unanswered_other": "You've answered {{answered}} of {{total}}. {{count}} unanswered questions will count as incorrect.",
+    "allAnswered_one": "You've answered the question. You can't change it after submitting.",
+    "allAnswered_other": "You've answered all {{count}} questions. You can't change answers after submitting.",
+    "jumpTo": "Go to an unanswered question:",
+    "confirm": "Submit",
+    "practiceConfirm": "Finish",
+    "keepGoing": "Keep going",
+    "unsaved_one": "{{count}} answer couldn't be saved. Check your connection and try again.",
+    "unsaved_other": "{{count}} answers couldn't be saved. Check your connection and try again."
+  },
+  "grade": {
+    "correct": "Correct",
+    "partial": "Partly correct",
+    "incorrect": "Incorrect",
+    "unanswered": "Not answered"
+  },
+  "page": {
+    "label": "Page {{page}}",
+    "open": "Open page {{page}} of the document"
+  },
+  "review": {
+    "title": "Review your answers",
+    "mistakesOnly_one": "Show only the {{count}} mistake",
+    "mistakesOnly_other": "Show only the {{count}} mistakes",
+    "showAll": "Show all questions",
+    "yours": "Your answer",
+    "correctAnswer": "Correct answer",
+    "modelAnswer": "Model answer",
+    "feedback": "Gobez's feedback",
+    "autoGraded": "Checked automatically because the AI wasn't available.",
+    "explanation": "Explanation"
+  },
+  "explain": {
+    "action": "Explain my mistake",
+    "loading": "Gobez is explaining…",
+    "hint": "Gobez explains it from your document. Uses 1 chat message.",
+    "title": "Why it's wrong",
+    "error": "We couldn't explain this one. Please try again."
+  },
+  "summary": {
+    "title": "Quiz complete",
+    "gobez": "Gobez!",
+    "scoreLabel": "Score:",
+    "completed": "Completed {{date}}",
+    "message": {
+      "great": "You know this material well.",
+      "good": "Good effort. Review the ones you missed and try again.",
+      "keepGoing": "Keep going: review the explanations below, then retake it."
+    },
+    "points": "Points",
+    "pointsValue": "{{points}} / {{total}}",
+    "partialHint": "Partly correct answers count half.",
+    "time": "Time taken",
+    "mode": "Mode",
+    "examTimed_one": "Exam · {{count}}-minute timer",
+    "examTimed_other": "Exam · {{count}}-minute timer",
+    "correct_one": "{{count}} correct",
+    "correct_other": "{{count}} correct",
+    "partial_one": "{{count}} partly correct",
+    "partial_other": "{{count}} partly correct",
+    "incorrect_one": "{{count}} incorrect",
+    "incorrect_other": "{{count}} incorrect",
+    "unanswered_one": "{{count}} not answered",
+    "unanswered_other": "{{count}} not answered",
+    "retake": "Retake"
+  },
+  "cards": {
+    "make_one": "Make flashcards from {{count}} missed question",
+    "make_other": "Make flashcards from {{count}} missed questions",
+    "added_one": "Added {{count}} card to your deck.",
+    "added_other": "Added {{count}} cards to your deck.",
+    "alreadyAdded": "These questions are already in your deck.",
+    "open": "Open deck"
+  },
+  "history": {
+    "title": "Attempt history",
+    "best": "Best",
+    "viewing": "(showing)"
+  },
+  "results": {
+    "notFound": "Results not found",
+    "notFoundHint": "This quiz or attempt may have been deleted.",
+    "error": "Couldn't load these results",
+    "emptyTitle": "No results yet",
+    "emptyDescription": "Finish an attempt of this quiz to see your results here."
   }
 }

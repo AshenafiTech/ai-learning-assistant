@@ -23,6 +23,7 @@ const ProfilePage = lazy(() => import("./pages/Profile/ProfilePage"));
 const LibraryPage = lazy(() => import("./pages/Library/LibraryPage"));
 const LibraryTopicPage = lazy(() => import("./pages/Library/LibraryTopicPage"));
 const ReviewPage = lazy(() => import("./pages/Review/ReviewPage"));
+const LearnPage = lazy(() => import("./pages/Learn/LearnPage"));
 
 /** Login/register: signed-in users continue to where they were going (default: dashboard). */
 const PublicOnly = ({ children }) => {
@@ -55,6 +56,7 @@ const App = () => {
           <Route path="/documents/:id" element={<DocumentDetailPage />} />
           <Route path="/documents/:id/flashcards" element={<FlashcardPage />} />
           <Route path="/flashcards" element={<FlashcardsListPage />} />
+          <Route path="/learn/:deckId" element={<LearnPage />} />
           <Route path="/quizzes" element={<QuizzesPage />} />
           <Route path="/quizzes/:quizId" element={<QuizTakePage />} />
           <Route path="/quizzes/:quizId/results" element={<QuizResultPage />} />

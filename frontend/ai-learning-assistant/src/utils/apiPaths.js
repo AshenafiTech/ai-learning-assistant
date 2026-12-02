@@ -51,9 +51,14 @@ export const API_PATHS = {
     GET_QUIZZES_FOR_DOC: (documentId) => `/api/quizzes/${documentId}`,
     // Backend route is GET /api/quizzes/quiz/:id
     GET_QUIZ_BY_ID: (quizId) => `/api/quizzes/quiz/${quizId}`,
-    SUBMIT_QUIZ: (quizId) => `/api/quizzes/${quizId}/submit`,
-    GET_QUIZ_RESULTS: (quizId) => `/api/quizzes/${quizId}/results`,
     DELETE_QUIZ: (quizId) => `/api/quizzes/${quizId}`,
+    // Attempts: POST starts (or resumes), GET lists completed ones
+    ATTEMPTS: (quizId) => `/api/quizzes/${quizId}/attempts`,
+    ATTEMPT: (attemptId) => `/api/quizzes/attempts/${attemptId}`,
+    ANSWER: (attemptId, questionIndex) => `/api/quizzes/attempts/${attemptId}/answers/${questionIndex}`,
+    EXPLAIN: (attemptId, questionIndex) => `/api/quizzes/attempts/${attemptId}/answers/${questionIndex}/explain`,
+    SUBMIT_ATTEMPT: (attemptId) => `/api/quizzes/attempts/${attemptId}/submit`,
+    CARDS_FROM_MISTAKES: (attemptId) => `/api/quizzes/attempts/${attemptId}/cards`,
   },
 
   PROGRESS: {

@@ -1,249 +1,396 @@
 import React, { useEffect, useState } from "react";
-import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
-import { ArrowLeft, BookOpen, CheckCircle2, RotateCcw, Sparkles, Target, Trophy, XCircle } from "lucide-react";
+import {
+  ArrowLeft,
+  BarChart3,
+  CheckCircle2,
+  CircleDashed,
+  Layers,
+  MinusCircle,
+  Play,
+  RotateCcw,
+  Sparkles,
+  Trophy,
+  XCircle,
+} from "lucide-react";
 import quizService from "../../services/quizService";
-import aiService from "../../services/aiService";
 import { queryKeys } from "../../lib/queryClient";
 import { formatDateTime } from "../../lib/format";
-import { cn } from "../../lib/cn";
 import { celebrate } from "../../lib/celebrate";
-import { Badge, Button, Card, Dialog, EmptyState, ErrorState, Field, PageHeader, Skeleton } from "../../components/ui";
+import { cn } from "../../lib/cn";
+import { Badge, Button, Card, EmptyState, ErrorState, PageHeader, Skeleton } from "../../components/ui";
+import { AnswerDetails, ExplainMistake, GradeBadge } from "../../components/quizzes/QuizParts";
+import {
+  answerFor,
+  formatDuration,
+  formatPoints,
+  GOBEZ_SCORE,
+  justSubmitted,
+  SCORE_TEXT,
+  scoreTone,
+} from "../../components/quizzes/quizUtils";
 
-const scoreTone = (score) => (score >= 80 ? "success" : score >= 50 ? "warning" : "danger");
-const SCORE_TEXT = { success: "text-success", warning: "text-warning", danger: "text-danger" };
-
-// Scores that earn the "Gobez!" celebration
-const GOBEZ_SCORE = 70;
-
-const scoreMessage = (score) => {
-  if (score >= GOBEZ_SCORE) return "Gobez! Excellent work.";
-  if (score >= 60) return "Good job!";
-  if (score >= 40) return "There is room for improvement.";
-  return "Keep practicing to improve your score.";
-};
+const LETTERS = "ABCDEFGH";
 
 const OPTION_STYLES = {
-  correct: "border-success/40 bg-success-soft",
-  wrong: "border-danger/40 bg-danger-soft",
+  correct: "border-success/50 bg-success-soft",
+  wrong: "border-danger/50 bg-danger-soft",
   neutral: "border-border bg-surface",
 };
 
-const QuizResultPage = () => {
-  const { quizId } = useParams();
-  const navigate = useNavigate();
-  const queryClient = useQueryClient();
-  const [generateOpen, setGenerateOpen] = useState(false);
-  const [generating, setGenerating] = useState(false);
-  const [numQuestions, setNumQuestions] = useState("5");
+const ResultsSkeleton = () => (
+  <div className="mx-auto max-w-3xl" aria-hidden="true">
+    <Skeleton className="mb-3 h-4 w-40" />
+    <Skeleton className="mb-6 h-8 w-2/3" />
+    <Skeleton className="mb-6 h-64 w-full" />
+    <Skeleton className="h-40 w-full" />
+  </div>
+);
 
-  const { data, isLoading, isError, error, refetch } = useQuery({
-    queryKey: queryKeys.quizResults(quizId),
-    queryFn: () => quizService.getQuizResults(quizId).then((res) => res?.data || null),
-  });
+/** "Exam · 10-minute timer" / "Practice". */
+const useModeLabel = () => {
+  const { t } = useTranslation("quizzes");
+  return (attempt) =>
+    attempt.mode === "exam" && attempt.timeLimitSec
+      ? t("summary.examTimed", { count: Math.round(attempt.timeLimitSec / 60) })
+      : t(`mode.${attempt.mode}`);
+};
 
-  // Celebrate a great score right after submitting (once; not on later visits or reloads)
-  const location = useLocation();
-  const justSubmitted = Boolean(location.state?.justSubmitted);
-  const resultScore = data?.quiz?.score;
-  useEffect(() => {
-    if (!justSubmitted || resultScore == null) return;
-    if (resultScore >= GOBEZ_SCORE) celebrate();
-    navigate(location.pathname, { replace: true, state: null });
-  }, [justSubmitted, resultScore, navigate, location.pathname]);
+const ChoiceReview = ({ question, answer }) => {
+  const { t } = useTranslation("quizzes");
+  return (
+    <ul className="mt-4 space-y-2">
+      {question.options.map((option, i) => {
+        const isCorrect = option === question.correctAnswer;
+        const isYours = option === answer?.response;
+        const state = isCorrect ? "correct" : isYours ? "wrong" : "neutral";
+        return (
+          <li key={`${i}-${option}`} className={cn("flex items-center gap-3 rounded-lg border px-3 py-2.5", OPTION_STYLES[state])}>
+            <span
+              aria-hidden="true"
+              className="flex size-6 shrink-0 items-center justify-center rounded-full border border-border-strong text-xs font-semibold text-muted"
+            >
+              {question.type === "truefalse" ? i + 1 : LETTERS[i]}
+            </span>
+            <span className="min-w-0 flex-1 text-sm text-fg">{option}</span>
+            {isYours && <span className="shrink-0 text-xs font-medium text-muted">{t("review.yours")}</span>}
+            {isCorrect && <CheckCircle2 className="size-5 shrink-0 text-success" role="img" aria-label={t("review.correctAnswer")} />}
+            {!isCorrect && isYours && <XCircle className="size-5 shrink-0 text-danger" role="img" aria-label={t("grade.incorrect")} />}
+          </li>
+        );
+      })}
+    </ul>
+  );
+};
 
-  if (isLoading) {
-    return (
-      <div className="mx-auto max-w-3xl" aria-label="Loading results">
-        <Skeleton className="mb-3 h-4 w-48" />
-        <Skeleton className="mb-6 h-8 w-2/3" />
-        <Skeleton className="mb-6 h-56 w-full" />
-        <Skeleton className="h-40 w-full" />
+const ReviewItem = ({ attempt, question, pageDocumentId }) => {
+  const { t } = useTranslation("quizzes");
+  const answer = answerFor(attempt, question.index) || { grade: "incorrect", response: "" };
+  const short = question.type === "short";
+  return (
+    <Card as="li" className="p-5 sm:p-6">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs font-semibold uppercase tracking-wide text-primary-text">
+          {t("take.questionLabel", { n: question.index + 1 })}
+          <span className="font-normal normal-case tracking-normal text-subtle"> · {t(`types.${question.type || "mcq"}`)}</span>
+        </p>
+        <GradeBadge answer={answer} />
       </div>
-    );
-  }
+      <h3 className="font-semibold leading-snug text-fg">{question.question}</h3>
 
-  if (isError) {
-    return <ErrorState title="Couldn't load these results" message={error?.message} onRetry={refetch} />;
-  }
+      {short ? (
+        <div className="mt-4 rounded-lg border border-border p-3.5">
+          <p className="mb-0.5 text-xs font-semibold uppercase tracking-wide text-subtle">{t("take.yourAnswer")}</p>
+          {answer.response ? (
+            <p className="whitespace-pre-wrap text-sm leading-relaxed text-fg">{answer.response}</p>
+          ) : (
+            <p className="text-sm italic text-subtle">{t("grade.unanswered")}</p>
+          )}
+        </div>
+      ) : (
+        <ChoiceReview question={question} answer={answer} />
+      )}
 
-  if (!data?.quiz) {
-    return <EmptyState title="No results available for this quiz." />;
-  }
+      <div className="mt-4">
+        <AnswerDetails question={question} answer={answer} pageDocumentId={pageDocumentId} showCorrectAnswer={short} />
+      </div>
 
-  const { quiz, results: detailedResults = [] } = data;
-  const documentId = quiz.document?._id;
-  const score = quiz.score ?? 0;
-  const totalQuestions = detailedResults.length;
-  const correctAnswers = detailedResults.filter((r) => r.isCorrect).length;
-  const incorrectAnswers = totalQuestions - correctAnswers;
-  const tone = scoreTone(score);
+      {answer.grade !== "correct" && (
+        <div className="mt-4">
+          <ExplainMistake
+            attemptId={attempt._id}
+            questionIndex={question.index}
+            explanation={answer.aiExplanation}
+            pageDocumentId={pageDocumentId}
+          />
+        </div>
+      )}
+    </Card>
+  );
+};
 
-  const handleGenerateNewQuiz = async (e) => {
-    e.preventDefault();
-    if (!documentId) {
-      toast.error("The source document for this quiz was deleted.");
-      return;
-    }
-    setGenerating(true);
-    try {
-      const count = Math.min(Math.max(parseInt(numQuestions, 10) || 5, 1), 20);
-      await aiService.generateQuiz(documentId, { numQuestions: count });
-      toast.success("New quiz generated.");
-      setGenerateOpen(false);
-      for (const key of [queryKeys.quizzes, queryKeys.dashboard, queryKeys.documents]) {
+/** Turn the attempt's missed questions into flashcards, then link to the deck. */
+const CardsFromMistakes = ({ attempt, missed, documentId }) => {
+  const { t } = useTranslation("quizzes");
+  const queryClient = useQueryClient();
+  const deckLink = documentId ? `/documents/${documentId}/flashcards` : "/flashcards";
+  const mutation = useMutation({
+    mutationFn: () => quizService.cardsFromMistakes(attempt._id),
+    onSuccess: (result) => {
+      for (const key of [queryKeys.flashcardSets, ["review"], queryKeys.dashboard]) {
         queryClient.invalidateQueries({ queryKey: key });
       }
-      navigate(`/documents/${documentId}?tab=quizzes`);
-    } catch (err) {
-      toast.error(err?.message || "Failed to generate a new quiz.");
-    } finally {
-      setGenerating(false);
-      queryClient.invalidateQueries({ queryKey: queryKeys.usage });
-    }
-  };
+      toast.success(
+        (toastItem) => (
+          <span>
+            {result.added ? t("cards.added", { count: result.added }) : t("cards.alreadyAdded")}{" "}
+            <Link
+              to={deckLink}
+              onClick={() => toast.dismiss(toastItem.id)}
+              className="font-semibold text-primary-text underline underline-offset-2"
+            >
+              {t("cards.open")}
+            </Link>
+          </span>
+        ),
+        { id: "quiz-cards", duration: 8000 }
+      );
+    },
+    onError: (error) => toast.error(error?.message || t("common:errors.generic")),
+  });
 
-  const back = (
-    <Link
-      to={documentId ? `/documents/${documentId}?tab=quizzes` : "/quizzes"}
-      className="mb-3 inline-flex items-center gap-1.5 rounded text-sm font-medium text-muted hover:text-fg"
-    >
-      <ArrowLeft className="size-4" aria-hidden="true" />
-      {documentId ? "Return to Source Document" : "All quizzes"}
-    </Link>
+  if (mutation.isSuccess) {
+    return (
+      <Button as={Link} to={deckLink} variant="secondary" leftIcon={Layers}>
+        {t("cards.open")}
+      </Button>
+    );
+  }
+  return (
+    <Button variant="secondary" leftIcon={Layers} loading={mutation.isPending} onClick={() => mutation.mutate()}>
+      {t("cards.make", { count: missed })}
+    </Button>
   );
+};
+
+const Stat = ({ label, value, hint }) => (
+  <div className="rounded-xl bg-surface-2 p-3 text-left">
+    <dt className="text-xs text-subtle">{label}</dt>
+    <dd className="mt-0.5 font-semibold tabular-nums text-fg">{value}</dd>
+    {hint && <dd className="mt-0.5 text-[11px] leading-snug text-subtle">{hint}</dd>}
+  </div>
+);
+
+const AttemptResults = ({ quizId, attempt, attempts }) => {
+  const { t } = useTranslation("quizzes");
+  const modeLabel = useModeLabel();
+  const [mistakesOnly, setMistakesOnly] = useState(false);
+
+  // The "Gobez!" moment, right after submitting a strong attempt (not on later visits)
+  useEffect(() => {
+    if (!justSubmitted.has(attempt._id)) return;
+    justSubmitted.delete(attempt._id);
+    if (attempt.score >= GOBEZ_SCORE) celebrate();
+  }, [attempt._id, attempt.score]);
+
+  const score = attempt.score ?? 0;
+  const tone = scoreTone(score);
+  const gobez = score >= GOBEZ_SCORE;
+  const documentId = attempt.document?._id || attempt.documentId;
+  const pageDocumentId = attempt.document?.sourceType === "pdf" ? attempt.document._id : null;
+  const answers = attempt.answers || [];
+  const counts = {
+    correct: answers.filter((a) => a.grade === "correct").length,
+    partial: answers.filter((a) => a.grade === "partial").length,
+    incorrect: answers.filter((a) => a.grade === "incorrect" && a.response).length,
+    unanswered: answers.filter((a) => !a.response).length,
+  };
+  const missed = answers.filter((a) => a.grade !== "correct").length;
+  const shown = mistakesOnly
+    ? attempt.questions.filter((q) => answerFor(attempt, q.index)?.grade !== "correct")
+    : attempt.questions;
+  const best = attempts.length ? Math.max(...attempts.map((a) => a.score ?? 0)) : null;
+  const message = score >= GOBEZ_SCORE ? "great" : score >= 50 ? "good" : "keepGoing";
 
   return (
     <div className="mx-auto max-w-3xl">
       <PageHeader
-        back={back}
-        title={quiz.title || "Quiz results"}
-        description={[quiz.document?.title, quiz.completedAt && `Completed ${formatDateTime(quiz.completedAt)}`]
+        back={
+          <Link
+            to={documentId ? `/documents/${documentId}?tab=quizzes` : "/quizzes"}
+            className="mb-3 inline-flex min-h-9 items-center gap-1.5 rounded text-sm font-medium text-muted hover:text-fg"
+          >
+            <ArrowLeft className="size-4" aria-hidden="true" />
+            {documentId ? t("take.backToDocument") : t("take.allQuizzes")}
+          </Link>
+        }
+        title={attempt.title || t("summary.title")}
+        description={[attempt.document?.title, attempt.completedAt && t("summary.completed", { date: formatDateTime(attempt.completedAt) })]
           .filter(Boolean)
           .join(" · ")}
       />
 
       <Card className="mb-8 p-6 text-center sm:p-8">
-        <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-xl bg-primary-soft text-primary-text">
-          <Trophy className="size-6" aria-hidden="true" />
+        <div
+          className={cn(
+            "mx-auto mb-3 flex size-12 items-center justify-center rounded-xl",
+            gobez ? "bg-accent-soft text-accent-text" : "bg-primary-soft text-primary-text"
+          )}
+        >
+          {gobez ? <Sparkles className="size-6" aria-hidden="true" /> : <Trophy className="size-6" aria-hidden="true" />}
         </div>
-        <p className="text-xs font-semibold uppercase tracking-wide text-subtle">Quiz performance</p>
-        <p className={cn("mt-1 text-5xl font-bold tabular-nums", SCORE_TEXT[tone])}>{score}%</p>
-        <p className="mt-2 text-lg font-semibold text-fg">{scoreMessage(score)}</p>
+        <h2 className="font-display text-xl font-extrabold tracking-tight text-fg">
+          {gobez ? t("summary.gobez") : t("summary.title")}
+        </h2>
+        <p className={cn("mt-1 text-5xl font-bold tabular-nums", SCORE_TEXT[tone])}>
+          <span className="sr-only">{t("summary.scoreLabel")} </span>
+          {score}%
+        </p>
+        <p className="mt-2 text-muted">{t(`summary.message.${message}`)}</p>
 
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
-          <Badge icon={Target}>{totalQuestions} Total Questions</Badge>
-          <Badge tone="success" icon={CheckCircle2}>
-            {correctAnswers} Correct Answers
-          </Badge>
-          <Badge tone="danger" icon={XCircle}>
-            {incorrectAnswers} Incorrect Answers
-          </Badge>
+        <dl className="mx-auto mt-6 grid max-w-xl grid-cols-2 gap-3 sm:grid-cols-3">
+          <Stat
+            label={t("summary.points")}
+            value={t("summary.pointsValue", { points: formatPoints(attempt.points), total: attempt.totalQuestions })}
+            hint={counts.partial ? t("summary.partialHint") : null}
+          />
+          <Stat label={t("summary.time")} value={formatDuration(attempt.durationMs) || "—"} />
+          <Stat label={t("summary.mode")} value={modeLabel(attempt)} />
+        </dl>
+
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+          <Badge tone="success" icon={CheckCircle2}>{t("summary.correct", { count: counts.correct })}</Badge>
+          {counts.partial > 0 && <Badge tone="warning" icon={MinusCircle}>{t("summary.partial", { count: counts.partial })}</Badge>}
+          {counts.incorrect > 0 && <Badge tone="danger" icon={XCircle}>{t("summary.incorrect", { count: counts.incorrect })}</Badge>}
+          {counts.unanswered > 0 && <Badge icon={CircleDashed}>{t("summary.unanswered", { count: counts.unanswered })}</Badge>}
         </div>
 
-        {documentId && (
-          <div className="mt-6 border-t border-border pt-6">
-            <Button variant="secondary" leftIcon={RotateCcw} onClick={() => setGenerateOpen(true)}>
-              Try a new quiz
-            </Button>
-          </div>
-        )}
+        <div className="mt-6 flex flex-col gap-2 border-t border-border pt-6 sm:flex-row sm:flex-wrap sm:justify-center">
+          <Button as={Link} to={`/quizzes/${quizId}`} leftIcon={RotateCcw}>
+            {t("summary.retake")}
+          </Button>
+          {missed > 0 && <CardsFromMistakes attempt={attempt} missed={missed} documentId={documentId} />}
+        </div>
       </Card>
 
-      <h2 className="mb-4 text-lg font-semibold text-fg">Review your answers</h2>
-      <ol className="mb-12 space-y-4">
-        {detailedResults.map((result, index) => {
-          const selectedAnswer = result.selectedAnswer || "";
-          const correctAnswer = result.correctAnswer || "";
-          return (
-            <li key={result.questionIndex ?? index}>
-              <Card className="p-5 sm:p-6">
-                <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-                  <h3 className="font-semibold leading-snug text-fg">
-                    Question {index + 1}: {result.question || ""}
-                  </h3>
-                  <Badge tone={result.isCorrect ? "success" : "danger"} className="self-start">
-                    {result.isCorrect ? "Correct" : selectedAnswer ? "Incorrect" : "Not answered"}
-                  </Badge>
-                </div>
+      {attempts.length > 1 && (
+        <section className="mb-8" aria-labelledby="attempt-history">
+          <h2 id="attempt-history" className="mb-3 text-lg font-semibold text-fg">
+            {t("history.title")}
+          </h2>
+          <Card>
+            <ul className="divide-y divide-border">
+              {attempts.map((a) => {
+                const current = a._id === attempt._id;
+                return (
+                  <li key={a._id}>
+                    <Link
+                      to={{ search: `?attempt=${a._id}` }}
+                      aria-current={current ? "page" : undefined}
+                      className={cn(
+                        "flex min-h-14 items-center gap-3 px-4 py-3 transition-colors first:rounded-t-xl last:rounded-b-xl",
+                        current ? "bg-primary-soft/60" : "hover:bg-surface-2"
+                      )}
+                    >
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-sm font-medium text-fg">{formatDateTime(a.completedAt)}</span>
+                        <span className="block text-xs text-subtle">
+                          {[modeLabel(a), formatDuration(a.durationMs)].filter(Boolean).join(" · ")}
+                        </span>
+                      </span>
+                      {current && <span className="sr-only">{t("history.viewing")}</span>}
+                      {a.score === best && <Badge tone="success" icon={Trophy}>{t("history.best")}</Badge>}
+                      <span className={cn("w-12 text-right text-base font-semibold tabular-nums", SCORE_TEXT[scoreTone(a.score ?? 0)])}>
+                        {a.score ?? 0}%
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </Card>
+        </section>
+      )}
 
-                {Array.isArray(result.options) && result.options.length > 0 && (
-                  <ul className="space-y-2">
-                    {result.options.map((option, optIdx) => {
-                      const isCorrect = option === correctAnswer;
-                      const isSelected = option === selectedAnswer;
-                      const state = isCorrect ? "correct" : isSelected ? "wrong" : "neutral";
-                      return (
-                        <li
-                          key={`${index}-${optIdx}`}
-                          className={cn("flex items-center gap-3 rounded-lg border px-3 py-2.5", OPTION_STYLES[state])}
-                        >
-                          <span
-                            aria-hidden="true"
-                            className="flex size-6 shrink-0 items-center justify-center rounded-full border border-border-strong text-xs font-semibold text-muted"
-                          >
-                            {String.fromCharCode(65 + optIdx)}
-                          </span>
-                          <span className="flex-1 text-sm text-fg">{option}</span>
-                          {isSelected && <span className="sr-only text-xs font-medium text-muted sm:not-sr-only">Your answer</span>}
-                          {isCorrect && <CheckCircle2 className="size-5 shrink-0 text-success" role="img" aria-label="Correct answer" />}
-                          {!isCorrect && isSelected && <XCircle className="size-5 shrink-0 text-danger" role="img" aria-label="Incorrect" />}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
-
-                {result.explanation && (
-                  <div className="mt-4 flex gap-3 rounded-lg bg-surface-2 p-4">
-                    <BookOpen className="mt-0.5 size-4 shrink-0 text-primary-text" aria-hidden="true" />
-                    <div>
-                      <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-subtle">Explanation</p>
-                      <p className="text-sm leading-relaxed text-fg">{result.explanation}</p>
-                    </div>
-                  </div>
-                )}
-              </Card>
-            </li>
-          );
-        })}
-      </ol>
-
-      <Dialog
-        open={generateOpen}
-        onClose={() => setGenerateOpen(false)}
-        title="Create New Quiz"
-        description="You've completed this quiz. Generate a fresh set of questions from the same document."
-        dismissible={!generating}
-        footer={
-          <>
-            <Button variant="secondary" onClick={() => setGenerateOpen(false)} disabled={generating}>
-              Cancel
+      <section aria-labelledby="answer-review" className="mb-12">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <h2 id="answer-review" className="text-lg font-semibold text-fg">
+            {t("review.title")}
+          </h2>
+          {missed > 0 && missed < attempt.questions.length && (
+            <Button variant="ghost" size="sm" aria-pressed={mistakesOnly} onClick={() => setMistakesOnly((v) => !v)}>
+              {mistakesOnly ? t("review.showAll") : t("review.mistakesOnly", { count: missed })}
             </Button>
-            <Button type="submit" form="new-quiz-form" loading={generating} leftIcon={Sparkles}>
-              {generating ? "Creating quiz…" : "Create New Quiz"}
-            </Button>
-          </>
-        }
-      >
-        <form id="new-quiz-form" onSubmit={handleGenerateNewQuiz}>
-          <Field
-            label="Number of questions"
-            type="number"
-            min={1}
-            max={20}
-            inputMode="numeric"
-            value={numQuestions}
-            onChange={(e) => setNumQuestions(e.target.value)}
-            hint="Between 1 and 20. 5–10 is ideal for focused practice."
-            disabled={generating}
-            required
-          />
-        </form>
-      </Dialog>
+          )}
+        </div>
+        <ol className="space-y-4">
+          {shown.map((question) => (
+            <ReviewItem key={question.index} attempt={attempt} question={question} pageDocumentId={pageDocumentId} />
+          ))}
+        </ol>
+      </section>
     </div>
   );
+};
+
+/**
+ * /quizzes/:quizId/results — the latest completed attempt, or ?attempt=<id> for an earlier one.
+ */
+const QuizResultPage = () => {
+  const { t } = useTranslation("quizzes");
+  const { quizId } = useParams();
+  const [searchParams] = useSearchParams();
+  const attemptParam = searchParams.get("attempt");
+
+  const attemptsQuery = useQuery({
+    queryKey: queryKeys.quizAttempts(quizId),
+    queryFn: () => quizService.listAttempts(quizId),
+  });
+  const attempts = attemptsQuery.data || [];
+  const attemptId = attemptParam || attempts[0]?._id;
+
+  const attemptQuery = useQuery({
+    queryKey: queryKeys.quizAttempt(attemptId),
+    queryFn: () => quizService.getAttempt(attemptId),
+    enabled: Boolean(attemptId),
+  });
+
+  if ((!attemptParam && attemptsQuery.isPending) || (attemptId && attemptQuery.isPending)) return <ResultsSkeleton />;
+
+  const error = attemptQuery.error || (!attemptParam && attemptsQuery.error);
+  if (error) {
+    const notFound = error.status === 404;
+    return (
+      <ErrorState
+        title={t(notFound ? "results.notFound" : "results.error")}
+        message={notFound ? t("results.notFoundHint") : error.message}
+        onRetry={notFound ? undefined : () => (attemptQuery.error ? attemptQuery.refetch() : attemptsQuery.refetch())}
+      />
+    );
+  }
+
+  if (!attemptId) {
+    return (
+      <EmptyState
+        icon={BarChart3}
+        title={t("results.emptyTitle")}
+        description={t("results.emptyDescription")}
+        action={
+          <Button as={Link} to={`/quizzes/${quizId}`} leftIcon={Play}>
+            {t("card.start")}
+          </Button>
+        }
+      />
+    );
+  }
+
+  const attempt = attemptQuery.data;
+  if (attempt.status !== "completed") return <Navigate to={`/quizzes/${quizId}?attempt=${attempt._id}`} replace />;
+
+  return <AttemptResults key={attempt._id} quizId={quizId} attempt={attempt} attempts={attempts} />;
 };
 
 export default QuizResultPage;

@@ -1,7 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { BookOpen, Brain, CheckCircle2, Layers, Pencil, Sparkles, Star, Trash2 } from "lucide-react";
+import { BookOpen, Brain, CheckCircle2, GraduationCap, Layers, Pencil, Sparkles, Star, Trash2 } from "lucide-react";
+import { cn } from "../../lib/cn";
 import { timeAgo } from "../../lib/format";
 import { Badge, Button, Card, Menu, Progress } from "../ui";
 import { deckCounts } from "./deckStats";
@@ -37,7 +38,7 @@ export const ReviewButton = ({ deck, size = "md", fullWidth = false, className }
 };
 
 /**
- * One flashcard deck: counts, review status and actions (review, browse, edit, delete).
+ * One flashcard deck: counts, review status and actions (review, learn, browse, edit, delete).
  * - `title` / `subtitle`: what to call the deck (e.g. "Set from Dec 2" or the document title)
  * - `documentId`: enables the Browse link (omit when the source document was deleted)
  */
@@ -96,19 +97,31 @@ const DeckCard = ({ deck, title, subtitle, documentId, onEdit, onDelete }) => {
         )}
       </div>
 
-      <div className="mt-auto flex flex-wrap gap-2 pt-4">
-        <ReviewButton deck={deck} className="min-w-0 flex-1" />
+      <div className="mt-auto grid grid-cols-2 gap-2 pt-4">
+        <ReviewButton deck={deck} className="col-span-2 min-w-0" />
+        {total > 0 && (
+          <Button
+            as={Link}
+            to={`/learn/${deck._id}`}
+            variant="secondary"
+            leftIcon={GraduationCap}
+            className={cn("min-w-0", !documentId && "col-span-2")}
+          >
+            {t("deck.learn")}
+          </Button>
+        )}
         {documentId ? (
           <Button
             as={Link}
             to={`/documents/${documentId}/flashcards?set=${deck._id}`}
             variant="secondary"
             leftIcon={BookOpen}
+            className={cn("min-w-0", total === 0 && "col-span-2")}
           >
             {t("deck.browse")}
           </Button>
         ) : (
-          <p className="w-full text-center text-xs text-subtle">{t("set.documentGone")}</p>
+          <p className="col-span-2 text-center text-xs text-subtle">{t("set.documentGone")}</p>
         )}
       </div>
     </Card>

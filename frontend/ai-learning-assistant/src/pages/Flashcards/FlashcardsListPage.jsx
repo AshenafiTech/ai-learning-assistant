@@ -87,7 +87,7 @@ const FlashcardsListPage = () => {
               <DeckCard
                 deck={set}
                 title={doc?.title || t("set.deletedDocument")}
-                subtitle={t("deck.name", { date: formatDate(set.createdAt) })}
+                subtitle={set.title ? `${set.title} · ${formatDate(set.createdAt)}` : t("deck.name", { date: formatDate(set.createdAt) })}
                 documentId={doc?._id}
                 onEdit={(deck) => setEditingId(deck._id)}
                 onDelete={setToDelete}

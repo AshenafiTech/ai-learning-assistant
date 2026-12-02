@@ -3,7 +3,7 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
-import { ArrowLeft, BookOpen, Brain, CheckCircle2, ChevronLeft, ChevronRight, Shuffle, Sparkles, Star } from "lucide-react";
+import { ArrowLeft, BookOpen, Brain, CheckCircle2, ChevronLeft, ChevronRight, GraduationCap, Shuffle, Sparkles, Star } from "lucide-react";
 import Flashcard from "../../components/flashcards/Flashcard";
 import flashcardService from "../../services/flashcardService";
 import documentService from "../../services/documentService";
@@ -198,6 +198,13 @@ const FlashcardPage = () => {
         {counts.due > 0 ? t("browse.reviewDue", { count: counts.due }) : t("deck.studyNew")}
       </Button>
     ) : null;
+  // Learn mode: multiple choice then typed recall until every card in the set is learned
+  const learnAction =
+    selectedSet && setCards.length > 0 ? (
+      <Button as={Link} to={`/learn/${selectedSet._id}`} variant="secondary" leftIcon={GraduationCap}>
+        {t("deck.learn")}
+      </Button>
+    ) : null;
   const reviewedCount = setCards.filter((c) => c.reviewCount > 0).length;
   const starredCount = setCards.filter((c) => c.isStarred).length;
 
@@ -207,7 +214,14 @@ const FlashcardPage = () => {
         back={back}
         title={documentTitle}
         description={t("browse.description")}
-        actions={reviewAction}
+        actions={
+          reviewAction || learnAction ? (
+            <>
+              {reviewAction}
+              {learnAction}
+            </>
+          ) : null
+        }
       />
 
       {sets.length === 0 ? (

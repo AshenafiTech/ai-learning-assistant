@@ -343,6 +343,7 @@ Reviewed by Claude (2026-12-02): terminology, polite/gender-neutral forms, scrip
 | `deck.review` | Review ({{count}}) | ክለሳ ({{count}}) |
 | `deck.studyNew` | Study new cards | አዲስ ካርዶችን ያጥኑ |
 | `deck.browse` | Browse | አስስ |
+| `deck.learn` | Learn | ተማር |
 | `deck.edit` | Edit cards | ካርዶችን አርትዕ |
 | `deck.delete` | Delete set | ስብስብ ሰርዝ |
 | `deck.studied` | Studied | የተጠኑ |
@@ -444,6 +445,97 @@ Reviewed by Claude (2026-12-02): terminology, polite/gender-neutral forms, scrip
 | `footer.privacy` | Privacy | ግላዊነት |
 | `library.title` | Nothing to upload yet? Start with 30 ready-made topics | ገና አልጫኑም? አስቀድሞ በተዘጋጁ 30 ርዕሶች ይጀምሩ |
 | `library.body` | Biology, chemistry, physics, maths and Ethiopian history for high school; programming, calculus, statistics and more for university; plus study skills and money basics. Each comes with notes, flashcards and a quiz. | ለሁለተኛ ደረጃ ትምህርት ቤት ባዮሎጂ፣ ኬሚስትሪ፣ ፊዚክስ፣ ሒሳብ እና የኢትዮጵያ ታሪክ፤ ለዩኒቨርሲቲ ፕሮግራሚንግ፣ ካልኩለስ፣ ስታቲስቲክስ እና ሌሎችም፤ እንዲሁም የጥናት ክህሎቶች እና የገንዘብ አያያዝ መሰረታዊ ነገሮች። እያንዳንዱ ርዕስ ማስታወሻ፣ ፍላሽ ካርዶች እና ፈተና አለው። |
+
+## learn
+
+| Key | English | Amharic |
+|---|---|---|
+| `title` | Learn | መማር |
+| `back` | All flashcard sets | ሁሉም የፍላሽ ካርድ ስብስቦች |
+| `deletedDocument` | Deleted document | ሰነዱ ተሰርዟል |
+| `loading` | Loading this set | ስብስቡ በመጫን ላይ |
+| `error` | We couldn't load this set. | ይህን ስብስብ መጫን አልተቻለም። |
+| `notFound.title` | Set not found | ስብስቡ አልተገኘም |
+| `notFound.description` | This flashcard set may have been deleted. | ይህ የፍላሽ ካርድ ስብስብ ተሰርዞ ሊሆን ይችላል። |
+| `notFound.action` | Back to flashcards | ወደ ፍላሽ ካርዶች ተመለስ |
+| `emptyDeck.title` | This set has no cards | ይህ ስብስብ ምንም ካርዶች የሉትም |
+| `emptyDeck.description` | Add some cards to this set, then come back to learn them. | ወደዚህ ስብስብ ጥቂት ካርዶችን ያክሉ፣ ከዚያ ለመማር ይመለሱ። |
+| `emptyDeck.action` | Back to flashcards | ወደ ፍላሽ ካርዶች ተመለስ |
+| `setup.intro` | Go from “never seen” to “know it”: pick the right answer first, then type it from memory. Anything you miss comes back until you get it. | ከ“አይቼው አላውቅም” ወደ “አውቀዋለሁ”፦ መጀመሪያ ትክክለኛውን መልስ ይምረጡ፤ ከዚያም ከትውስታዎ ይጻፉት። የሳቱት ሁሉ እስኪያውቁት ድረስ ተመልሶ ይመጣል። |
+| `setup.cards` | Cards | ካርዶች |
+| `setup.filters.all` | All cards | ሁሉም ካርዶች |
+| `setup.filters.starred` | Starred only | ኮከብ የተደረገባቸው ብቻ |
+| `setup.filters.new` | Not yet studied | ገና ያልተማሩ |
+| `setup.count_one` | {{count}} card | {{count}} ካርድ |
+| `setup.count_other` | {{count}} cards | {{count}} ካርዶች |
+| `setup.answerWith` | Answer with | በምን ይመልሳሉ? |
+| `setup.direction.answer` | Answer | መልስ |
+| `setup.direction.answerHint` | See the question, give the answer | ጥያቄውን ይመልከቱ፣ መልሱን ይስጡ |
+| `setup.direction.question` | Question | ጥያቄ |
+| `setup.direction.questionHint` | See the answer, give the question | መልሱን ይመልከቱ፣ ጥያቄውን ይስጡ |
+| `setup.typeOnly` | This set has fewer than 4 different answers, so you'll type every answer (multiple choice needs 4). | ይህ ስብስብ ከ4 ያነሱ የተለያዩ መልሶች ስላሉት፣ እያንዳንዱን መልስ መጻፍ ይኖርብዎታል (ባለብዙ ምርጫ 4 አማራጮች ያስፈልጉታል)። |
+| `setup.rounds_one` | Rounds of up to {{count}} card | እስከ {{count}} ካርድ የሚደርሱ ዙሮች |
+| `setup.rounds_other` | Rounds of up to {{count}} cards | እስከ {{count}} ካርዶች የሚደርሱ ዙሮች |
+| `setup.start` | Start learning | መማር ይጀምሩ |
+| `setup.nothingSelected` | No cards match this choice. | ከዚህ ምርጫ ጋር የሚዛመድ ካርድ የለም። |
+| `progress.round` | Round {{n}} | ዙር {{n}} |
+| `progress.learned` | {{learned}} / {{total}} learned | {{learned}} / {{total}} ተምረዋል |
+| `progress.learnedLabel` | Cards learned | የተማሩ ካርዶች |
+| `progress.roundLabel` | Progress in this round | በዚህ ዙር ያለዎት እድገት |
+| `progress.exit` | Exit Learn | ከመማሪያው ውጣ |
+| `stage.recognize` | Multiple choice | ባለብዙ ምርጫ |
+| `stage.recall` | Type it | ይጻፉት |
+| `again` | Again | እንደገና |
+| `prompt.question` | Question | ጥያቄ |
+| `prompt.answer` | Answer | መልስ |
+| `recognize.chooseAnswer` | Choose the right answer | ትክክለኛውን መልስ ይምረጡ |
+| `recognize.chooseQuestion` | Choose the matching question | የሚዛመደውን ጥያቄ ይምረጡ |
+| `recall.labelAnswer` | Your answer | መልስዎ |
+| `recall.labelQuestion` | The question | ጥያቄው |
+| `recall.placeholderAnswer` | Type the answer | መልሱን ይጻፉ |
+| `recall.placeholderQuestion` | Type the question | ጥያቄውን ይጻፉ |
+| `recall.check` | Check | አረጋግጥ |
+| `recall.dontKnow` | Don't know | አላውቅም |
+| `feedback.correct` | Correct! | ትክክል! |
+| `feedback.correctClose` | Correct — compare with the card | ትክክል — ከካርዱ ጋር ያወዳድሩ |
+| `feedback.wrong` | Not quite | ልክ አይደለም |
+| `feedback.skipped` | Here's the answer | መልሱ እነሆ |
+| `feedback.cardAnswer` | Card says | ካርዱ የሚለው |
+| `feedback.correctAnswer` | Correct answer | ትክክለኛው መልስ |
+| `feedback.yourAnswer` | You answered | የመለሱት |
+| `feedback.iWasRight` | I was right | ትክክል ነበርኩ |
+| `feedback.continue` | Continue | ቀጥል |
+| `feedback.comesBack` | This card will come back later in the round. | ይህ ካርድ በዚህ ዙር በኋላ ተመልሶ ይመጣል። |
+| `feedback.announceCorrect` | Correct. | ትክክል ነው። |
+| `feedback.announceClose` | Correct. The card says: {{answer}} | ትክክል ነው። ካርዱ የሚለው፡ {{answer}} |
+| `feedback.announceWrong` | Not quite. The correct answer is: {{answer}} | ልክ አይደለም። ትክክለኛው መልስ፡ {{answer}} |
+| `feedback.announceSkipped` | The answer is: {{answer}} | መልሱ፡ {{answer}} |
+| `feedback.announceOverride` | Marked as correct. | ትክክል ተብሎ ተመዝግቧል። |
+| `keyboardHelp` | Shortcuts: 1–4 pick an option, Enter checks or continues, Esc exits. | አቋራጮች፦ 1–4 አማራጭ ይመርጣሉ፣ Enter ያረጋግጣል ወይም ይቀጥላል፣ Esc ይወጣል። |
+| `enterKey` | Enter | Enter |
+| `checkpoint.title` | Round {{n}} done | ዙር {{n}} ተጠናቋል |
+| `checkpoint.learned_one` | {{learned}} of {{count}} card learned | ከ{{count}} ካርድ {{learned}} ተምረዋል |
+| `checkpoint.learned_other` | {{learned}} of {{count}} cards learned | ከ{{count}} ካርዶች {{learned}} ተምረዋል |
+| `checkpoint.listLabel` | Cards from this round | የዚህ ዙር ካርዶች |
+| `checkpoint.continue` | Next round | ቀጣይ ዙር |
+| `summary.title` | Set learned | ስብስቡን ተምረዋል |
+| `summary.gobezTitle` | Gobez! You learned it all | Gobez! ሁሉንም ተምረዋል |
+| `summary.learned_one` | You learned {{count}} card. | {{count}} ካርድ ተምረዋል። |
+| `summary.learned_other` | You learned {{count}} cards. | {{count}} ካርዶች ተምረዋል። |
+| `summary.learnedLabel` | Learned | የተማሩ |
+| `summary.secondTry` | Needed a 2nd try | ሁለተኛ ሙከራ የጠየቁ |
+| `summary.firstTry` | Right first time | በመጀመሪያ ሙከራ ትክክል |
+| `summary.time` | Time | ጊዜ |
+| `summary.seconds_one` | {{count}} sec | {{count}} ሰከንድ |
+| `summary.seconds_other` | {{count}} sec | {{count}} ሰከንድ |
+| `summary.minutes_one` | {{count}} min | {{count}} ደቂቃ |
+| `summary.minutes_other` | {{count}} min | {{count}} ደቂቃ |
+| `summary.missedList` | Cards that needed a second try | ሁለተኛ ሙከራ የጠየቁ ካርዶች |
+| `summary.scheduled` | These cards are now on your review schedule. | እነዚህ ካርዶች አሁን በክለሳ መርሃ ግብርዎ ውስጥ ተካተዋል። |
+| `summary.learnAgain` | Learn again | እንደገና ተማር |
+| `summary.review` | Review due cards | የደረሱ ካርዶችን ይከልሱ |
+| `summary.flashcards` | Back to flashcards | ወደ ፍላሽ ካርዶች ተመለስ |
+| `saveFailed` | Couldn't save your progress on a card. Check your connection. | የአንድ ካርድ ውጤት ማስቀመጥ አልተቻለም። ግንኙነትዎን ያረጋግጡ። |
 
 ## legal
 
@@ -570,32 +662,222 @@ Reviewed by Claude (2026-12-02): terminology, polite/gender-neutral forms, scrip
 | Key | English | Amharic |
 |---|---|---|
 | `title` | Quizzes | ፈተናዎች |
-| `description` | Every quiz you've generated, across all your documents. | ከሁሉም ሰነዶችዎ ያመነጯቸው ፈተናዎች በሙሉ። |
+| `description` | Every quiz you've generated, across all your documents. | ከሁሉም ሰነዶችዎ የፈጠሯቸው ፈተናዎች በሙሉ። |
+| `loading` | Loading quiz | ፈተናውን በመጫን ላይ |
+| `error` | We couldn't load your quizzes. | ፈተናዎችዎን መጫን አልተቻለም። |
 | `filters.label` | Filter quizzes | ፈተናዎችን አጣራ |
 | `filters.all` | All | ሁሉም |
 | `filters.todo` | To do | ያልተሠሩ |
 | `filters.completed` | Completed | የተጠናቀቁ |
-| `row.questions_one` | {{count}} question | {{count}} ጥያቄ |
-| `row.questions_other` | {{count}} questions | {{count}} ጥያቄዎች |
-| `row.created` | Created {{date}} | {{date}} የተፈጠረ |
-| `row.completed` | Completed {{date}} | {{date}} የተጠናቀቀ |
-| `row.notStarted` | Not started | አልተጀመረም |
-| `row.score` | Score {{score}}% | ውጤት {{score}}% |
-| `row.start` | Start | ጀምር |
-| `row.viewResults` | View results | ውጤት አሳይ |
 | `row.deletedDocument` | Deleted document | የተሰረዘ ሰነድ |
-| `row.menuLabel` | Actions for {{title}} | ለ {{title}} የሚደረጉ ድርጊቶች |
 | `row.openDocument` | Open document | ሰነድ ክፈት |
 | `empty.title` | No quizzes yet | እስካሁን ምንም ፈተና የለም |
-| `empty.description` | Open a document and generate a quiz from its Practice Quizzes tab to test what you've learned. | የተማሩትን ለመፈተን አንድ ሰነድ ከፍተው ከ«Practice Quizzes» ትር ፈተና ያመንጩ። |
+| `empty.description` | Open a document and generate a quiz from its Practice Quizzes tab to test what you've learned. | የተማሩትን ለመፈተን ሰነድ ከፍተው በ«የልምምድ ፈተናዎች» ትር ፈተና ይፍጠሩ። |
 | `empty.action` | Go to documents | ወደ ሰነዶች ይሂዱ |
 | `emptyFilter.todo` | You've completed every quiz. Nice work! | ሁሉንም ፈተናዎች ጨርሰዋል። ጎበዝ! |
 | `emptyFilter.completed` | You haven't completed a quiz yet. | እስካሁን ያጠናቀቁት ፈተና የለም። |
-| `error` | We couldn't load your quizzes. | ፈተናዎችዎን መጫን አልቻልንም። |
 | `delete.title` | Delete this quiz? | ይህን ፈተና መሰረዝ ይፈልጋሉ? |
-| `delete.description` | “{{title}}” and its results will be permanently deleted. | “{{title}}” እና ውጤቶቹ ለዘላለም ይሰረዛሉ። |
+| `delete.description` | “{{title}}” and all its attempts will be permanently deleted. | “{{title}}” እና ሙከራዎቹ በሙሉ ለዘለቄታው ይሰረዛሉ። |
 | `delete.confirm` | Delete quiz | ፈተናውን ሰርዝ |
 | `delete.success` | Quiz deleted. | ፈተናው ተሰርዟል። |
+| `types.mcq` | Multiple choice | ባለብዙ ምርጫ |
+| `types.truefalse` | True/false | እውነት/ሐሰት |
+| `types.short` | Short answer | አጭር መልስ |
+| `difficulty.mixed` | Mixed | የተቀላቀለ |
+| `difficulty.easy` | Easy | ቀላል |
+| `difficulty.medium` | Medium | መካከለኛ |
+| `difficulty.hard` | Hard | ከባድ |
+| `mode.practice` | Practice | ልምምድ |
+| `mode.exam` | Exam | ፈተና |
+| `card.questions_one` | {{count}} question | {{count}} ጥያቄ |
+| `card.questions_other` | {{count}} questions | {{count}} ጥያቄዎች |
+| `card.topic` | “{{topic}}” | “{{topic}}” |
+| `card.weakSpots` | Weak spots | ደካማ ጎኖች |
+| `card.inProgress` | In progress · {{answered}}/{{total}} | በሂደት ላይ · {{answered}}/{{total}} |
+| `card.best` | Best {{score}}% | ምርጥ {{score}}% |
+| `card.notStarted` | Not started | አልተጀመረም |
+| `card.attempts_one` | {{count}} attempt | {{count}} ሙከራ |
+| `card.attempts_other` | {{count}} attempts | {{count}} ሙከራዎች |
+| `card.created` | Created {{date}} | የተፈጠረበት፦ {{date}} |
+| `card.untitled` | Quiz from {{date}} | የ{{date}} ፈተና |
+| `card.start` | Start | ጀምር |
+| `card.resume` | Resume | ቀጥል |
+| `card.retake` | Retake | እንደገና ሞክር |
+| `card.results` | Results | ውጤቶች |
+| `card.delete` | Delete quiz | ፈተናውን ሰርዝ |
+| `card.menuLabel` | Actions for {{title}} | ለ{{title}} አማራጮች |
+| `manager.title` | Your quizzes | የእርስዎ ፈተናዎች |
+| `manager.count_one` | {{count}} quiz for this document | ለዚህ ሰነድ {{count}} ፈተና |
+| `manager.count_other` | {{count}} quizzes for this document | ለዚህ ሰነድ {{count}} ፈተናዎች |
+| `manager.emptyTitle` | No quizzes yet | ገና ምንም ፈተና የለም |
+| `manager.emptyDescription` | Test yourself on this document. A quick quiz is 10 multiple-choice and true/false questions, or choose your own options. | በዚህ ሰነድ ራስዎን ይፈትኑ። ፈጣን ፈተና 10 የባለብዙ ምርጫ እና የእውነት/ሐሰት ጥያቄዎች አሉት፤ ወይም የራስዎን አማራጮች ይምረጡ። |
+| `generate.quick` | Quick quiz | ፈጣን ፈተና |
+| `generate.custom` | Choose options | አማራጮችን ይምረጡ |
+| `generate.title` | New quiz | አዲስ ፈተና |
+| `generate.description` | Gobez writes the questions from this document. | Gobez ጥያቄዎቹን ከዚህ ሰነድ ያዘጋጃል። |
+| `generate.count` | Number of questions | የጥያቄዎች ብዛት |
+| `generate.types` | Question types | የጥያቄ አይነቶች |
+| `generate.typesHint` | Pick at least one. | ቢያንስ አንድ ይምረጡ። |
+| `generate.shortHint` | Short answers are checked by AI, which uses chat messages. | አጭር መልሶች በAI ይታረማሉ፤ ይህም የውይይት መልእክቶችን ይጠቀማል። |
+| `generate.difficulty` | Difficulty | የክብደት ደረጃ |
+| `generate.topic` | Topic (optional) | ርዕስ (አማራጭ) |
+| `generate.topicPlaceholder` | e.g. cell respiration, chapter 3 | ለምሳሌ፡ የሕዋስ አተነፋፈስ፣ ምዕራፍ 3 |
+| `generate.topicHint` | Leave empty to cover the whole document. | ሙሉውን ሰነድ ለመሸፈን ባዶ ይተውት። |
+| `generate.focus` | Focus | ትኩረት |
+| `generate.focusOptions.all.label` | Whole document | ሙሉ ሰነድ |
+| `generate.focusOptions.all.description` | Questions from everything in it. | በሰነዱ ውስጥ ካሉ ሁሉም ነገሮች የሚመጡ ጥያቄዎች። |
+| `generate.focusOptions.weak.label` | My weak spots | ደካማ ጎኖቼ |
+| `generate.focusOptions.weak.description` | Questions you missed and flashcards you keep forgetting. | ያመለጡዎት ጥያቄዎች እና የሚረሷቸው ፍላሽ ካርዶች። |
+| `generate.cost` | Uses 1 of your daily AI generations. | ከዕለታዊ የAI ፈጠራዎችዎ 1 ይጠቀማል። |
+| `generate.submit_one` | Generate {{count}} question | {{count}} ጥያቄ ፍጠር |
+| `generate.submit_other` | Generate {{count}} questions | {{count}} ጥያቄዎችን ፍጠር |
+| `generate.generating` | Generating… | በመፍጠር ላይ… |
+| `generate.success` | Your quiz is ready. | ፈተናዎ ዝግጁ ነው። |
+| `generate.error` | We couldn't generate a quiz. Please try again. | ፈተና መፍጠር አልተቻለም። እባክዎ እንደገና ይሞክሩ። |
+| `start.best` | Best score {{score}}% | ምርጥ ውጤት {{score}}% |
+| `start.seeResults` | See results | ውጤቶችን ይመልከቱ |
+| `start.unfinished` | Unfinished attempt | ያልተጠናቀቀ ሙከራ |
+| `start.unfinishedDetail` | {{mode}} · {{answered}} of {{total}} answered | {{mode}} · ከ{{total}} {{answered}} ተመልሷል |
+| `start.startedAgo` | Started {{time}} | የተጀመረው {{time}} |
+| `start.resume` | Resume | ቀጥል |
+| `start.finishFirst` | Finish or submit this attempt to start a new one. | አዲስ ለመጀመር ይህንን ሙከራ ይጨርሱ ወይም ያስገቡ። |
+| `start.chooseMode` | How do you want to take it? | እንዴት መሥራት ይፈልጋሉ? |
+| `start.orStartOver` | Or start over in another mode | ወይም በሌላ ሁነታ እንደገና ይጀምሩ |
+| `start.practiceDescription` | Instant feedback and explanations after every question. | ከእያንዳንዱ ጥያቄ በኋላ ፈጣን ግብረመልስ እና ማብራሪያ ያገኛሉ። |
+| `start.examDescription` | No hints until the end. Add a timer if you like. | እስኪጨርሱ ድረስ ምንም ፍንጭ የለም። ከፈለጉ ሰዓት ቆጣሪ ያክሉ። |
+| `start.timer` | Timer | ሰዓት ቆጣሪ |
+| `start.timerOff` | Off | የለም |
+| `start.minutes_one` | {{count}} min | {{count}} ደቂቃ |
+| `start.minutes_other` | {{count}} min | {{count}} ደቂቃ |
+| `start.shortNote.practice` | Short answers are checked by AI when you press Check (1 chat message each). | አጭር መልሶች «አረጋግጥ»ን ሲጫኑ በAI ይታረማሉ (ለእያንዳንዱ ጥያቄ 1 የውይይት መልእክት)። |
+| `start.shortNote.exam` | Short answers are checked by AI when you submit (1 chat message in all). | አጭር መልሶች ሲያስገቡ በAI ይታረማሉ (ለሙሉ ፈተናው 1 የውይይት መልእክት)። |
+| `start.start` | Start {{mode}} | {{mode}} ይጀምሩ |
+| `start.retake` | Retake as {{mode}} | እንደ {{mode}} እንደገና ይውሰዱ |
+| `start.questionsCount_one` | {{count}} question | {{count}} ጥያቄ |
+| `start.questionsCount_other` | {{count}} questions | {{count}} ጥያቄዎች |
+| `start.resumedOther` | You already have an unfinished {{mode}} attempt, so we opened it. | ያልተጠናቀቀ የ{{mode}} ሙከራ ስላለዎት እሱን ከፍተናል። |
+| `take.backToDocument` | Back to document | ወደ ሰነዱ ይመለሱ |
+| `take.allQuizzes` | All quizzes | ሁሉም ፈተናዎች |
+| `take.exit` | Save and exit | አስቀምጠው ይውጡ |
+| `take.notFound` | Quiz not found | ፈተናው አልተገኘም |
+| `take.notFoundHint` | It may have been deleted. | ምናልባት ተሰርዞ ሊሆን ይችላል። |
+| `take.attemptNotFound` | Attempt not found | ሙከራው አልተገኘም |
+| `take.attemptNotFoundHint` | It may have been deleted along with its quiz. | ከፈተናው ጋር ተሰርዞ ሊሆን ይችላል። |
+| `take.loadError` | Couldn't load this quiz | ይህን ፈተና መጫን አልተቻለም |
+| `take.noQuestions` | This quiz has no questions. | ይህ ፈተና ምንም ጥያቄ የለውም። |
+| `take.questionOf` | Question {{n}} of {{total}} | ጥያቄ {{n}} ከ {{total}} |
+| `take.questionLabel` | Question {{n}} | ጥያቄ {{n}} |
+| `take.answered` | {{done}} of {{total}} answered | ከ{{total}} {{done}} ተመልሷል |
+| `take.progressLabel` | Questions answered | የተመለሱ ጥያቄዎች |
+| `take.yourAnswer` | Your answer | የእርስዎ መልስ |
+| `take.shortPlaceholder` | Type your answer… | መልስዎን ይጻፉ… |
+| `take.shortHint` | A sentence or two is enough. | አንድ ወይም ሁለት ዓረፍተ ነገር በቂ ነው። |
+| `take.charCount` | {{count}}/{{max}} | {{count}}/{{max}} |
+| `take.srCorrectOption` | (correct answer) | (ትክክለኛ መልስ) |
+| `take.srYourWrongOption` | (your answer, incorrect) | (የእርስዎ መልስ፣ ስህተት) |
+| `take.check` | Check | አረጋግጥ |
+| `take.checking` | Checking… | በማረጋገጥ ላይ… |
+| `take.grading` | Gobez is checking your answer… | Gobez መልስዎን በማረጋገጥ ላይ ነው… |
+| `take.checkFailed` | Couldn't check your answer ({{message}}). Your answer is kept, so try again. | መልስዎን ማረጋገጥ አልተቻለም ({{message}})። መልስዎ ተቀምጧል፣ ስለዚህ እንደገና ይሞክሩ። |
+| `take.next` | Next | ቀጣይ |
+| `take.nextUnanswered` | Next unanswered | ቀጣይ ያልተመለሰ |
+| `take.previous` | Previous | ቀዳሚ |
+| `take.seeResults` | See results | ውጤቱን ይመልከቱ |
+| `take.submit` | Submit | አስገባ |
+| `take.submitExam` | Submit exam | ፈተናውን አስገባ |
+| `take.finishPractice` | Finish now | አሁን ጨርስ |
+| `take.questionsNav` | Questions | ጥያቄዎች |
+| `take.gridLabel` | Question {{n}}, {{status}} | ጥያቄ {{n}}, {{status}} |
+| `take.gridStatus.empty` | not answered | አልተመለሰም |
+| `take.gridStatus.draft` | not checked yet | ገና አልተረጋገጠም |
+| `take.gridStatus.answered` | answered | ተመልሷል |
+| `take.gridStatus.correct` | correct | ትክክል |
+| `take.gridStatus.partial` | partly correct | ከፊል ትክክል |
+| `take.gridStatus.incorrect` | incorrect | የተሳሳተ |
+| `take.keysPractice` | 1–4 choose · Enter check / next · ← → move | 1–4 ይምረጡ · Enter ያረጋግጡ / ቀጣይ · ← → ይንቀሳቀሱ |
+| `take.keysExam` | 1–4 choose · Enter next · ← → move | 1–4 ይምረጡ · Enter ቀጣይ · ← → ይንቀሳቀሱ |
+| `feedback.correct` | Correct! | ትክክል! |
+| `feedback.partial` | Partly correct | ከፊል ትክክል |
+| `feedback.incorrect` | Not quite | ልክ አይደለም |
+| `save.saving` | Saving… | በማስቀመጥ ላይ… |
+| `save.saved` | Saved | ተቀምጧል |
+| `save.failed_one` | {{count}} answer not saved, retrying | {{count}} መልስ አልተቀመጠም፣ እንደገና በመሞከር ላይ |
+| `save.failed_other` | {{count}} answers not saved, retrying | {{count}} መልሶች አልተቀመጡም፣ እንደገና በመሞከር ላይ |
+| `save.retry` | Retry now | አሁን እንደገና ሞክር |
+| `timer.label` | Time left: {{time}} | የቀረው ጊዜ፡ {{time}} |
+| `timer.oneMinute` | One minute left. | አንድ ደቂቃ ብቻ ቀረ። |
+| `timer.up` | Time's up. Submit to see your results. | ጊዜው አልቋል። ውጤትዎን ለማየት ያስገቡ። |
+| `timer.submitting` | Time's up. Submitting your answers… | ጊዜው አልቋል። መልሶችዎን በማስገባት ላይ… |
+| `submit.title` | Submit your exam? | ፈተናውን ማስገባት ይፈልጋሉ? |
+| `submit.practiceTitle` | Finish practice? | ልምምዱን መጨረስ ይፈልጋሉ? |
+| `submit.unanswered_one` | You've answered {{answered}} of {{total}}. {{count}} unanswered question will count as incorrect. | ከ{{total}} ውስጥ {{answered}} መልሰዋል። {{count}} ያልተመለሰ ጥያቄ እንደ ስህተት ይቆጠራል። |
+| `submit.unanswered_other` | You've answered {{answered}} of {{total}}. {{count}} unanswered questions will count as incorrect. | ከ{{total}} ውስጥ {{answered}} መልሰዋል። {{count}} ያልተመለሱ ጥያቄዎች እንደ ስህተት ይቆጠራሉ። |
+| `submit.allAnswered_one` | You've answered the question. You can't change it after submitting. | ጥያቄውን መልሰዋል። ካስገቡ በኋላ መቀየር አይችሉም። |
+| `submit.allAnswered_other` | You've answered all {{count}} questions. You can't change answers after submitting. | ሁሉንም {{count}} ጥያቄዎች መልሰዋል። ካስገቡ በኋላ መልሶችን መቀየር አይችሉም። |
+| `submit.jumpTo` | Go to an unanswered question: | ያልተመለሰ ጥያቄ ጋር ይሂዱ፦ |
+| `submit.confirm` | Submit | አስገባ |
+| `submit.practiceConfirm` | Finish | ጨርስ |
+| `submit.keepGoing` | Keep going | ቀጥል |
+| `submit.unsaved_one` | {{count}} answer couldn't be saved. Check your connection and try again. | {{count}} መልስ ማስቀመጥ አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ። |
+| `submit.unsaved_other` | {{count}} answers couldn't be saved. Check your connection and try again. | {{count}} መልሶችን ማስቀመጥ አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ። |
+| `grade.correct` | Correct | ትክክል |
+| `grade.partial` | Partly correct | ከፊል ትክክል |
+| `grade.incorrect` | Incorrect | ስህተት |
+| `grade.unanswered` | Not answered | አልተመለሰም |
+| `page.label` | Page {{page}} | ገጽ {{page}} |
+| `page.open` | Open page {{page}} of the document | የሰነዱን ገጽ {{page}} ይክፈቱ |
+| `review.title` | Review your answers | መልሶችዎን ይገምግሙ |
+| `review.mistakesOnly_one` | Show only the {{count}} mistake | {{count}} ስህተትን ብቻ አሳይ |
+| `review.mistakesOnly_other` | Show only the {{count}} mistakes | {{count}} ስህተቶችን ብቻ አሳይ |
+| `review.showAll` | Show all questions | ሁሉንም ጥያቄዎች አሳይ |
+| `review.yours` | Your answer | የእርስዎ መልስ |
+| `review.correctAnswer` | Correct answer | ትክክለኛ መልስ |
+| `review.modelAnswer` | Model answer | የናሙና መልስ |
+| `review.feedback` | Gobez's feedback | የGobez አስተያየት |
+| `review.autoGraded` | Checked automatically because the AI wasn't available. | AI ስላልነበረ በራስ-ሰር ታርሟል። |
+| `review.explanation` | Explanation | ማብራሪያ |
+| `explain.action` | Explain my mistake | ስህተቴን አብራሩልኝ |
+| `explain.loading` | Gobez is explaining… | Gobez በማብራራት ላይ ነው… |
+| `explain.hint` | Gobez explains it from your document. Uses 1 chat message. | Gobez ከሰነድዎ ያብራራል። 1 የውይይት መልእክት ይጠቀማል። |
+| `explain.title` | Why it's wrong | ለምን ስህተት እንደሆነ |
+| `explain.error` | We couldn't explain this one. Please try again. | ይህን ማብራራት አልተቻለም። እባክዎ እንደገና ይሞክሩ። |
+| `summary.title` | Quiz complete | ፈተናው ተጠናቋል |
+| `summary.gobez` | Gobez! | Gobez! |
+| `summary.scoreLabel` | Score: | ውጤት፦ |
+| `summary.completed` | Completed {{date}} | የተጠናቀቀው {{date}} |
+| `summary.message.great` | You know this material well. | ይህንን ትምህርት በደንብ ተረድተውታል። |
+| `summary.message.good` | Good effort. Review the ones you missed and try again. | ጥሩ ጥረት። የተሳሳቱባቸውን ይገምግሙና እንደገና ይሞክሩ። |
+| `summary.message.keepGoing` | Keep going: review the explanations below, then retake it. | ይቀጥሉበት፦ ከታች ያሉትን ማብራሪያዎች ይመልከቱና እንደገና ይሞክሩ። |
+| `summary.points` | Points | ነጥቦች |
+| `summary.pointsValue` | {{points}} / {{total}} | {{points}} / {{total}} |
+| `summary.partialHint` | Partly correct answers count half. | ከፊል ትክክለኛ መልሶች ግማሽ ነጥብ አላቸው። |
+| `summary.time` | Time taken | የወሰዱት ጊዜ |
+| `summary.mode` | Mode | ሁነታ |
+| `summary.examTimed_one` | Exam · {{count}}-minute timer | ፈተና · የ{{count}} ደቂቃ ሰዓት ቆጣሪ |
+| `summary.examTimed_other` | Exam · {{count}}-minute timer | ፈተና · የ{{count}} ደቂቃ ሰዓት ቆጣሪ |
+| `summary.correct_one` | {{count}} correct | {{count}} ትክክል |
+| `summary.correct_other` | {{count}} correct | {{count}} ትክክል |
+| `summary.partial_one` | {{count}} partly correct | {{count}} ከፊል ትክክል |
+| `summary.partial_other` | {{count}} partly correct | {{count}} ከፊል ትክክል |
+| `summary.incorrect_one` | {{count}} incorrect | {{count}} ስህተት |
+| `summary.incorrect_other` | {{count}} incorrect | {{count}} ስህተት |
+| `summary.unanswered_one` | {{count}} not answered | {{count}} አልተመለሰም |
+| `summary.unanswered_other` | {{count}} not answered | {{count}} አልተመለሱም |
+| `summary.retake` | Retake | እንደገና ይሞክሩ |
+| `cards.make_one` | Make flashcards from {{count}} missed question | ካመለጠው {{count}} ጥያቄ ፍላሽ ካርድ ፍጠር |
+| `cards.make_other` | Make flashcards from {{count}} missed questions | ካመለጡት {{count}} ጥያቄዎች ፍላሽ ካርዶችን ፍጠር |
+| `cards.added_one` | Added {{count}} card to your deck. | {{count}} ካርድ ወደ ስብስብዎ ታክሏል። |
+| `cards.added_other` | Added {{count}} cards to your deck. | {{count}} ካርዶች ወደ ስብስብዎ ታክለዋል። |
+| `cards.alreadyAdded` | These questions are already in your deck. | እነዚህ ጥያቄዎች ቀድሞውኑ በስብስብዎ ውስጥ አሉ። |
+| `cards.open` | Open deck | ስብስቡን ክፈት |
+| `history.title` | Attempt history | የሙከራ ታሪክ |
+| `history.best` | Best | ምርጥ |
+| `history.viewing` | (showing) | (በማሳየት ላይ) |
+| `results.notFound` | Results not found | ውጤቶች አልተገኙም |
+| `results.notFoundHint` | This quiz or attempt may have been deleted. | ይህ ፈተና ወይም ሙከራ ተሰርዞ ሊሆን ይችላል። |
+| `results.error` | Couldn't load these results | እነዚህን ውጤቶች መጫን አልተቻለም |
+| `results.emptyTitle` | No results yet | ገና ምንም ውጤት የለም |
+| `results.emptyDescription` | Finish an attempt of this quiz to see your results here. | ውጤትዎን እዚህ ለማየት የዚህን ፈተና አንድ ሙከራ ይጨርሱ። |
 
 ## review
 

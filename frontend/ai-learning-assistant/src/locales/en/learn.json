@@ -1,0 +1,114 @@
+{
+  "title": "Learn",
+  "back": "All flashcard sets",
+  "deletedDocument": "Deleted document",
+  "loading": "Loading this set",
+  "error": "We couldn't load this set.",
+  "notFound": {
+    "title": "Set not found",
+    "description": "This flashcard set may have been deleted.",
+    "action": "Back to flashcards"
+  },
+  "emptyDeck": {
+    "title": "This set has no cards",
+    "description": "Add some cards to this set, then come back to learn them.",
+    "action": "Back to flashcards"
+  },
+  "setup": {
+    "intro": "Go from “never seen” to “know it”: pick the right answer first, then type it from memory. Anything you miss comes back until you get it.",
+    "cards": "Cards",
+    "filters": {
+      "all": "All cards",
+      "starred": "Starred only",
+      "new": "Not yet studied"
+    },
+    "count_one": "{{count}} card",
+    "count_other": "{{count}} cards",
+    "answerWith": "Answer with",
+    "direction": {
+      "answer": "Answer",
+      "answerHint": "See the question, give the answer",
+      "question": "Question",
+      "questionHint": "See the answer, give the question"
+    },
+    "typeOnly": "This set has fewer than 4 different answers, so you'll type every answer (multiple choice needs 4).",
+    "rounds_one": "Rounds of up to {{count}} card",
+    "rounds_other": "Rounds of up to {{count}} cards",
+    "start": "Start learning",
+    "nothingSelected": "No cards match this choice."
+  },
+  "progress": {
+    "round": "Round {{n}}",
+    "learned": "{{learned}} / {{total}} learned",
+    "learnedLabel": "Cards learned",
+    "roundLabel": "Progress in this round",
+    "exit": "Exit Learn"
+  },
+  "stage": {
+    "recognize": "Multiple choice",
+    "recall": "Type it"
+  },
+  "again": "Again",
+  "prompt": {
+    "question": "Question",
+    "answer": "Answer"
+  },
+  "recognize": {
+    "chooseAnswer": "Choose the right answer",
+    "chooseQuestion": "Choose the matching question"
+  },
+  "recall": {
+    "labelAnswer": "Your answer",
+    "labelQuestion": "The question",
+    "placeholderAnswer": "Type the answer",
+    "placeholderQuestion": "Type the question",
+    "check": "Check",
+    "dontKnow": "Don't know"
+  },
+  "feedback": {
+    "correct": "Correct!",
+    "correctClose": "Correct — compare with the card",
+    "wrong": "Not quite",
+    "skipped": "Here's the answer",
+    "cardAnswer": "Card says",
+    "correctAnswer": "Correct answer",
+    "yourAnswer": "You answered",
+    "iWasRight": "I was right",
+    "continue": "Continue",
+    "comesBack": "This card will come back later in the round.",
+    "announceCorrect": "Correct.",
+    "announceClose": "Correct. The card says: {{answer}}",
+    "announceWrong": "Not quite. The correct answer is: {{answer}}",
+    "announceSkipped": "The answer is: {{answer}}",
+    "announceOverride": "Marked as correct."
+  },
+  "keyboardHelp": "Shortcuts: 1–4 pick an option, Enter checks or continues, Esc exits.",
+  "enterKey": "Enter",
+  "checkpoint": {
+    "title": "Round {{n}} done",
+    "learned_one": "{{learned}} of {{count}} card learned",
+    "learned_other": "{{learned}} of {{count}} cards learned",
+    "listLabel": "Cards from this round",
+    "continue": "Next round"
+  },
+  "summary": {
+    "title": "Set learned",
+    "gobezTitle": "Gobez! You learned it all",
+    "learned_one": "You learned {{count}} card.",
+    "learned_other": "You learned {{count}} cards.",
+    "learnedLabel": "Learned",
+    "secondTry": "Needed a 2nd try",
+    "firstTry": "Right first time",
+    "time": "Time",
+    "seconds_one": "{{count}} sec",
+    "seconds_other": "{{count}} sec",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "missedList": "Cards that needed a second try",
+    "scheduled": "These cards are now on your review schedule.",
+    "learnAgain": "Learn again",
+    "review": "Review due cards",
+    "flashcards": "Back to flashcards"
+  },
+  "saveFailed": "Couldn't save your progress on a card. Check your connection."
+}

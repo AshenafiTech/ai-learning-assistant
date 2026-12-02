@@ -1,6 +1,8 @@
 {
   "title": "ፈተናዎች",
-  "description": "ከሁሉም ሰነዶችዎ ያመነጯቸው ፈተናዎች በሙሉ።",
+  "description": "ከሁሉም ሰነዶችዎ የፈጠሯቸው ፈተናዎች በሙሉ።",
+  "loading": "ፈተናውን በመጫን ላይ",
+  "error": "ፈተናዎችዎን መጫን አልተቻለም።",
   "filters": {
     "label": "ፈተናዎችን አጣራ",
     "all": "ሁሉም",
@@ -8,32 +10,272 @@
     "completed": "የተጠናቀቁ"
   },
   "row": {
-    "questions_one": "{{count}} ጥያቄ",
-    "questions_other": "{{count}} ጥያቄዎች",
-    "created": "{{date}} የተፈጠረ",
-    "completed": "{{date}} የተጠናቀቀ",
-    "notStarted": "አልተጀመረም",
-    "score": "ውጤት {{score}}%",
-    "start": "ጀምር",
-    "viewResults": "ውጤት አሳይ",
     "deletedDocument": "የተሰረዘ ሰነድ",
-    "menuLabel": "ለ {{title}} የሚደረጉ ድርጊቶች",
     "openDocument": "ሰነድ ክፈት"
   },
   "empty": {
     "title": "እስካሁን ምንም ፈተና የለም",
-    "description": "የተማሩትን ለመፈተን አንድ ሰነድ ከፍተው ከ«Practice Quizzes» ትር ፈተና ያመንጩ።",
+    "description": "የተማሩትን ለመፈተን ሰነድ ከፍተው በ«የልምምድ ፈተናዎች» ትር ፈተና ይፍጠሩ።",
     "action": "ወደ ሰነዶች ይሂዱ"
   },
   "emptyFilter": {
     "todo": "ሁሉንም ፈተናዎች ጨርሰዋል። ጎበዝ!",
     "completed": "እስካሁን ያጠናቀቁት ፈተና የለም።"
   },
-  "error": "ፈተናዎችዎን መጫን አልቻልንም።",
   "delete": {
     "title": "ይህን ፈተና መሰረዝ ይፈልጋሉ?",
-    "description": "“{{title}}” እና ውጤቶቹ ለዘላለም ይሰረዛሉ።",
+    "description": "“{{title}}” እና ሙከራዎቹ በሙሉ ለዘለቄታው ይሰረዛሉ።",
     "confirm": "ፈተናውን ሰርዝ",
     "success": "ፈተናው ተሰርዟል።"
+  },
+  "types": {
+    "mcq": "ባለብዙ ምርጫ",
+    "truefalse": "እውነት/ሐሰት",
+    "short": "አጭር መልስ"
+  },
+  "difficulty": {
+    "mixed": "የተቀላቀለ",
+    "easy": "ቀላል",
+    "medium": "መካከለኛ",
+    "hard": "ከባድ"
+  },
+  "mode": {
+    "practice": "ልምምድ",
+    "exam": "ፈተና"
+  },
+  "card": {
+    "questions_one": "{{count}} ጥያቄ",
+    "questions_other": "{{count}} ጥያቄዎች",
+    "topic": "“{{topic}}”",
+    "weakSpots": "ደካማ ጎኖች",
+    "inProgress": "በሂደት ላይ · {{answered}}/{{total}}",
+    "best": "ምርጥ {{score}}%",
+    "notStarted": "አልተጀመረም",
+    "attempts_one": "{{count}} ሙከራ",
+    "attempts_other": "{{count}} ሙከራዎች",
+    "created": "የተፈጠረበት፦ {{date}}",
+    "untitled": "የ{{date}} ፈተና",
+    "start": "ጀምር",
+    "resume": "ቀጥል",
+    "retake": "እንደገና ሞክር",
+    "results": "ውጤቶች",
+    "delete": "ፈተናውን ሰርዝ",
+    "menuLabel": "ለ{{title}} አማራጮች"
+  },
+  "manager": {
+    "title": "የእርስዎ ፈተናዎች",
+    "count_one": "ለዚህ ሰነድ {{count}} ፈተና",
+    "count_other": "ለዚህ ሰነድ {{count}} ፈተናዎች",
+    "emptyTitle": "ገና ምንም ፈተና የለም",
+    "emptyDescription": "በዚህ ሰነድ ራስዎን ይፈትኑ። ፈጣን ፈተና 10 የባለብዙ ምርጫ እና የእውነት/ሐሰት ጥያቄዎች አሉት፤ ወይም የራስዎን አማራጮች ይምረጡ።"
+  },
+  "generate": {
+    "quick": "ፈጣን ፈተና",
+    "custom": "አማራጮችን ይምረጡ",
+    "title": "አዲስ ፈተና",
+    "description": "Gobez ጥያቄዎቹን ከዚህ ሰነድ ያዘጋጃል።",
+    "count": "የጥያቄዎች ብዛት",
+    "types": "የጥያቄ አይነቶች",
+    "typesHint": "ቢያንስ አንድ ይምረጡ።",
+    "shortHint": "አጭር መልሶች በAI ይታረማሉ፤ ይህም የውይይት መልእክቶችን ይጠቀማል።",
+    "difficulty": "የክብደት ደረጃ",
+    "topic": "ርዕስ (አማራጭ)",
+    "topicPlaceholder": "ለምሳሌ፡ የሕዋስ አተነፋፈስ፣ ምዕራፍ 3",
+    "topicHint": "ሙሉውን ሰነድ ለመሸፈን ባዶ ይተውት።",
+    "focus": "ትኩረት",
+    "focusOptions": {
+      "all": {
+        "label": "ሙሉ ሰነድ",
+        "description": "በሰነዱ ውስጥ ካሉ ሁሉም ነገሮች የሚመጡ ጥያቄዎች።"
+      },
+      "weak": {
+        "label": "ደካማ ጎኖቼ",
+        "description": "ያመለጡዎት ጥያቄዎች እና የሚረሷቸው ፍላሽ ካርዶች።"
+      }
+    },
+    "cost": "ከዕለታዊ የAI ፈጠራዎችዎ 1 ይጠቀማል።",
+    "submit_one": "{{count}} ጥያቄ ፍጠር",
+    "submit_other": "{{count}} ጥያቄዎችን ፍጠር",
+    "generating": "በመፍጠር ላይ…",
+    "success": "ፈተናዎ ዝግጁ ነው።",
+    "error": "ፈተና መፍጠር አልተቻለም። እባክዎ እንደገና ይሞክሩ።"
+  },
+  "start": {
+    "best": "ምርጥ ውጤት {{score}}%",
+    "seeResults": "ውጤቶችን ይመልከቱ",
+    "unfinished": "ያልተጠናቀቀ ሙከራ",
+    "unfinishedDetail": "{{mode}} · ከ{{total}} {{answered}} ተመልሷል",
+    "startedAgo": "የተጀመረው {{time}}",
+    "resume": "ቀጥል",
+    "finishFirst": "አዲስ ለመጀመር ይህንን ሙከራ ይጨርሱ ወይም ያስገቡ።",
+    "chooseMode": "እንዴት መሥራት ይፈልጋሉ?",
+    "orStartOver": "ወይም በሌላ ሁነታ እንደገና ይጀምሩ",
+    "practiceDescription": "ከእያንዳንዱ ጥያቄ በኋላ ፈጣን ግብረመልስ እና ማብራሪያ ያገኛሉ።",
+    "examDescription": "እስኪጨርሱ ድረስ ምንም ፍንጭ የለም። ከፈለጉ ሰዓት ቆጣሪ ያክሉ።",
+    "timer": "ሰዓት ቆጣሪ",
+    "timerOff": "የለም",
+    "minutes_one": "{{count}} ደቂቃ",
+    "minutes_other": "{{count}} ደቂቃ",
+    "shortNote": {
+      "practice": "አጭር መልሶች «አረጋግጥ»ን ሲጫኑ በAI ይታረማሉ (ለእያንዳንዱ ጥያቄ 1 የውይይት መልእክት)።",
+      "exam": "አጭር መልሶች ሲያስገቡ በAI ይታረማሉ (ለሙሉ ፈተናው 1 የውይይት መልእክት)።"
+    },
+    "start": "{{mode}} ይጀምሩ",
+    "retake": "እንደ {{mode}} እንደገና ይውሰዱ",
+    "questionsCount_one": "{{count}} ጥያቄ",
+    "questionsCount_other": "{{count}} ጥያቄዎች",
+    "resumedOther": "ያልተጠናቀቀ የ{{mode}} ሙከራ ስላለዎት እሱን ከፍተናል።"
+  },
+  "take": {
+    "backToDocument": "ወደ ሰነዱ ይመለሱ",
+    "allQuizzes": "ሁሉም ፈተናዎች",
+    "exit": "አስቀምጠው ይውጡ",
+    "notFound": "ፈተናው አልተገኘም",
+    "notFoundHint": "ምናልባት ተሰርዞ ሊሆን ይችላል።",
+    "attemptNotFound": "ሙከራው አልተገኘም",
+    "attemptNotFoundHint": "ከፈተናው ጋር ተሰርዞ ሊሆን ይችላል።",
+    "loadError": "ይህን ፈተና መጫን አልተቻለም",
+    "noQuestions": "ይህ ፈተና ምንም ጥያቄ የለውም።",
+    "questionOf": "ጥያቄ {{n}} ከ {{total}}",
+    "questionLabel": "ጥያቄ {{n}}",
+    "answered": "ከ{{total}} {{done}} ተመልሷል",
+    "progressLabel": "የተመለሱ ጥያቄዎች",
+    "yourAnswer": "የእርስዎ መልስ",
+    "shortPlaceholder": "መልስዎን ይጻፉ…",
+    "shortHint": "አንድ ወይም ሁለት ዓረፍተ ነገር በቂ ነው።",
+    "charCount": "{{count}}/{{max}}",
+    "srCorrectOption": "(ትክክለኛ መልስ)",
+    "srYourWrongOption": "(የእርስዎ መልስ፣ ስህተት)",
+    "check": "አረጋግጥ",
+    "checking": "በማረጋገጥ ላይ…",
+    "grading": "Gobez መልስዎን በማረጋገጥ ላይ ነው…",
+    "checkFailed": "መልስዎን ማረጋገጥ አልተቻለም ({{message}})። መልስዎ ተቀምጧል፣ ስለዚህ እንደገና ይሞክሩ።",
+    "next": "ቀጣይ",
+    "nextUnanswered": "ቀጣይ ያልተመለሰ",
+    "previous": "ቀዳሚ",
+    "seeResults": "ውጤቱን ይመልከቱ",
+    "submit": "አስገባ",
+    "submitExam": "ፈተናውን አስገባ",
+    "finishPractice": "አሁን ጨርስ",
+    "questionsNav": "ጥያቄዎች",
+    "gridLabel": "ጥያቄ {{n}}, {{status}}",
+    "gridStatus": {
+      "empty": "አልተመለሰም",
+      "draft": "ገና አልተረጋገጠም",
+      "answered": "ተመልሷል",
+      "correct": "ትክክል",
+      "partial": "ከፊል ትክክል",
+      "incorrect": "የተሳሳተ"
+    },
+    "keysPractice": "1–4 ይምረጡ · Enter ያረጋግጡ / ቀጣይ · ← → ይንቀሳቀሱ",
+    "keysExam": "1–4 ይምረጡ · Enter ቀጣይ · ← → ይንቀሳቀሱ"
+  },
+  "feedback": {
+    "correct": "ትክክል!",
+    "partial": "ከፊል ትክክል",
+    "incorrect": "ልክ አይደለም"
+  },
+  "save": {
+    "saving": "በማስቀመጥ ላይ…",
+    "saved": "ተቀምጧል",
+    "failed_one": "{{count}} መልስ አልተቀመጠም፣ እንደገና በመሞከር ላይ",
+    "failed_other": "{{count}} መልሶች አልተቀመጡም፣ እንደገና በመሞከር ላይ",
+    "retry": "አሁን እንደገና ሞክር"
+  },
+  "timer": {
+    "label": "የቀረው ጊዜ፡ {{time}}",
+    "oneMinute": "አንድ ደቂቃ ብቻ ቀረ።",
+    "up": "ጊዜው አልቋል። ውጤትዎን ለማየት ያስገቡ።",
+    "submitting": "ጊዜው አልቋል። መልሶችዎን በማስገባት ላይ…"
+  },
+  "submit": {
+    "title": "ፈተናውን ማስገባት ይፈልጋሉ?",
+    "practiceTitle": "ልምምዱን መጨረስ ይፈልጋሉ?",
+    "unanswered_one": "ከ{{total}} ውስጥ {{answered}} መልሰዋል። {{count}} ያልተመለሰ ጥያቄ እንደ ስህተት ይቆጠራል።",
+    "unanswered_other": "ከ{{total}} ውስጥ {{answered}} መልሰዋል። {{count}} ያልተመለሱ ጥያቄዎች እንደ ስህተት ይቆጠራሉ።",
+    "allAnswered_one": "ጥያቄውን መልሰዋል። ካስገቡ በኋላ መቀየር አይችሉም።",
+    "allAnswered_other": "ሁሉንም {{count}} ጥያቄዎች መልሰዋል። ካስገቡ በኋላ መልሶችን መቀየር አይችሉም።",
+    "jumpTo": "ያልተመለሰ ጥያቄ ጋር ይሂዱ፦",
+    "confirm": "አስገባ",
+    "practiceConfirm": "ጨርስ",
+    "keepGoing": "ቀጥል",
+    "unsaved_one": "{{count}} መልስ ማስቀመጥ አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።",
+    "unsaved_other": "{{count}} መልሶችን ማስቀመጥ አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።"
+  },
+  "grade": {
+    "correct": "ትክክል",
+    "partial": "ከፊል ትክክል",
+    "incorrect": "ስህተት",
+    "unanswered": "አልተመለሰም"
+  },
+  "page": {
+    "label": "ገጽ {{page}}",
+    "open": "የሰነዱን ገጽ {{page}} ይክፈቱ"
+  },
+  "review": {
+    "title": "መልሶችዎን ይገምግሙ",
+    "mistakesOnly_one": "{{count}} ስህተትን ብቻ አሳይ",
+    "mistakesOnly_other": "{{count}} ስህተቶችን ብቻ አሳይ",
+    "showAll": "ሁሉንም ጥያቄዎች አሳይ",
+    "yours": "የእርስዎ መልስ",
+    "correctAnswer": "ትክክለኛ መልስ",
+    "modelAnswer": "የናሙና መልስ",
+    "feedback": "የGobez አስተያየት",
+    "autoGraded": "AI ስላልነበረ በራስ-ሰር ታርሟል።",
+    "explanation": "ማብራሪያ"
+  },
+  "explain": {
+    "action": "ስህተቴን አብራሩልኝ",
+    "loading": "Gobez በማብራራት ላይ ነው…",
+    "hint": "Gobez ከሰነድዎ ያብራራል። 1 የውይይት መልእክት ይጠቀማል።",
+    "title": "ለምን ስህተት እንደሆነ",
+    "error": "ይህን ማብራራት አልተቻለም። እባክዎ እንደገና ይሞክሩ።"
+  },
+  "summary": {
+    "title": "ፈተናው ተጠናቋል",
+    "gobez": "Gobez!",
+    "scoreLabel": "ውጤት፦",
+    "completed": "የተጠናቀቀው {{date}}",
+    "message": {
+      "great": "ይህንን ትምህርት በደንብ ተረድተውታል።",
+      "good": "ጥሩ ጥረት። የተሳሳቱባቸውን ይገምግሙና እንደገና ይሞክሩ።",
+      "keepGoing": "ይቀጥሉበት፦ ከታች ያሉትን ማብራሪያዎች ይመልከቱና እንደገና ይሞክሩ።"
+    },
+    "points": "ነጥቦች",
+    "pointsValue": "{{points}} / {{total}}",
+    "partialHint": "ከፊል ትክክለኛ መልሶች ግማሽ ነጥብ አላቸው።",
+    "time": "የወሰዱት ጊዜ",
+    "mode": "ሁነታ",
+    "examTimed_one": "ፈተና · የ{{count}} ደቂቃ ሰዓት ቆጣሪ",
+    "examTimed_other": "ፈተና · የ{{count}} ደቂቃ ሰዓት ቆጣሪ",
+    "correct_one": "{{count}} ትክክል",
+    "correct_other": "{{count}} ትክክል",
+    "partial_one": "{{count}} ከፊል ትክክል",
+    "partial_other": "{{count}} ከፊል ትክክል",
+    "incorrect_one": "{{count}} ስህተት",
+    "incorrect_other": "{{count}} ስህተት",
+    "unanswered_one": "{{count}} አልተመለሰም",
+    "unanswered_other": "{{count}} አልተመለሱም",
+    "retake": "እንደገና ይሞክሩ"
+  },
+  "cards": {
+    "make_one": "ካመለጠው {{count}} ጥያቄ ፍላሽ ካርድ ፍጠር",
+    "make_other": "ካመለጡት {{count}} ጥያቄዎች ፍላሽ ካርዶችን ፍጠር",
+    "added_one": "{{count}} ካርድ ወደ ስብስብዎ ታክሏል።",
+    "added_other": "{{count}} ካርዶች ወደ ስብስብዎ ታክለዋል።",
+    "alreadyAdded": "እነዚህ ጥያቄዎች ቀድሞውኑ በስብስብዎ ውስጥ አሉ።",
+    "open": "ስብስቡን ክፈት"
+  },
+  "history": {
+    "title": "የሙከራ ታሪክ",
+    "best": "ምርጥ",
+    "viewing": "(በማሳየት ላይ)"
+  },
+  "results": {
+    "notFound": "ውጤቶች አልተገኙም",
+    "notFoundHint": "ይህ ፈተና ወይም ሙከራ ተሰርዞ ሊሆን ይችላል።",
+    "error": "እነዚህን ውጤቶች መጫን አልተቻለም",
+    "emptyTitle": "ገና ምንም ውጤት የለም",
+    "emptyDescription": "ውጤትዎን እዚህ ለማየት የዚህን ፈተና አንድ ሙከራ ይጨርሱ።"
   }
 }

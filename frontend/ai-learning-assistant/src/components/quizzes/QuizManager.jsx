@@ -1,22 +1,26 @@
 import React, { useState } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "react-router-dom";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
-import { BrainCircuit, Plus, Sparkles } from "lucide-react";
+import { BrainCircuit, SlidersHorizontal, Zap } from "lucide-react";
 import quizService from "../../services/quizService";
 import aiService from "../../services/aiService";
 import { queryKeys } from "../../lib/queryClient";
-import { Button, ConfirmDialog, Dialog, EmptyState, ErrorState, Field, Skeleton } from "../ui";
+import { Button, ConfirmDialog, EmptyState, ErrorState, Skeleton } from "../ui";
 import QuizCard from "./QuizCard";
+import QuizGenerateDialog from "./QuizGenerateDialog";
+import { QUICK_QUIZ, quizIdOf } from "./quizUtils";
 
+/** The document's "Practice Quizzes" tab: its quizzes, a one-tap quick quiz, and a quiz with options. */
 const QuizManager = ({ documentId }) => {
+  const { t } = useTranslation("quizzes");
+  const navigate = useNavigate();
   const queryClient = useQueryClient();
   const listKey = queryKeys.quizzesForDocument(documentId);
 
-  const [generateOpen, setGenerateOpen] = useState(false);
-  const [numQuestions, setNumQuestions] = useState("5");
-  const [generating, setGenerating] = useState(false);
+  const [optionsOpen, setOptionsOpen] = useState(false);
   const [quizToDelete, setQuizToDelete] = useState(null);
-  const [deleting, setDeleting] = useState(false);
 
   const {
     data: quizzes = [],
@@ -25,86 +29,93 @@ const QuizManager = ({ documentId }) => {
     refetch,
   } = useQuery({
     queryKey: listKey,
-    queryFn: () =>
-      quizService.getQuizzesForDocument(documentId).then((res) => {
-        const list = res?.data ?? res;
-        return Array.isArray(list) ? list : [];
-      }),
+    queryFn: () => quizService.getQuizzesForDocument(documentId),
     enabled: Boolean(documentId),
   });
 
   const invalidateRelated = () => {
-    queryClient.invalidateQueries({ queryKey: queryKeys.quizzes });
-    queryClient.invalidateQueries({ queryKey: queryKeys.dashboard });
-    queryClient.invalidateQueries({ queryKey: queryKeys.documents });
-  };
-
-  const handleGenerateQuiz = async (e) => {
-    e.preventDefault();
-    const count = Math.min(Math.max(parseInt(numQuestions, 10) || 5, 1), 20);
-    setGenerating(true);
-    try {
-      await aiService.generateQuiz(documentId, { numQuestions: count });
-      toast.success("Quiz generated.");
-      setGenerateOpen(false);
-      await refetch();
-      invalidateRelated();
-    } catch (error) {
-      toast.error(error?.message || "Failed to generate quiz.");
-    } finally {
-      setGenerating(false);
-      queryClient.invalidateQueries({ queryKey: queryKeys.usage });
+    for (const key of [queryKeys.quizzes, queryKeys.dashboard, queryKeys.documents]) {
+      queryClient.invalidateQueries({ queryKey: key });
     }
   };
 
-  const handleConfirmDelete = async () => {
-    setDeleting(true);
-    try {
-      await quizService.deleteQuiz(quizToDelete);
-      toast.success("Quiz deleted.");
-      queryClient.setQueryData(listKey, (old = []) => old.filter((q) => (q._id || q.id) !== quizToDelete));
+  // `variables.quick` tells the one-tap path (errors as toasts) from the dialog (errors shown inline)
+  const generate = useMutation({
+    mutationFn: ({ options }) => aiService.generateQuiz(documentId, options).then((body) => body?.data),
+    onSuccess: (quiz) => {
+      invalidateRelated();
+      toast.success(t("generate.success"));
+      setOptionsOpen(false);
+      const id = quizIdOf(quiz);
+      if (id) navigate(`/quizzes/${id}`);
+    },
+    onError: (error, { quick }) => {
+      if (quick) toast.error(error?.message || t("generate.error"));
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: queryKeys.usage }),
+  });
+  const quickPending = generate.isPending && generate.variables?.quick;
+  const dialogError = generate.isError && !generate.variables?.quick ? generate.error?.message || t("generate.error") : null;
+
+  const remove = useMutation({
+    mutationFn: (quiz) => quizService.deleteQuiz(quizIdOf(quiz)),
+    onSuccess: (_, quiz) => {
+      toast.success(t("delete.success"));
+      queryClient.setQueryData(listKey, (old = []) => old.filter((q) => quizIdOf(q) !== quizIdOf(quiz)));
       invalidateRelated();
       setQuizToDelete(null);
-    } catch (error) {
-      toast.error(error?.message || "Failed to delete quiz.");
-    } finally {
-      setDeleting(false);
-    }
+    },
+    onError: (error) => toast.error(error?.message || t("common:errors.generic")),
+  });
+
+  const openOptions = () => {
+    if (!generate.isPending) generate.reset();
+    setOptionsOpen(true);
   };
 
-  const generateButton = (label, icon) => (
-    <Button leftIcon={icon} onClick={() => setGenerateOpen(true)}>
-      {label}
-    </Button>
+  const actions = (
+    <div className="flex flex-wrap gap-2">
+      <Button
+        leftIcon={Zap}
+        loading={quickPending}
+        disabled={generate.isPending && !quickPending}
+        onClick={() => generate.mutate({ options: QUICK_QUIZ, quick: true })}
+      >
+        {quickPending ? t("generate.generating") : t("generate.quick")}
+      </Button>
+      <Button variant="secondary" leftIcon={SlidersHorizontal} onClick={openOptions} disabled={quickPending}>
+        {t("generate.custom")}
+      </Button>
+    </div>
   );
 
   const renderContent = () => {
     if (isLoading) {
       return (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Loading quizzes">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label={t("loading")}>
           {[0, 1, 2].map((i) => (
-            <Skeleton key={i} className="h-48" />
+            <Skeleton key={i} className="h-52" />
           ))}
         </div>
       );
     }
     if (isError) {
-      return <ErrorState title="Couldn't load quizzes" onRetry={refetch} />;
+      return <ErrorState title={t("error")} onRetry={refetch} />;
     }
     if (quizzes.length === 0) {
       return (
         <EmptyState
           icon={BrainCircuit}
-          title="No quizzes yet"
-          description="Generate a multiple-choice quiz from this document to test what you've learned."
-          action={generateButton("Generate Quiz", Sparkles)}
+          title={t("manager.emptyTitle")}
+          description={t("manager.emptyDescription")}
+          action={actions}
         />
       );
     }
     return (
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {quizzes.map((quiz) => (
-          <li key={quiz._id || quiz.id}>
+          <li key={quizIdOf(quiz)}>
             <QuizCard quiz={quiz} onDelete={setQuizToDelete} />
           </li>
         ))}
@@ -117,58 +128,32 @@ const QuizManager = ({ documentId }) => {
       {quizzes.length > 0 && (
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h3 className="text-lg font-semibold text-fg">Your quizzes</h3>
-            <p className="mt-0.5 text-sm text-muted">
-              {quizzes.length} {quizzes.length === 1 ? "quiz" : "quizzes"} for this document
-            </p>
+            <h3 className="text-lg font-semibold text-fg">{t("manager.title")}</h3>
+            <p className="mt-0.5 text-sm text-muted">{t("manager.count", { count: quizzes.length })}</p>
           </div>
-          {generateButton("Generate Quiz", Plus)}
+          {actions}
         </div>
       )}
 
       {renderContent()}
 
-      <Dialog
-        open={generateOpen}
-        onClose={() => setGenerateOpen(false)}
-        title="Generate Quiz"
-        description="Gobez writes multiple-choice questions from this document."
-        dismissible={!generating}
-        footer={
-          <>
-            <Button variant="secondary" onClick={() => setGenerateOpen(false)} disabled={generating}>
-              Cancel
-            </Button>
-            <Button type="submit" form="generate-quiz-form" loading={generating} leftIcon={Sparkles}>
-              {generating ? "Generating…" : "Generate"}
-            </Button>
-          </>
-        }
-      >
-        <form id="generate-quiz-form" onSubmit={handleGenerateQuiz}>
-          <Field
-            label="Number of questions"
-            type="number"
-            min={1}
-            max={20}
-            inputMode="numeric"
-            value={numQuestions}
-            onChange={(e) => setNumQuestions(e.target.value)}
-            hint="Between 1 and 20. 5–10 works best."
-            disabled={generating}
-            required
-          />
-        </form>
-      </Dialog>
+      <QuizGenerateDialog
+        open={optionsOpen}
+        onClose={() => setOptionsOpen(false)}
+        onGenerate={(options) => generate.mutate({ options, quick: false })}
+        onEdit={() => generate.isError && generate.reset()}
+        generating={generate.isPending && !quickPending}
+        error={dialogError}
+      />
 
       <ConfirmDialog
         open={Boolean(quizToDelete)}
-        onClose={() => setQuizToDelete(null)}
-        onConfirm={handleConfirmDelete}
-        loading={deleting}
-        title="Delete quiz?"
-        description="This quiz and its results will be permanently removed."
-        confirmLabel="Delete quiz"
+        onClose={() => !remove.isPending && setQuizToDelete(null)}
+        onConfirm={() => quizToDelete && remove.mutate(quizToDelete)}
+        loading={remove.isPending}
+        title={t("delete.title")}
+        description={t("delete.description", { title: quizToDelete?.title || "" })}
+        confirmLabel={t("delete.confirm")}
       />
     </div>
   );

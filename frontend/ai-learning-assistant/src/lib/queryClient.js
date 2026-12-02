@@ -24,7 +24,9 @@ export const queryKeys = {
   quizzes: ["quizzes"],
   quizzesForDocument: (id) => ["quizzes", "document", id],
   quiz: (id) => ["quizzes", id],
-  quizResults: (id) => ["quizzes", id, "results"],
+  quizAttempts: (id) => ["quizzes", id, "attempts"],
+  // Outside "quizzes" so refreshing quiz lists never refetches an attempt being taken
+  quizAttempt: (attemptId) => ["quiz-attempt", attemptId],
   chatHistory: (id) => ["chat", id],
   summary: (id) => ["summary", id],
   library: (params) => ["library", params],

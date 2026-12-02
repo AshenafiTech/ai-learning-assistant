@@ -11,10 +11,11 @@ import { Button, ConfirmDialog, EmptyState, ErrorState, Skeleton } from "../ui";
 import DeckCard from "./DeckCard";
 import DeckEditorDialog from "./DeckEditorDialog";
 
-/** "Set from Dec 2, 2026", numbered when several sets share a date. */
+/** A deck's own title (e.g. missed quiz questions), else "Set from Dec 2, 2026", numbered when several share a date. */
 const deckNames = (sets, t) => {
   const dates = sets.map((set) => formatDate(set.createdAt));
   return sets.map((set, index) => {
+    if (set.title) return set.title;
     const date = dates[index];
     const sameDay = dates.filter((d) => d === date).length;
     if (sameDay < 2) return t("deck.name", { date });

@@ -61,7 +61,7 @@ await step('deck and quiz ready, no AI used', async () => {
     const txt = await page.locator('[role=tabpanel]:not([hidden])').innerText(); if (!/12/.test(txt)) throw new Error('no 12-card deck');
   });
   await page.getByRole('tab', { name: 'Practice Quizzes' }).click();
-  await page.getByRole('link', { name: /start quiz/i }).first().waitFor({ timeout: 15000 });
+  await page.getByRole('link', { name: /^start/i }).or(page.getByRole('button', { name: /^start/i })).first().waitFor({ timeout: 15000 });
   const usage = await fetch(`${api}/api/usage`, { headers: { Authorization: `Bearer ${token}` } }).then(r => r.json());
   if (usage.data.kinds.generate.used !== 0) throw new Error('AI generation was used');
 });

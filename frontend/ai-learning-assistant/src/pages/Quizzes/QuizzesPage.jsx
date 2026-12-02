@@ -3,14 +3,13 @@ import { Link, useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
-import { ListChecks, Play, BarChart3, Trash2, FileText } from "lucide-react";
+import { ListChecks, Trash2, FileText } from "lucide-react";
 
 import quizService from "../../services/quizService";
 import { queryKeys } from "../../lib/queryClient";
 import { formatDate } from "../../lib/format";
 import { cn } from "../../lib/cn";
 import {
-  Badge,
   Button,
   Card,
   ConfirmDialog,
@@ -20,33 +19,31 @@ import {
   PageHeader,
   Skeleton,
 } from "../../components/ui";
+import { QuizActions, QuizMeta, QuizStatus } from "../../components/quizzes/QuizCard";
+import { quizDocumentOf } from "../../components/quizzes/quizUtils";
 
 const FILTERS = ["all", "todo", "completed"];
 
-const scoreTone = (score) => (score >= 70 ? "success" : score >= 40 ? "warning" : "danger");
+const isCompleted = (quiz) => (quiz.attemptCount || 0) > 0;
 
 const QuizRow = ({ quiz, onDelete }) => {
   const { t } = useTranslation("quizzes");
-  const done = Boolean(quiz.completedAt);
-  const doc = quiz.documentId && typeof quiz.documentId === "object" ? quiz.documentId : null;
-  const questionCount = quiz.totalQuestions || quiz.questions?.length || 0;
+  const doc = quizDocumentOf(quiz);
+  const attempts = quiz.attemptCount || 0;
 
   return (
     <li className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:gap-4">
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="truncate text-sm font-semibold text-fg">{quiz.title}</h3>
-          {done ? (
-            <Badge tone={scoreTone(quiz.score)}>{t("row.score", { score: quiz.score })}</Badge>
-          ) : (
-            <Badge>{t("row.notStarted")}</Badge>
-          )}
+          <h3 className="min-w-0 truncate text-sm font-semibold text-fg">{quiz.title}</h3>
+          <QuizStatus quiz={quiz} />
         </div>
+        <QuizMeta quiz={quiz} className="mt-1 text-xs text-muted" />
         <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-subtle">
           {doc ? (
             <Link
               to={`/documents/${doc._id}?tab=quizzes`}
-              className="inline-flex max-w-full items-center gap-1 truncate text-muted hover:text-primary-text"
+              className="inline-flex min-w-0 max-w-full items-center gap-1 text-muted hover:text-primary-text"
             >
               <FileText className="size-3.5 shrink-0" aria-hidden="true" />
               <span className="truncate">{doc.title}</span>
@@ -55,31 +52,21 @@ const QuizRow = ({ quiz, onDelete }) => {
             <span>{t("row.deletedDocument")}</span>
           )}
           <span aria-hidden="true">·</span>
-          <span>{t("row.questions", { count: questionCount })}</span>
-          <span aria-hidden="true">·</span>
           <span>
-            {done
-              ? t("row.completed", { date: formatDate(quiz.completedAt) })
-              : t("row.created", { date: formatDate(quiz.createdAt) })}
+            {attempts
+              ? t("card.attempts", { count: attempts })
+              : t("card.created", { date: formatDate(quiz.createdAt) })}
           </span>
         </p>
       </div>
       <div className="flex shrink-0 items-center gap-2">
-        {done ? (
-          <Button as={Link} to={`/quizzes/${quiz._id}/results`} variant="secondary" size="sm" leftIcon={BarChart3}>
-            {t("row.viewResults")}
-          </Button>
-        ) : (
-          <Button as={Link} to={`/quizzes/${quiz._id}`} size="sm" leftIcon={Play}>
-            {t("row.start")}
-          </Button>
-        )}
+        <QuizActions quiz={quiz} size="sm" />
         <Menu
-          label={t("row.menuLabel", { title: quiz.title })}
+          label={t("card.menuLabel", { title: quiz.title })}
           items={[
             doc && { label: t("row.openDocument"), icon: FileText, to: `/documents/${doc._id}?tab=quizzes` },
             doc && "divider",
-            { label: t("common:actions.delete"), icon: Trash2, tone: "danger", onClick: () => onDelete(quiz) },
+            { label: t("card.delete"), icon: Trash2, tone: "danger", onClick: () => onDelete(quiz) },
           ]}
         />
       </div>
@@ -110,7 +97,6 @@ const QuizzesPage = () => {
   const { data: quizzes = [], isPending, isError, error, refetch } = useQuery({
     queryKey: queryKeys.quizzes,
     queryFn: quizService.getAllQuizzes,
-    select: (body) => (Array.isArray(body?.data) ? body.data : []),
   });
 
   const deleteMutation = useMutation({
@@ -127,12 +113,10 @@ const QuizzesPage = () => {
 
   const counts = {
     all: quizzes.length,
-    todo: quizzes.filter((q) => !q.completedAt).length,
-    completed: quizzes.filter((q) => q.completedAt).length,
+    todo: quizzes.filter((q) => !isCompleted(q)).length,
+    completed: quizzes.filter(isCompleted).length,
   };
-  const visible = quizzes.filter((q) =>
-    filter === "all" ? true : filter === "completed" ? Boolean(q.completedAt) : !q.completedAt
-  );
+  const visible = quizzes.filter((q) => (filter === "all" ? true : filter === "completed" ? isCompleted(q) : !isCompleted(q)));
 
   let content;
   if (isPending) {
@@ -173,7 +157,7 @@ const QuizzesPage = () => {
               aria-pressed={filter === value}
               onClick={() => setFilter(value)}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
+                "inline-flex min-h-9 items-center gap-1.5 rounded-md px-3 text-sm font-medium transition-colors pointer-coarse:min-h-11",
                 filter === value ? "bg-surface text-fg shadow-xs" : "text-muted hover:text-fg"
               )}
             >
