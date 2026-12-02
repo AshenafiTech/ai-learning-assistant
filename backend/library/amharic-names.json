@@ -1,0 +1,66 @@
+{
+  "_comment": "Human-reviewed Amharic titles and subject names for the library (override generated ones).",
+  "subjects": {
+    "Biology": "ባዮሎጂ",
+    "Chemistry": "ኬሚስትሪ",
+    "Physics": "ፊዚክስ",
+    "Mathematics": "ሒሳብ",
+    "History": "ታሪክ",
+    "Geography": "ጂኦግራፊ",
+    "Computer science": "ኮምፒውተር ሳይንስ",
+    "Operating systems": "ኦፐሬቲንግ ሲስተም",
+    "Algorithms": "አልጎሪዝም",
+    "Data structures": "የዳታ አወቃቀሮች",
+    "Calculus": "ካልኩለስ",
+    "Statistics": "ስታቲስቲክስ",
+    "Economics": "ኢኮኖሚክስ",
+    "Psychology": "ሥነ ልቦና",
+    "Study skills": "የጥናት ክህሎቶች",
+    "Thinking skills": "የአስተሳሰብ ክህሎቶች",
+    "Personal finance": "የግል ፋይናንስ",
+    "AI basics": "የAI መሰረታዊ ነገሮች",
+    "Science & society": "ሳይንስ እና ማኅበረሰብ"
+  },
+  "titles": {
+    "the-cell": "ሕዋስ",
+    "photosynthesis": "ፎቶሲንተሲስ",
+    "mendelian-genetics": "ጄኔቲክስ፦ የሜንዴል ሕጎች",
+    "atomic-structure": "የአቶም አወቃቀር",
+    "chemical-bonding": "የኬሚካል ትስስር",
+    "acids-and-bases": "አሲዶች እና ቤዞች",
+    "newtons-laws": "የኒውተን የእንቅስቃሴ ሕጎች",
+    "ohms-law": "የኤሌክትሪክ ዑደቶች እና የኦም ሕግ",
+    "quadratic-equations": "ኳድራቲክ እኩልታዎች",
+    "trigonometry": "የትሪጎኖሜትሪ መሰረታዊ ነገሮች",
+    "battle-of-adwa": "የዓድዋ ጦርነት",
+    "kingdom-of-aksum": "የአክሱም መንግሥት",
+    "geography-of-ethiopia": "የኢትዮጵያ ጂኦግራፊ",
+    "programming-fundamentals": "የፕሮግራሚንግ መሰረታዊ ነገሮች",
+    "processes-and-threads": "ፕሮሰሶች እና ትሬዶች",
+    "big-o-notation": "ቢግ-ኦ ኖቴሽን (Big O)",
+    "linked-lists": "ሊንክድ ሊስት (Linked list)",
+    "limits": "ሊሚት (ገደብ)",
+    "derivatives": "ዴሪቬቲቭ (ተዋጽኦ)",
+    "descriptive-statistics": "ገላጭ ስታቲስቲክስ",
+    "probability-basics": "የፕሮባቢሊቲ መሰረታዊ ነገሮች",
+    "supply-and-demand": "አቅርቦት እና ፍላጎት",
+    "human-memory": "ማስታወስ እንዴት ይሠራል",
+    "spaced-repetition": "በክፍተት መደጋገም (Spaced repetition)",
+    "active-recall": "ንቁ ማስታወስ (Active recall)",
+    "critical-thinking": "ሂሳዊ አስተሳሰብ",
+    "compound-interest": "ድርብ ወለድ (Compound interest)",
+    "personal-budgeting": "የግል በጀት ማዘጋጀት",
+    "machine-learning": "ማሽን ለርኒንግ ምንድን ነው?",
+    "climate-change": "የአየር ንብረት ለውጥ መሰረታዊ ነገሮች"
+  },
+  "terms": {
+    "critical-thinking": {
+      "ወሳኝ አስተሳሰብ": "ሂሳዊ አስተሳሰብ",
+      "ትችታዊ አስተሳሰብ": "ሂሳዊ አስተሳሰብ"
+    },
+    "battle-of-adwa": {
+      "የአድዋ": "የዓድዋ",
+      "አድዋ": "ዓድዋ"
+    }
+  }
+}

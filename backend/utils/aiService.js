@@ -3,23 +3,61 @@ import { createGoogle } from '@ai-sdk/google';
 import { z } from 'zod';
 import { httpError } from './httpError.js';
 
-const MODEL_ID = process.env.AI_MODEL || 'gemini-3.5-flash-lite';
 const TEMPERATURE = Number(process.env.AI_TEMPERATURE) || 0.6;
+
+// Primary model plus fallbacks. On the free tier each model has its own daily quota, so when one is
+// exhausted (429) or overloaded (503) requests move to the next model instead of failing.
+const modelIds = () => [
+    process.env.AI_MODEL || 'gemini-2.5-flash-lite',
+    ...(process.env.AI_MODEL_FALLBACKS ?? 'gemini-3.1-flash-lite,gemini-3.5-flash-lite')
+        .split(',').map((id) => id.trim()).filter(Boolean),
+].filter((id, i, all) => all.indexOf(id) === i);
 
 let modelOverride = null;
 
-/** Tests: replace the language model (e.g. with MockLanguageModelV4). Pass null to reset. */
+/** Tests: replace the model(s), e.g. a MockLanguageModelV4 or an array to exercise fallback. */
 export const setModelForTesting = (model) => {
     modelOverride = model;
+    cooldownUntil.clear();
 };
 
-// Use a Gemini API key when provided; otherwise route through Vercel AI Gateway
-// (authenticated automatically on Vercel via OIDC, or with AI_GATEWAY_API_KEY).
-const getModel = () => {
-    if (modelOverride) return modelOverride;
+const cooldownUntil = new Map(); // model id -> time before which we skip it
+
+const candidateModels = () => {
+    if (modelOverride) {
+        return [].concat(modelOverride).map((model, i) => ({ id: `test-${i}`, model }));
+    }
     const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY;
-    if (apiKey) return createGoogle({ apiKey })(MODEL_ID);
-    return `google/${MODEL_ID}`;
+    const google = apiKey ? createGoogle({ apiKey }) : null;
+    return modelIds().map((id) => ({ id, model: google ? google(id) : `google/${id}` }));
+};
+
+const statusOf = (error) => error?.statusCode ?? error?.status ?? error?.lastError?.statusCode;
+
+/**
+ * Run `call(model)` with the first available model, falling back on quota/overload errors.
+ * A model that ran out of daily quota is skipped for 15 minutes; an overloaded one for 1 minute.
+ */
+const withModelFallback = async (call) => {
+    const candidates = candidateModels();
+    const now = Date.now();
+    const available = candidates.filter(({ id }) => (cooldownUntil.get(id) || 0) <= now);
+    let lastError;
+    for (const { id, model } of available.length ? available : candidates) {
+        try {
+            return await call(model);
+        } catch (error) {
+            lastError = error;
+            const status = statusOf(error);
+            if (status === 429 || status === 503 || status === 404) {
+                cooldownUntil.set(id, Date.now() + (status === 503 ? 60 : 15 * 60) * 1000);
+                console.warn(`AI model ${id} unavailable (${status}); trying the next model`);
+                continue;
+            }
+            throw error;
+        }
+    }
+    throw lastError;
 };
 
 const LANGUAGE_NAMES = { en: 'English', am: 'Amharic (አማርኛ, Ge\'ez script)' };
@@ -52,8 +90,8 @@ const difficultySchema = z.enum(['easy', 'medium', 'hard']).catch('medium');
  */
 export const generateFlashcards = async (text, count = 10, { language = 'en' } = {}) => {
     try {
-        const { output } = await generateText({
-            model: getModel(),
+        const { output } = await withModelFallback((model) => generateText({
+            model,
             temperature: TEMPERATURE,
             maxOutputTokens: 8192,
             output: Output.object({
@@ -72,7 +110,7 @@ ${languageRule(language)}
 
 Text:
 ${clip(text, 60000)}`,
-        });
+        }));
 
         return (output?.flashcards || [])
             .map(card => ({
@@ -93,8 +131,8 @@ ${clip(text, 60000)}`,
  */
 export const generateQuiz = async (text, numQuestions = 5, { language = 'en' } = {}) => {
     try {
-        const { output } = await generateText({
-            model: getModel(),
+        const { output } = await withModelFallback((model) => generateText({
+            model,
             temperature: TEMPERATURE,
             maxOutputTokens: 8192,
             output: Output.object({
@@ -115,7 +153,7 @@ ${languageRule(language)}
 
 Text:
 ${clip(text, 60000)}`,
-        });
+        }));
 
         return (output?.questions || [])
             .map(q => {
@@ -146,8 +184,8 @@ ${clip(text, 60000)}`,
  */
 export const generateSummary = async (text, { language = 'en' } = {}) => {
     try {
-        const { text: summary } = await generateText({
-            model: getModel(),
+        const { text: summary } = await withModelFallback((model) => generateText({
+            model,
             temperature: TEMPERATURE,
             maxOutputTokens: 2048,
             prompt: `Write a concise study summary of the text below in Markdown.
@@ -157,7 +195,7 @@ ${languageRule(language)}
 
 Text:
 ${clip(text, 80000)}`,
-        });
+        }));
         return summary;
     } catch (error) {
         throw toFriendlyError(error, 'generate the summary');
@@ -175,8 +213,8 @@ export const chatWithContext = async (question, chunks, history = [], { language
     const context = chunks.map((c, i) => `[Excerpt ${i + 1}]\n${c.content}`).join('\n\n');
 
     try {
-        const { text } = await generateText({
-            model: getModel(),
+        const { text } = await withModelFallback((model) => generateText({
+            model,
             temperature: TEMPERATURE,
             maxOutputTokens: 1500,
             system: `You are a helpful study assistant answering questions about the user's document.
@@ -190,7 +228,7 @@ ${context || '(no relevant excerpts found)'}`,
                 ...history.slice(-6).map(m => ({ role: m.role, content: m.content })),
                 { role: 'user', content: question },
             ],
-        });
+        }));
         return text;
     } catch (error) {
         throw toFriendlyError(error, 'answer your question');
@@ -203,8 +241,8 @@ ${context || '(no relevant excerpts found)'}`,
  */
 export const explainConcept = async (concept, context, { language = 'en' } = {}) => {
     try {
-        const { text } = await generateText({
-            model: getModel(),
+        const { text } = await withModelFallback((model) => generateText({
+            model,
             temperature: TEMPERATURE,
             maxOutputTokens: 1500,
             prompt: `Explain the concept "${concept}" to a student, using the context below from their study material.
@@ -213,7 +251,7 @@ ${languageRule(language)}
 
 Context:
 ${clip(context, 15000) || '(no matching context found in the document)'}`,
-        });
+        }));
         return text;
     } catch (error) {
         throw toFriendlyError(error, 'explain the concept');

@@ -5,6 +5,9 @@ import {
     reviewFlashcard,
     toggleStarFlashcard,
     deleteFlashcardSet,
+    addCard,
+    updateCard,
+    deleteCard,
 } from '../controllers/flashcardController.js';
 import protect from '../middleware/auth.js';
 
@@ -14,6 +17,9 @@ const router = express.Router();
 router.use(protect);
 
 router.get('/', getAllFlashcardSets);
+router.put('/cards/:cardId', updateCard);
+router.delete('/cards/:cardId', deleteCard);
+router.post('/:setId/cards', addCard);
 router.get('/:documentId', getFlashcards);
 router.post('/:cardId/review', reviewFlashcard);
 router.put('/:cardId/star', toggleStarFlashcard);

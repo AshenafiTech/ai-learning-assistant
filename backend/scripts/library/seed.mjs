@@ -18,6 +18,7 @@ const contentDir = path.join(backendRoot, 'library/content');
 const dryRun = process.argv.includes('--dry-run');
 
 const order = new Map(catalog.topics.map((t, i) => [t.slug, i]));
+const names = JSON.parse(readFileSync(path.join(backendRoot, 'library/amharic-names.json'), 'utf8'));
 const files = readdirSync(contentDir).filter(f => f.endsWith('.json'));
 
 const items = files.map(file => JSON.parse(readFileSync(path.join(contentDir, file), 'utf8')))
@@ -36,6 +37,23 @@ if (dryRun) process.exit(0);
 
 await mongoose.connect(process.env.MONGODB_URI);
 await LibraryItem.syncIndexes();
+// Only Amharic that passed scripts/library/translate-am.mjs validation is published; other
+// topics show English body text (with reviewed Amharic titles) to Amharic users.
+let validatedAmharic = 0;
+for (const item of items) {
+    item.title.am = names.titles[item.slug] || item.title.am;
+    item.subject.am = names.subjects[item.subject.en] || item.subject.am;
+    if (item.generated?.amharic === 'validated') {
+        validatedAmharic += 1;
+    } else {
+        item.summary.am = item.summary.en;
+        item.notes.am = item.notes.en;
+        item.cards.am = item.cards.en;
+        item.quiz.am = item.quiz.en;
+    }
+}
+console.log(`${validatedAmharic}/${items.length} topics have validated Amharic content`);
+
 for (const item of items) {
     const { generated, ...fields } = item;
     await LibraryItem.updateOne(

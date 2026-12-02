@@ -28,7 +28,7 @@ const force = args.includes('--force');
 // Tried in order; when a model is overloaded (503) or rate-limited we fall back to the next one
 const MODEL_IDS = (process.env.LIBRARY_MODELS || 'gemini-3.5-flash,gemini-3.6-flash,gemini-3.5-flash-lite').split(',');
 const PAUSE_MS = parseInt(process.env.LIBRARY_PAUSE_MS, 10) || 3000; // spacing between calls (free-tier rate limits)
-const google = createGoogle({ apiKey: process.env.GEMINI_API_KEY });
+const google = createGoogle({ apiKey: process.env.CONTENT_GEMINI_API_KEY || process.env.GEMINI_API_KEY });
 let modelIndex = 0;
 const modelsUsed = new Set();
 const USER_AGENT = 'GobezLibraryBuilder/1.0 (https://gobez-study.vercel.app; educational, non-commercial)';

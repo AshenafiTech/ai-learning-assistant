@@ -5,6 +5,7 @@ import Flashcard from "../models/Flashcard.js";
 import Quiz from "../models/Quiz.js";
 import ChatHistory from "../models/ChatHistory.js";
 import Usage from "../models/Usage.js";
+import ReviewLog from "../models/ReviewLog.js";
 import { deleteBlobsQuietly } from "../utils/blob.js";
 import { isValidTimezone } from "../utils/day.js";
 
@@ -182,6 +183,7 @@ export const deleteAccount = async (req, res, next) => {
             Quiz.deleteMany({ userId }),
             ChatHistory.deleteMany({ userId }),
             Usage.deleteMany({ key: `u:${userId}` }),
+            ReviewLog.deleteMany({ userId }),
         ]);
         await User.deleteOne({ _id: userId });
 

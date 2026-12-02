@@ -32,6 +32,23 @@ const flashcardSchema = new mongoose.Schema({
                 type: Boolean,
                 default: false,
             },
+            // Spaced-repetition (FSRS) memory state; absent until the card's first review
+            srs: {
+                type: new mongoose.Schema({
+                    stability: Number,
+                    stabilityFast: Number,
+                    difficulty: Number,
+                    dueAt: Date,
+                    lastReviewAt: Date,
+                    state: { type: Number, default: 0 }, // 0 new, 1 learning, 2 review, 3 relearning
+                    scheduleStatus: String,
+                    reps: { type: Number, default: 0 },
+                    lapses: { type: Number, default: 0 },
+                    scheduledDays: Number,
+                    learningStep: Number,
+                }, { _id: false }),
+                default: undefined,
+            },
         },
     ],
 }, {
@@ -39,6 +56,7 @@ const flashcardSchema = new mongoose.Schema({
 });
 
 flashcardSchema.index({ userId: 1, documentId: 1 });
+flashcardSchema.index({ userId: 1, 'cards.srs.dueAt': 1 });
 
 const Flashcard = mongoose.model('Flashcard', flashcardSchema);
 

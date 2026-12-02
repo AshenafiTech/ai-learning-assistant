@@ -14,6 +14,7 @@ import aiRoutes from "./routes/aiRoutes.js";
 import quizRoutes from "./routes/quizRoutes.js";
 import progressRoutes from "./routes/progressRoutes.js";
 import libraryRoutes from "./routes/libraryRoutes.js";
+import reviewRoutes from "./routes/reviewRoutes.js";
 import protect from "./middleware/auth.js";
 import { getUsage } from "./middleware/quota.js";
 
@@ -78,6 +79,7 @@ app.use("/api/ai", aiRoutes);
 app.use("/api/quizzes", quizRoutes);
 app.use("/api/progress", progressRoutes);
 app.use("/api/library", libraryRoutes);
+app.use("/api/review", reviewRoutes);
 app.get("/api/usage", protect, getUsage);
 
 // 404 Handler

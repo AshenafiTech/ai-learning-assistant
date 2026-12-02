@@ -1,5 +1,7 @@
 import { describe, it, expect, beforeAll, afterEach } from 'vitest';
-import { api, registerUser, createDocument, aiMock } from './helpers.js';
+import { MockLanguageModelV4 } from 'ai/test';
+import { api, registerUser, createDocument, aiMock, mockModel } from './helpers.js';
+import { setModelForTesting } from '../utils/aiService.js';
 import Usage from '../models/Usage.js';
 import { dayKey } from '../utils/day.js';
 
@@ -88,6 +90,26 @@ describe('AI study tools', () => {
 
         await api.post('/api/ai/generate-summary').set(auth).send({ documentId });
         expect(aiMock.prompts.at(-1)).toMatch(/Write all of your output in English/);
+    });
+
+    it('falls back to the next model when one is out of quota', async () => {
+        let exhaustedCalls = 0;
+        const exhausted = new MockLanguageModelV4({
+            doGenerate: async () => {
+                exhaustedCalls += 1;
+                throw Object.assign(new Error('quota exceeded'), { statusCode: 429 });
+            },
+        });
+        setModelForTesting([exhausted, mockModel]);
+        try {
+            const first = await api.post('/api/ai/generate-summary').set(auth).send({ documentId });
+            expect(first.status).toBe(200);
+            const second = await api.post('/api/ai/generate-summary').set(auth).send({ documentId });
+            expect(second.status).toBe(200);
+            expect(exhaustedCalls).toBe(1); // skipped while cooling down
+        } finally {
+            setModelForTesting(mockModel);
+        }
     });
 
     it('returns a friendly error when the AI fails', async () => {

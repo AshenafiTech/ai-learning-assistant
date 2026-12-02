@@ -28,6 +28,7 @@
     "express-validator": "^7.3.1",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.0.2",
+    "ts-fsrs": "^6.0.1",
     "unpdf": "^2.2.3",
     "zod": "^4.6.7"
   },

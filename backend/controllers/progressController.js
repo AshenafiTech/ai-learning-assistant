@@ -2,6 +2,8 @@ import Document from '../models/Document.js';
 import Flashcard from '../models/Flashcard.js';
 import Quiz from '../models/Quiz.js';
 import { dayKey, isValidTimezone } from '../utils/day.js';
+import ReviewLog from '../models/ReviewLog.js';
+import { computeReviewStats } from './reviewController.js';
 
 // Distinct activity days (YYYY-MM-DD in the user's time zone) for a date field, newest first
 const activityDays = (Model, userId, field, timezone, unwind) => Model.aggregate([
@@ -75,7 +77,9 @@ export const getDashboard = async (req, res, next) => {
             activityDays(Document, userId, 'lastAccessed', timezone),
             activityDays(Quiz, userId, 'completedAt', timezone),
             activityDays(Flashcard, userId, 'cards.lastReviewed', timezone, 'cards'),
+            ReviewLog.distinct('day', { userId }).then(days => days.map(day => ({ _id: day }))),
         ]);
+        const review = await computeReviewStats(req.user);
 
         const days = dayGroups.flat().map(d => d._id);
 
@@ -93,6 +97,7 @@ export const getDashboard = async (req, res, next) => {
                     totalQuizzes,
                     completedQuizzes,
                 },
+                review,
                 recentActivities: {
                     documents: recentDocuments,
                     quizzes: recentQuizzes,

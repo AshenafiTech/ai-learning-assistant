@@ -3,19 +3,19 @@
   "audience": "general",
   "subject": {
     "en": "Study skills",
-    "am": "የጥናት ክህሎቶች (Study skills)"
+    "am": "የጥናት ክህሎቶች"
   },
   "title": {
     "en": "Active recall (the testing effect)",
-    "am": "ንቁ የማስታወስ ዘዴ (Active recall) (የፈተና ውጤት ተፅዕኖ - The testing effect)"
+    "am": "ንቁ ማስታወስ (Active recall)"
   },
   "summary": {
     "en": "Active recall, also known as the testing effect, improves long-term memory and learning by actively retrieving information rather than passively reviewing it. Utilizing challenging retrieval practices, feedback, and spaced repetition helps learners retain knowledge, identify gaps, and transfer concepts to new contexts.",
-    "am": "ንቁ የማስታወስ ዘዴ (Active recall) የፈተና ውጤት ተፅዕኖ (The testing effect) በመባልም ይታወቃል። መረጃዎችን በፓሲቭ (passive) መንገድ ከመድገም ይልቅ ከአእምሮ ውስጥ በንቃት በማውጣት የረጅም ጊዜ ማስታወስን እና ትምህርትን ያሻሽላል። ፈታኝ የማስታወስ ልምምዶችን፣ ግብረመልስን (feedback) እና የተራራቁ ድግግሞሾችን (spaced repetition) መጠቀም ተማሪዎች እውቀትን እንዲይዙ፣ ክፍተቶችን እንዲለዩ እና ፅንሰ-ሀሳቦችን ወደ አዲስ ሁኔታዎች እንዲያስተላልፉ ይረዳል።"
+    "am": "ንቁ ማስታወስ (Active recall) የፈተና ውጤት በመባልም የሚታወቅ ሲሆን መረጃን በ ተገብሮ (passively) ከመገምገም ይልቅ በንቁ ሁኔታ በማውጣት የረጅም ጊዜ ማህደረ ትውስታን እና ትምህርትን ያሻሽላል። ፈታኝ የማውጣት ልምዶችን፣ ግብረመልስን እና የተራራቀ ድግግሞሽን መጠቀም ተማሪዎች እውቀትን እንዲይዙ፣ ክፍተቶችን እንዲለዩ እና ፅንሰ-ሀሳቦችን ወደ አዲስ አውዶች እንዲያስተላልፉ ይረዳል።"
   },
   "notes": {
     "en": "## Overview\nActive recall, also called the testing effect, retrieval practice, practice testing, or test-enhanced learning, improves long-term memory when part of the learning period is devoted to retrieving information from memory. Using tests as a teaching tool rather than just an assessment tool yields much better learning results compared to passive studying or reading alone.\n\n## Key ideas\n### The power of active repetition\n* Active repetition is far more effective than passive repetition like simply re-reading a text.\n* Alternating between reading and attempting to recall items enormously enhances the efficiency of learning and long-term retention.\n\n### Test difficulty and retrieval effort\n* Difficult but successful retrievals are better for memory than easier successful retrievals, a concept known as desirable difficulty.\n* Increased test difficulty leads to lower initial performance but results in much better long-term retention and transfer of knowledge.\n* Even unsuccessful retrieval can enhance learning because the effort of trying to generate the thought helps with future retention.\n\n### Test format and feedback\n* While the act of retrieval is what mainly drives learning, short-answer tests and essays produce greater gains than multiple-choice tests.\n* Combining retrieval practice with immediate feedback is significantly more beneficial than testing without feedback.\n* Cued recall makes retrieval easier in the short term, but reduces long-term retrieval strength over time compared to more effortful recall.\n\n### Pre-testing and spaced repetition\n* Pre-testing material before it has been formally learned (errorful generation) aids subsequent learning performance when feedback or further study is provided.\n* Spaced repetition and introducing a delay before testing increases the testing effect, though the optimal delay depends on the time of day the studying took place.\n\n## Key terms\n* **Active recall** — A learning strategy where information is actively retrieved from memory rather than passively reviewed.\n* **Storage strength** — A measure of how well an item is learned in memory.\n* **Retrieval strength** — A measure of how easily an item can be called back to mind.\n* **Desirable difficulty** — The principle that challenging learning tasks require more effort, which results in longer-lasting retention.\n* **Pre-testing effect** — The improvement in subsequent learning performance that happens when individuals are tested on material before they study it.\n* **Transfer-appropriate processing** — The idea that test results are higher when the format used to encode information matches the format used for retrieval.\n\n## Example\nWhen learning a new language, studying unfamiliar words instead of familiar ones creates a desirable difficulty. Although it feels harder at first, this increased effort leads to greater overall learning and better long-term retention of the vocabulary.\n\n## Remember\n* Active retrieval of information vastly outperforms passive reading and re-studying.\n* Difficult retrieval tasks require more effort, but they build much stronger, long-lasting memories.\n* Feedback combined with testing is crucial for identifying knowledge gaps and correcting errors.\n* Pre-testing material before a lecture or study session helps focus attention and improves later learning.\n* Using varied question formats and spaced repetition helps transfer knowledge effectively to new contexts.",
-    "am": "## አጠቃላይ እይታ (Overview)\nንቁ የማስታወስ ዘዴ (Active recall) የፈተና ውጤት ተፅዕኖ (The testing effect)፣ የማስታወስ ልምምድ (retrieval practice)፣ የልምምድ ፈተና ወይም በፈተና የታገዘ ትምህርት በመባልም ይጠራል። የትምህርት ጊዜ የተወሰነ ክፍል መረጃን ከአእምሮ ውስጥ በማስታወስ ላይ ሲውል የረጅም ጊዜ ማስታወስን ያሻሽላል። ፈተናዎችን እንደ መገምገሚያ መሣሪያ ብቻ ሳይሆን እንደ ማስተማሪያ መሣሪያ መጠቀም ከፓሲቭ (passive) ንባብ ወይም ብቻውን ከማንበብ ጋር ሲወዳደር እጅግ የተሻለ የትምህርት ውጤት ያስገኛል።\n\n## ዋና ዋና ሀሳቦች (Key ideas)\n### የንቁ ድግግሞሽ ኃይል (The power of active repetition)\n* ንቁ ድግግሞሽ (Active repetition) እንደ ጽሑፍን ዳግም ማንበብ ካሉ ፓሲቭ (passive) ድግግሞሾች እጅግ የላቀ ውጤት አለው።\n* ማንበብን እና ነገሮችን ለማስታወስ መሞከርን መቀያየር የትምህርትን ቅልጥፍና እና የረጅም ጊዜ ማስታወስን በከፍተኛ ሁኔታ ያሻሽላል።\n\n### የፈተና አስቸጋሪነት እና የማስታወስ ጥረት (Test difficulty and retrieval effort)\n* አስቸጋሪነታቸው የሰላ እና የተሳካ የማስታወስ ሂደቶች ከቀላል ስኬታማ ማስታወስ ይልቅ ለትውስታ የተሻሉ ናቸው፤ ይህ ጽንሰ-ሀሳብ ተፈላጊ አስቸጋሪነት (desirable difficulty) በመባል ይታወቃል።\n* የፈተና አስቸጋሪነት መጨመር የመጀመሪያ አፈጻጸም ዝቅ እንዲል ቢያደርግም፣ የተሻለ የረጅም ጊዜ ማስታወስን እና የእውቀት ማስተላለፍን ያስገኛል።\n* ያልተሳካ ማስታወስ እንኳን ትምህርትን ሊያሻሽል ይችላል፣ ምክንያቱም ሃሳብን ለማመንጨት የሚደረገው ጥረት ለወደፊት ማስታወስ ይረዳል።\n\n### የፈተና ቅርጸት እና ግብረመልስ (Test format and feedback)\n* የማስታወስ ተግባር ራሱ ትምህርትን ዋናው ነጂ ቢሆንም፣ አጭር መልስ የሚጠይቁ ፈተናዎች እና ድርሰቶች ከብዙ ምርጫ (multiple-choice) ፈተናዎች የበለጠ ዕድገት ያስገኛሉ።\n* የማስታወስ ልምምድን ከቀጥታ ግብረመልስ (feedback) ጋር ማቀናጀት ግብረመልስ ከሌለው ፈተና ጋር ሲወዳደር እጅግ የላቀ ጠቀሜታ አለው።\n* ፍንጭ የተሰጠበት ማስታወስ (Cued recall) በአጭር ጊዜ ውስጥ ማስታወስን ቀላል ያደርገዋል፣ ነገር ግን ከጠንካራ ማስታወስ ጋር ሲወዳደር የረጅም ጊዜ የማስታወስ ጥንካሬን ይቀንሳል።\n\n### ቅድመ-ፈተና እና የተራራቀ ድግግሞሽ (Pre-testing and spaced repetition)\n* ከመማሩ በፊት ቁሳቁሶችን በቅድመ-ፈተና መፈተሽ (የስህተት አመንጨነት - errorful generation) ግብረመልስ ወይም ተጨማሪ ጥናት ሲሰጥ ቀጣይ የትምህርት አፈጻጸምን ይረዳል።\n* የተራራቀ ድግግሞሽ (Spaced repetition) እና ከመፈተኑ በፊት መዘግየትን ማስተዋወቅ የፈተናውን ውጤት ይጨምራል፣ ምንም እንኳን ተስማሚው መዘግየት ጥናቱ በተካሄደበት የቀኑ ሰዓት ላይ የሚወሰን ቢሆንም።\n\n## ዋና ዋና ቃላት (Key terms)\n* **ንቁ የማስታወስ ዘዴ (Active recall)** — መረጃዎችን በፓሲቭ (passive) መንገድ ከመገምገም ይልቅ ከአእምሮ ውስጥ በንቃት የሚገኝበት የትምህርት ስትራቴጂ።\n* **የማከማቻ ጥንካሬ (Storage strength)** — አንድ ንጥል በአእምሮ ውስጥ ምን ያህል በጥሩ ሁኔታ እንደተማረ መለኪያ።\n* **የማስታወስ ጥንካሬ (Retrieval strength)** — አንድ ንጥል ወደ አእምሮ ለመመለስ ምን ያህል ቀላል እንደሆነ መለኪያ።\n* **ተፈላጊ አስቸጋሪነት (Desirable difficulty)** — ፈታኝ የትምህርት ተግባራት የበለጠ ጥረት የሚጠይቁ መሆናቸውን እና ይህም የረጅም ጊዜ ማስታወስን እንደሚያስገኝ የሚያሳይ መርህ።\n* **የቅድመ-ፈተና ተፅዕኖ (Pre-testing effect)** — ግለሰቦች ከማጥናታቸው በፊት ባሉት ቁሳቁሶች ላይ ሲፈተኑ በቀጣይ የትምህርት አፈጻጸም ላይ የሚታይ መሻሻልን የሚያሳይ።\n* **ከሂደት ጋር የተጣጣመ ትንተና (Transfer-appropriate processing)** — መረጃን ለመቅረጽ የሚያገለግለው ቅርጸት ከማስታወስ ጋር ጥቅም ላይ ከሚውለው ቅርጸት ጋር ሲዛመድ የፈተና ውጤቶች ከፍ ይላሉ የሚለው ሀሳብ።\n\n## ምሳሌ (Example)\nአዲስ ቋንቋ ሲማሩ፣ በደንብ ከሚታወቁ ቃላት ይልቅ ያልተለመዱ ቃላትን ማጥናት ተፈላጊ አስቸጋሪነትን (desirable difficulty) ይፈጥራል። ምንም እንኳን በመጀመሪያ ከባድ ቢመስልም፣ ይህ የጨመረው ጥረት ወደ አጠቃላይ ትምህርት እና የቃላት አጠቃቀም የተሻለ የረጅም ጊዜ ማስታወስ ይመራል።\n\n## አስታውሱ (Remember)\n* ንቁ መረጃዎችን ማስታወስ ከፓሲቭ (passive) ንባብ እና ድጋሚ ጥናት በእጅጉ ይበልጣል።\n* ፈታኝ የማስታወስ ተግባራት የበለጠ ጥረት ይጠይቃሉ፣ነገር ግን በጣም ጠንካራ እና የረጅም ጊዜ ትዝታዎችን ይገነባሉ።\n* ከፈተና ጋር የተጣመረ ግብረመልስ (feedback) የእውቀት ክፍተቶችን ለመለየት እና ስህተቶችን ለማስተካከል ወሳኝ ነው።\n* ከትምህርት ወይም ከጥናት ክፍለ ጊዜ በፊት ቁሳቁሶችን በቅድመ-ፈተና መፈተሽ ትኩረትን ለመሰብሰብ ይረዳል እንዲሁም የኋላ ትምህርትን ያሻሽላል።\n* የተለያዩ የጥያቄ ቅርጸቶችን እና የተራራቁ ድግግሞሾችን መጠቀም እውቀትን ውጤታማ በሆነ መንገድ ወደ አዲስ አውዶች ለማስተላለፍ ይረዳል።"
+    "am": "## አጠቃላይ እይታ\nንቁ ማስታወስ (active recall)፣ የፈተና ውጤት (testing effect)፣ የማውጣት ልምምድ (retrieval practice)፣ የልምምድ ፈተና (practice testing)፣ ወይም በፈተና የታገዘ ትምህርት (test-enhanced learning) በመባልም የሚታወቀው፤ የትምህርቱ ጊዜ የተወሰነ ክፍል መረጃዎችን ከማስታወስ ውስጥ በማውጣት ላይ ሲውል የረጅም ጊዜ ማስታወስ ችሎታን ያሻሽላል። ፈተናዎችን እንደ መገምገሚያ መሣሪያ ብቻ ሳይሆን እንደ ማስተማሪያ መሣሪያ መጠቀም ከ ተገብሮ (passive) ጥናት ወይም ከንባብ ብቻ ጋር ሲነፃፀር እጅግ የተሻለ የመማር ውጤት ያስገኛል።\n\n## ዋና ዋና ሐሳቦች\n### የንቁ ድግግሞሽ ኃይል (Active repetition)\n* ንቁ ድግግሞሽ (Active repetition) ጽሁፍን ብቻ ከማንበብ ጐን ለጐን እንደ ተለጣጭ ድግግሞሽ እጅግ ውጤታማ ነው።\n* ከንባብ እና ሐሳቦችን ለማስታወስ ከመሞከር መካከል መቀያየር የመማርን ውጤታማነት እና የረጅም ጊዜ ማስታወስ አቅምን በከፍተኛ ሁኔታ ይጨምራል።\n\n### የፈተና አስቸጋሪነት እና የማስታወስ ጥረት\n* አስቸጋሪነታቸው የተሳካ ውጤት ያስገኙ ማስታወሶች ከቀላል የተሳካ ማስታወሶች ለትውስታ የተሻሉ ናቸው፤ ይህ ፅንሰ-ሀሳብ ተፈላጊ አስቸጋሪነት (Desirable difficulty) በመባል ይታወቃል።\n* የፈተና አስቸጋሪነት መጨመር የመጀመሪያ አፈጻጸም ዝቅ እንዲል ቢያደርግም የተሻለ የረጅም ጊዜ ማስታወስ እና የእውቀት ሽግግርን ያስገኛል።\n* ያልተሳካ ማስታወስ እንኳን የመማር ሂደትን ማሻሻል ይችላል፤ ምክንያቱም ሐሳቡን ለማመንጨት የሚደረገው ጥረት ለወደፊት ትውስታ ይረዳል።\n\n### የፈተና ቅርጸት እና ግብረመልስ\n* የማስታወስ ድርጊት መማርን በዋናነት የሚያነሳሳው ሲሆን፣ አጫጭር መልስ ጥያቄዎች እና ድርሰቶች ከባለብዙ ምርጫ ፈተናዎች የበለጠ ጥቅም ያስገኛሉ።\n* የማስታወስ ልምምድን ከቀጥታ ግብረመልስ ጋር ማቀናጀት ግብረመልስ ከሌለው ፈተና ጋር ሲወዳደር እጅግ በጣም ጠቃሚ ነው።\n* ፍንጭ የተሰጠበት ማስታወስ በአጭር ጊዜ ውስጥ ማስታወስን ቀላል ያደርገዋል፣ ነገር ግን ከበድ ያለ ማስታወስ ካላቸው ጋር ሲወዳደር የረጅም ጊዜ የማስታወስ ጥንካሬን በጊዜ ሂደት ይቀንሳል።\n\n### ቀደምት ፈተናዎች እና የቦታ ክፍተት ያላቸው ድግግሞሾች\n* በይፋ ከመማሩ በፊት ጽሑፉን አስቀድሞ መፈተሽ (የስህተት አመንጨነት) ግብረመልስ ወይም ተጨማሪ ጥናት ሲሰጥ ቀጣይ የመማር አፈጻጸምን ይረዳል።\n* የቦታ ክፍተት ያላቸው ድግግሞሾች (Spaced repetition) እና ከፈተና በፊት ዘግየት ማድረግ የፈተናውን ውጤት ይጨምራል፣ ምንም እንኳን ተስማሚው ዘግየት ማድረግ ጥናቱ በተካሄደበት የቀኑ ሰዓት ላይ የሚወሰን ቢሆንም።\n\n## ቁልፍ ቃላት\n* **ንቁ የማስታወስ ጥረት (Active recall)** — መረጃን በግዴለሽነት ከማየት ይልቅ ከትውስታ በንቁ ሁኔታ የሚወሰድበት የመማሪያ ዘዴ።\n* **የማከማቸት ጥንካሬ (Storage strength)** — አንድ ሐሳብ በማስታወስ ውስጥ ምን ያህል በጥሩ ሁኔታ እንደተማረ መለኪያ።\n* **የማስታወስ ችሎታ (Retrieval strength)** — አንድ ሐሳብ ወደ አእምሮ ምን ያህል በቀላሉ ሊመለስ እንደሚችል መለኪያ።\n* **ተፈላጊ አስቸጋሪነት (Desirable difficulty)** — ፈታኝ የመማሪያ ተግባራት የበለጠ ጥረት የሚጠይቁ መሆናቸውን እና ይህም ረጅም ጊዜ የሚቆይ ማስታወስን ያስከትላል የሚለው መርህ።\n* **የቅድመ-ፈተና ውጤት (Pre-testing effect)** — ግለሰቦች ከማጥናታቸው በፊት ባሉት ቁሳቁሶች ላይ ሲፈተኑ በቀጣይ የመማር አፈጻጸም ላይ የሚታየው መሻሻል።\n* **ለዝውውር ተስማሚ ሂደት (Transfer-appropriate processing)** — መረጃን ለመመዝገብ (ለመቅረጽ) የሚያገለግለው ቅርጸት መረጃውን እንደገና ለማግኘት ከሚጠቀመው ቅርጸት ጋር ሲዛመድ የፈተና ውጤቶች ከፍ ይላሉ የሚለው ሐሳብ።\n\n## ምሳሌ\nአዲስ ቋንቋ በሚማሩበት ጊዜ ከሚታወቁ ቃላት ይልቅ የማታወቋቸውን ቃላት ማጥናት ተፈላጊ አስቸጋሪነትን (desirable difficulty) ይፈጥራል። በመጀመሪያ ላይ ከባድ ቢመስልም፣ ይህ የጨመረው ጥረት የተሻለ አጠቃላይ ትምህርት እና የቃላቱን የተሻለ የረጅም ጊዜ ማስታወስ ያስከትላል።\n\n## ማስታወስ የሚገባ \\n* ንቁ የሆነ የመረጃ ማግኛ (Active retrieval) ከ ተገብሮ (passive) ንባብ እና ከድጋሚ ጥናት እጅጉን ይበልጣል። \\n* አስቸጋሪ የማግኛ ተግባራት የበለጠ ጥረት ይጠይቃሉ፣ ነገር ግን እጅግ ጠንካራ እና ረጅም ጊዜ የሚቆዩ ትውስታዎችን ይገነባሉ። \\n* ከሙከራ ጋር የተጣመረ ግብረመልስ የእውቀት ክፍተቶችን ለመለየት እና ስህተቶችን ለማረም ወሳኝ ነው። \\n* ከንግግር (lecture) ወይም የጥናት ክፍለ ጊዜ በፊት ቁሳቁሶችን አስቀድሞ መሞከር ትኩረትን ለመሰብሰብ ይረዳል እንዲሁም የቀጣይ ትምህርትን ያሻሽላል። \\n* የተለያየ የጥያቄ ቅርጸቶችን እና የተራራቀ ድግግሞሽ (spaced repetition) መጠቀም እውቀትን ወደ አዲስ አውዶች (contexts) በብቃት ለማስተላለፍ ይረዳል።"
   },
   "cards": {
     "en": [
@@ -82,63 +82,63 @@
     ],
     "am": [
       {
-        "question": "የመሞከሪያ ውጤት (testing effect) ምንድን ነው?",
-        "answer": "የትምህርት ጊዜ አካል መረጃን ከማስታወስ (retrieving information) ጋር ሲያያዝ የረጅም ጊዜ ማስታወስ ችሎታ (long-term memory) ይጨምራል የሚል ሐሳብ ነው።",
+        "question": "የመፈተን ውጤት (testing effect) ምንድን ነው?",
+        "answer": "የትምህርት ጊዜ የተወሰነ አካል ከመረጃ ማህደረ ትውስታ በማውጣት ላይ እንዲውል ሲደረግ የረጅም ጊዜ ማህደረ ትውስታ እንደሚጨምር የሚጠቁም ሐሳብ ነው።",
         "difficulty": "easy"
       },
       {
-        "question": "ሙከራ (testing) ከማንበብ ጋር ከመሳሰሉ ተገብሮ ጥናቶች ጋር ሲወዳደር ምን ይመስላል?",
-        "answer": "ቀደም ሲል ያለውን እውቀት መፈተሽ ከማንበብ ወይም ቁሳቁሶችን ተገብሮ ከማጥናት (passively studying) አንጻር ለትምህርት የበለጠ ይጠቅማል።",
+        "question": "ሙከራ ወይም መፈተን እንደ ማንበብ ካሉ ተቀባይ (passive) የጥናት ዘዴዎች ጋር ሲነፃፀር እንዴት ይታያል?",
+        "answer": "ቀደም ሲል ያለውን እውቀት መፈተሽ ከማንበብ ወይም ጽሑፍን ተቀባይ (passive) ሆኖ ከማጥናት ብቻ ጋር ሲነፃፀር ለትምህርት የበለጠ ጠቃሚ ነው።",
         "difficulty": "easy"
       },
       {
-        "question": "ተገብሮ ድግግሞሽ (passive repetition) ምንድን ነው?",
-        "answer": "ተገብሮ ድግግሞሽ ማለት ከማስታወስ ለመመለስ ሳይሞክሩ ዝርዝር ወይም ጽሑፍን በቀላሉ እንደገና ማንበብ ነው።",
+        "question": "ተቀባይ (passive) ድግግሞሽ ምንድን ነው?",
+        "answer": "ተቀባይ (passive) ድግግሞሽ ማለት ከማህደረ ትውስታ ለማስታወስ ሳይሞክሩ ዝርዝርን ወይም ጽሑፍን በቀላሉ እንደገና ማንበብን ይጨምራል።",
         "difficulty": "medium"
       },
       {
-        "question": "ንቁ ድግግሞሽ (active repetition) ምንድን ነው?",
-        "answer": "ንቁ ድግግሞሽ ማለት ከመረሳት በፊት ከጽሑፉ ማጣቀሻ ውጪ መረጃን ወደ አእምሮ ማስታወስ ማለት ነው።",
+        "question": "ንቁ (active) ድግግሞሽ ምንድን ነው?",
+        "answer": "ንቁ (active) ድግግሞሽ ማለት መርሳት ከመጀመሩ በፊት ከጽሑፍ ውጭ መረጃዎችን ወደ አእምሮ ማስታወስ ማለት ነው።",
         "difficulty": "medium"
       },
       {
-        "question": "የማስታወስ ጥረት ግምት (retrieval effort hypothesis) ምን ይላል?",
-        "answer": "ከባድ ነገር ግን የተሳካ ማስታወስ ከቀላል የተሳካ ማስታወስ ይልቅ ለትምህርት የተሻለ ነው ይላል።",
+        "question": "የማምጣት ጥረት ንድፈ ሃሳብ (retrieval effort hypothesis) ምን ይላል?",
+        "answer": "ከባድ ነገር ግን የተሳካ የማስታወስ ጥረት ከቀላል የተሳካ ማስታወስ ጥረት ይልቅ ለትውስታ የተሻለ መሆኑን ይገልጻል።",
         "difficulty": "hard"
       },
       {
-        "question": "የፈተና ቅርጸት (test format) በማስታወስ ልምምድ (retrieval practice) ውጤቶች ላይ ተጽዕኖ ያሳድራል?",
-        "answer": "ዋናው የማስታወስ ሂደት ትምህርትን ስለሚረዳ ቅርጸቱ ከፍተኛ ተጽዕኖ የለውም፣ ሆኖም አጭር መልስ ወይም ανέክስት ፈተናዎች ከብዙ ምርጫ (multiple-choice) ፈተናዎች የበለጠ እድገት ያሳያሉ።",
+        "question": "የፈተና አይነት የማስታወስ ልምምድ ውጤት ላይ ተጽዕኖ ያሳድራል?",
+        "answer": "የፈተናው አይነት በውጤቱ ላይ ከፍተኛ ተጽዕኖ አያሳድርም፤ ምክንያቱም የማስታወስ ዋናው ሂደት መማርን ይረዳል። ሆኖም የአጭር መልስ ፈተናዎች ወይም ድርሰቶች ከብዙ ምርጫ ፈተናዎች የተሻለ እድገት ያሳያሉ።",
         "difficulty": "hard"
       },
       {
         "question": "ቅድመ-ፈተና ውጤት (pre-testing effect) ምንድን ነው?",
-        "answer": "ቁሳቁሶችን በይፋ ከመማርዎ በፊት መፈተሽ ነው፣ ይህም ግብረመልስ (feedback) ሲሰጥ የተሻለ የትምህርት አፈጻጸም ያስገኛል።",
+        "answer": "ትምህርቱ ከመማሩ በፊት መፈተን ሲሆን፥ ግብረመልስ (feedback) ሲሰጥ ቀጣይ የመማር አፈጻጸምን የተሻለ ያደርጋል።",
         "difficulty": "medium"
       },
       {
-        "question": "በማስታወስ ልምምድ (retrieval practice) ወቅት ግብረመልስ (feedback) ማግኘት ለምን አስፈለገ?",
-        "answer": "ተፈላጊውን የፈተና አስቸጋሪነት ከግብረመልስ ጋር ማጣመር ያለግብረመልስ ከማጥናት ወይም ከመፈተሽ ይልቅ ለትምህርት የበለጠ ይጠቅማል።",
+        "question": "በማስታወስ ልምምድ (retrieval practice) ወቅት ግብረመልስ (feedback) ማግኘት ለምን አስፈላጊ ነው?",
+        "answer": "ተፈላጊውን የፈተና ከባድነት ከግብረመልስ ጋር ማቀናጀት ከግብረመልስ ውጪ ከማጥናት ወይም ከመፈተን ይልቅ ለትምህርት የበለጠ ጠቃሚ ነው።",
         "difficulty": "medium"
       },
       {
-        "question": "እንቅልፍ በፈተናዎች ሰዓት ላይ ምን ተጽዕኖ ያሳድራል?",
-        "answer": "እንቅልፍ በማስታወስ ላይ ባለው ተጽዕኖ ምክንያት በቀን ውስጥ የተጠናው ማታ ዘግይቶ መፈተሽ አለበት፣ ማታ የተጠናው ግን ወዲያውኑ መፈተሽ አለበት።",
+        "question": "እንቅልፍ የፈተናዎችን ጊዜ እንዴት ይነካል?",
+        "answer": "በቀን ውስጥ ማጥናት ከዘግየት ጋር በማያያዝ ማታ መፈተሽ አለበት፣ ማታ ማጥናት ግን በእንቅልፍ በማስታወስ ላይ ባለው ተጽዕኖ የተነሳ ወዲያውኑ የሚደረግ ፈተና ሊኖረው ይገባል።",
         "difficulty": "hard"
       },
       {
-        "question": "የማከማቻ ጥንካሬ (storage strength) እና የማስታወስ ጥንካሬ (retrieval strength) ምንድናቸው?",
-        "answer": "የማከማቻ ጥንካሬ አንድ ንጥል ምን ያህል እንደተማረ ይለካል፣ የማስታወስ ጥንካሬ ግን ንጥሉ ምን ያህል ሊታወስ እንደሚችል ይለካል።",
+        "question": "የማከማቻ ጥንካሬ (storage strength) እና የማውጣት ጥንካሬ (retrieval strength) ምንድን ናቸው?",
+        "answer": "የማከማቻ ጥንካሬ (storage strength) አንድ ርዕሰ ጉዳይ ምን ያህል እንደተማረ ይለካል፣ የማውጣት ጥንካሬ (retrieval strength) ደግሞ አንድ ርዕሰ ጉዳይ ምን ያህል ማውጣት እንደሚቻል ይለካል።",
         "difficulty": "hard"
       },
       {
-        "question": "አንብብ፣ አጥና፣ ግምገማ (Read, Recite, Review) ዘዴ ምንድን ነው?",
-        "answer": "ይህ የማስታወስ ልምምድን (retrieval practice) ከግብረመልስ ጋር የሚያጣምር የታቀደ ዘዴ ነው።",
+        "question": "ማንበብ፣ ማስታወስ እና መገምገም (Read, Recite, Review) ዘዴ ምንድን ነው?",
+        "answer": "ይህ የማውጣት ልምምድን (retrieval practice) ከአስተያየት ሰጪ ግብረመልስ (feedback) ጋር የሚያጣምር የታቀደ ዘዴ ነው።",
         "difficulty": "easy"
       },
       {
-        "question": "ያልተሳካ ማስታወስ (unsuccessful retrieval) እንኳ ትምህርትን ማሻሻል ይችላል?",
-        "answer": "አዎ፣ ያልተሳካ ማስታወስ እንኳ ትምህርትን ማሻሻል ይችላል ምክንያቱም ሐሳብን መፍጠር በትውልድ ውጤት (generation effect) ምክንያት ማስታወስን ይረዳል።",
+        "question": "ያልተሳካ ማውጣት እንኳን መማርን ማሻሻል ይችላል?",
+        "answer": "አዎ፣ ያልተሳካ ማውጣትም ቢሆን በጄነሬሽን ኢፌክት (generation effect) ምክንያት ሃሳብ መፍጠር ለመረጃ ማቆየት (retention) ስለሚረዳ መማርን ማሻሻል ይችላል።",
         "difficulty": "medium"
       }
     ]
@@ -244,99 +244,99 @@
     ],
     "am": [
       {
-        "question": "በፈተና ውጤት (testing effect) እና በቀላሉ ማቴሪያሎችን በግዴለሽነት ማንበብ ወይም ማጥናት መካከል ያለው ዋና ልዩነት ምንድን ነው?",
+        "question": "የፈተና ውጤት (testing effect) ከቀላል ንባብ ወይም ከተለመደው የይዘት ጥናት ዋናው ልዩነት ምንድን ነው?",
         "options": [
-          "ፈተና ከማስታወስ ውስጥ መረጃን በንቃት ያወጣል፣ ይህም ለረጅም ጊዜ ትምህርት የበለጠ ጠቃሚ ነው።",
-          "ማቴሪያሎችን በግዴለሽነት ማንበብ ከፈተና ይልቅ የተሻለ የረጅም ጊዜ የማስታወስ ችሎታን ያስከትላል።",
-          "ፈተና የሚሰራው መደበኛ የውጤት ግምገማ ሲወስዱ ብቻ ነው።",
-          "ተለዋዋጭ ጥናት ከመረጃ ማስታወስ ይልቅ ብዙ ጥረት ይጠይቃል።"
+          "ፈተና መረጃዎችን ከማስታወስ በንቃት ማውጣትን ይጠይቃል፤ ይህም ለረጅም ጊዜ ትምህርት የበለጠ ጠቃሚ ነው።",
+          "ይዘትን በpassive ማንበብ ከፈተና ይልቅ የተሻለ የረጅም ጊዜ የማስታወስ ችሎታን ያስገኛል።",
+          "ፈተና የሚሰራው መደበኛ የውጤት ግምገማ ሲደረግ ብቻ ነው።",
+          "ተገብሮ (passive) ጥናት ከማስታወስ መረጃን ለመመለስ ከሚደረግ ጥረት የበለጠ ጉልበት ይጠይቃልቈ"
         ],
-        "correctAnswer": "ፈተና ከማስታወስ ውስጥ መረጃን በንቃት ያወጣል፣ ይህም ለረጅም ጊዜ ትምህርት የበለጠ ጠቃሚ ነው።",
-        "explanation": "ቀዳሚ እውቀትን ማውጣት ከማቴሪያሎች ተራ ንባብ ጋር ሲነፃፀር ለትምህርት የበለጠ ጠቃሚ ስለሆነ ፈተና እንደ የማስተማሪያ መሣሪያ ሆኖ ያገለግላል ይላል ጽሑፉ።",
+        "correctAnswer": "ፈተና መረጃዎችን ከማስታወስ በንቃት ማውጣትን ይጠይቃል፤ ይህም ለረጅም ጊዜ ትምህርት የበለጠ ጠቃሚ ነው።",
+        "explanation": "ጽሑፉ እንደሚያብራራው ፈተና የማስተማሪያ መሣሪያ ሆኖ ያገለግላል፤ ምክንያቱም ያለፈውን እውቀት ማስታወስ ይዘትን ከማንበብ አንፃር ለትምህርት የበለጠ ጠቃሚ ነው።",
         "difficulty": "easy"
       },
       {
-        "question": "እንደ መልሶ ማግኛ ጥረት መላምት (retrieval effort hypothesis)፣ የፈተናው አስቸጋሪነት በማስታወስዎ ላይ ምን ተጽዕኖ ያሳድራል?",
+        "question": "የማስታወስ ጥረት ግምት (retrieval effort hypothesis) መሠረት የፈተና አስቸጋሪነት በማስታወስ ችሎታዎ ላይ ምን ተጽዕኖ ያሳድራል?",
         "options": [
-          "ቀላል ፈተናዎች ብስጭት ስለሚያስወግዱ ሁልጊዜ የተሻለ የረጅም ጊዜ የማስታወስ ውጤት ይሰጣሉ።",
-          "አስቸጋሪ ነገር ግን የተሳካ የማስታወስ ሂደት ከቀላል የተሳካ የማስታወስ ሂደት ለትውስታ ይሻላል።",
-          "የፈተናው አስቸጋሪነት ደረጃ መረጃን ምን ያህል እንደሚያስታውሱት ላይ የሚለካ ተጽዕኖ የለውም።",
-          "የከበዱ ፈተናዎች የአጭር ጊዜ ማስታወስን ብቻ ያሻሽላሉ እና አጠቃላይ የረጅም ጊዜ ማቆየትን ይቀንሳሉ።"
+          "ቀላል ፈተናዎች ብስጭትን ስለሚከላከሉ ሁልጊዜ የተሻለ የረጅም ጊዜ የማስታወስ ውጤት ያስገኛሉ።",
+          "ከባድ ግን የተሳካ የማስታወስ ሂደት ከቀላል እና ከተሳካ የማስታወስ ሂደት ለትውስታ የተሻለ ነው።",
+          "የፈተናው አስቸጋሪነት ደረጃ መረጃን ምን ያህል እንደያዙ ላይ የሚለካ ተጽዕኖ የለውም።",
+          "ከባድ ፈተናዎች የአጭር ጊዜ ማስታወስን ብቻ ያሻሻላሉ እና አጠቃላይ የረጅም ጊዜ ማቆየትን ይቀንሳሉ።"
         ],
-        "correctAnswer": "አስቸጋሪ ነገር ግን የተሳካ የማስታወስ ሂደት ከቀላል የተሳካ የማስታወስ ሂደት ለትውስታ ይሻላል።",
-        "explanation": "የመልሶ ማግኛ ጥረት መላምት አስቸጋሪ ነገር ግን የተሳካ የማስታወስ ሂደቶች ከቀላል የተሳካ የማስታወስ ሂደቶች ለትውስታ የተሻሉ እንደሆኑ ይገልጻል።",
+        "correctAnswer": "ከባድ ግን የተሳካ የማስታወስ ሂደት ከቀላል እና ከተሳካ የማስታወስ ሂደት ለትውስታ የተሻለ ነው።",
+        "explanation": "የማስታወስ ጥረት ግምት (retrieval effort hypothesis) እንደሚያመለክተው ከባድ ግን የተሳካ የማስታወስ ሂደቶች ከቀላል ስኬታማ ሂደቶች ለትውስታ የተሻሉ ናቸው።",
         "difficulty": "medium"
       },
       {
-        "question": "ሲያጠኑ ከፈተና ጋር ሲወዳደር አፋጣኝ የመልሶ ማግኛ ጥንካሬ (immediate retrieval strength) ከረጅም ጊዜ የመልሶ ማግኛ ጥንካሬ ጋር እንዴት ይነፃፀራል?",
+        "question": "በጥናት እና በፈተና ወቅት ፈጣን የማስታወስ ጥንካሬ (immediate retrieval strength) ከረጅም ጊዜ የማስታወስ ጥንካሬ (long-term retrieval strength) ጋር ሲነፃፀር እንዴት ይታያል?",
         "options": [
-          "የተፈተኑ ቃላት ሁልጊዜ ከእንደገና ከተጠና ቃላት ያነሰ የመልሶ ማግኛ ጥንካሬ አላቸው።",
-          "እንደገና የተጠና ቃላት ከተለማመዱ በኋላ ወዲያውኑ ከፍ ያለ የመልሶ ማግኛ ጥንካሬ አላቸው፣ ነገር ግን ጊዜ ሲሄድ የተፈተኑ ቃላት ከፍ ይላሉ።",
-          "ጊዜ ሲሄድ በተፈተኑ ቃላት እና እንደገና በተጠና ቃላት መካከል በመልሶ ማግኛ ጥንካሬ ላይ ምንም ልዩነት የለም።",
-          "የተፈተኑ ቃላት ወዲያውኑ ከፍ ያለ የመልሶ ማግኛ ጥንካሬ አላቸው፣ ነገር ግን ጊዜ ሲሄድ እንደገና የተጠና ቃላት ይሻሻላሉ።"
+          "የተፈተኑ ቃላት ሁልጊዜ ከእንደገና ከተጠና ቃላት በሁሉም ጊዜያት ዝቅተኛ የማስታወስ ጥንካሬ ይጠብቃሉ።",
+          "እንደገና የተጠና ቃላት ከልምምድ በኋላ ወዲያውኑ ከፍ ያለ የማስታወስ ጥንካሬ አላቸው፣ ነገር ግን ጊዜ ሲሄድ የተፈተኑ ቃላት ከፍ ይላሉ።",
+          "በጊዜ ሂደት በተፈተኑ ቃላት እና እንደገና በተጠና ቃላት መካከል በማስታወስ ጥንካሬ ላይ ምንም ልዩነት የለም።",
+          "የተፈተኑ ቃላት ወዲያውኑ ከፍ ያለ የማስታወስ ጥንካሬ አላቸው፣ ነገር ግን እንደገና የተጠና ቃላት ጊዜ ሲሄድ ይሻሻላሉ።"
         ],
-        "correctAnswer": "እንደገና የተጠና ቃላት ከተለማመዱ በኋላ ወዲያውኑ ከፍ ያለ የመልሶ ማግኛ ጥንካሬ አላቸው፣ ነገር ግን ጊዜ ሲሄድ የተፈተኑ ቃላት ከፍ ይላሉ።",
-        "explanation": "ጽሑፉ ወዲያውኑ ሲፈተን የመልሶ ማግኛ ጥንካሬ እንደገና ለተጠና ቃላት ከፍ ያለ እንደሆነ፣ ነገር ግን ጊዜ ሲሄድ የተፈተኑ ቃላት ከፍ ያለ ጥንካሬ እንደሚያሳዩ ያስተውላል።",
+        "correctAnswer": "እንደገና የተጠና ቃላት ከልምምድ በኋላ ወዲያውኑ ከፍ ያለ የማስታወስ ጥንካሬ አላቸው፣ ነገር ግን ጊዜ ሲሄድ የተፈተኑ ቃላት ከፍ ይላሉ።",
+        "explanation": "ጽሑፉ እንደሚያመለክተው የማስታወስ ጥንካሬ ወዲያውኑ ሲፈተሽ እንደገና ለተጠና ቃላት ከፍ ያለ ይሆናል፣ የተፈተኑ ቃላት ግን ጊዜ ሲሄድ ከፍ ያለ ጥንካሬ ያሳያሉ።",
         "difficulty": "hard"
       },
       {
-        "question": "ማታ ላይ ሲያጠኑ፣ የእንቅልፍ በማስታወስ ላይ ያለውን ተጽዕኖ ከፍ ለማድረግ ለፈተናዎ ምን ዓይነት ጊዜ ይመከራል?",
+        "question": "ማታ ላይ በሚያጠኑበት ጊዜ፣ እንቅልፍ በማስታወስ ላይ የሚኖረውን ተፅዕኖ ከፍ ለማድረግ ለፈተናዎ ምን ዓይነት የጊዜ ሰሌዳ ይጠቆማል?",
         "options": [
-          "ማታ ላይ ካጠኑ በኋላ ወዲያውኑ ፈተና እንዲወስዱ ይመከራል።",
-          "እራስዎን ከመፈተንዎ በፊት ቢያንስ አንድ ሙሉ ሳምንት መጠበቅ አለብዎት።",
-          "ከማጥናትዎ ሰዓት ውጪ ፈተና ሁልጊዜ በሚቀጥለው ጠዋት ላይ እንዲዘገይ መደረግ አለበት።",
-          "የማታ የጥናት ክፍለ ጊዜዎች ፈተና መከተል የለባቸውም።"
+          "ማታ ካጠኑ በኋላ ወዲያውኑ ፈተና እንዲወስዱ ይመከራል።",
+          "እራስዎን ከመፈተሽዎ በፊት ቢያንስ አንድ ሙሉ ሳምንት መጠበቅ አለብዎት።",
+          "ከማጥናትዎ ጊዜ ጋር ሳይጣጣም ፈተና ሁልጊዜ እስከማግስቱ ጠዋት ድረስ መዘግየት አለበት።",
+          "የማታ የጥናት ክፍለ ጊዜዎች ፈተና ፈጽሞ ሊከተላቸው አይገባም።"
         ],
-        "correctAnswer": "ማታ ላይ ካጠኑ በኋላ ወዲያውኑ ፈተና እንዲወስዱ ይመከራል።",
-        "explanation": "በቀን ውስጥ ማጥናት በፈተና መዘግየት በሌሊት መፈተን እንዳለበት ጽሑፉ ይገልጻል፣ ነገር ግን የእንቅልፍ በማስታወስ ላይ ባለው ተጽዕኖ ምክንያት የማታ ጥናት ወዲያውኑ ፈተና ሊኖረው ይገባል።",
+        "correctAnswer": "ማታ ካጠኑ በኋላ ወዲያውኑ ፈተና እንዲወስዱ ይመከራል።",
+        "explanation": "ጽሑፉ በቀን ውስጥ ማጥናት በዘግዩ ማታ መፈተሸ እንዳለበት፣ ማታ ማጥናት ግን እንቅልፍ በማስታወስ ላይ ባለው ተፅዕኖ ምክንያት ወዲያውኑ ፈተና ሊኖረው እንደሚገባ ይገልጻል።",
         "difficulty": "medium"
       },
       {
-        "question": "ከሚጠይቁ የመልሶ ማግኛ ቅርጸቶች ይልቅ ፍንጭ የተሰጠበትን ማስታወስ (cued recall) ሲጠቀሙ ምን ይከሰታል?",
+        "question": "ከአስቸጋሪ የማስታወስ (retrieval) ቅርጸቶች ይልቅ ፍንጭ የተሰጠበትን የማስታወስ (cued recall) ዘዴ ሲጠቀሙ ምን ይከሰታል?",
         "options": [
-          "ለእጅግ ረጅም ጊዜዎች የረጅም ጊዜ የመልሶ ማግኛ ጥንካሬን ያሻሽላል።",
-          "ለወደፊቱ የማቴሪያሉን ክለሳ አስፈላጊነት ያስወግዳል።",
-          "የአጭር ጊዜ ውጤቶችን ሊረዳ የሚችል ነገር ግን በጊዜ ሂደት የረጅም ጊዜ ማግኘትን ሊያስተጓጉል የሚችል አስፈላጊ የመልሶ ማግኛ ጥንካሬን ይቀንሳል።",
-          "ያጠኑትን መረጃ ፈጽሞ እንደማይረሱ ዋስትና ይሰጣል።"
+          "ለረጅም ጊዜ የሚቆይ የማስታወስ ጥንካሬን በሰፊው የጊዜ ገደብ ውስጥ ያሻሻላል።",
+          "የቁሳቁሱን ወደፊት መገምገም አስፈላጊነት ያስቀራል።",
+          "የሚያስፈልገውን የማስታወስ ጥንካሬ ይቀንሳል፣ ይህም የአጭር ጊዜ ውጤቶችን ሊረዳ ቢችልም ከጊዜ በኋላ ግን የረጅም ጊዜ ማስታወስን ሊያደናቅፍ ይችላል።",
+          "የተማሩትን መረጃ ፈጽሞ እንደማይረሱ ዋስትና ይሰጣል።"
         ],
-        "correctAnswer": "የአጭር ጊዜ ውጤቶችን ሊረዳ የሚችል ነገር ግን በጊዜ ሂደት የረጅም ጊዜ ማግኘትን ሊያስተጓጉል የሚችል አስፈላጊ የመልሶ ማግኛ ጥንካሬን ይቀንሳል።",
-        "explanation": "ፍንጭ የተሰጠበት ማስታወስ አስፈላጊውን የመልሶ ማግኛ ጥንካሬ ይቀንሳል፣ ይህም የአጭር ጊዜ ውጤቶችን ሊረዳ ይችላል ነገር ግን በልምምድ ወቅት በመቀነሱ ምክንያት የረጅም ጊዜ ማግኘትን ሊያስተጓጉል ይችላል።",
+        "correctAnswer": "የሚያስፈልገውን የማስታወስ ጥንካሬ ይቀንሳል፣ ይህም የአጭር ጊዜ ውጤቶችን ሊረዳ ቢችልም ከጊዜ በኋላ ግን የረጅም ጊዜ ማስታወስን ሊያደናቅፍ ይችላል።",
+        "explanation": "ፍንጭ የተሰጠበት ማስታወስ (cued recall) የሚያስፈልገውን የማስታወስ ጥንካሬ ይቀንሳል፤ ይህም በልምምድ (practice) ወቅት የጥያቄው ፍላጎት በመቀነሱ ለአጭር ጊዜ ውጤት ሊረዳ ቢችልም በሂደት ግን የረጅም ጊዜ ማስታወስን ሊያደናቅፍ ይችላል።",
         "difficulty": "hard"
       },
       {
-        "question": "ቅድመ-ፈተና ውጤት (pre-testing effect ወይም errorful generation) ምንድን ነው?",
+        "question": "'የቅድመ-ፈተና ውጤት' (pre-testing effect ወይም ስህተት ሊፈጥር የሚችል ማመንጨት - errorful generation) ምንድን ነው?",
         "options": [
-          "ግብረመልስ ከተሰጠ ለቀጣይ ትምህርት የተሻለ ሊያደርግ የሚችል፣ ማቴሪያሉ ከመማሩ በፊት መፈተን።",
+          "ቁሳቁስ ከመማሩ በፊት መፈተን፣ ይህም ግብረመልስ (feedback) ከተሰጠ ለቀጣይ ትምህርት የተሻለ ውጤት ሊያመጣ ይችላል።",
           "የኮርሱን ትምህርቶች ከመጨረስዎ በፊት የመጨረሻ ፈተና መውሰድ።",
-          "በውጤትዎ ላይ ምንም ዓይነት ግብረመልስ ሳይቀበሉ በፈተና ላይ መልሶችን መገመት።",
-          "ክፍል ካልሰለፉ በኋላ የመማሪያ መጽሐፍ ማጥናት።"
+          "በውጤትዎ ላይ ምንም አይነት ግብረመልስ ሳይሰጥዎት በፈተና ላይ መልሶችን መገመት።",
+          "ክፍል ከወደቁ በኋላ የመማሪያ መጽሐፍ ማጥናት።"
         ],
-        "correctAnswer": "ግብረመልስ ከተሰጠ ለቀጣይ ትምህርት የተሻለ ሊያደርግ የሚችል፣ ማቴሪያሉ ከመማሩ በፊት መፈተን።",
-        "explanation": "ቅድመ-ፈተና ማቴሪያሉ ከመማሩ በፊት መፈተንን ያካትታል፣ ይህም በትክክለኛ መልሶች ላይ ግብረመልስ እስከተሰጠ ድረስ ቀጣይ የትምህርት አፈጻጸምን ይረዳል።",
+        "correctAnswer": "ቁሳቁስ ከመማሩ በፊት መፈተን፣ ይህም ግብረመልስ (feedback) ከተሰጠ ለቀጣይ ትምህርት የተሻለ ውጤት ሊያመጣ ይችላል።",
+        "explanation": "ቅድመ-ፈተና (pre-testing) ቁሳቁስ ከመማሩ በፊት መፈተንን ያካትታል፤ ይህም በትክክለኛው መልስ ላይ ግብረመልስ (feedback) እስከተሰጠ ድረስ ለቀጣይ የመማር አፈጻጸም እገዛ ያደርጋል።",
         "difficulty": "easy"
       },
       {
-        "question": "አጭር መልስ ፈተናዎች ወይም ድርሰቶች (essays) ከብዙ ምርጫ ፈተናዎች (multiple-choice tests) ጋር በትምህርት ውጤቶች ሲነፃፀሩ እንዴት ናቸው?",
+        "question": "የአጭር መልስ ፈተናዎች ወይም ድርሰቶች (essays) ከብዙ ምርጫ (multiple-choice) ፈተናዎች ጋር ሲነፃፀሩ በትምህርት ውጤቶች ረገድ ምን ይመስላሉ?",
         "options": [
-          "የብዙ ምርጫ ፈተናዎች ሁልጊዜ በውጤቶች ላይ በጣም ትልቅ ዕድገት ያመጣሉ።",
-          "አጭር መልስ ፈተናዎች ወይም ድርሰቶች ከብዙ ምርጫ ፈተናዎች ጋር ሲነፃፀሩ በውጤቶች ላይ ትልቅ ዕድገት ያሳያሉ።",
-          "በአጭር መልስ ፈተናዎች እና በብዙ ምርጫ ፈተናዎች መካከል በውጤቶች ላይ ምንም ልዩነት የለም።",
-          "የብዙ ምርጫ ፈተናዎች ከድርሰቶች ይልቅ ጥረት የሚጠይቅ መልሶ ማግኛ ይፈልጋሉ።"
+          "የብዙ ምርጫ ፈተናዎች ምንጊዜም ብዙ እጥፍ የተሻሉ ውጤቶችን ያስገኛሉ።",
+          "የአጭር መልስ ፈተናዎች ወይም ድርሰቶች (essays) ከብዙ ምርጫ ፈተናዎች ጋር ሲነፃፀሩ የተሻሉ የውጤት ጭማሪዎችን ያሳያሉ።",
+          "በአጭር መልስ ፈተናዎች እና በብዙ ምርጫ ፈተናዎች ውጤቶች መካከል ምንም ልዩነት የለም።",
+          "የብዙ ምርጫ ፈተናዎች ከድርሰቶች (essays) ይልቅ የበለጠ ጥረት የሚጠይቅ ማስታወስን (retrieval) ይሻሉ።"
         ],
-        "correctAnswer": "አጭር መልስ ፈተናዎች ወይም ድርሰቶች ከብዙ ምርጫ ፈተናዎች ጋር ሲነፃፀሩ በውጤቶች ላይ ትልቅ ዕድገት ያሳያሉ።",
-        "explanation": "አጭር መልስ ፈተናዎች ወይም ድርሰቶች ጥቅም ላይ ሲውሉ፣ ከብዙ ምርጫ ፈተናዎች ጋር ሲነጻጸር በውጤቶች ላይ ትልቅ እድገት እንደሚታይ ጽሑፉ በግልጽ ይገልጻል።",
+        "correctAnswer": "የአጭር መልስ ፈተናዎች ወይም ድርሰቶች (essays) ከብዙ ምርጫ ፈተናዎች ጋር ሲነፃፀሩ የተሻሉ የውጤት ጭማሪዎችን ያሳያሉ።",
+        "explanation": "ጽሑፉ በአጭር መልስ ፈተናዎች ወይም ድርሰቶች (essays) ጥቅም ላይ ሲውሉ ከብዙ ምርጫ ፈተናዎች ጋር ሲነፃፀር ትልቅ የውጤት ጭማሪ እንደሚታይ በግልጽ ያሳያል።",
         "difficulty": "easy"
       },
       {
-        "question": "የፍላሽ ካርዶችን (flashcards) በመልሶ ማግኛ ልምምድ ውስጥ በጣም ገና ማስወገድ ለምን ዝቅተኛ የረጅም ጊዜ ማቆየት ያስከትላል?",
+        "question": "በትውስታ ልምምድ (retrieval practice) ጊዜ ፍላሽ ካርዶችን (flashcards) በጣም ቀደም ብሎ ማስወገድ ለምን ዝቅተኛ የረጅም ጊዜ ማቆየት (long-term retention) ሊያስከትል ይችላል?",
         "options": [
-          "ምክንያቱም ፍላሽ ካርዶች வெளிநாட்டு ቋንቋዎችን ለመማር ብቻ ጠቃሚ ናቸው።",
-          "ምክንያቱም ግለሰቦች የልምምድ ካርድ ውጤቶችን ತಪ್ಪಾಗಿ በመተርጎም ያለጊዜው ሊተዋቸው ይችላሉ፣ ይህም መረሳትን ይጨምራል።",
-          "ምክንያቱም አካላዊ ፍላሽ ካርዶች የአንጎልን ሂፖካምፐስ (hippocampus) ክልሎች ያበላሻሉ።",
-          "ምክንያቱም ፍላሽ ካርዶች የፅንሰ-ሀሳብ ካርታ ስራን አስፈላጊነት ይተካሉ።"
+          "ፍላሽ ካርዶች ጠቃሚ የሚሆኑት የውጭ ቋንቋዎችን ለመማር ብቻ ስለሆነ ነው።",
+          "ግለሰቦች የልምምድ ካርድ ውጤቶችን በተሳሳተ መንገድ በመረዳት ያለጊዜው ሊተዉዋቸው ስለሚችሉ፣ ይህም መረሳትን ይጨምራል።",
+          "አካላዊ ፍላሽ ካርዶች የአንጎልን ሂፖካምፓስ (hippocampus) ክፍሎች ስለሚያውኩ ነው።",
+          "ፍላሽ ካርዶች የፅንሰ-ሀሳብ ካርታ ስራን (conceptual mapping) አስፈላጊነት ስለሚተኩ ነው።"
         ],
-        "correctAnswer": "ምክንያቱም ግለሰቦች የልምምድ ካርድ ውጤቶችን ತಪ್ಪಾಗಿ በመተርጎም ያለጊዜው ሊተዋቸው ይችላሉ፣ ይህም መረሳትን ይጨምራል።",
-        "explanation": "ግለሰቦች የልምምድ ካርዶችን ውጤት በትክክል ላይተረጎሙ ይችላሉ፣ ይህም ወደፊት በሚደረጉ የመልሶ ማግኛ ሙከራዎች ላይ ተጽዕኖ ከሚያሳድሩ የተተዉ ካርዶች ጋር ተያይዞ ጨምሮ በመረሳት ምክንያት ዝቅተኛ ውጤት ያስከትላል።",
+        "correctAnswer": "ግለሰቦች የልምምድ ካርድ ውጤቶችን በተሳሳተ መንገድ በመረዳት ያለጊዜው ሊተዉዋቸው ስለሚችሉ፣ ይህም መረሳትን ይጨምራል።",
+        "explanation": "ግለሰቦች የልምምድ ካርዶችን ውጤት በትክክል ላይረዱ ይችላሉ፤ ይህም ያለጊዜው እንዲወገዱ በማድረግ ወደፊት የሚደረጉ የማስታወስ ሙከራዎች ላይ ተጽዕኖ ስለሚያሳድር እና መጨመር ባለው መረሳት ምክንያት ዝቅተኛ ውጤት ያስከትላል።",
         "difficulty": "medium"
       }
     ]
@@ -355,6 +355,8 @@
     "models": [
       "gemini-3.5-flash-lite"
     ],
-    "at": "2026-12-02T15:27:19.222Z"
+    "at": "2026-12-02T15:27:19.222Z",
+    "amharic": "validated",
+    "amharicAt": "2026-12-02T16:20:19.712Z"
   }
 }
