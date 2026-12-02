@@ -6,16 +6,18 @@ const intFromEnv = (name, fallback) => {
     return Number.isFinite(n) && n >= 0 ? n : fallback;
 };
 
-// Per-user daily allowances, by kind of AI work
+// Per-user daily allowances, by kind of AI work. Sized for Gemini's free tier (~1,000 requests a day
+// for the whole app), so a few heavy users can't use up everyone's AI for the day.
 export const getLimits = () => ({
-    generate: intFromEnv('QUOTA_GENERATE_PER_DAY', 30), // flashcards, quizzes, summaries
-    chat: intFromEnv('QUOTA_CHAT_PER_DAY', 100),        // chat messages, concept explanations
+    generate: intFromEnv('QUOTA_GENERATE_PER_DAY', 15), // flashcards, quizzes, summaries
+    chat: intFromEnv('QUOTA_CHAT_PER_DAY', 50),         // chat messages, concept explanations
     audio: intFromEnv('QUOTA_AUDIO_PER_DAY', 3),        // audio overviews
 });
 
 // Cost of each kind in "units" of the shared, app-wide daily AI budget
 const GLOBAL_WEIGHTS = { chat: 1, generate: 3, audio: 20 };
-const getGlobalBudget = () => intFromEnv('AI_GLOBAL_DAILY_BUDGET', 3000);
+// Stops before the free-tier models run out, so students get "come back tomorrow" instead of errors
+const getGlobalBudget = () => intFromEnv('AI_GLOBAL_DAILY_BUDGET', 900);
 
 const RETENTION_MS = 3 * 24 * 60 * 60 * 1000;
 

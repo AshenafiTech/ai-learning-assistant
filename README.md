@@ -76,8 +76,10 @@ consume the live app's quota.
 
 ## Daily AI limits
 Each account has daily allowances (reset at midnight in the user's time zone, sent by the browser as `X-Timezone`):
-`QUOTA_GENERATE_PER_DAY` (flashcards, quizzes, summaries; default 30), `QUOTA_CHAT_PER_DAY` (chat and explanations; default 100), `QUOTA_AUDIO_PER_DAY` (default 3).
-`AI_GLOBAL_DAILY_BUDGET` (default 3000 units; chat = 1, generation = 3, audio = 20) protects the shared Gemini key for everyone.
+`QUOTA_GENERATE_PER_DAY` (flashcards, quizzes, summaries; default 15), `QUOTA_CHAT_PER_DAY` (chat and explanations; default 50), `QUOTA_AUDIO_PER_DAY` (default 3).
+`AI_GLOBAL_DAILY_BUDGET` (default 900 units; chat = 1, generation = 3, audio = 20) stops AI for the day before the free-tier
+models run out (roughly 1,000 requests a day across the model chain), so students see a clear message instead of errors.
+Raise these if Gemini billing is enabled.
 `GET /api/usage` returns today's usage; failed AI calls are refunded.
 
 ## Testing
