@@ -74,7 +74,7 @@ export const loginLimiter = limiter({
 export const registerLimiter = limiter({
     name: 'register',
     windowMs: 60 * 60 * 1000,
-    limit: 10,
+    limit: () => parseInt(process.env.REGISTER_LIMIT_PER_HOUR, 10) || 10,
     keyGenerator: ipKey,
     message: 'Too many accounts created from this network. Please try again later.',
 });

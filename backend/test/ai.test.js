@@ -53,6 +53,13 @@ describe('AI study tools', () => {
 
         const afterSubmit = await api.get(`/api/quizzes/quiz/${quizId}`).set(auth);
         expect(afterSubmit.body.data.questions[0].correctAnswer).toBe('Alpha');
+
+        const all = await api.get('/api/quizzes').set(auth);
+        expect(all.status).toBe(200);
+        const listed = all.body.data.find(q => q._id === quizId);
+        expect(listed).toMatchObject({ score: 75, totalQuestions: 4, documentId: { title: 'Processes and Threads' } });
+        expect(listed.questions[0].correctAnswer).toBeUndefined();
+        expect(listed.userAnswers).toBeUndefined();
     });
 
     it('summarizes, chats with history and explains concepts', async () => {

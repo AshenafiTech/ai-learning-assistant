@@ -83,7 +83,7 @@ export const requireQuota = (kind) => async (req, res, next) => {
         const weight = GLOBAL_WEIGHTS[kind] ?? 1;
         if (!(await tryConsume('global', globalDay, 'units', weight, getGlobalBudget()))) {
             await release(userKey, userDay, kind, 1);
-            return quotaError(res, 503, 'Q Study has reached its AI capacity for today. Please try again tomorrow.');
+            return quotaError(res, 503, 'Gobez has reached its AI capacity for today. Please try again tomorrow.');
         }
 
         res.on('finish', () => {

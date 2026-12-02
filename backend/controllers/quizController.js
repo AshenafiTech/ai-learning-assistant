@@ -6,6 +6,27 @@ const withoutAnswers = (quiz) => ({
     questions: (quiz.questions || []).map(({ correctAnswer, explanation, ...question }) => question),
 });
 
+// @desc Get all of the user's quizzes (newest first), without answers
+// @route GET /api/quizzes
+// @access Private
+export const getAllQuizzes = async (req, res, next) => {
+    try {
+        const quizzes = await Quiz.find({ userId: req.user._id })
+            .populate('documentId', 'title')
+            .sort({ createdAt: -1 })
+            .select('-userAnswers')
+            .lean();
+
+        res.status(200).json({
+            success: true,
+            count: quizzes.length,
+            data: quizzes.map(withoutAnswers),
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
 // @desc Get all quizzes for a document
 // @route GET /api/quizzes/:documentId
 // @access Private
