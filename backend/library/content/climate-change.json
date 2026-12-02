@@ -1,0 +1,360 @@
+{
+  "slug": "climate-change",
+  "audience": "general",
+  "subject": {
+    "en": "Science & society",
+    "am": "ሳይንስ እና ማህበረሰብ (Science & society)"
+  },
+  "title": {
+    "en": "Climate change basics",
+    "am": "የአየር ንብረት ለውጥ መሰረታዊ ሃሳቦች (Climate change basics)"
+  },
+  "summary": {
+    "en": "Climate change encompasses long-term shifts in global temperatures and weather patterns primarily driven by human activities like fossil fuel burning. Understanding these basic concepts helps society mitigate and adapt to widespread environmental and human health risks.",
+    "am": "የአየር ንብረት ለውጥ በዋናነት እንደቅሪተ አካል ማገዶ ማቃጠል ባሉ የሰው ልጆች ድርጊቶች የሚነዱ የረጅም ጊዜ የምድር የሙቀት መጠን እና የአየር ሁኔታ ለውጦችን ያካትታል። እነዚህን መሰረታዊ ጽንሰ-ሀሳቦች መረዳት ማህበረሰቡ ሰፊ የአካባቢ እና የሰዎች ጤና አደጋዎችን ለመቀነስ እና ለመላመድ ይረዳል።"
+  },
+  "notes": {
+    "en": "## Overview\nPresent-day climate change involves global warming and its wider effects on Earth's climate system, driven largely by human activities since the Industrial Revolution. This shift is causing profound environmental, ecological, and societal challenges across the globe.\n\n## Key ideas\n### Causes of Temperature Rise\n- Human activities like burning fossil fuels (coal, oil, and natural gas), deforestation, and certain agricultural and industrial practices release greenhouse gases.\n- These gases trap heat in the lower atmosphere by absorbing radiation that Earth emits after warming from sunlight.\n- Carbon dioxide levels are roughly 50% higher than pre-industrial levels, serving as the main driver of global warming.\n\n### Environmental Impacts\n- Rising temperatures lead to more frequent heat waves, wildfires, intense storms, and droughts.\n- Amplified warming in the Arctic causes thawing permafrost, glacier retreat, and sea ice decline, while oceans face heating, acidification, and sea level rise.\n- Rapid environmental changes force many species to relocate or face extinction.\n\n### Threats to Humans\n- Climate change threatens global health, food and water security, and increases economic loss, flooding, and disease transmission.\n- Poorer and marginalized communities are the most vulnerable and have the least capacity to adapt, despite contributing a small share of global emissions.\n\n### Solutions and Mitigation\n- Phasing out fossil fuels and transitioning to clean energy sources like wind, solar, hydro, and nuclear power can significantly reduce emissions.\n- Energy conservation, improved efficiency, and protecting natural carbon sinks like forests and soils help limit warming.\n- Adaptation measures, such as flood controls and drought-resistant crops, help reduce risks, though they have limits.\n\n## Key terms\n- **Global warming** — The ongoing increase in global average surface temperature.\n- **Climate change** — Global warming and its wider effects on Earth's climate system, such as precipitation changes and historical climate variations.\n- **Greenhouse gases** — Gases like carbon dioxide and methane that absorb heat radiated by Earth and trap it in the lower atmosphere.\n- **Anthropogenic** — Resulting from or produced by human activities.\n- **Carbon sink** — A natural or artificial reservoir, such as forests or oceans, that absorbs and stores carbon dioxide from the atmosphere.\n\n## Example\nSince the Industrial Revolution, the extensive burning of fossil fuels for electricity, manufacturing, and transport has steadily increased greenhouse gas concentrations in the atmosphere. For instance, in 2022, carbon dioxide and methane concentrations increased by about 50% and 164% respectively compared to pre-industrial levels in 1750, driving global average temperatures to record highs such as in 2024.\n\n## Remember\n- Modern climate change is primarily driven by human activities, especially fossil fuel burning and deforestation.\n- Greenhouse gases trap heat in the atmosphere, raising global average temperatures and causing weather extremes.\n- Mitigation involves transitioning to renewable energy, enhancing energy efficiency, and protecting carbon sinks.\n- Vulnerable and poorer communities face the highest risks and have the least capacity to adapt.\n- Limiting global warming requires global cooperation and significant reductions in greenhouse gas emissions.",
+    "am": "## አጠቃላይ እይታ (Overview)\nየአሁን ጊዜ የአየር ንብረት ለውጥ ዓለም አቀፍ የሙቀት መጨመርን (Global warming) እና በምድር የአየር ንብረት ስርዓት ላይ የሚያስከትለውን ሰፊ ተጽዕኖ የሚያካትት ሲሆን፣ በኢንዱስትሪ አብዮት (Industrial Revolution) ወዲህ በሰዎች እንቅስቃሴዎች በሰፊው የተነሳ ነው። ይህ ለውጥ በመላው ዓለም ጥልቅ የአካባቢ፣ የስነ-ምህዳር እና የማህበረሰብ ተግዳሮቶችን እያስከተለ ነው።\n\n## ቁልፍ ሃሳቦች (Key ideas)\n### የሙቀት መጠን መጨመር ምክንያቶች (Causes of Temperature Rise)\n- እንደ ቅሪተ አካል ማገዶዎች (ከሰል፣ ነዳጅ እና የተፈጥሮ ጋዝ) ማቃጠል፣ የደን መጨፍጨፍ፣ እና የተወሰኑ የግብርና እና የኢንዱስትሪ ልምዶች ያሉ የሰው ልጆች እንቅስቃሴዎች የሙቀት አማቂ ጋዞችን (Greenhouse gases) ይለቃሉ።\n- እነዚህ ጋዞች ምድር ከፀሐይ ብርሃን ከሞቀች በኋላ የምትبعልውን ጨረር በመምጠጥ በታችኛው ከባቢ አየር ውስጥ ሙቀትን ይይዛሉ።\n- የካርቦን ዳይኦክሳይድ መጠን ከኢንዱስትሪ ዘመን በፊት ከነበረው መጠን በግምት 50% ከፍ ያለ ሲሆን፣ ዓለም አቀፍ የሙቀት መጨመር ዋና አንቀሳቃሽ ሆኖ አገልግሏል።\n\n### የአካባቢ ተጽዕኖዎች (Environmental Impacts)\n- የሙቀት መጨመር ይበልጥ ተደጋጋሚ የሙቀት ማዕበሎች፣ የደን እሳቶች፣ ኃይለኛ አውሎ ነፋሶች እና ድርቆሾች እንዲፈጠሩ ያደርጋል።\n- በአርክቲክ ክልል ውስጥ ያለው የሙቀት መጠን መጨመር የቀለጡ በረዶዎችን (Permafrost)፣ የበረዶ ግግር (Glacier) ማፈግፈግ እና የባህር በረዶ መቀነስ ያስከትላል፤ ውቅያኖሶች ደግሞ የሙቀት መጨመር፣ አሲድነት እና የባህር ከፍታ መጨመር ያጋጥሟቸዋል።\n- ፈጣን የአካባቢ ለውጦች ብዙ እንስሳት መኖሪያቸውን እንዲቀይሩ ወይም የመጥፋት አደጋ እንዲጋፈጡ ያስገድዳሉ።\n\n### በሰዎች ላይ የሚደርሱ አደጋዎች (Threats to Humans)\n- የአየር ንብረት ለውጥ የዓለምን ጤና፣ የምግብ እና የንጹህ ውሃ ዋስትና አደጋ ላይ ይጥላል፣ እንዲሁም የኢኮኖሚ ኪሳራን፣ የውሃ መጥለቅለቅን እና የበሽታዎችን ስርጭት ይጨምራል።\n- ድሆች እና ህዳግ ማህበረሰቦች ከፍተኛ ተጋላጭነት ያላቸው እና ዓለም አቀፍ ልቀትን አነስተኛ ድርሻ ቢያበረክቱም ለመላመድ አቅማቸው ዝቅተኛ ነው።\n\n### መፍትሄዎች እና ቅነሳ (Solutions and Mitigation)\n- ቅሪተ አካል ማገዶዎችን ማስቀረት እና እንደ ንፋስ፣ ፀሐይ፣ ውኃ እና ኒውክሌር ኃይል ወደመሳሰሉ ንጹህ የኃይል ምንጮች መሸጋገር ልቀትን በእጅጉ ሊቀንሰው ይችላል።\n- የኃይል ቁጠባ፣ የተሻሻለ ቅልጥፍና እና እንደ ደኖች እና አፈር ያሉ የተፈጥሮ የካርቦን ማጠራቀሚያዎችን (Carbon sinks) መጠበቅ ሙቀትን ለመገደብ ይረዳል።\n- እንደ የጸረ-አደጋ መቆጣጠሪያዎች እና ድርቅን የሚቋቋሙ ሰብሎች ያሉ የመላመድ እርምጃዎች ገደቦች ቢኖራቸውም አደጋዎችን ለመቀነስ ይረዳሉ።\n\n## ቁልፍ ቃላት (Key terms)\n- **ዓለም አቀፍ የሙቀት መጨመር (Global warming)** — በዓለም አቀፍ ደረጃ አማካይ የላይኛው የሙቀት መጠን ቀጣይነት ያለው ጭማሪ።\n- **የአየር ንብረት ለውጥ (Climate change)** — ዓለም አቀፍ የሙቀት መጨመር እና በምድር የአየር ንብረት ስርዓት ላይ የሚያስከትላቸው ሰፊ ውጤቶች፣ እንደ የዝናብ መጠን ለውጦች እና ታሪካዊ የአየር ንብረት ልዩነቶች።\n- **የሙቀት አማቂ ጋዞች (Greenhouse gases)** — በምድር የሚለቀቀውን ሙቀት በመምጠጥ በታችኛው ከባቢ አየር ውስጥ የሚያዙ እንደ ካርቦን ዳይኦክሳይድ እና ሚቴን ያሉ ጋዞች።\n- **አንትሮፖጂኒክ (Anthropogenic)** — ከሰው ልጆች እንቅስቃሴዎች የተነሳ ወይም የተመረተ።\n- **የካርቦን ማጠራቀሚያ (Carbon sink)** — ካርቦን ዳይኦክሳይድን ከከባቢ አየር ውስጥ የሚስብ እና የሚያከማች እንደ ደኖች ወይም ውቅያኖሶች ያሉ ተፈጥሯዊ ወይም አርቴፊሻል ማከማቻ።\n\n## ምሳሌ (Example)\nከኢንዱስትሪ አብዮት ጀምሮ ለኤሌክትሪክ፣ ለምርት እና ለትራንስፖርት የሚሆን የቅሪተ አካል ማገዶዎች በስፋት መቃጠል በከባቢ አየር ውስጥ የሙቀት አማቂ ጋዞችን መጠን በቋሚነት ጨምሯል። ለምሳሌ፣ እ.ኤ.አ. በ 2022 የካርቦን ዳይኦክሳይድ እና የሚቴን መጠን ከ 1750 ከኢንዱስትሪ ዘመን በፊት ከነበረው መጠን ጋር ሲወዳደር በቅደም ተከተል በግምት 50% እና 164% ጨምሯል፣ ይህም ዓለም አቀፍ አማካይ የሙቀት መጠን እንደ 2024 ወደመሳሰሉት መዝገብ ሰባሪ ከፍታዎች እንዲደርስ አድርጓል።\n\n## ማስታወሻ (Remember)\n- ዘመናዊ የአየር ንብረት ለውጥ በዋናነት የሚነደው በሰው ልጆች እንቅስቃሴዎች፣ በተለይም በቅሪተ አካል ማገዶ ማቃጠል እና በደን መጨፍጨፍ ነው።\n- የሙቀት አማቂ ጋዞች በከባቢ አየር ውስጥ ሙቀትን ይይዛሉ፣ ይህም ዓለም አቀፍ አማካይ የሙቀት መጠን ከፍ እንዲል እና ακረፋ የአየር ሁኔታዎችን እንዲያስከትሉ ያደርጋል።\n- ቅነሳ ወደ ታዳሽ ሃኃይል መሸጋገርን፣ የኃይል ቅልጥፍናን ማሳደግን እና የካርቦን ማጠራቀሚያዎችን መጠበቅን ያካትታል።\n- ተጋላጭ እና ድሆች ማህበረሰቦች ከፍተኛውን አደጋ የሚጋፈጡ ሲሆን ለመላመድ ያላቸው አቅም ዝቅተኛ ነው።\n- ዓለም አቀፍ የሙቀት መጨመርን መገደብ ዓለም አቀፍ ትብብር እና የሙቀት አማቂ ጋዞች ልቀትን ከፍተኛ ቅነሳ ይጠይቃል።"
+  },
+  "cards": {
+    "en": [
+      {
+        "question": "What is the main difference between global warming and climate change?",
+        "answer": "Global warming refers only to the ongoing increase in global average surface temperature, while climate change includes global warming and its wider effects on the climate system.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What human activity is the primary driver of modern-day global warming?",
+        "answer": "The burning of fossil fuels, including coal, oil, and natural gas, since the Industrial Revolution.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "How do greenhouse gases warm the lower atmosphere?",
+        "answer": "They absorb some of the heat that the Earth radiates after it warms from sunlight, slowing the rate at which heat escapes into space.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What is the primary greenhouse gas driving global warming, and how have its levels changed since pre-industrial times?",
+        "answer": "Carbon dioxide is the main gas driving global warming, and its levels in Earth's atmosphere have increased by roughly 50% since the end of the pre-industrial era.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What role do oceans play in absorbing extra energy in the global climate system?",
+        "answer": "Over 90% of the extra energy in the global climate system has been stored in the ocean since at least 1970.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "Why do land regions warm faster than the global average surface temperature?",
+        "answer": "Land regions warm almost twice as fast because oceans lose more heat through evaporation and can store a lot of heat.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What is global dimming, and what caused it?",
+        "answer": "Global dimming was a gradual reduction in sunlight reaching Earth from 1961 to 1990, primarily caused by sulfate aerosols from burning heavy sulfur fossil fuels like coal.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What is the goal of the 2015 Paris Agreement regarding global warming?",
+        "answer": "Nations collectively agreed to keep global warming well under 2 degrees Celsius.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What are some clean energy sources that can replace fossil fuels to reduce carbon pollution?",
+        "answer": "Clean energy sources include wind, solar, hydro, and nuclear power.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Which communities are most vulnerable to climate change impacts?",
+        "answer": "Poorer and marginalized communities are most vulnerable because they have the least ability to adapt, despite being responsible for a small share of global emissions.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What is the definition of climate change adaptation?",
+        "answer": "Adaptation is the process of adjustment to current or expected changes in climate and its effects.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What causes global sea levels to rise?",
+        "answer": "Global sea levels rise as a consequence of thermal expansion in warmer oceans and the melting of glaciers and ice sheets.",
+        "difficulty": "easy"
+      }
+    ],
+    "am": [
+      {
+        "question": "Global warming (ዓለም አቀፍ ሙቀት መጨመር) እና climate change (የአየር ንብረት ለውጥ) መካከል ያለው ዋና ልዩነት ምንድን ነው?",
+        "answer": "Global warming የሚያመለክተው ቀጣይነት ያለው የዓለም አቀፍ አማካይ የገጽታ ሙቀት መጨመርን ብቻ ሲሆን፣ climate change ግን global warming እና በአየር ንብረት ስርአት ላይ የሚያስከትላቸውን ሰፋ ያሉ ተፅዕኖዎች ያካትታል።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "የዘመናችንን global warming (ዓለም አቀፍ ሙቀት መጨመር) ዋና አንቀሳቃሽ ሞተር የሆነው የሰው ልጅ እንቅስቃሴ ምንድን ነው?",
+        "answer": "ከኢንዱስትሪ አብዮት ጀምሮ ከሰል፣ ነዳጅ እና የተፈጥሮ ጋዝን ጨምሮ ቅሪተ አካል ነዳጆችን (fossil fuels) ማቃጠል።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "ግሪንሃውስ ጋዞች (Greenhouse gases) የታችኛውን ከባቢ አየር እንዴት ያሞቁታል?",
+        "answer": "ምድር ከፀሐይ ብርሃን ከሞቀች በኋላ የምትبعልሰውን የተወሰነ ሙቀት በመምጠጥ፣ ሙቀቱ ወደ ጠፈር የማምለጥ ፍጥነት ይቀንሳሉ።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "global warming (ዓለም አቀፍ ሙቀት መጨመርን) እያባባሰ ያለው ዋናው ግሪንሃውስ ጋዝ (greenhouse gas) ምንድን ነው፣ እና መጠኑ ከኢንዱስትሪ ዘመን በፊት ከነበረው እንዴት ተለወጠ?",
+        "answer": "ካርቦን ዳይኦክሳይድ (Carbon dioxide) global warming ን የሚያባብሰው ዋናው ጋዝ ሲሆን፣ በምድር ከባቢ አየር ውስጥ ያለው መጠን ከኢንዱስትሪው ዘመን በፊት ካበቃበት ጊዜ ጀምሮ በግምት በ50 በመቶ ጨምሯል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "በዓለም አቀፍ የአየር ንብረት ስርአት ውስጥ ተጨማሪ ኃይልን በመምጠጥ ረገድ ውቅያኖሶች ምን ሚና ይጫወታሉ?",
+        "answer": "ቢያንስ ከ1970 ጀምሮ በዓለም አቀፍ የአየር ንብረት ስርአት ውስጥ ያለው ተጨማሪ ኃይል ከ90 በመቶ በላይ የሚሆነው በውቅያኖስ ውስጥ ተከማችቷል።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "የመሬት ክልሎች ከዓለም አቀፍ አማካይ የገጽታ ሙቀት በበለጠ ፍጥነት የሚሞቁት ለምንድን ነው?",
+        "answer": "ውቅያኖሶች በትነት (evaporation) አማካኝነት ብዙ ሙቀት ስለሚያጡ እና ብዙ ሙቀት ማከማቸት ስለሚችሉ የመሬት ክልሎች ሁለት እጥፍ በሚጠጋ ፍጥነት ይሞቃሉ።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "ዓለም አቀፍ ማደብዘዝ (Global dimming) ምንድን ነው፣ እና በምን ምክንያት ተከሰተ?",
+        "answer": "Global dimming ከ1961 እስከ 1990 ወደ ምድር የሚደርሰው የፀሐይ ብርሃን ቀስ በቀስ እንዲቀንስ ማድረግ ነበር፣ ይህንም የፈጠረው እንደ ከሰል ያሉ ከባድ ሰልፈር ያላቸውን ቅሪተ አካል ነዳጆች ከማቃጠል በሚመጡ ሰልፌት ኤሮሶሎች (sulfate aerosols) አማካኝነት ነው።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "ስለ global warming (ዓለም አቀፍ ሙቀት መጨመር) የ2015 የፓሪስ ስምምነት (Paris Agreement) ግብ ምንድን ነው?",
+        "answer": "ሀገራት global warming ን ከ2 ዲግሪ ሴልሺየስ በታች አድርጎ ለማቆየት በጋራ ተስማምተዋል።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "የካርቦን ብክለትን ለመቀነስ ቅሪተ አካል ነዳጆችን (fossil fuels) ሊተኩ የሚችሉ ንጹህ የኃይል ምንጮች (clean energy sources) ምን ምን ናቸው?",
+        "answer": "ንጹህ የኃይል ምንጮች የንፋስ፣ የፀሐይ፣ የውሃ እና የኑክሌር ኃይልን ያካትታሉ።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "ለአየር ንብረት ለውጥ (climate change) ተፅዕኖዎች በጣም የተጋለጡት የትኞቹ ማህበረሰቦች ናቸው?",
+        "answer": "ድሆች እና ህዳግ ላይ ያሉ ማህበረሰቦች አነስተኛ የልቀት ድርሻ ቢኖራቸውም, ከሁሉ በላይ ለመላመድ ያላቸው አቅም አነስተኛ ስለሆነ በጣም የተጋለጡ ናቸው።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የአየር ንብረት ለውጥ መላመድ (Climate change adaptation) ትርጉም ምንድን ነው?",
+        "answer": "መላመድ ማለት አሁን ባለው ወይም በሚጠበቀው የአየር ንብረት ለውጥ እና በውጤቶቹ ላይ የማስተካከል ሂደት ነው።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የዓለም አቀፍ የባህር ወለል ከፍ እንዲል የሚያደርገው ምንድን ነው?",
+        "answer": "የዓለም አቀፍ የባህር ከፍታ የሚጨምረው በሞቁ ውቅያኖሶች ውስጥ ባለው የሙቀት መስፋፋት (thermal expansion) እና በበረዶ ግርዶሾች (glaciers and ice sheets) መቅለጥ ምክንያት ነው።",
+        "difficulty": "easy"
+      }
+    ]
+  },
+  "quiz": {
+    "en": [
+      {
+        "question": "What is the primary driver of the modern-day rise in global temperatures?",
+        "options": [
+          "Human activities, especially the burning of fossil fuels",
+          "Natural cycles in the Earth's orbit around the Sun",
+          "Changes in solar luminosity since 1880",
+          "Volcanic eruptions releasing large amounts of carbon dioxide"
+        ],
+        "correctAnswer": "Human activities, especially the burning of fossil fuels",
+        "explanation": "The source text states that the modern-day rise in global temperatures is driven by human activities, especially fossil fuel burning since the Industrial Revolution.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Which greenhouse gas is identified as the main gas driving global warming?",
+        "options": [
+          "Methane",
+          "Carbon dioxide",
+          "Nitrous oxide",
+          "Water vapour"
+        ],
+        "correctAnswer": "Carbon dioxide",
+        "explanation": "The text notes that carbon dioxide is the main gas driving global warming, with levels roughly 50% higher now than at the end of the pre-industrial era.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Why do land regions tend to warm faster than the global average surface temperature?",
+        "options": [
+          "Because greenhouse gas emissions are heavily concentrated over land",
+          "Because land surfaces absorb all sunlight without reflecting any",
+          "Because oceans lose more heat through evaporation and can store a lot of heat",
+          "Because cities generate most of the world's waste heat"
+        ],
+        "correctAnswer": "Because oceans lose more heat through evaporation and can store a lot of heat",
+        "explanation": "The text explains that the average surface temperature over land has increased almost twice as fast because oceans lose more heat by evaporation and can store a lot of heat.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What effect do sulfate aerosols typically have on the Earth's climate?",
+        "options": [
+          "They cause a cooling effect by reflecting sunlight and increasing cloud reflectivity",
+          "They permanently trap outgoing heat in the upper atmosphere like a blanket",
+          "They accelerate the melting of Arctic sea ice by absorbing all direct sunlight",
+          "They directly increase atmospheric concentrations of carbon dioxide"
+        ],
+        "correctAnswer": "They cause a cooling effect by reflecting sunlight and increasing cloud reflectivity",
+        "explanation": "Sulfate aerosols produce a cooling effect because they reflect sunlight (causing global dimming) and act as cloud condensation nuclei to make clouds more reflective.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "According to the text, what is Solar Radiation Modification (SRM)?",
+        "options": [
+          "A method that permanently removes carbon dioxide from the atmosphere using machines",
+          "A proposal to reduce global warming by reflecting some sunlight away from Earth",
+          "A natural climate feedback driven by melting Arctic ice sheets",
+          "A renewable energy strategy using concentrated solar power plants"
+        ],
+        "correctAnswer": "A proposal to reduce global warming by reflecting some sunlight away from Earth",
+        "explanation": "Solar Radiation Modification is defined as a proposal for reducing global warming by reflecting some sunlight away from Earth and back into space.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "Why are poorer communities often considered most vulnerable to climate change?",
+        "options": [
+          "They emit more greenhouse gases per capita than developed nations",
+          "They have the least ability to adapt despite being responsible for a small share of emissions",
+          "They live exclusively in polar regions experiencing the fastest warming",
+          "They refuse to use modern agricultural and flood control technologies"
+        ],
+        "correctAnswer": "They have the least ability to adapt despite being responsible for a small share of emissions",
+        "explanation": "The text states that poorer communities are responsible for a small share of global emissions, yet have the least ability to adapt and are most vulnerable.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What is the primary reason why different climate models project varying magnitudes of future warming?",
+        "options": [
+          "Uncertainty over future human population growth rates exclusively",
+          "Uncertainty over feedbacks, particularly cloud cover",
+          "Disagreements regarding the exact chemical composition of fossil fuels",
+          "Inability to measure current ocean depths accurately"
+        ],
+        "correctAnswer": "Uncertainty over feedbacks, particularly cloud cover",
+        "explanation": "The text explicitly mentions that uncertainty over feedbacks, particularly cloud cover, is the major reason why different climate models project different magnitudes of warming.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What is the primary purpose of 'carbon capture and storage' (CCS) technology as described in the text?",
+        "options": [
+          "To convert captured carbon waste into edible nutrients for agriculture",
+          "To capture waste CO2 from energy production or heavy industries instead of releasing it",
+          "To replace land-based forests as the primary natural carbon sink",
+          "To permanently cool ocean water temperatures near coral reefs"
+        ],
+        "correctAnswer": "To capture waste CO2 from energy production or heavy industries instead of releasing it",
+        "explanation": "The text notes that where heavy industries or energy production continue to produce waste CO2, CCS can be used to capture and store most of the gas instead of releasing it to the atmosphere.",
+        "difficulty": "hard"
+      }
+    ],
+    "am": [
+      {
+        "question": "የዘመኑ የአለም የሙቀት መጠን መጨመር ዋና ምክንያት ምንድነው?",
+        "options": [
+          "የሰው ልጆች እንቅስቃሴዎች፣ በተለይም የቅሪተ አካል ነዳጆችን (fossil fuels) ማቃጠል",
+          "በምድር ዙሪያ በፀሐይ ዙሪያ በሚደረግ ምህዋር ውስጥ ያሉ ተፈጥሯዊ ዑደቶች",
+          "ከ 1880 ወዲህ በፀሐይ ብርሃን (solar luminosity) ላይ የሚደረጉ ለውጦች",
+          "ብዙ መጠን ያለው ካርቦን ዳይኦክሳይድ የሚለቁ የእሳተ ገሞራ ፍንዳታዎች"
+        ],
+        "correctAnswer": "የሰው ልጆች እንቅስቃሴዎች፣ በተለይም የቅሪተ አካል ነዳጆችን (fossil fuels) ማቃጠል",
+        "explanation": "ምንጩ እንደሚያመለክተው የዘመኑ የአለም ሙቀት መጨመር በሰው ልጆች እንቅስቃሴዎች፣ በተለይም ከኢንዱስትሪ አብዮት ወዲህ በቅሪተ አካል ነዳጅ ማቃጠል የተነሳ ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "ግሎባል ዋርሚንግን (global warming) እንደ ዋናው ከፍ የሚያደርግ የግሪንሀውስ ጋዝ ተብሎ የተለየው የቱ ነው?",
+        "options": [
+          "ሚቴን (Methane)",
+          "ካርቦን ዳይኦክሳይድ (Carbon dioxide)",
+          "ናይትረስ ኦክሳይድ (Nitrous oxide)",
+          "የውሃ ትነት (Water vapour)"
+        ],
+        "correctAnswer": "ካርቦን ዳይኦክሳይድ (Carbon dioxide)",
+        "explanation": "ጽሑፉ እንዳመለከተው ካርቦን ዳይኦክሳይድ ግሎባል ዋርሚንግን የሚመራው ዋናው ጋዝ ሲሆን መጠኑም ከኢንዱስትሪ በፊት ከነበረው ጊዜ አሁን በ 50 በመቶ ገደማ ከፍ ብሏል።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "የመሬት አካባቢዎች ከአለም አቀፍ አማካይ የገጽታ ሙቀት በበለጠ ፍጥነት የሚሞቁት ለምንድን ነው?",
+        "options": [
+          "የግሪንሀውስ ጋዝ ልቀቶች በመሬት ላይ አብዛኛው ተከማችተው ስለሚገኙ",
+          "የመሬት ገጽታዎች ማንኛውንም የፀሐይ ብርሃን ሳያንፀባርቁ ሙሉ በሙሉ ስለሚስቡ",
+          "ውቅያኖሶች በትነት (evaporation) ምክንያት ብዙ ሙቀት ስለሚያጡ እና ብዙ ሙቀት ማከማቸት ስለሚችሉ",
+          "ከተሞች የአለምን አብዛኛውን የቆሻሻ ሙቀት ስለሚያመነጩ"
+        ],
+        "correctAnswer": "ውቅያኖሶች በትነት (evaporation) ምክንያት ብዙ ሙቀት ስለሚያጡ እና ብዙ ሙቀት ማከማቸት ስለሚችሉ",
+        "explanation": "ጽሑፉ እንደሚያብራራው ውቅያኖሶች በትነት ሙቀት ስለሚያጡ እና ብዙ ሙቀት ማከማቸት ስለሚችሉ በመሬት ላይ ያለው አማካይ የገጽታ ሙቀት ሁለት እጥፍ ያህል ፈጣን ጭማሪ አሳይቷል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የሰልፌት ኤሮሶል (sulfate aerosols) በአጠቃላይ በምድር የአየር ንብረት ላይ ምን ተጽዕኖ አላቸው?",
+        "options": [
+          "የፀሐይን ብርሃን በማንጸባረቅ እና የደመና ማንጸባረቅ አቅምን በመጨመር የማቀዝቀዝ ውጤት አላቸው",
+          "እንደ ብርድ ልብስ ባሉበት ሆኖ የሚወጣውን ሙቀት በላይኛው ከባቢ አየር ውስጥ ለዘለቄታው ይይዙታል",
+          "ሁሉንም ቀጥተኛ የፀሐይ ብርሃን በመምጠጥ የአርክቲክ የባህር በረዶ መቅለጥን ያፋጥናሉ",
+          "በከባቢ አየር ውስጥ ያለውን የካርቦን ዳይኦክሳይድ መጠን በቀጥታ ይጨምራሉ"
+        ],
+        "correctAnswer": "የፀሐይን ብርሃን በማንጸባረቅ እና የደመና ማንጸባረቅ አቅምን በመጨመር የማቀዝቀዝ ውጤት አላቸው",
+        "explanation": "የሰልፌት ኤሮሶሎች የማቀዝቀዝ ውጤት አላቸው ምክንያቱም የፀሐይን ብርሃን ስለሚያንጸባርቁ (የአለም ብርሃን እንዲደበዝዝ በማድረግ) እና ደመናዎች እንዲያንጸባርቁ የደመና ኮንደኔሽን ኒውክሊየይ (cloud condensation nuclei) ሆኖ ያገለግላሉ።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "እንደ ጽሑፉ ገለጻ የፀሐይ ጨረር ማሻሻያ (Solar Radiation Modification - SRM) ምንድን ነው?",
+        "options": [
+          "ማሽኖችን በመጠቀም ካርቦን ዳይኦክሳይድን ከከባቢ አየር ውስጥ በቋሚነት የሚያስወግድ ዘዴ",
+          "አንዳንድ የፀሐይ ብርሃንን ከምድር ርቆ እንዲንጸባረቅ በማድረግ ግሎባል ዋርሚንግን ለመቀነስ የቀረበ ሃሳብ",
+          "በአርክቲክ የበረዶ ሉሆች መቅለጥ የሚመራ ተፈጥሯዊ የአየር ንብረት ግብረመልስ",
+          "የተከማቸ የፀሐይ ኃይል ማመንጫዎችን የሚጠቀም ታዳሽ የኃይል ስትራቴጂ"
+        ],
+        "correctAnswer": "አንዳንድ የፀሐይ ብርሃንን ከምድር ርቆ እንዲንጸባረቅ በማድረግ ግሎባል ዋርሚንግን ለመቀነስ የቀረበ ሃሳብ",
+        "explanation": "የፀሐይ ጨረር ማሻሻያ (Solar Radiation Modification) ማለት የተወሰነ የፀሐይ ብርሃን ከምድር ርቆ ወደ ጠፈር በመመለስ ግሎባል ዋርሚንግን ለመቀነስ የቀረበ ሃሳብ ተብሎ ይገለጻል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "ድሆች ማህበረሰቦች ለአየር ንብረት ለውጥ በጣም የተጋለጡ ናቸው ተብሎ የሚታሰበው ለምንድን ነው?",
+        "options": [
+          "ከዳበሩ ሀገራት በበለጠ በነፍስ ወከፍ ብዙ የግሪንሀውስ ጋዞችን ያመነጫሉ",
+          "አነስተኛ የልቀት ድርሻ ብቻ ሀላፊነት ቢኖራቸውም ለመላመድ የሚያስችል አቅማቸው በጣም አነስተኛ ነው",
+          "በጣም ፈጣን ሙቀት እያጋጠማቸው ያሉት በፖላር ክልሎች ውስጥ ብቻ ይኖራሉ",
+          "ዘመናዊ የግብርና እና የጎርፍ መቆጣጠሪያ ቴክኖሎጂዎችን ለመጠቀም ፈቃደኛ አይደሉም"
+        ],
+        "correctAnswer": "አነስተኛ የልቀት ድርሻ ብቻ ሀላፊነት ቢኖራቸውም ለመላመድ የሚያስችል አቅማቸው በጣም አነስተኛ ነው",
+        "explanation": "ጽሑፉ እንደሚያመለክተው ድሃ ማህበረሰቦች ለአለም አቀፍ ልቀት ትናንሽ ድርሻ ቢኖራቸውም፣ ለመላመድ የሚያስችል አነስተኛ አቅም ስላላቸው ለጉዳት በጣም የተጋለጡ ናቸው።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "የተለያዩ የአየር ንብረት ሞዴሎች (climate models) የወደፊቱን የሙቀት መጠን መጠን በተለያየ መልኩ የሚተነብዩበት ዋናው ምክንያት ምንድን ነው?",
+        "options": [
+          "በወደፊቱ የሰው ህዝብ ቁጥር እድገት መጠን ላይ ብቻ ያለው አለመተማመን",
+          "ስለ ግብረመልሶች (feedbacks)፣ በተለይም ስለ ደመና ሽፋን ያለው አለመተማመን",
+          "ስለ ቅሪተ አካል ነዳጆች ትክክለኛ ኬሚካላዊ ውህደት ስምምነት ላይ አለመድረስ",
+          "አሁን ያሉትን የውቅያኖስ ጥልቀት በትክክል ለመለካት አለመቻል"
+        ],
+        "correctAnswer": "ስለ ግብረመልሶች (feedbacks)፣ በተለይም ስለ ደመና ሽፋን ያለው አለመተማመን",
+        "explanation": "ጽሑፉ በግልጽ እንደሚያመለክተው ስለ ግብረመልሶች (feedbacks) በተለይም ስለ ደመና ሽፋን ያለው አለመተማመን የተለያዩ የአየር ንብረት ሞዴሎች የተለያዩ የሙቀት መጠኖችን እንዲተነብዩ የሚያደርግ ዋናው ምክንያት ነው።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "በጽሑፉ ላይ እንደተገለጸው 'የካርቦን ቀረጻ እና ማከማቻ' (carbon capture and storage - CCS) ቴክኖሎጂ ዋና ዓላማ ምንድን ነው?",
+        "options": [
+          "የተቀዳውን የካርቦን ቆሻሻ ለግብርና አገልግሎት የሚውል የሚበላ አልሚ ምግብ አድርጎ መለወጥ",
+          "ቆሻሻ የ CO2 ልቀትን ወደ ከባቢ አየር ከመልቀቅ ይልቅ ከኃይል ማመንጫዎች ወይም ከከባድ ኢንዱስትሪዎች መቅረጽ",
+          "የመሬት ላይ ደኖችን እንደ ዋናው የተፈጥሮ የካርቦን ማጠራቀሚያ መተካት",
+          "በστዕና ሪፎች (coral reefs) አጠገብ ያለውን የውቅያኖስ ውሃ ሙቀት በቋሚነት ማቀዝቀዝ"
+        ],
+        "correctAnswer": "ቆሻሻ የ CO2 ልቀትን ወደ ከባቢ አየር ከመልቀቅ ይልቅ ከኃይል ማመንጫዎች ወይም ከከባድ ኢንዱስትሪዎች መቅረጽ",
+        "explanation": "ጽሑፉ እንዳመለከተው ከባድ ኢንዱስትሪዎች ወይም የኃይል ማመንጫዎች የ CO2 ቆሻሻ ማምረታቸውን ሲቀጥሉ፣ ወደ ከባቢ አየር ከመልቀቅ ይልቅ አብዛኛውን ጋዝ ለመቅረጽ እና ለማከማቻነት CCS መጠቀም ይቻላል።",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  "estimatedMinutes": 8,
+  "source": {
+    "title": "Climate change",
+    "url": "https://en.wikipedia.org/wiki/Climate_change",
+    "revisionId": 1387329611,
+    "publisher": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "sourceText": "Present-day climate change includes both global warming—the ongoing increase in global average temperature—and its wider effects on Earth's climate system. In a broader sense, climate change also includes previous long-term changes to Earth's climate. The modern-day rise in global temperatures is driven by human activities, especially fossil fuel (coal, oil and natural gas) burning since the Industrial Revolution. Fossil fuel use, deforestation, and some agricultural and industrial practices release greenhouse gases. These gases absorb some of the heat that the Earth radiates after it warms from sunlight, warming the lower atmosphere. Earth's atmosphere now has roughly 50% more carbon dioxide, the main gas driving global warming, than it did at the end of the pre-industrial era, reaching levels not seen for millions of years.\nClimate change has an increasingly large impact on the environment. Heat waves and wildfires are becoming more common. Amplified warming in the Arctic has contributed to thawing permafrost, retreat of glaciers and sea ice decline. Higher temperatures are also causing more intense storms, droughts, and other weather extremes. Rapid environmental change in mountains, coral reefs, and the Arctic is forcing many species to relocate or become extinct. Even if efforts to minimize future warming are successful, some effects will continue for centuries. These include ocean heating, ocean acidification and sea level rise.\nClimate change threatens people with increased flooding, extreme heat, increased food and water scarcity, more disease, and economic loss. Human migration and conflict can also be a result. The World Health Organization calls climate change one of the biggest threats to global health in the 21st century. Societies and ecosystems will experience more severe risks without action to limit warming. Adapting to climate change through efforts like flood control measures or drought-resistant crops partially reduces climate change risks, although some limits to adaptation have already been reached. Poorer communities are responsible for a small share of global emissions, yet have the least ability to adapt and are most vulnerable to climate change.\n\nMany climate change impacts have been observed in the first decades of the 21st century, with 2024 the warmest on record at +1.60 °C (2.88 °F) since regular tracking began in 1850. Additional warming will increase these impacts and can trigger tipping points, such as melting all of the Greenland ice sheet. Under the 2015 Paris Agreement, nations collectively agreed to keep warming \"well under 2 °C\". However, with pledges made under the Agreement, global warming would still reach about 2.8 °C (5.0 °F) by the end of the century. \nThere is widespread support for climate action worldwide, and most countries aim to stop emitting carbon dioxide. Fossil fuels can be phased out by ending their subsidies, conserving energy and switching to energy sources that do not produce significant carbon pollution. These energy sources include wind, solar, hydro, and nuclear power. Cleanly generated electricity can replace fossil fuels for powering transportation, heating buildings, and running industrial processes. Carbon can also be removed from the atmosphere, for instance by increasing forest cover and farming with methods that store carbon in soil.\n\n \n\n## Terminology\nBefore the 1980s, it was unclear whether the warming effect of increased greenhouse gases was stronger than the cooling effect of airborne particulates in air pollution. Scientists used the term inadvertent climate modification to refer to human impacts on the climate at this time. In the 1980s, the terms global warming and climate change became more common, often being used interchangeably. Scientifically, global warming refers only to increased global average surface temperature, while climate change describes both global warming and its effects on Earth's climate system, such as precipitation changes.\nClimate change can also be used more broadly to include changes to the climate that have happened throughout Earth's history as result of natural processes. The term anthropogenic climate change is sometimes used to describe climate change resulting from human activities. \nGlobal warming—used as early as 1975—became the more popular term after NASA climate scientist James Hansen used it in his 1988 testimony in the U.S. Senate. Since the 2000s, usage of climate change has increased. Various scientists, politicians and media may use the terms climate crisis or climate emergency to talk about climate change, and may use the term global heating instead of global warming.\n\n## Global temperature rise\n\n### Temperatures prior to present-day global warming\n\nOver the last few million years the climate cycled through ice ages. One of the hotter periods was the Last Interglacial, around 125,000 years ago, where temperatures were between 0.5 °C and 1.5 °C warmer than before the start of global warming. This period saw sea levels 5 to 10 metres higher than today. The most recent glacial maximum 20,000 years ago was some 5–7 °C colder. This period has sea levels that were over 125 metres (410 ft) lower than today.\nTemperatures stabilized in the current interglacial period beginning 11,700 years ago. This period also saw the start of agriculture. Historical patterns of warming and cooling, like the Medieval Warm Period and the Little Ice Age, did not occur at the same time across different regions. Temperatures may have reached as high as those of the late 20th century in a limited set of regions. Climate information for that period comes from climate proxies, such as trees and ice cores.\n\n### Warming since the Industrial Revolution\n\nAround 1850 thermometer records began to provide global coverage.\nBetween the 18th century and 1970 there was little net warming, as the warming impact of greenhouse gas emissions was offset by cooling from sulfur dioxide emissions. Sulfur dioxide causes acid rain, but it also produces sulfate aerosols in the atmosphere, which reflect sunlight and cause global dimming. After 1970, the increasing accumulation of greenhouse gases and controls on sulfur pollution led to a marked increase in temperature.\n\nOngoing changes in climate have had no precedent for several thousand years. Multiple datasets all show worldwide increases in surface temperature, at a rate of around 0.2 °C per decade. The 2016–2025 decade warmed to an average 1.26 °C [1.13–1.36 °C] compared to the pre-industrial baseline (1850–1900). Not every single year was warmer than the last: internal climate variability processes can make any year 0.2 °C warmer or colder than the average. From 1998 to 2013, negative phases of two such processes, Pacific decadal oscillation (PDO) and Atlantic multidecadal oscillation (AMO) caused a short slower period of warming called the \"global warming hiatus\". After the \"hiatus\", the opposite occurred, with 2024 well above the recent average at more than +1.5 °C. This is why the temperature change is defined in terms of a 20-year average, which reduces the noise of hot and cold years and decadal climate patterns, and detects the long-term signal.\nA wide range of other observations reinforce the evidence of warming. The upper atmosphere is cooling, because greenhouse gases are trapping heat near the Earth's surface, and so less heat is radiating into space. Warming reduces average snow cover and forces the retreat of glaciers. At the same time, warming also causes greater evaporation from the oceans, leading to more atmospheric humidity, and more and heavier precipitation. Plants are flowering earlier in spring, and thousands of animal species have been permanently moving to cooler areas.\n\n#### Differences by region\nDifferent regions of the world warm at different rates. The pattern is independent of where greenhouse gases are emitted, because the gases persist long enough to diffuse across the planet. Since the pre-industrial period, the average surface temperature over land regions has increased almost twice as fast as the global average surface temperature. This is because oceans lose more heat by evaporation and oceans can store a lot of heat. The thermal energy in the global climate system has grown with only brief pauses since at least 1970, and over 90% of this extra energy has been stored in the ocean. The rest has heated the atmosphere, melted ice, and warmed the continents.\nThe Northern Hemisphere and the North Pole have warmed much faster than the South Pole and Southern Hemisphere. The Northern Hemisphere not only has much more land, but also more seasonal snow cover and sea ice. As these surfaces flip from reflecting a lot of light to being dark after the ice has melted, they start absorbing more heat. Local black carbon deposits on snow and ice also contribute to Arctic warming. Arctic surface temperatures are increasing between three and four times faster than in the rest of the world. Melting of ice sheets near the poles weakens both the Atlantic and the Antarctic limb of thermohaline circulation, which further changes the distribution of heat and precipitation around the globe.\n\n### Future global temperatures\n\nThe World Meteorological Organization estimates there is almost a 50% chance of the five-year average global temperature exceeding +1.5 °C between 2024 and 2028. The IPCC expects the 20-year average to exceed +1.5 °C in the early 2030s.\nThe IPCC Sixth Assessment Report (2021) included projections that by 2100 global warming is very likely to reach 1.0–1.8 °C under a scenario with very low emissions of greenhouse gases, 2.1–3.5 °C under an intermediate emissions scenario, or 3.3–5.7 °C under a very high emissions scenario. The warming will continue past 2100 in the intermediate and high emission scenarios, with future projections of global surface temperatures by year 2300 being similar to millions of years ago.\nThe remaining carbon budget for staying beneath certain temperature increases is determined by modelling the carbon cycle and climate sensitivity to greenhouse gases. According to UNEP, global warming can be kept below 2.0 °C with a 50% chance if emissions after 2023 do not exceed 900 gigatonnes of CO2. This carbon budget corresponds to around 16 years of current emissions.\n\n## Causes of recent global temperature rise\n\nThe climate system experiences various cycles on its own which can last for years, decades or even centuries. For example, El Niño events cause short-term spikes in surface temperature while La Niña events cause short term cooling. Their relative frequency can affect global temperature trends on a decadal timescale. Other changes are caused by an imbalance of energy from external forcings. Examples of these include changes in the concentrations of greenhouse gases, solar luminosity, volcanic eruptions, and variations in the Earth's orbit around the Sun.\nTo determine the human contribution to climate change, unique \"fingerprints\" for all potential causes are developed and compared with both observed patterns and known internal climate variability. For example, solar forcing—whose fingerprint involves warming the entire atmosphere—is ruled out because only the lower atmosphere has warmed. Atmospheric aerosols produce a smaller, cooling effect. Other drivers, such as changes in albedo, are less impactful.\n\n### Greenhouse gases\n\nGreenhouse gases are transparent to sunlight, and thus allow it to pass through the atmosphere to heat the Earth's surface. The Earth radiates it as heat, and greenhouse gases absorb a portion of it. This absorption slows the rate at which heat escapes into space, trapping heat near the Earth's surface and warming it over time.\nWhile water vapour (≈50%) and clouds (≈25%) are the biggest contributors to the greenhouse effect, they primarily change as a function of temperature and are therefore mostly considered to be feedbacks that change climate sensitivity. On the other hand, concentrations of gases such as CO2 (≈20%), tropospheric ozone, CFCs and nitrous oxide are added or removed independently from temperature, and are therefore considered to be external forcings that change global temperatures.\nBefore the Industrial Revolution, naturally occurring amounts of greenhouse gases caused the air near the surface to be about 33 °C warmer than it would have been in their absence. Human activity since the Industrial Revolution, mainly extracting and burning fossil fuels (coal, oil, and natural gas), has increased the amount of greenhouse gases in the atmosphere. In 2022, the concentrations of CO2 and methane had increased by about 50% and 164%, respectively, since 1750. These CO2 levels are higher than they have been at any time during the last 14 million years, i.e., during the middle Cenozoic. Concentrations of methane are far higher than they were over the last 800,000 years.\n\nGlobal human-caused greenhouse gas emissions in 2019 were equivalent to 59 billion tonnes of CO2. Of these emissions, 75% was CO2, 18% was methane, 4% was nitrous oxide, and 2% was fluorinated gases. CO2 emissions primarily come from burning fossil fuels to provide energy for transport, manufacturing, heating, and electricity. Additional CO2 emissions come from deforestation and industrial processes, which include the CO2 released by the chemical reactions for making cement, steel, aluminium, and fertilizer. Methane emissions come from livestock, wetlands, anure, rice cultivation, landfills, wastewater, and coal mining, as well as oil and gas extraction. Nitrous oxide emissions largely come from the microbial decomposition of fertilizer.\nWhile methane only lasts in the atmosphere for an average of 12 years, CO2 lasts much longer. The Earth's surface absorbs CO2 as part of the carbon cycle. While plants on land and in the ocean absorb most excess emissions of CO2 every year, that CO2 is returned to the atmosphere when biological matter is digested, burns, or decays. Land-surface carbon sink processes, such as carbon fixation in the soil and photosynthesis, remove about 29% of annual global CO2 emissions. The ocean has absorbed 20 to 30% of emitted CO2 over the last two decades. CO2 is only removed from the atmosphere for the long term when it is stored in the Earth's crust, which is a process that can take millions of years to complete.\n\n### Land surface changes\n\nAround 30% of Earth's land area is largely unusable for humans (glaciers, deserts, etc.), 26% is forests, 10% is shrubland and 34% is agricultural land. Deforestation is the main land use change contributor to global warming, as the destroyed trees release CO2, and are not replaced by new trees, removing that carbon sink. Between 2001 and 2018, 27% of deforestation was from permanent clearing to enable agricultural expansion for crops and livestock. Another 24% has been lost to temporary clearing under the shifting cultivation agricultural systems. 26% was due to logging for wood and derived products, and wildfires have accounted for the remaining 23%. Some forests have not been fully cleared, but were already degraded by these impacts. Restoring these forests also recovers their potential as a carbon sink.\nLocal vegetation cover impacts how much of the sunlight gets reflected back into space (albedo), and how much heat is lost by evaporation. For instance, the change from a dark forest to grassland makes the surface lighter, causing it to reflect more sunlight. Deforestation can also modify the release of chemical compounds that influence clouds, and can change the roughness of Earth’s surface in a way affecting wind speed. In tropic and temperate areas the net effect is to produce significant warming, and forest restoration can make local temperatures cooler. At latitudes closer to the poles, there is a cooling effect as forest is replaced by snow-covered (and more reflective) plains. Globally, these increases in surface albedo have been the dominant direct influence on temperature from land use change. Thus, land use change to date is estimated to have a slight cooling effect.\n\n### Other factors\n\n#### Aerosols and clouds\nAir pollution, in the form of aerosols, affects the climate on a large scale. Aerosols scatter and absorb solar radiation. From 1961 to 1990, a gradual reduction in the amount of sunlight reaching the Earth's surface was observed. This phenomenon is popularly known as global dimming, and is primarily attributed to sulfate aerosols produced by the combustion of fossil fuels with heavy sulfur concentrations like coal and bunker fuel. Smaller contributions come from black carbon (from combustion of fossil fuels and biomass), and from dust. Globally, aerosols have been declining since 1990 due to pollution controls, meaning that they no longer mask greenhouse gas warming as much.\nAerosols also have indirect effects on the Earth's energy budget. Sulfate aerosols act as cloud condensation nuclei and lead to clouds that have more and smaller cloud droplets. These clouds reflect solar radiation more efficiently than clouds with fewer and larger droplets. They also reduce the growth of raindrops, which makes clouds more reflective to incoming sunlight. Indirect effects of aerosols are the largest uncertainty in radiative forcing.\nWhile aerosols typically limit global warming by reflecting sunlight, black carbon in soot that falls on snow or ice can contribute to global warming. The resulting excess heat accelerates the melting of ice sheets and glaciers, which in turn contributes significantly to global sea-level rise. Limiting new black carbon deposits in the Arctic could reduce global warming by 0.2 °C by 2050. The effect of decreasing sulfur content of fuel oil for ships since 2020 is estimated to cause an additional 0.05 °C increase in global mean temperature by 2050.\n\n#### Solar and volcanic activity\n\nAs the Sun is the Earth's primary energy source, changes in incoming sunlight directly affect the climate system. Solar irradiance has been measured directly by satellites, and indirect measurements are available from the early 1600s onwards. Since 1880, there has been no upward trend in the amount of the Sun's energy reaching the Earth, in contrast to the warming of the lower atmosphere (the troposphere). The upper atmosphere (the stratosphere) would also be warming if the Sun was sending more energy to Earth, but instead, it has been cooling.\nThis is consistent with greenhouse gases preventing heat from leaving the Earth's atmosphere.\nExplosive volcanic eruptions can release gases, dust and ash that partially block sunlight and reduce temperatures, or they can send water vapour into the atmosphere, which adds to greenhouse gases and increases temperatures. These impacts on temperature only last for several years, because both water vapour and volcanic material have low persistence in the atmosphere. Volcanic CO2 emissions are more persistent, but they are equivalent to less than 1% of current human-caused CO2 emissions. Volcanic activity still represents the single largest natural impact (forcing) on temperature in the industrial era. Yet, like the other natural forcings, it has had negligible impacts on global temperature trends since the Industrial Revolution.\n\n#### Climate change feedbacks\n\nThe climate system's response to an initial forcing is shaped by feedbacks, which either amplify or dampen the change. Self-reinforcing or positive feedbacks increase the response, while balancing or negative feedbacks reduce it. The main reinforcing feedbacks are the water-vapour feedback, the ice–albedo feedback, and the net cloud feedback. The primary balancing mechanism is radiative cooling, as Earth's surface gives off more heat to space in response to rising temperature. In addition to temperature feedbacks, there are feedbacks in the carbon cycle, such as the fertilizing effect of CO2 on plant growth. Feedbacks are expected to trend in a positive direction as greenhouse gas emissions continue, raising climate sensitivity.\nThese feedback processes alter the pace of global warming. For instance, warmer air can hold more moisture in the form of water vapour, which is itself a potent greenhouse gas. Warmer air can also make clouds higher and thinner, and therefore more insulating, increasing climate warming. The reduction of snow cover and sea ice in the Arctic is another major feedback, this reduces the reflectivity of the Earth's surface in the region and accelerates Arctic warming. This additional warming also contributes to permafrost thawing, which releases methane and CO2 into the atmosphere.\nAround half of human-caused CO2 emissions have been absorbed by land plants and by the oceans. This fraction is not static and if future CO2 emissions decrease, the Earth will be able to absorb up to around 70%. If they increase substantially, it'll still absorb more carbon than now, but the overall fraction will decrease to below 40%. This is because climate change increases droughts and heat waves that eventually inhibit plant growth on land, and soils will release more carbon from dead plants when they are warmer. The rate at which oceans absorb atmospheric carbon will be lowered as they become more acidic and experience changes in thermohaline circulation and phytoplankton distribution. Uncertainty over feedbacks, particularly cloud cover, is the major reason why different climate models project different magnitudes of warming for a given amount of emissions.\n\n## Modelling\n\nA climate model is a representation of the physical, chemical and biological processes that affect the climate system. Models include natural processes like changes in the Earth's orbit, historical changes in the Sun's activity, and volcanic forcing. Models are used to estimate the degree of warming future emissions will cause when accounting for the strength of climate feedbacks. Models also predict the circulation of the oceans, the annual cycle of the seasons, and the flows of carbon between the land surface and the atmosphere.\nThe physical realism of models is tested by examining their ability to simulate current or past climates. Past models have underestimated the rate of Arctic shrinkage and underestimated the rate of precipitation increase. Additionally, climate models may be unable to adequately predict short-term regional climatic shifts.\nA subset of climate models combine societal factors with physical climate information to simulate how population, economic growth, and energy use affect—and interact with—the physical climate. With this information, these models can produce scenarios of future greenhouse gas emissions. This is then used as input for physical climate models and carbon cycle models to predict how atmospheric concentrations of greenhouse gases might change. Depending on the socioeconomic scenario and the mitigation scenario, models produce atmospheric CO2 concentrations that range widely between 380 and 1400 ppm.\n\n## Impacts\n\n### Environmental effects\n\nThe environmental effects of climate change are broad and far-reaching, affecting oceans, ice, and weather. Changes may occur gradually or rapidly. Evidence for these effects comes from studying climate change in the past, from modelling, and from modern observations. Since the 1950s, droughts and heat waves have appeared simultaneously with increasing frequency. Extremely wet or dry events within the monsoon period have increased in India and East Asia. Monsoonal precipitation over the Northern Hemisphere has increased since 1980. The rainfall rate and intensity of hurricanes and typhoons is likely increasing, and the geographic range likely expanding poleward in response to climate warming. The frequency of tropical cyclones has not increased as a result of climate change.\n\nGlobal sea level is rising as a consequence of thermal expansion and the melting of glaciers and ice sheets. Sea level rise has increased over time, reaching 4.8 cm per decade between 2014 and 2023. Over the 21st century, the IPCC projects 32–62 cm of sea level rise under a low emission scenario, 44–76 cm under an intermediate one and 65–101 cm under a very high emission scenario. Marine ice sheet instability processes in Antarctica may add substantially to these values, including the possibility of a 2-meter sea level rise by 2100 under high emissions.\nClimate change has led to decades of shrinking and thinning of the Arctic sea ice. While ice-free summers are expected to be rare at 1.5 °C degrees of warming, they are set to occur once every three to ten years at a warming level of 2 °C. Higher atmospheric CO2 concentrations cause more CO2 to dissolve in the oceans, which is making them more acidic. Because oxygen is less soluble in warmer water, its concentrations in the ocean are decreasing, and dead zones are expanding.\n\n### Tipping points and long-term impacts\n\nGreater degrees of global warming increase the risk of passing through 'tipping points' –thresholds beyond which certain major impacts can no longer be avoided even if temperatures return to their previous state. For instance, the Greenland ice sheet is already melting, but if global warming reaches levels between 1.7 °C and 2.3 °C, its melting will continue until it fully disappears. If the warming is later reduced to 1.5 °C or less, it will still lose a lot more ice than if the warming was never allowed to reach the threshold in the first place. While the ice sheets would melt over millennia, other tipping points would occur faster and give societies less time to respond. The collapse of major ocean currents like the Atlantic meridional overturning circulation (AMOC), and irreversible damage to key ecosystems like the Amazon rainforest and coral reefs can unfold in a matter of decades. The collapse of the AMOC would be a severe climate catastrophe, resulting in a cooling of the Northern Hemisphere.\nThe long-term effects of climate change on oceans include further ice melt, ocean warming, sea level rise, ocean acidification and ocean deoxygenation. The timescale of long-term impacts are centuries to millennia due to CO2's long atmospheric lifetime. The result is an estimated total sea level rise of 2.3 metres per degree Celsius (4.2 ft/°F) after 2000 years. Oceanic CO2 uptake is slow enough that ocean acidification will also continue for hundreds to thousands of years. Deep oceans (below 2,000 metres (6,600 ft)) are also already committed to losing over 10% of their dissolved oxygen by the warming which occurred to date. Further, the West Antarctic ice sheet appears committed to practically irreversible melting, which would increase the sea levels by at least 3.3 m (10 ft 10 in) over approximately 2000 years.\n\n### Nature and wildlife\n\nRecent warming has driven many terrestrial and freshwater species poleward and towards higher altitudes. For instance, the range of hundreds of North American birds has shifted northward at an average rate of 1.5 km/year over the past 55 years. Higher atmospheric CO2 levels and an extended growing season have resulted in global greening. However, heatwaves and drought have reduced ecosystem productivity in some regions. The future balance of these opposing effects is unclear. A related phenomenon driven by climate change is woody plant encroachment, affecting up to 500 million hectares globally. Climate change has contributed to the expansion of drier climate zones, such as the expansion of deserts in the subtropics. The size and speed of global warming is making abrupt changes in ecosystems more likely. Overall, it is expected that climate change will result in the extinction of many species.\nThe oceans have heated more slowly than the land, but plants and animals in the ocean have migrated towards the colder poles faster than species on land. Just as on land, heat waves in the ocean occur more frequently due to climate change, harming a wide range of organisms such as corals, kelp, and seabirds. Ocean acidification makes it harder for marine calcifying organisms such as mussels, barnacles and corals to produce shells and skeletons; and heatwaves have bleached coral reefs. Harmful algal blooms enhanced by climate change and eutrophication lower oxygen levels, disrupt food webs and cause great loss of marine life. Coastal ecosystems are under particular stress. Almost half of global wetlands have disappeared due to climate change and other human impacts. Plants have come under increased stress from damage by insects.\n\n### Humans\n\nThe effects of climate change are impacting humans everywhere in the world. Impacts can be observed on all continents and ocean regions, with low-latitude, less developed areas facing the greatest risk. Continued warming has potentially \"severe, pervasive and irreversible impacts\" for people and ecosystems. The risks are unevenly distributed, but are generally greater for disadvantaged people in developing and developed countries.\n\n#### Health and food\n\nThe World Health Organization calls climate change one of the biggest threats to global health in the 21st century. Scientists have warned about the irreversible harms it poses. Extreme weather events affect public health, and food and water security. Temperature extremes lead to increased illness and death. Climate change increases the intensity and frequency of extreme weather events. It can affect transmission of infectious diseases, such as dengue fever and malaria. According to the World Economic Forum, 14.5 million more deaths are expected due to climate change by 2050. 30% of the global population currently live in areas where extreme heat and humidity are already associated with excess deaths. By 2100, 50% to 75% of the global population would live in such areas.\nWhile total crop yields have been increasing in the past 50 years due to agricultural improvements, climate change has already decreased the rate of yield growth. Fisheries have been negatively affected in multiple regions. While agricultural productivity has been positively affected in some high latitude areas, mid- and low-latitude areas have been negatively affected. Climate change affects land suitability for many crops, with suitable areas for given crops usually moving to higher latitudes and altitudes. According to the World Economic Forum, an increase in drought in certain regions could cause 3.2 million deaths from malnutrition by 2050 and stunting in children. With 2 °C warming, global livestock headcounts could decline by 7–10% by 2050, as less animal feed will be available. If the emissions continue to increase for the rest of century, then over 9 million climate-related deaths would occur annually by 2100.\n\n#### Economics, livelihoods and inequality\n\nEconomic damages due to climate change may be severe and there is a chance of disastrous consequences. Severe impacts are expected in South-East Asia and sub-Saharan Africa, where most of the local inhabitants are dependent upon natural and agricultural resources. Heat stress can prevent outdoor labourers from working. If warming reaches 4 °C then labour capacity in those regions could be reduced by 30 to 50%. The World Bank estimates that between 2016 and 2030, climate change could drive over 120 million people into extreme poverty without adaptation.\nInequalities based on wealth and social status have worsened due to climate change. Major difficulties in mitigating, adapting to, and recovering from climate shocks are faced by marginalized people who have less control over resources. Indigenous people, who are subsistent on their land and ecosystems, will face endangerment to their wellness and lifestyles due to climate change. An expert elicitation concluded that the role of climate change in armed conflict has been small compared to factors such as socio-economic inequality and state capabilities.\nWhile women are not inherently more at risk from climate change and shocks, limits on women's resources and discriminatory gender norms constrain their adaptive capacity and resilience. For example, women's work burdens, including hours worked in agriculture, tend to decline less than men's during climate shocks such as heat stress.\nClimate change threatens the sports economy by disrupting seasons, damaging infrastructure and reducing fan engagement, with the most immediate risks seen in football, winter sports and outdoor events.\n\n#### Climate migration\n\nLow-lying islands and coastal communities are threatened by sea level rise, which makes urban flooding more common. Sometimes, land is permanently lost to the sea. This could lead to statelessness for people in island nations, such as the Maldives and Tuvalu. In some regions, the rise in temperature and humidity may be too severe for humans to adapt to. With worst-case climate change, models project that areas almost one-third of humanity live in might become Sahara-like uninhabitable and extremely hot climates.\nThese factors can drive climate or environmental migration, within and between countries. More people are expected to be displaced because of sea level rise, extreme weather and conflict from increased competition over natural resources. Climate change may also increase vulnerability, leading to \"trapped populations\" who are not able to move due to a lack of resources.\n\n## Reducing and recapturing emissions\n\nClimate change can be mitigated by reducing the rate at which greenhouse gases are emitted into the atmosphere, and by increasing the rate at which carbon dioxide is removed from the atmosphere. To limit global warming to less than 2 °C global greenhouse gas emissions need to be net-zero by 2070. This requires far-reaching, systemic changes on an unprecedented scale in energy, land, cities, transport, buildings, and industry.\nThe United Nations Environment Programme estimates that countries need to triple their pledges under the Paris Agreement within the next decade to limit global warming to 2 °C. With pledges made under the Paris Agreement as of 2024, there would be a 66% chance that global warming is kept under 2.8 °C by the end of the century (range: 1.9–3.7 °C, depending on exact implementation and technological progress). When only considering current policies, this raises to 3.1 °C. Globally, limiting warming to 2 °C may result in higher economic benefits than economic costs.\nAlthough there is no single pathway to limit global warming to 2 °C, most scenarios and strategies see a major increase in the use of renewable energy in combination with increased energy efficiency measures to generate the needed greenhouse gas reductions. To reduce pressures on ecosystems and enhance their carbon sequestration capabilities, changes would also be necessary in agriculture and forestry, such as preventing deforestation and restoring natural ecosystems by reforestation.\nOther approaches to mitigating climate change have a higher level of risk. Scenarios that limit global warming to 1.5 °C typically project the large-scale use of carbon dioxide removal methods over the 21st century. There are concerns, though, about over-reliance on these technologies, and environmental impacts. \nSolar radiation modification (SRM) is a proposal for reducing global warming by reflecting some sunlight away from Earth and back into space. Because it does not reduce greenhouse gas concentrations, it would not address ocean acidification and is not considered mitigation. SRM should be considered only as a supplement to mitigation, not a replacement for it, due to risks such as rapid warming if it were abruptly stopped and not restarted. The most-studied approach is stratospheric aerosol injection. SRM could reduce global warming and some of its impacts, though imperfectly. It poses environmental risks, such as changes to rainfall patterns, as well as political challenges, such as who would decide whether to use it.\n\n### Clean energy\n\nRenewable energy is key to limiting climate change. For decades, fossil fuels have accounted for roughly 80% of the world's energy use. The remaining share has been split between nuclear power and renewables (including hydropower, bioenergy, wind and solar power and geothermal energy). Fossil fuel use is expected to peak in absolute terms prior to 2030 and then to decline, with coal use experiencing the sharpest reductions. Renewables represented 86% of all new electricity generation installed in 2023. Other forms of clean energy, such as nuclear and hydropower, currently have a larger share of the energy supply. However, their future growth forecasts appear limited in comparison.\nWhile solar panels and onshore wind are now among the cheapest forms of adding new power generation capacity in many locations, green energy policies are needed to achieve a rapid transition from fossil fuels to renewables. To achieve carbon neutrality by 2050, renewable energy would become the dominant form of electricity generation, rising to 85% or more by 2050 in some scenarios. Investment in coal would be eliminated and coal use nearly phased out by 2050.\nElectricity generated from renewable sources would also need to become the main energy source for heating and transport. Transport can switch away from internal combustion engine vehicles and towards electric vehicles, public transit, and active transport (cycling and walking). For shipping and flying, low-carbon fuels would reduce emissions. Heating could be increasingly decarbonized with technologies like heat pumps.\nThere are obstacles to the continued rapid growth of clean energy, including renewables. Wind and solar produce energy intermittently and with seasonal variability. Traditionally, hydro dams with reservoirs and fossil fuel power plants have been used when variable energy production is low. Going forward, battery storage can be expanded, energy demand and supply can be matched, and long-distance transmission can smooth variability of renewable outputs. Bioenergy is often not carbon-neutral and may have negative consequences for food security. The growth of nuclear power is constrained by controversy around radioactive waste, nuclear weapon proliferation, and accidents. Hydropower growth is limited by the fact that the best sites have been developed, and new projects are confronting increased social and environmental concerns.\nLow-carbon energy improves human health by minimizing climate change as well as reducing air pollution deaths, which were estimated at 7 million annually in 2016. Meeting the Paris Agreement goals that limit warming to a 2 °C increase could save about a million of those lives per year by 2050, whereas limiting global warming to 1.5 °C could save millions and simultaneously increase energy security and reduce poverty. Improving air quality also has economic benefits which may be larger than mitigation costs.\n\n### Energy conservation\n\nReducing energy demand is another major aspect of reducing emissions. If less energy is needed, there is more flexibility for clean energy development. It also makes it easier to manage the electricity grid, and minimizes carbon-intensive infrastructure development. Major increases in energy efficiency investment will be required to achieve climate goals, comparable to the level of investment in renewable energy. Several COVID-19 related changes in energy use patterns, energy efficiency investments, and funding have made forecasts for this decade more difficult and uncertain.\nStrategies to reduce energy demand vary by sector. In the transport sector, passengers and freight can switch to more efficient travel modes, such as buses and trains, or use electric vehicles. Industrial strategies to reduce energy demand include improving heating systems and motors, designing less energy-intensive products, and increasing product lifetimes. In the building sector the focus is on better design of new buildings, and higher levels of energy efficiency in retrofitting. The use of technologies like heat pumps can also increase building energy efficiency.\n\n### Agriculture and industry\n\n Agriculture and forestry face a triple challenge of limiting greenhouse gas emissions, preventing the further conversion of forests to agricultural land, and meeting increases in world food demand. A set of actions could reduce agriculture and forestry-based emissions by two-thirds from 2010 levels. These include reducing growth in demand for food and other agricultural products, increasing land productivity, protecting and restoring forests, and reducing greenhouse gas emissions from agricultural production.\nOn the demand side, a key component of reducing emissions is shifting people towards plant-based diets. Eliminating the production of livestock for meat and dairy would eliminate about three-quarters of all emissions from agriculture and other land use. Livestock also occupy 37% of ice-free land area on Earth and consume feed from the 12% of land area used for crops, driving deforestation and land degradation.\nSteel and cement production are responsible for about 13% of industrial CO2 emissions. In these industries, carbon-intensive materials such as coke and lime play an integral role in the production, so that reducing CO2 emissions requires research into alternative chemistries. Where energy production or CO2-intensive heavy industries continue to produce waste CO2, technology can sometimes be used to capture and store most of the gas instead of releasing it to the atmosphere. This technology, carbon capture and storage (CCS), could have a critical but limited role in reducing emissions. It is relatively expensive and has been deployed only to an extent that removes around 0.1% of annual greenhouse gas emissions.\n\n### Carbon dioxide removal\n\nNatural carbon sinks can be enhanced to sequester significantly larger amounts of CO2 beyond naturally occurring levels. Reforestation and afforestation (planting forests where there were none before) are among the most mature sequestration techniques, although the latter raises food security concerns. Farmers can promote sequestration of carbon in soils through practices such as use of winter cover crops, reducing the intensity and frequency of tillage, and using compost and manure as soil amendments. Forest and landscape restoration yields many benefits for the climate, including greenhouse gas emissions sequestration and reduction. Restoration/recreation of coastal wetlands, prairie plots and seagrass meadows increases the uptake of carbon into organic matter. When carbon is sequestered in soils and in organic matter such as trees, there is a risk of the carbon being re-released into the atmosphere later through changes in land use, fire, or other changes in ecosystems. \nThe use of bioenergy in conjunction with carbon capture and storage (BECCS) can result in net negative emissions as CO2 is drawn from the atmosphere. It remains highly uncertain whether carbon dioxide removal techniques will be able to play a large role in limiting warming to 1.5 °C. Policy decisions that rely on carbon dioxide removal increase the risk of global warming rising beyond international goals.\n\n## Adaptation\n\nAdaptation is \"the process of adjustment to current or expected changes in climate and its effects\". Without additional mitigation, adaptation cannot avert the risk of \"severe, widespread and irreversible\" impacts. More severe climate change requires more transformative adaptation, which can be prohibitively expensive. The capacity and potential for humans to adapt is unevenly distributed across different regions and populations, and developing countries generally have less. The first two decades of the 21st century saw an increase in adaptive capacity in most low- and middle-income countries with improved access to basic sanitation and electricity, but progress is slow. Many countries have implemented adaptation policies. However, there is a considerable gap between necessary and available finance.\nAdaptation to sea level rise consists of avoiding at-risk areas, learning to live with increased flooding, and building flood controls. If that fails, managed retreat may be needed. There are economic barriers for tackling dangerous heat impact. Avoiding strenuous work or having air conditioning is not possible for everybody. In agriculture, adaptation options include a switch to more sustainable diets, diversification, erosion control, and genetic improvements for increased tolerance to a changing climate. Insurance allows for risk-sharing, but is often difficult to get for people on lower incomes. Education, migration and early warning systems can reduce climate vulnerability. Planting mangroves or encouraging other coastal vegetation can buffer storms.\nEcosystems adapt to climate change, a process that can be supported by human intervention. By increasing connectivity between ecosystems, species can migrate to more favourable climate conditions. Species can also be introduced to areas acquiring a favourable climate. Protection and restoration of",
+  "generated": {
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "at": "2026-12-02T15:31:28.952Z"
+  }
+}

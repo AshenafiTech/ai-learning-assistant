@@ -1,0 +1,360 @@
+{
+  "slug": "newtons-laws",
+  "audience": "high-school",
+  "subject": {
+    "en": "Physics",
+    "am": "ፊዚክስ (Physics)"
+  },
+  "title": {
+    "en": "Newton's laws of motion",
+    "am": "የኒተን የእንቅስቃሴ ሕጎች (Newton's laws of motion)"
+  },
+  "summary": {
+    "en": "Newton's laws of motion are three physical laws that describe the relationship between an object's motion and the forces acting upon it. They form the foundation of classical mechanics.",
+    "am": "የኒውተን የእንቅስቃሴ ሕጎች የእቃውን እንቅስቃሴ እና በእሱ ላይ የሚሠሩትን ኃይሎች ግንኙነት የሚገልጹ ሦስት የፊዚክስ ሕጎች ናቸው። እነሱም ክላሲካል ሜካኒክስ (classical mechanics) መሠረት ይመሰርታሉ።"
+  },
+  "notes": {
+    "en": "## Overview\nNewton's laws of motion are three physical laws that describe the relationship between the motion of an object and the forces acting on it. First stated by Isaac Newton in his 1687 book Philosophiæ Naturalis Principia Mathematica, these laws form the basis of Newtonian mechanics.\n\n## Key ideas\n### First Law (Inertia)\n- Every body continues in its state of rest, or of uniform motion in a straight line, unless compelled to change by forces impressed upon it.\n- This expresses the principle of inertia, meaning the natural behavior of a body is to move in a straight line at a constant speed.\n- No inertial observer is privileged over any other, and there is no absolute standard of rest.\n\n### Second Law (Force and Momentum)\n- The net force on a body at any instant is equal to the rate at which the body's momentum is changing with time, written as $F = \\frac{dp}{dt}$.\n- When mass does not change, force equals mass multiplied by acceleration ($F = ma$).\n- Forces add as vectors, and when the net force is zero, the body experiences no acceleration and is in mechanical equilibrium.\n\n### Third Law (Action and Reaction)\n- If two bodies exert forces on each other, these forces have the same magnitude but opposite directions.\n- The \"action\" and \"reaction\" apply to different bodies (for example, Earth's gravity pulling a book versus the book's gravitational pull on Earth).\n- This law relates to the conservation of momentum.\n\n## Key terms\n- **Force** — A quantitative representation of a push or a pull, which is a vector quantity.\n- **Inertia** — The natural tendency of a body to remain at rest or in uniform motion in a straight line.\n- **Momentum** — The product of a body's mass and its velocity ($p = mv$).\n- **Acceleration** — The time derivative of velocity, representing the rate of change of velocity over time.\n- **Center of mass** — A single point where the mass of an extended body can be imagined to be concentrated.\n\n## Example\nIf a body falls from rest near the surface of the Earth in the absence of air resistance, it undergoes free fall and accelerates at a constant rate. Combining Newton's second law with the law of universal gravitation shows that the falling body's mass cancels out from both sides, meaning the acceleration depends only on gravitational constants, the Earth's mass, and distance, resulting in an acceleration denoted as $g \\approx 9.8 \\text{ m/s}^2$.\n\n## Remember\n- Newton's first law establishes the principle of inertia and states that external forces are required to change an object's state of rest or uniform motion.\n- Newton's second law mathematically links force, mass, and acceleration through the formula $F = ma$ (or $F = \\frac{dp}{dt}$). \n- Newton's third law states that mutual forces between two bodies are equal in magnitude and opposite in direction, but they act on different bodies.\n- Position, velocity, acceleration, and force are all vector quantities possessing both magnitude and direction.\n- Newtonian mechanics is a very good approximation for everyday physical systems when speeds are much smaller than the speed of light.",
+    "am": "## አጠቃላይ እይታ (Overview)\nየኒውተን የእንቅስቃሴ ሕጎች የእቃውን እንቅስቃሴ እና በእሱ ላይ የሚሠሩትን ኃይሎች ግንኙነት የሚገልጹ ሦስት የፊዚክስ ሕጎች ናቸው። መጀመሪያ በአይዛክ ኒውተን (Isaac Newton) በ1687 በታተመው መጽሐፉ (Philosophiæ Naturalis Principia Mathematica) ላይ የቀረቡ ሲሆን፣ እነዚህ ሕጎች የኒውቶናዊያን ሜካኒክስ (Newtonian mechanics) መሠረት ይመሰርታሉ።\n\n## ዋና ዋና ሐሳቦች (Key ideas)\n### የመጀመሪያው ሕግ (የድብርት ወይም የኢነርሻ ሕግ - Inertia)\n- በእቃው ላይ የሚሠራ ውጫዊ ኃይል ካልተጫነበት በስተቀር ማንኛውም አካል በዕረታ ሁኔታው ወይም በቀጥታ መስመር ላይ ባለው ዩኒፎርም እንቅስቃሴው ይቀጥላል።\n- ይህ የድብርትን (Inertia) መርህ ይገልጻል፣ የዕቃው ተፈጥሯዊ ባሕርይ በቀጥታ መስመር በቋሚ ፍጥነት መንቀሳቀስ መሆኑን ያሳያል።\n- ምንም የተለየ የኢነርሻ ታዛቢ (inertial observer) ከሌላው የተለየ προνομ የለውም፣ እና ፍጹም የዕረታ መለኪያ የለም።\n\n### ሁለተኛው ሕግ (ኃይል እና ሞመንተም - Force and Momentum)\n- በማንኛውም ጊዜ በእቃ ላይ የሚኖረው የተጣራ ኃይል (net force) ከእቃው ሞመንተም የጊዜ ለውጥ መጠን ጋር እኩል ነው፣ ይህም $F = \\frac{dp}{dt}$ ተብሎ ይጻፋል።\n- መጠኑ ሳይለወጥ ሲቀር፣ ኃይል ከጅምላ (mass) እና ከማጣደፍ (acceleration) ብዜት ጋር እኩል ይሆናል ($F = ma$)።\n- ኃይሎች እንደ ቬክተር (vectors) ይደመራሉ። የተጣራው ኃይል ዜሮ ሲሆን፣ አካሉ ማጣደፍ አይኖረውም እና በሜካኒካዊ እኩሌታ (mechanical equilibrium) ውስጥ ይገኛል።\n\n### ሦስተኛው ሕግ (ድርጊት እና ምላሽ - Action and Reaction)\n- ሁለት አካላት እርስ በእርሳቸው ኃይል የሚለዋወጡ ከሆነ፣ እነዚህ ኃይሎች እኩል መጠን እና ተቃራኒ አቅጣጫዎች አሏቸው።\n- \"ድርጊት\" እና \"ምላሽ\" በተለያዩ አካላት ላይ ይሠራሉ (ለምሳሌ፣ የምድር ስበት መጽሐፍን መሳብ ከ መጽሐፉ በምድር ላይ የሚያደርገው የስበት ኃይል ስብጥር)።\n- ይህ ሕግ ከሞመንተም ጥበቃ (conservation of momentum) ጋር የተያያዘ ነው።\n\n## ዋና ዋና ቃላት (Key terms)\n- **ኃይል (Force)** — የመግፋት ወይም የመሳብ መጠን መግለጫ ሲሆን የቬክተር (vector) መጠን ነው።\n- **ድብርት (Inertia)** — አካል በእረታ ወይም በቀጥታ መስመር በዩኒፎርም እንቅስቃሴ የመቆየት ተፈጥሯዊ ዝንባሌ ነው።\n- **ሞመንተም (Momentum)** — የአካሉ ጅምላ እና የፍጥነት ብዜት ($p = mv$)።\n- **ማጣደፍ (Acceleration)** — የፍጥነት የጊዜ ተዋጽኦ (time derivative) ሲሆን፣ ፍጥነት በጊዜ ሂደት የሚለወጥበትን መጠን ይወክላል።\n- **የጅምላ ማዕከል (Center of mass)** — የተዘረጋ አካል ጅምላ በአንድ ነጥብ ላይ የተከማቸበት እንደሆነ ሊታሰብ የሚችል ነጥብ።\n\n## ምሳሌ (Example)\nአንድ አካል በአየር ግጭት እጥረት በምድር ገጽ አቅራቢያ ከዕረታ ሁኔታ ቢወድቅ፣ ነጻ ውድቀት (free fall) ውስጥ ይገባል እና በቋሚ መጠን ይጣደፋል። የኒውተንን ሁለተኛ ሕግ ከአለም አቀፍ የስበት ሕግ ጋር በማጣመር የወደቀው አካል ጅምላ ከሁለቱም ጎኖች እንደሚሰረዝ ያሳያል፣ ይህ ማለት ማጣደፉ የሚወሰነው በስበት ቋሚዎች፣ በምድር ጅምላ እና ርቀት ላይ ብቻ ነው፣ ይህም $g \\approx 9.8 \\text{ m/s}^2$ ተብሎ የሚታወቅ ማጣደፍን ያስከትላል።\n\n## ማስታወስ የሚገባን (Remember)\n- የኒውተን የመጀመሪያ ሕግ የድብርትን (Inertia) መርህ ያቋቁማል እና የአንድን እቃ የዕረታ ወይም የዩኒፎርም እንቅስቃሴ ሁኔታ ለመቀየር ውጫዊ ኃይሎች እንደሚያስፈልጉ ይገልጻል።\n- የኒውተን ሁለተኛ ሕግ ኃይልን፣ ጅምላን እና ማጣደፍን በሂሳብ ቀመር $F = ma$ (ወይም $F = \\frac{dp}{dt}$) ያገናኛል።\n- የኒውተን ሦስተኛ ሕግ በሁለት አካላት መካከል ያሉ የጋራ ኃይሎች በመጠን እኩል እና አቅጣጫቸው ተቃራኒ መሆናቸውን ይገልጻል፣ ነገር ግን በተለያዩ አካላት ላይ ይሠራሉ።\n- አቀማመጥ፣ ፍጥነት፣ ማጣደፍ እና ኃይል ሁለቱንም መጠን እና አቅጣጫ ያላቸው የቬክተር (vector) መጠኖች ናቸው።\n- የኒውቶናዊያን ሜካኒክስ (Newtonian mechanics) ፍጥነቶች ከብርሃን ፍጥነት በጣም በሚያንሱበት ጊዜ ለዕለት ተዕለት ፊዚካዊ ሥርዓቶች በጣም ጥሩ ግምት ነው።"
+  },
+  "cards": {
+    "en": [
+      {
+        "question": "What are Newton's laws of motion?",
+        "answer": "They are three physical laws that describe the relationship between the motion of an object and the forces acting on it.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Who first stated the three laws of motion, and in which work?",
+        "answer": "Isaac Newton first stated them in his book Philosophiæ Naturalis Principia Mathematica, published in 1687.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What does Newton's first law state about a body's motion?",
+        "answer": "A body remains at rest, or in motion at a constant speed in a straight line, unless acted upon by a force.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What principle is expressed by Newton's first law?",
+        "answer": "It expresses the principle of inertia, which means the natural behavior of a body is to move in a straight line at constant speed.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What is an inertial observer?",
+        "answer": "An inertial observer is someone who makes quantitative observations while feeling no effects of motion, such as watching a train move smoothly at constant speed.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "According to Newton's second law, what is the net force on a body equal to?",
+        "answer": "It is equal to the body's mass multiplied by its acceleration, or the rate at which its momentum changes with time.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What formula represents Newton's second law when mass is constant?",
+        "answer": "The formula is F equals m times a, where F is force, m is mass, and a is acceleration.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What is mechanical equilibrium?",
+        "answer": "It is a state where the net force on a body is equal to zero and the body does not accelerate.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What does Newton's third law state?",
+        "answer": "If two bodies exert forces on each other, these forces have the same magnitude but opposite directions.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What principle is related to Newton's third law?",
+        "answer": "It is related to the more fundamental principle known as the conservation of momentum.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "Why is the common phrase 'action equals reaction' often misleading for students?",
+        "answer": "It can cause confusion because the 'action' and 'reaction' forces apply to two different bodies, not the same body.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What is the study of the behavior of massive bodies using Newton's laws called?",
+        "answer": "It is known as Newtonian mechanics.",
+        "difficulty": "easy"
+      }
+    ],
+    "am": [
+      {
+        "question": "የኒውተን የእንቅስቃሴ ህጎች (Newton's laws of motion) ምንድን ናቸው?",
+        "answer": "እነሱም የአንድን አካል እንቅስቃሴ እና በእሱ ላይ የሚሠሩትን ኃይሎች ግንኙነት የሚገልጹ ሦስት ፊዚካዊ ህጎች ናቸው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "ሦስቱን የእንቅስቃሴ ህጎች መጀመሪያ የገለጸው ማን ነው? በየትኛው ሥራውስ?",
+        "answer": "አይዛክ ኒውተን (Isaac Newton) መጀመሪያ የገለጻቸው እ.ኤ.አ. በ 1687 በታተመው 'Philosophiæ Naturalis Principia Mathematica' በተባለው መጽሐፉ ውስጥ ነው።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የኒውተን የመጀመሪያ ህግ ስለ አንድ አካል እንቅስቃሴ ምን ይላል?",
+        "answer": "አንድ አካል በኃይል ካልተገፋ በስተቀር በእረፍት ላይ ይቆያል፣ ወይም በቀጥታ መስመር ላይ በቋሚ ፍጥነት (constant speed) መንቀሳቀሱን ይቀጥላል።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "በኒውተን የመጀመሪያ ህግ የሚገለጸው መርህ (principle) ምንድን ነው?",
+        "answer": "እሱም የኢነርሻ (inertia) መርህ ይገልጻል፣ ትርጉሙም የአንድ አካል ተፈጥሯዊ ባህሪ በቀጥታ መስመር በቋሚ ፍጥነት መንቀሳቀስ መሆኑን ያሳያል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የኢነርሻ ታዛቢ (inertial observer) ማለት ምን ማለት ነው?",
+        "answer": "የኢነርሻ ታዛቢ ማለት ምንም ዓይነት የእንቅስቃሴ ስሜት ሳይሰማው (ለምሳሌ ባቡር በቀስታ እና ያለችግር ሲንቀሳቀስ እንደማየት ያሉ) ብዛታዊ ምልከታዎችን የሚያደርግ ሰው ነው።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "እንደ ኒውተን ሁለተኛ ህግ ከሆነ፣ በአንድ አካል ላይ ያለው የተጣራ ኃይል (net force) ከምን ጋር እኩል ነው?",
+        "answer": "እሱም ከአካሉ ብዛት (mass) ጋር ማፋጠኑን (acceleration) በማባዛት፣ ወይም የእንቅስቃሴ መጠኑ (momentum) ከጊዜ ጋር የሚለወጥበት መጠን ጋር እኩል ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "ብዛት (mass) ቋሚ በሚሆንበት ጊዜ የኒውተን ሁለተኛ ህግን የሚወክለው ቀመር (formula) ምንድን ነው?",
+        "answer": "ቀመሩ F ከ m ሲባዛት a ጋር እኩል ነው (F equals m times a)፤ F ኃይል፣ m ብዛት፣ እና a ማፋጠን ነው።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "ሜካኒካል እኩሌታ (mechanical equilibrium) ምንድን ነው?",
+        "answer": "እሱ በአንድ አካል ላይ ያለው የተጣራ ኃይል ከዜሮ ጋር እኩል የሆነበት እና አካሉ የማያፋጥንበት ሁኔታ ነው።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "የኒውተን ሦስተኛው ህግ ምን ይላል?",
+        "answer": "ሁለት አካላት እርስ በእርሳቸው ኃይል የሚለዋወጡ ከሆነ፣ እነዚህ ኃይሎች ተመሳሳይ መጠን (magnitude) ግን ተቃራኒ አቅጣጫዎች አሏቸው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "ከኒውተን ሦስተኛው ህግ ጋር የተያያዘው መርህ (principle) ምንድን ነው?",
+        "answer": "እሱ ከበለጠ መሠረታዊ መርህ ጋር የተያያዘ ነው፣ እርሱም የእንቅስቃሴ መጠን ጥበቃ (conservation of momentum) በመባል ይታወቃል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "'እርምጃ ከምላሽ ጋር እኩል ነው' (action equals reaction) የሚለው የተለመደ አባባል ለተማሪዎች አሳሳች የሆነበት ምክንያት ምንድን ነው?",
+        "answer": "የ'እርምጃ' እና የ'ምላሽ' ኃይሎች የሚሠሩት በአንድ አካል ላይ ሳይሆን በሁለት የተለያዩ አካላት ላይ ስለሆነ ግራ መጋባትን ሊፈጥር ይችላል።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "የኒውተንን ህጎች በመጠቀም ግዙፍ አካላትን (massive bodies) ባህሪ ማጥናት ምን በመባል ይታወቃል?",
+        "answer": "እሱ የኒውተን መካኒክስ (Newtonian mechanics) በመባል ይታወቃል።",
+        "difficulty": "easy"
+      }
+    ]
+  },
+  "quiz": {
+    "en": [
+      {
+        "question": "What does Newton's first law of motion state about a body?",
+        "options": [
+          "It remains at rest or in uniform motion in a straight line unless acted upon by a force.",
+          "Its acceleration is always equal to its mass multiplied by the net force.",
+          "To every action there is always an equal and opposite reaction.",
+          "Its momentum is strictly constant at all times regardless of outside forces."
+        ],
+        "correctAnswer": "It remains at rest or in uniform motion in a straight line unless acted upon by a force.",
+        "explanation": "Newton's first law states that a body stays at rest or moves at a constant speed in a straight line unless compelled to change by forces impressed upon it.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Which of the following best describes Newton's second law when mass is constant?",
+        "options": [
+          "Force is equal to position multiplied by velocity.",
+          "The net force on a body equals its mass multiplied by its acceleration.",
+          "Force is always equal to the total energy divided by velocity.",
+          "The net force is zero whenever a body is accelerating."
+        ],
+        "correctAnswer": "The net force on a body equals its mass multiplied by its acceleration.",
+        "explanation": "In common cases where mass does not change, Newton's second law is written as F equals mass times acceleration (F = ma).",
+        "difficulty": "easy"
+      },
+      {
+        "question": "According to Newton's third law, if one body exerts a force on a second body, what is true of the force exerted by the second body on the first?",
+        "options": [
+          "It has a greater magnitude and the same direction.",
+          "It has a smaller magnitude and the opposite direction.",
+          "It has the same magnitude and opposite direction.",
+          "It has the same magnitude and the same direction."
+        ],
+        "correctAnswer": "It has the same magnitude and opposite direction.",
+        "explanation": "Newton's third law states that mutual actions of two bodies upon each other have the same magnitude but opposite directions.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "When a book rests on a table, what is the reaction force to the Earth's gravity pulling down on the book?",
+        "options": [
+          "The support force from the table pushing up on the book.",
+          "The upward push of the book on the table.",
+          "The gravitational pull of the book acting on the Earth.",
+          "The air resistance pressing down on the book."
+        ],
+        "correctAnswer": "The gravitational pull of the book acting on the Earth.",
+        "explanation": "The reaction to the Earth's gravity pulling the book is the gravitational pull of the book acting on the Earth, as action and reaction act on different bodies.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What is the term for the state of a body when the net force acting on it is equal to zero?",
+        "options": [
+          "Mechanical equilibrium",
+          "Simple harmonic motion",
+          "Uniform circular motion",
+          "Free fall"
+        ],
+        "correctAnswer": "Mechanical equilibrium",
+        "explanation": "When the net force on a body is zero, the body does not accelerate, and it is said to be in mechanical equilibrium.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "In uniform circular motion, what is the direction of the required centripetal force?",
+        "options": [
+          "Tangent to the circular path",
+          "Directed away from the center of the circle",
+          "Directed toward the center of the circle",
+          "Parallel to the axis of rotation only"
+        ],
+        "correctAnswer": "Directed toward the center of the circle",
+        "explanation": "The centripetal force required to sustain acceleration in uniform circular motion is directed toward the center of the circle.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What does the principle of inertia expressed by Newton's first law imply about inertial observers?",
+        "options": [
+          "One specific inertial observer is privileged over all others as being truly at rest.",
+          "No inertial observer is privileged over any other.",
+          "Observers on the ground are always at absolute rest while train passengers are moving.",
+          "An absolute standard of rest can be found using mechanical experiments."
+        ],
+        "correctAnswer": "No inertial observer is privileged over any other.",
+        "explanation": "The modern understanding of Newton's first law is that no inertial observer is privileged over any other, and there is no absolute standard of rest.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "How is momentum defined in modern notation using mass (m) and velocity (v)?",
+        "options": [
+          "p = m / v",
+          "p = m + v",
+          "p = mv",
+          "p = m / v^2"
+        ],
+        "correctAnswer": "p = mv",
+        "explanation": "In modern notation, the momentum of a body is the product of its mass and its velocity, written as p = mv.",
+        "difficulty": "easy"
+      }
+    ],
+    "am": [
+      {
+        "question": "የኒውተን (Newton's) የመጀመሪያ የእንቅስቃሴ ሕግ ስለ አንድ አካል (body) ምን ይላል?",
+        "options": [
+          "ኃይል ካልተጫነበት በስተቀር በእረፍት ላይ ይቆያል ወይም በቀጥተኛ መስመር ውስጥ ወጥ በሆነ እንቅስቃሴ ይቀጥላል።",
+          "ፍጥነቱ ሁል ጊዜ ከጅምላው (mass) ከተጣራ ኃይል ጋር እኩል ነው።",
+          "ለእያንዳንዱ ድርጊት ሁል ጊዜ እኩል እና ተቃራኒ ምላሽ አለው።",
+          "ከውጭ ኃይሎች ምንም ቢሆን የእሱ ሞመንተም (momentum) በሁሉም ጊዜያት ጥብቅ ቋሚ ነው።"
+        ],
+        "correctAnswer": "ኃይል ካልተጫነበት በስተቀር በእረፍት ላይ ይቆያል ወይም በቀጥተኛ መስመር ውስጥ ወጥ በሆነ እንቅስቃሴ ይቀጥላል።",
+        "explanation": "የኒውተን የመጀመሪያ ሕግ እንደሚያመለክተው አንድ አካል በእረፍት ላይ ይቆያል ወይም በቀጥተኛ መስመር ውስጥ በቋሚ ፍጥነት ይንቀሳቀሳል በእሱ ላይ በተጫኑ ኃይሎች እንዲለወጥ ካልተገደደ በቀር።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "ጅምላ (mass) ቋሚ በሚሆንበት ጊዜ ከሚከተሉት ውስጥ የኒውተን ሁለተኛ ሕግ በባለሙያ የሚገልጸው የቱ ነው?",
+        "options": [
+          "ኃይል ከቦታ (position) በቬሎሲቲ (velocity) ተባዝቶ ጋር እኩል ነው።",
+          "በአንድ አካል ላይ ያለው የተጣራ ኃይል ከጅምላው (mass) ከፍጥነቱ (acceleration) ጋር ተባዝቶ እኩል ነው።",
+          "ኃይል ሁል ጊዜ አጠቃላይ ኢነርጂን በቬሎሲቲ (velocity) ተካፍሎ ጋር እኩል ነው።",
+          "አንድ አካል ፍጥነት በሚጨምርበት ጊዜ ሁሉ የተጣራው ኃይል ዜሮ ነው።"
+        ],
+        "correctAnswer": "በአንድ አካል ላይ ያለው የተጣራ ኃይል ከጅምላው (mass) ከፍጥነቱ (acceleration) ጋር ተባዝቶ እኩል ነው።",
+        "explanation": "ጅምላ በማይለወጥባቸው የተለመዱ ጉዳዮች ላይ የኒውተን ሁለተኛ ሕግ F ከጅምላ እጥፍ ፍጥነት ጋር እኩል ነው ተብሎ ይጻፋል (F = ma)።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "የኒውተን (Newton's) ሦስተኛ ሕግ እንዳለው፣ አንዱ አካል በሁለተኛው አካል ላይ ኃይል ካሳደረ፣ በሁለተኛው አካል በኩል በመጀመሪያው አካል ላይ ስለሚደረገው ኃይል እውነት የሆነው ምንድን ነው?",
+        "options": [
+          "ትልቅ መጠን እና ተመሳሳይ አቅጣጫ አለው።",
+          "አነስ ያለ መጠን እና ተቃራኒ አቅጣጫ አለው።",
+          "ተመሳሳይ መጠን እና ተቃራኒ አቅጣጫ አለው።",
+          "ተመሳሳይ መጠን እና ተመሳሳይ አቅጣጫ አለው።"
+        ],
+        "correctAnswer": "ተመሳሳይ መጠን እና ተቃራኒ አቅጣጫ አለው።",
+        "explanation": "የኒውተን ሦስተኛ ሕግ የሁለት አካላት പരస్పር ድርጊቶች ተመሳሳይ መጠን ግን ተቃራኒ አቅጣጫዎች እንዳሏቸው ይገልጻል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "መጽሐፍ በጠረጴዛ ላይ ሲያርፍ፣ የምድር ስበት መጽሐፉን ወደ ታች ሲጎትተው የዚህ ምላሽ ኃይል (reaction force) ምንድን ነው?",
+        "options": [
+          "ከጠረጴዛው የሚገኘው የድጋፍ ኃይል መጽሐፉን ወደ ላይ የሚገፋው።",
+          "መጽሐፉ በጠረጴዛው ላይ የሚያደርገው ወደ ላይ ያለው ግፊት።",
+          "መጽሐፉ በምድር ላይ የሚያደርሰው የስበት ስብከት (gravitational pull)።",
+          "የአየር መቋቋም መጽሐፉን ወደ ታች የሚጫነው።"
+        ],
+        "correctAnswer": "መጽሐፉ በምድር ላይ የሚያደርሰው የስበት ስብከት (gravitational pull)።",
+        "explanation": "ምድር መጽሐፉን የምትጎትተው የስበት ኃይል ምላሽ መጽሐፉ በምድር ላይ የሚያሳድረው የስበት ስብከት ነው፣ ምክንያቱም ድርጊት እና ምላሽ በተለያዩ አካላት ላይ ይሠራሉ።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "በአንድ አካል ላይ የሚሠራው የተጣራ ኃይል ከዜሮ ጋር እኩል በሚሆንበት ጊዜ የአካሉ ሁኔታ ምን ይባላል?",
+        "options": [
+          "ሜካኒካዊ ሚዛን (Mechanical equilibrium)",
+          "ቀላል ሃርሞኒክ እንቅስቃሴ (Simple harmonic motion)",
+          "ወጥ ክብ እንቅስቃሴ (Uniform circular motion)",
+          "ነጻ ውድቀት (Free fall)"
+        ],
+        "correctAnswer": "ሜካኒካዊ ሚዛን (Mechanical equilibrium)",
+        "explanation": "በአንድ አካል ላይ ያለው የተጣራ ኃይል ዜሮ ሲሆን፣ አካሉ ፍጥነት አይጨምርም፣ እና በሜካኒካዊ ሚዛን ውስጥ እንዳለ ይነገራል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "በወጥ ክብ እንቅስቃሴ (uniform circular motion) ውስጥ፣ የሚፈለገው ሴንትሪፔታል ኃይል (centripetal force) አቅጣጫ የት ነው?",
+        "options": [
+          "ከክብ መንገዱ ጋር ታንጀንት (Tangent)",
+          "ከክብ ማዕከል ርቆ የሚመራ",
+          "ወደ ክብ ማዕከል አቅጣጫ የሚመራ",
+          "ከማሽከርከር ዘንግ ጋር ብቻ ትይዩ የሆነ"
+        ],
+        "correctAnswer": "ወደ ክብ ማዕከል አቅጣጫ የሚመራ",
+        "explanation": "በወጥ ክብ እንቅስቃሴ ውስጥ ፍጥነትን ለመጠበቅ የሚያስፈልገው ሴንትሪፔታል ኃይል ወደክቡ ማዕከል አቅጣጫ ይመራል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "በኒውተን የመጀመሪያ ሕግ የተገለጸው የኢነርጂ መርህ (principle of inertia) ስለ ኢንርሻል ታዛቢዎች (inertial observers) ምን ያሳያል?",
+        "options": [
+          "አንድ የተወሰነ ኢንርሻል ታዛቢ በእርግጥ በእረፍት ላይ እንዳለ ከሌሎች ሁሉ በላይ ተመራጭ ነው።",
+          "ማንም ኢንርሻል ታዛቢ ከሌላው የሚበልጥ ተመራጭነት የለውም።",
+          "በምድር ላይ ያሉ ታዛቢዎች ሁል ጊዜ ፍጹም እረፍት ላይ ሲሆኑ የባቡር ተሳፋሪዎች ግን ይንቀሳቀሳሉ።",
+          "ሜካኒካዊ ሙከራዎችን በመጠቀም ፍጹም የእረፍት መመዘኛ ማግኘት ይቻላል።"
+        ],
+        "correctAnswer": "ማንም ኢንርሻል ታዛቢ ከሌላው የሚበልጥ ተመራጭነት የለውም።",
+        "explanation": "የኒውተን የመጀመሪያ ሕግ ዘመናዊ ግንዛቤ ማንም ኢንርሻል ታዛቢ ከሌላው የተለየ ተመራጭነት እንደሌለው፣ እና ፍጹም የእረፍት መመዘኛ እንደሌለ ያሳያል።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "በዘመናዊ አጻጻፍ ሞመንተም (momentum) በጅምላ (m) እና በቬሎሲቲ (v) ተጠቅሞ እንዴት ይገለጻል?",
+        "options": [
+          "p = m / v",
+          "p = m + v",
+          "p = mv",
+          "p = m / v^2"
+        ],
+        "correctAnswer": "p = mv",
+        "explanation": "በዘመናዊ አጻጻፍ የአንድ አካል ሞመንተም የጅምላው እና የቬሎሲቲው ውጤት ነው፣ እሱም እንደ p = mv ተብሎ ይጻፋል።",
+        "difficulty": "easy"
+      }
+    ]
+  },
+  "estimatedMinutes": 8,
+  "source": {
+    "title": "Newton's laws of motion",
+    "url": "https://en.wikipedia.org/wiki/Newton%27s_laws_of_motion",
+    "revisionId": 1383155631,
+    "publisher": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "sourceText": "Newton's laws of motion are three physical laws that describe the relationship between the motion of an object and the forces acting on it. These laws, which provide the basis for Newtonian mechanics, can be paraphrased as follows:\n\nA body remains at rest, or in motion at a constant speed in a straight line, unless it is acted upon by a force.\nAt any instant of time, the net force on a body is equal to the body's acceleration multiplied by its mass or, equivalently, the rate at which the body's momentum is changing with time.\nIf two bodies exert forces on each other, these forces have the same magnitude but opposite directions.\nThe three laws of motion were first stated by Isaac Newton in his Philosophiæ Naturalis Principia Mathematica (Mathematical Principles of Natural Philosophy), originally published in 1687. Newton used them to investigate and explain the motion of many physical objects and systems. In the time since Newton, new insights, especially around the concept of energy, built the field of classical mechanics on his foundations. In modern times, limitations to Newton's laws have been discovered; new theories were consequently developed, such as quantum mechanics and relativity to address the physics of objects in more extreme cases.\n\n## Prerequisites\nNewton's laws are often stated in terms of point or particle masses, that is, bodies whose volume is negligible. This is a reasonable approximation for real bodies when the motion of internal parts can be neglected, and when the separation between bodies is much larger than the size of each. For instance, the Earth and the Sun can both be approximated as pointlike when considering the orbit of the former around the latter, but the Earth is not pointlike when considering activities on its surface.\nThe mathematical description of motion, or kinematics, is based on the idea of specifying positions using numerical coordinates. Movement is represented by these numbers changing over time: a body's trajectory is represented by a function that assigns to each value of a time variable the values of all the position coordinates. The simplest case is one-dimensional, that is, when a body is constrained to move only along a straight line. Its position can then be given by a single number, indicating where it is relative to some chosen reference point. For example, a body might be free to slide along a track that runs left to right, and so its location can be specified by its distance from a convenient zero point, or origin, with negative numbers indicating positions to the left and positive numbers indicating positions to the right. If the body's location as a function of time is s(t), then its average velocity over the time interval from t0 to t1 is ΔsΔt=s(t1)−s(t0)t1−t0.Here, the Greek letter Δ (delta) is used, per tradition, to mean \"change in\". A positive average velocity means that the position coordinate s increases over the interval in question, a negative average velocity indicates a net decrease over that interval, and an average velocity of zero means that the body ends the time interval in the same place as it began. Calculus gives the means to define an instantaneous velocity, a measure of a body's speed and direction of movement at a single moment of time, rather than over an interval. One notation for the instantaneous velocity is to replace Δ with the symbol d, for example,v=dsdt.This denotes that the instantaneous velocity is the derivative of the position with respect to time. It can roughly be thought of as the ratio between an infinitesimally small change in position ds to the infinitesimally small time interval dt over which it occurs. More carefully, the velocity and all other derivatives can be defined using the concept of a limit. A function f(t) has a limit of L at a given input value t0 if the difference between f and L can be made arbitrarily small by choosing an input sufficiently close to t0. One writes, limt→t0f(t)=L.Instantaneous velocity can be defined as the limit of the average velocity as the time interval shrinks to zero:dsdt=limΔt→0s(t+Δt)−s(t)Δt. Acceleration is to velocity as velocity is to position: it is the derivative of the velocity with respect to time. Acceleration can likewise be defined as a limit:a=dvdt=limΔt→0v(t+Δt)−v(t)Δt.Consequently, the acceleration is the second derivative of position, often written d2sdt2.\nPosition, when thought of as a displacement from an origin point, is a vector: a quantity with both magnitude and direction. Velocity and acceleration are vector quantities as well. The mathematical tools of vector algebra provide the means to describe motion in two, three or more dimensions. Vectors are often denoted with an arrow, as in  s→, or in bold typeface, such as 𝐬. Often, vectors are represented visually as arrows, with the direction of the vector being the direction of the arrow, and the magnitude of the vector indicated by the length of the arrow. Numerically, a vector can be represented as a list; for example, a body's velocity vector might be 𝐯=(3 m/s,4 m/s), indicating that it is moving at 3 metres per second along the horizontal axis and 4 metres per second along the vertical axis. The same motion described in a different coordinate system will be represented by different numbers, and vector algebra can be used to translate between these alternatives.\nThe study of mechanics is complicated by the fact that household words like energy are used with a technical meaning. Moreover, words which are synonymous in everyday speech are not so in physics: force is not the same as power or pressure, for example, and mass has a different meaning than weight. The physics concept of force makes quantitative the everyday idea of a push or a pull. Forces in Newtonian mechanics are often due to strings and ropes, friction, muscle effort, gravity, and so forth. Like displacement, velocity, and acceleration, force is a vector quantity.\n\n## Laws\n\n### First law\n\nEvery body continues in its state of rest, or of uniform motion in a straight line, unless it is compelled to change that state by forces impressed upon it.\nNewton's first law expresses the principle of inertia: the natural behavior of a body is to move in a straight line at constant speed. A body's motion preserves the status quo, but external forces can perturb this.\nThe modern understanding of Newton's first law is that no inertial observer is privileged over any other. The concept of an inertial observer makes quantitative the everyday idea of feeling no effects of motion. For example, a person standing on the ground watching a train go past is an inertial observer. If the observer on the ground sees the train moving smoothly in a straight line at a constant speed, then a passenger sitting on the train will also be an inertial observer: the train passenger feels no motion. The principle expressed by Newton's first law is that there is no way to say which inertial observer is \"really\" moving and which is \"really\" standing still. One observer's state of rest is another observer's state of uniform motion in a straight line, and no experiment can deem either point of view to be correct or incorrect. There is no absolute standard of rest. Newton himself believed that absolute space and time existed, but that the only measures of space or time accessible to experiment are relative.\n\n### Second law\nThe change of motion of an object is proportional to the force impressed; and is made in the direction of the straight line in which the force is impressed.\nBy \"motion\", Newton meant the quantity now called momentum, which depends upon the amount of matter contained in a body, the speed at which that body is moving, and the direction in which it is moving. In modern notation, the momentum of a body is the product of its mass and its velocity:\n𝐩=m𝐯,\nwhere all three quantities can change over time.\nIn common cases the mass m does not change with time and the derivative acts only upon the velocity. Then force equals the product of the mass and the time derivative of the velocity, which is the acceleration:\n𝐅=md𝐯dt=m𝐚.\nAs the acceleration is the second derivative of position with respect to time, this can also be written\n𝐅=md2𝐬dt2.\nNewton's second law, in modern form, states that the time derivative of the momentum is the force:\n𝐅=d𝐩dt.\nWhen applied to systems of variable mass, the equation above is valid only for a fixed set of particles. Applying the derivative as in \n𝐅=md𝐯dt+𝐯dmdt  (incorrect)\ncan lead to incorrect results. For example, the momentum of a water jet system must include the momentum of the ejected water:\n𝐅ext=d𝐩dt−𝐯ejectdmdt.\n\n The forces acting on a body add as vectors, and so the total force on a body depends upon both the magnitudes and the directions of the individual forces. When the net force on a body is equal to zero, then by Newton's second law, the body does not accelerate, and it is said to be in mechanical equilibrium. A state of mechanical equilibrium is stable if, when the position of the body is changed slightly, the body remains near that equilibrium. Otherwise, the equilibrium is unstable.\nA common visual representation of forces acting in concert is the free body diagram, which schematically portrays a body of interest and the forces applied to it by outside influences. For example, a free body diagram of a block sitting upon an inclined plane can illustrate the combination of gravitational force, \"normal\" force, friction, and string tension.\nNewton's second law is sometimes presented as a definition of force, i.e., a force is that which exists when an inertial observer sees a body accelerating. This is sometimes regarded as a potential tautology – acceleration implies force, force implies acceleration. To go beyond tautology, an equation detailing the force might also be specified, like Newton's law of universal gravitation. By inserting such an expression for 𝐅 into Newton's second law, an equation with predictive power can be written. Newton's second law has also been regarded as setting out a research program for physics, establishing that important goals of the subject are to identify the forces present in nature and to catalogue the constituents of matter.\n\n### Third law\n\nTo every action there is always opposed an equal reaction; or, the mutual actions of two bodies upon each other are always equal, and directed to contrary parts.\n\nIn other words, if one body exerts a force on a second body, the second body is also exerting a force on the first body, of equal magnitude in the opposite direction. Overly brief paraphrases of the third law, like \"action equals reaction\" might have caused confusion among generations of students: the \"action\" and \"reaction\" apply to different bodies. For example, consider a book at rest on a table. The Earth's gravity pulls down upon the book. The \"reaction\" to that \"action\" is not the support force from the table holding up the book, but the gravitational pull of the book acting on the Earth.\nNewton's third law relates to a more fundamental principle, the conservation of momentum. The latter remains true even in cases where Newton's statement does not, for instance when force fields as well as material bodies carry momentum (e.g., in electromagnetism), and when momentum is defined properly, in quantum mechanics as well. In Newtonian mechanics, if two bodies have momenta 𝐩1 and 𝐩2 respectively, then the total momentum of the pair is 𝐩=𝐩1+𝐩2, and the rate of change of 𝐩 is d𝐩dt=d𝐩1dt+d𝐩2dt. By Newton's second law, the first term is the total force upon the first body, and the second term is the total force upon the second body. If the two bodies are isolated from outside influences, the only force upon the first body can be that from the second, and vice versa. By Newton's third law, these forces have equal magnitude but opposite direction, so they cancel when added, and 𝐩 is constant. Alternatively, if 𝐩 is known to be constant, it follows that the forces have equal magnitude and opposite direction.\n\n### Candidates for additional laws\nVarious sources have proposed elevating other ideas used in classical mechanics to the status of Newton's laws. For example, in Newtonian mechanics, the total mass of a body made by bringing together two smaller bodies is the sum of their individual masses. Frank Wilczek has suggested calling attention to this assumption by designating it \"Newton's Zeroth Law\". Another candidate for a \"zeroth law\" is the fact that at any instant, a body reacts to the forces applied to it at that instant. Likewise, the idea that forces add like vectors (or in other words obey the superposition principle), and the idea that forces change the energy of a body, have both been described as a \"fourth law\".\nMoreover, some texts organize the basic ideas of Newtonian mechanics into different postulates, other than the three laws as commonly phrased, with the goal of being more clear about what is empirically observed and what is true by definition.\n\n### Examples\nThe study of the behavior of massive bodies using Newton's laws is known as Newtonian mechanics. Some example problems in Newtonian mechanics are particularly noteworthy for conceptual or historical reasons.\n\n#### Uniformly accelerated motion\n\nIf a body falls from rest near the surface of the Earth, then in the absence of air resistance, it will accelerate at a constant rate. This is known as free fall. The speed attained during free fall is proportional to the elapsed time, and the distance traveled is proportional to the square of the elapsed time. Importantly, the acceleration is the same for all bodies, independently of their mass. This follows from combining Newton's second law of motion with his law of universal gravitation. The latter states that the magnitude of the gravitational force from the Earth upon the body is\nF=GMmr2,\nwhere m is the mass of the falling body, M is the mass of the Earth, G is Newton's constant, and r is the distance from the center of the Earth to the body's location, which is very nearly the radius of the Earth. Setting this equal to ma, the body's mass m cancels from both sides of the equation, leaving an acceleration that depends upon G, M, and r, and r can be taken to be constant. This particular value of acceleration is typically denoted g:\ng=GMr2≈9.8 m/s2.\nIf the body is not released from rest but instead launched upwards and/or horizontally with nonzero velocity, then free fall becomes projectile motion. When air resistance can be neglected, projectiles follow parabola-shaped trajectories, because gravity affects the body's vertical motion and not its horizontal. At the peak of the projectile's trajectory, its vertical velocity is zero, but its acceleration is g downwards, as it is at all times. Setting the wrong vector equal to zero is a common confusion among physics students.\n\n#### Uniform circular motion\n\nWhen a body is in uniform circular motion, the force on it changes the direction of its motion but not its speed. For a body moving in a circle of radius r at a constant speed v, its acceleration has a magnitudea=v2rand is directed toward the center of the circle. The force required to sustain this acceleration, called the centripetal force, is therefore also directed toward the center of the circle and has magnitude mv2/r. Many orbits, such as that of the Moon around the Earth, can be approximated by uniform circular motion. In such cases, the centripetal force is gravity, and by Newton's law of universal gravitation has magnitude GMm/r2, where M is the mass of the larger body being orbited. Therefore, the mass of a body can be calculated from observations of another body orbiting around it.\nNewton's cannonball is a thought experiment that interpolates between projectile motion and uniform circular motion. A cannonball that is lobbed weakly off the edge of a tall cliff will hit the ground in the same amount of time as if it were dropped from rest, because the force of gravity only affects the cannonball's momentum in the downward direction, and its effect is not diminished by horizontal movement. If the cannonball is launched with a greater initial horizontal velocity, then it will travel farther before it hits the ground, but it will still hit the ground in the same amount of time. However, if the cannonball is launched with an even larger initial velocity, then the curvature of the Earth becomes significant: the ground itself will curve away from the falling cannonball. A very fast cannonball will fall away from the inertial straight-line trajectory at the same rate that the Earth curves away beneath it; in other words, it will be in orbit (imagining that it is not slowed by air resistance or obstacles).\n\n#### Harmonic motion\n\nConsider a body of mass m able to move along the x axis, and suppose an equilibrium point exists at the position x=0. That is, at x=0, the net force upon the body is the zero vector, and by Newton's second law, the body will not accelerate. If the force upon the body is proportional to the displacement from the equilibrium point, and directed to the equilibrium point, then the body will perform simple harmonic motion. Writing the force as F=−kx, Newton's second law becomes\nmd2xdt2=−kx.\nThis differential equation has the solution\nx(t)=Acos⁡ωt+Bsin⁡ωt\nwhere the frequency ω is equal to k/m, and the constants A and B can be calculated knowing, for example, the position and velocity the body has at a given time, like t=0.\nOne reason that the harmonic oscillator is a conceptually important example is that it is good approximation for many systems near a stable mechanical equilibrium. For example, a pendulum has a stable equilibrium in the vertical position: if motionless there, it will remain there, and if pushed slightly, it will swing back and forth. Neglecting air resistance and friction in the pivot, the force upon the pendulum is gravity, and Newton's second law becomes d2θdt2=−gLsin⁡θ,where L is the length of the pendulum and θ is its angle from the vertical. When the angle θ is small, the sine of θ is nearly equal to θ (see small-angle approximation), and so this expression simplifies to the equation for a simple harmonic oscillator with frequency ω=g/L.\nA harmonic oscillator can be damped, often by friction or viscous drag, in which case energy bleeds out of the oscillator and the amplitude of the oscillations decreases over time. Also, a harmonic oscillator can be driven by an applied force, which can lead to the phenomenon of resonance.\n\n#### Objects with variable mass\n\nNewtonian physics treats matter as being neither created nor destroyed, though it may be rearranged. It can be the case that an object of interest gains or loses mass because matter is added to or removed from it. In such a situation, Newton's laws can be applied to the individual pieces of matter, keeping track of which pieces belong to the object of interest over time. For instance, if a rocket of mass M(t), moving at velocity 𝐯(t), ejects matter at a velocity 𝐮 relative to the rocket, then\n𝐅=Md𝐯dt−𝐮dMdt\nwhere 𝐅 is the net external force (e.g., a planet's gravitational pull).\n\n#### Fan and sail\n\nThe fan and sail example is a situation studied in discussions of Newton's third law. In the situation, a fan is attached to a cart or a sailboat and blows on its sail. From the third law, one would reason that the force of the air pushing in one direction would cancel out the force done by the fan on the sail, leaving the entire apparatus stationary. However, because the system is not entirely enclosed, there are conditions in which the vessel will move; for example, if the sail is built in a manner that redirects the majority of the airflow back towards the fan, the net force will result in the vessel moving forward.\n\n## Work and energy\nThe concept of energy was developed after Newton's time, but it has become an inseparable part of what is considered \"Newtonian\" physics. Energy can broadly be classified into kinetic, due to a body's motion, and potential, due to a body's position relative to others. Thermal energy, the energy carried by heat flow, is a type of kinetic energy not associated with the macroscopic motion of objects but instead with the movements of the atoms and molecules of which they are made. According to the work-energy theorem, when a force acts upon a body while that body moves along the line of the force, the force does work upon the body, and the amount of work done is equal to the change in the body's kinetic energy. In many cases of interest, the net work done by a force when a body moves in a closed loop — starting at a point, moving along some trajectory, and returning to the initial point — is zero. If this is the case, then the force can be written in terms of the gradient of a function called a scalar potential:\n𝐅=−𝜵U.\nThis is true for many forces including that of gravity, but not for friction; indeed, almost any problem in a mechanics textbook that does not involve friction can be expressed in this way. The fact that the force can be written in this way can be understood from the conservation of energy. Without friction to dissipate a body's energy into heat, the body's energy will trade between potential and (non-thermal) kinetic forms while the total amount remains constant. Any gain of kinetic energy, which occurs when the net force on the body accelerates it to a higher speed, must be accompanied by a loss of potential energy. So, the net force upon the body is determined by the manner in which the potential energy decreases.\n\n## Rigid-body motion and rotation\n\nA rigid body is an object whose size is too large to neglect and which maintains the same shape over time. In Newtonian mechanics, the motion of a rigid body is often understood by separating it into movement of the body's center of mass and movement around the center of mass.\n\n### Center of mass\n\nSignificant aspects of the motion of an extended body can be understood by imagining the mass of that body concentrated to a single point, known as the center of mass. The location of a body's center of mass depends upon how that body's material is distributed. For a collection of pointlike objects with masses m1,…,mN at positions 𝐫1,…,𝐫N, the center of mass is located at 𝐑=∑i=1Nmi𝐫iM, where M is the total mass of the collection. In the absence of a net external force, the center of mass moves at a constant speed in a straight line. This applies, for example, to a collision between two bodies. If the total external force is not zero, then the center of mass changes velocity as though it were a point body of mass M. This follows from the fact that the internal forces within the collection, the forces that the objects exert upon each other, occur in balanced pairs by Newton's third law. In a system of two bodies with one much more massive than the other, the center of mass will approximately coincide with the location of the more massive body.\n\n### Rotational analogues of Newton's laws\nWhen Newton's laws are applied to rotating extended bodies, they lead to new quantities that are analogous to those invoked in the original laws. The analogue of mass is the moment of inertia, the counterpart of momentum is angular momentum, and the counterpart of force is torque.\nAngular momentum is calculated with respect to a reference point. If the displacement vector from a reference point to a body is 𝐫 and the body has momentum 𝐩, then the body's angular momentum with respect to that point is, using the vector cross product, 𝐋=𝐫×𝐩. Taking the time derivative of the angular momentum gives d𝐋dt=(d𝐫dt)×𝐩+𝐫×d𝐩dt=𝐯×m𝐯+𝐫×𝐅. The first term vanishes because 𝐯 and m𝐯 point in the same direction. The remaining term is the torque, 𝝉=𝐫×𝐅. When the torque is zero, the angular momentum is constant, just as when the force is zero, the momentum is constant. The torque can vanish even when the force is non-zero, if the body is located at the reference point (𝐫=0) or if the force 𝐅 and the displacement vector 𝐫 are directed along the same line.\nThe angular momentum of a collection of point masses, and thus of an extended body, is found by adding the contributions from each of the points. This provides a means to characterize a body's rotation about an axis, by adding up the angular momenta of its individual pieces. The result depends on the chosen axis, the shape of the body, and the rate of rotation.\n\n### Multi-body gravitational system\n\nNewton's law of universal gravitation states that any body attracts any other body along the straight line connecting them. The size of the attracting force is proportional to the product of their masses, and inversely proportional to the square of the distance between them. Finding the shape of the orbits that an inverse-square force law will produce is known as the Kepler problem. The Kepler problem can be solved in multiple ways, including by demonstrating that the Laplace–Runge–Lenz vector is constant, or by applying a duality transformation to a 2-dimensional harmonic oscillator. However it is solved, the result is that orbits will be conic sections, that is, ellipses (including circles), parabolas, or hyperbolas. The eccentricity of the orbit, and thus the type of conic section, is determined by the energy and the angular momentum of the orbiting body. Planets do not have sufficient energy to escape the Sun, and so their orbits are ellipses, to a good approximation; because the planets pull on one another, actual orbits are not exactly conic sections.\nIf a third mass is added, the Kepler problem becomes the three-body problem, which in general has no exact solution in closed form. That is, there is no way to start from the differential equations implied by Newton's laws and, after a finite sequence of standard mathematical operations, obtain equations that express the three bodies' motions over time. Numerical methods can be applied to obtain useful, albeit approximate, results for the three-body problem. The positions and velocities of the bodies can be stored in variables within a computer's memory; Newton's laws are used to calculate how the velocities will change over a short interval of time, and knowing the velocities, the changes of position over that time interval can be computed. This process is looped to calculate, approximately, the bodies' trajectories. Generally speaking, the shorter the time interval, the more accurate the approximation.\n\n## Chaos and unpredictability\n\n### Nonlinear dynamics\n\nNewton's laws of motion allow the possibility of chaos. That is, qualitatively speaking, physical systems obeying Newton's laws can exhibit sensitive dependence upon their initial conditions: a slight change of the position or velocity of one part of a system can lead to the whole system behaving in a radically different way within a short time. Noteworthy examples include the three-body problem, the double pendulum, dynamical billiards, and the Fermi–Pasta–Ulam–Tsingou problem.\nNewton's laws can be applied to fluids by considering a fluid as composed of infinitesimal pieces, each exerting forces upon neighboring pieces. The Euler momentum equation is an expression of Newton's second law adapted to fluid dynamics. A fluid is described by a velocity field, i.e., a function 𝐯(𝐱,t) that assigns a velocity vector to each point in space and time. A small object being carried along by the fluid flow can change velocity for two reasons: first, because the velocity field at its position is changing over time, and second, because it moves to a new location where the velocity field has a different value. Consequently, when Newton's second law is applied to an infinitesimal portion of fluid, the acceleration 𝐚 has two terms, a combination known as a total or material derivative. The mass of an infinitesimal portion depends upon the fluid density, and there is a net force upon it if the fluid pressure varies from one side of it to another. Accordingly, 𝐚=𝐅/m becomes\n∂v∂t+(𝜵⋅𝐯)𝐯=−1ρ𝜵P+𝐟,\nwhere ρ is the density, P is the pressure, and 𝐟 stands for an external influence like a gravitational pull. Incorporating the effect of viscosity turns the Euler equation into a Navier–Stokes equation:\n∂v∂t+(𝜵⋅𝐯)𝐯=−1ρ𝜵P+ν∇2𝐯+𝐟,\nwhere ν is the kinematic viscosity.\n\n### Singularities\nIt is mathematically possible for a collection of point masses, moving in accord with Newton's laws, to launch some of themselves away so forcefully that they fly off to infinity in a finite time. This unphysical behavior, known as a \"noncollision singularity\", depends upon the masses being pointlike and able to approach one another arbitrarily closely, as well as the lack of a relativistic speed limit in Newtonian physics.\nIt is not yet known whether or not the Euler and Navier–Stokes equations exhibit the analogous behavior of initially smooth solutions \"blowing up\" in finite time. The question of existence and smoothness of Navier–Stokes solutions is one of the Millennium Prize Problems.\n\n## Relation to other formulations of classical physics\nClassical mechanics can be mathematically formulated in multiple different ways, other than the \"Newtonian\" description (which itself, of course, incorporates contributions from others both before and after Newton). The physical content of these different formulations is the same as the Newtonian, but they provide different insights and facilitate different types of calculations. For example, Lagrangian mechanics helps make apparent the connection between symmetries and conservation laws, and it is useful when calculating the motion of constrained bodies, like a mass restricted to move along a curving track or on the surface of a sphere. Hamiltonian mechanics is convenient for statistical physics, leads to further insight about symmetry, and can be developed into sophisticated techniques for perturbation theory. Due to the breadth of these topics, the discussion here will be confined to concise treatments of how they reformulate Newton's laws of motion.\n\n### Lagrangian\nLagrangian mechanics differs from the Newtonian formulation by considering entire trajectories at once rather than predicting a body's motion at a single instant. It is traditional in Lagrangian mechanics to denote position with q and velocity with q˙. The simplest example is a massive point particle, the Lagrangian for which can be written as the difference between its kinetic and potential energies:\nL(q,q˙)=T−V,\nwhere the kinetic energy is\nT=12mq˙2\nand the potential energy is some function of the position, V(q). The physical path that the particle will take between an initial point qi and a final point qf is the path for which the integral of the Lagrangian is \"stationary\". That is, the physical path has the property that small perturbations of it will, to a first approximation, not change the integral of the Lagrangian. Calculus of variations provides the mathematical tools for finding this path. Applying the calculus of variations to the task of finding the path yields the Euler–Lagrange equation for the particle,\nddt(∂L∂q˙)=∂L∂q.\nEvaluating the partial derivatives of the Lagrangian gives\nddt(mq˙)=−dVdq,\nwhich is a restatement of Newton's second law. The left-hand side is the time derivative of the momentum, and the right-hand side is the force, represented in terms of the potential energy.\nLandau and Lifshitz argue that the Lagrangian formulation makes the conceptual content of classical mechanics more clear than starting with Newton's laws. Lagrangian mechanics provides a convenient framework in which to prove Noether's theorem, which relates symmetries and conservation laws. The conservation of momentum can be derived by applying Noether's theorem to a Lagrangian for a multi-particle system, and so, Newton's third law is a theorem rather than an assumption.\n\n### Hamiltonian\n\nIn Hamiltonian mechanics, the dynamics of a system are represented by a function called the Hamiltonian, which in many cases of interest is equal to the total energy of the system. The Hamiltonian is a function of the positions and the momenta of all the bodies making up the system, and it may also depend explicitly upon time. The time derivatives of the position and momentum variables are given by partial derivatives of the Hamiltonian, via Hamilton's equations. The simplest example is a point mass m constrained to move in a straight line, under the effect of a potential. Writing q for the position coordinate and p for the body's momentum, the Hamiltonian is\nℋ(p,q)=p22m+V(q).\nIn this example, Hamilton's equations are\ndqdt=∂ℋ∂p\nand\ndpdt=−∂ℋ∂q.\nEvaluating these partial derivatives, the former equation becomes\ndqdt=pm,\nwhich reproduces the familiar statement that a body's momentum is the product of its mass and velocity. The time derivative of the momentum is\ndpdt=−dVdq,\nwhich, upon identifying the negative derivative of the potential with the force, is just Newton's second law once again.\nAs in the Lagrangian formulation, in Hamiltonian mechanics the conservation of momentum can be derived using Noether's theorem, making Newton's third law an idea that is deduced rather than assumed.\nAmong the proposals to reform the standard introductory-physics curriculum is one that teaches the concept of energy before that of force, essentially \"introductory Hamiltonian mechanics\".\n\n### Hamilton–Jacobi\nThe Hamilton–Jacobi equation provides yet another formulation of classical mechanics, one which makes it mathematically analogous to wave optics. This formulation also uses Hamiltonian functions, but in a different way than the formulation described above. The paths taken by bodies or collections of bodies are deduced from a function S(𝐪1,𝐪2,…,t) of positions 𝐪i and time t. The Hamiltonian is incorporated into the Hamilton–Jacobi equation, a differential equation for S. Bodies move over time in such a way that their trajectories are perpendicular to the surfaces of constant S, analogously to how a light ray propagates in the direction perpendicular to its wavefront. This is simplest to express for the case of a single point mass, in which S is a function S(𝐪,t), and the point mass moves in the direction along which S changes most steeply. In other words, the momentum of the point mass is the gradient of S:\n𝐯=1m𝜵S.\nThe Hamilton–Jacobi equation for a point mass is\n−∂S∂t=H(𝐪,𝜵S,t).\nThe relation to Newton's laws can be seen by considering a point mass moving in a time-independent potential V(𝐪), in which case the Hamilton–Jacobi equation becomes\n−∂S∂t=12m(𝜵S)2+V(𝐪).\nTaking the gradient of both sides, this becomes\n−𝜵∂S∂t=12m𝜵(𝜵S)2+𝜵V.\nInterchanging the order of the partial derivatives on the left-hand side, and using the power and chain rules on the first term on the right-hand side,\n−∂∂t𝜵S=1m(𝜵S⋅𝜵)𝜵S+𝜵V.\nGathering together the terms that depend upon the gradient of S,\n[∂∂t+1m(𝜵S⋅𝜵)]𝜵S=−𝜵V.\nThis is another re-expression of Newton's second law. The expression in brackets is a total or material derivative as mentioned above, in which the first term indicates how the function being differentiated changes over time at a fixed location, and the second term captures how a moving particle will see different values of that function as it travels from place to place:\n[∂∂t+1m(𝜵S⋅𝜵)]=[∂∂t+𝐯⋅𝜵]=ddt.\n\n## Relation to other physical theories\n\n### Thermodynamics and statistical physics\n\nIn statistical physics, the kinetic theory of gases applies Newton's laws of motion to large numbers (typically on the order of the Avogadro number) of particles. Kinetic theory can explain, for example, the pressure that a gas exerts upon the container holding it as the aggregate of many impacts of atoms, each imparting a tiny amount of momentum.\nThe Langevin equation is a special case of Newton's second law, adapted for the case of describing a small object bombarded stochastically by even smaller ones. It can be writtenm𝐚=−γ𝐯+𝝃where γ is a drag coefficient and 𝝃 is a force that varies randomly from instant to instant, representing the net effect of collisions with the surrounding particles. This is used to model Brownian motion.\n\n### Electromagnetism\nNewton's three laws can be applied to phenomena involving electricity and magnetism, though subtleties and caveats exist.\nCoulomb's law for the electric force between two stationary, electrically charged bodies has much the same mathematical form as Newton's law of universal gravitation: the force is proportional to the product of the charges, inversely proportional to the square of the distance between them, and directed along the straight line between them. The Coulomb force that a charge q1 exerts upon a charge q2 is equal in magnitude to the force that q2 exerts upon q1, and it points in the exact opposite direction. Coulomb's law is thus consistent with Newton's third law.\nElectromagnetism treats forces as produced by fields acting upon charges. The Lorentz force law provides an expression for the force upon a charged body that can be plugged into Newton's second law in order to calculate its acceleration. According to the Lorentz force law, a charged body in an electric field experiences a force in the direction of that field, a force proportional to its charge q and to the strength of the electric field. In addition, a moving charged body in a magnetic field experiences a force that is also proportional to its charge, in a direction perpendicular to both the field and the body's direction of motion. Using the vector cross product,𝐅=q𝐄+q𝐯×𝐁.\n\nIf the electric field vanishes (𝐄=0), then the force will be perpendicular to the charge's motion, just as in the case of uniform circular motion studied above, and the charge will circle (or more generally move in a helix) around the magnetic field lines at the cyclotron frequency ω=qB/m. Mass spectrometry works by applying electric and/or magnetic fields to moving charges and measuring the resulting acceleration, which by the Lorentz force law yields the mass-to-charge ratio.\nCollections of charged bodies do not always obey Newton's third law: there can be a change of one body's momentum without a compensatory change in the momentum of another. The discrepancy is accounted for by momentum carried by the electromagnetic field itself. The momentum per unit volume of the electromagnetic field is proportional to the Poynting vector.\nThere is subtle conceptual conflict between electromagnetism and Newton's first law: Maxwell's theory of electromagnetism predicts that electromagnetic waves will travel through empty space at a constant, definite speed. Thus, some inertial observers seemingly have a privileged status over the others, namely those who measure the speed of light and find it to be the value predicted by the Maxwell equations. In other words, light provides an absolute standard for speed, yet the principle of inertia holds that there should be no such standard. This tension is resolved in the theory of special relativity, which revises the notions of space and time in such a way that all inertial observers will agree upon the speed of light in vacuum.\n\n### Special relativity\n\nIn special relativity, the rule that Wilczek called \"Newton's Zeroth Law\" breaks down: the mass of a composite object is not merely the sum of the masses of the individual pieces. Newton's first law, inertial motion, remains true. A form of Newton's second law, that force is the rate of change of momentum, also holds, as does the conservation of momentum. However, the definition of momentum is modified. Among the consequences of this is the fact that the more quickly a body moves, the harder it is to accelerate, and so, no matter how much force is applied, a body cannot be accelerated to the speed of light. Depending on the problem at hand, momentum in special relativity can be represented as a three-dimensional vector, 𝐩=mγ𝐯, where m is the body's rest mass and γ is the Lorentz factor, which depends upon the body's speed. Alternatively, momentum and force can be represented as four-vectors.\nNewton's third law must be modified in special relativity. The third law refers to the forces between two bodies at the same moment in time, and a key feature of special relativity is that simultaneity is relative. Events that happen at the same time relative to one observer can happen at different times relative to another. So, in a given observer's frame of reference, action and reaction may not be exactly opposite, and the total momentum of interacting bodies may not be conserved. The conservation of momentum is restored by including the momentum stored in the field that describes the bodies' interaction.\nNewtonian mechanics is a good approximation to special relativity when the speeds involved are small compared to that of light.\n\n### General relativity\nGeneral relativity is a theory of gravity that advances beyond that of Newton. In general relativity, the gravitational force of Newtonian mechanics is reimagined as curvature of spacetime. A curved path like an orbit, attributed to a gravitational force in Newtonian mechanics, is not the result of a force deflecting a body from an ideal straight-line path, but rather the body's attempt to fall freely through a background that is itself curved by the presence of other masses. A remark by John Archibald Wheeler that has become proverbial among physicists summarizes the theory: \"Spacetime tells matter how to move; matter tells spacetime how to curve.\" Wheeler himself thought of this reciprocal relationship as a modern, generalized form of Newton's third law. The relation between matter distribution and spacetime curvature is given by the Einstein field equations, which require tensor calculus to express.\nThe Newtonian theory of gravity is a good approximation to the predictions of general relativity when gravitational effects are weak and objects are moving slowly compared to the speed of light.\n\n### Quantum mechanics\nQuantum mechanics is a theory of physics originally developed in order to understand microscopic phenomena: behavior at the scale of molecules, atoms or subatomic particles. Generally and loosely speaking, the smaller a system is, the more an adequate mathematical model will require understanding quantum effects. The conceptual underpinning of quantum physics is very different from that of classical physics. Instead of thinking about quantities like position, momentum, and energy as properties that an object has, one considers what result might appear when a measurement of a chosen type is performed. Quantum mechanics allows the physicist to calculate the probability that a chosen measurement will elicit a particular result. The expectation value for a measurement is the average of the possible results it might yield, weighted by their probabilities of occurrence.\nThe Ehrenfest theorem provides a connection between quantum expectation values and Newton's second law, a connection that is necessarily inexact, as quantum physics is fundamentally different from classical. In quantum physics, position and momentum are represented by mathematical entities known as Hermitian operators, and the Born rule is used to calculate the expectation values of a position measurement or a momentum measurement. These expectation values will generally change over time; that is, depending on the time at which (for example) a position measurement is performed, the probabilities for its different possible outcomes will vary. The Ehrenfest theorem says, roughly speaking, that the equations describing how these expectation values change over time have a form reminiscent of Newton's second law. However, the more pronounced quantum effects are in a given situation, the more difficult it is to derive meaningful conclusions from this resemblance.\n\n## History\n\nThe concepts invoked in Newton's laws of motion – mass, velocity, momentum, force – have predecessors in earlier work, and the content of Newtonian physics was further developed after Newton's time. Newton combined knowledge of celestial motions with the study of events on Earth and showed that one theory of mechanics could encompass both.\n\n### Antiquity and medieval background\n\n#### Aristotle and \"violent\" motion\n\nThe subject of physics is often traced back to Aristotle, but the history of the concepts involved is obscured by multiple factors. An exact correspondence between Aristotelian and modern concepts is not simple to establish: Aristotle did not clearly distinguish what we would call speed and force, used the same term for density and viscosity, and conceived of motion as always through a medium, rather than through space. In addition, some concepts often termed \"Aristotelian\" might better be attributed to his followers and commentators upon him. These commentators found that Aristotelian physics had difficulty explaining projectile motion. Aristotle divided motion into",
+  "generated": {
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "at": "2026-12-02T15:12:15.930Z"
+  }
+}

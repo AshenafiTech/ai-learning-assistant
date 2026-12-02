@@ -1,0 +1,360 @@
+{
+  "slug": "quadratic-equations",
+  "audience": "high-school",
+  "subject": {
+    "en": "Mathematics",
+    "am": "ሂሳብ (Mathematics)"
+  },
+  "title": {
+    "en": "Quadratic equations",
+    "am": "የድግሪ ሁለት እኩልታዎች (Quadratic equations)"
+  },
+  "summary": {
+    "en": "A quadratic equation is a second-degree polynomial equation written in standard form as ax2 + bx + c = 0, where a is not equal to zero. Students will understand how to identify, factor, and solve quadratic equations using methods like the quadratic formula and completing the square.",
+    "am": "የድግሪ ሁለት እኩልታ (Quadratic equation) ማለት ax2 + bx + c = 0 ተብሎ በመደበኛ ቅርጽ የሚጻፍ የሁለተኛ ዲግሪ ፖሊኖሚያል እኩልታ ሲሆን a ከእባዝ (zero) ጋር እኩል ሊሆን አይችልም። ተማሪዎች የድግሪ ሁለት እኩልታዎችን መለየት፣ በምክንያት መክፈል (factoring)፣ እና እንደ ኳድራቲክ ፎርሙላ እና ካሬ ማሟላት (completing the square) ያሉ ዘዴዎችን በመጠቀም መፍታት እንደሚችሉ ይረዳሉ።"
+  },
+  "notes": {
+    "en": "## Overview\nA quadratic equation is a second-degree polynomial equation that can be arranged in the standard form ax2 + bx + c = 0, where x is an unknown and a, b, and c are known numbers with a ≠ 0. Quadratic equations have at most two solutions, which are also called roots or zeros.\n\n## Key ideas\n### Standard Form and Coefficients\n- The standard form is ax2 + bx + c = 0, where a ≠ 0.\n- The numbers a, b, and c are called the quadratic coefficient, the linear coefficient, and the constant coefficient respectively.\n- If a = 0 and b ≠ 0, the equation is linear rather than quadratic.\n\n### Factoring by Inspection\n- A quadratic equation may sometimes be expressed as a product of linear factors like (px + q)(rx + s) = 0.\n- For equations written as x2 + bx + c = 0, one looks for two numbers that add up to b and whose product is c.\n- Factoring by inspection typically only works for quadratic equations that have rational roots.\n\n### Completing the Square and the Quadratic Formula\n- Completing the square is an algorithm that can be used to solve any quadratic equation by converting one side into a perfect square.\n- The quadratic formula, derived from completing the square, expresses the solutions as x = (-b ± √(b2 - 4ac)) / (2a).\n- Alternative forms exist, such as the reduced quadratic equation where the leading coefficient is one.\n\n### The Discriminant\n- The expression underneath the square root sign, Δ = b2 - 4ac, is called the discriminant.\n- If the discriminant is positive, there are two distinct real roots.\n- If the discriminant is zero, there is exactly one real root, known as a double root.\n- If the discriminant is negative, there are no real roots, but rather two distinct complex conjugate roots.\n\n### Geometric Interpretation\n- The graph of a quadratic function f(x) = ax2 + bx + c is a parabola.\n- If a > 0, the parabola opens upward and has a minimum point; if a < 0, it opens downward and has a maximum point.\n- The solutions of the quadratic equation correspond to the x-coordinates of the points where the graph intersects the x-axis.\n\n## Key terms\n- **Quadratic equation** — An equation that can be rearranged in standard form as ax2 + bx + c = 0 with a ≠ 0\n- **Roots** — The values of x that satisfy a quadratic equation, also known as solutions or zeros\n- **Discriminant** — The expression b2 - 4ac in the quadratic formula that determines the number and nature of the roots\n- **Parabola** — The general U-like shape of the graph of any quadratic function\n- **Double root** — A single root of a quadratic equation that is interpreted as two roots with the same value\n- **Complex conjugates** — Pairs of complex numbers with identical real parts and imaginary parts of equal magnitude but opposite signs\n\n## Example\nTo solve the quadratic equation 2x2 + 4x − 4 = 0 using the completing the square method:\n1. Divide each side by 2 to get x2 + 2x − 2 = 0.\n2. Add 2 to both sides to get x2 + 2x = 2.\n3. Add 1 to both sides to complete the square, giving x2 + 2x + 1 = 3.\n4. Write the left side as a square: (x + 1)2 = 3.\n5. Take the square root of both sides to produce linear equations: x + 1 = ±√3.\n6. Solve for x to find the solutions: x = -1 ± √3.\n\n## Remember\n- Always ensure the coefficient a is not zero for the equation to remain quadratic.\n- A quadratic equation always has two roots if complex roots and double roots are counted properly.\n- A positive discriminant yields two real roots, a zero discriminant yields a double root, and a negative discriminant yields complex roots.\n- The x-coordinate of the vertex of the parabola is located at x = -b / (2a).\n- The quadratic formula x = (-b ± √(b2 - 4ac)) / (2a) can solve any quadratic equation with real or complex coefficients.",
+    "am": "## አጠቃላይ እይታ (Overview)\nየድግሪ ሁለት እኩልታ (Quadratic equation) ማለት x የማይታወቅ ቁጥር ሆኖ a፣ b እና c የሚታወቁ ቁጥሮች ሲሆኑ a ≠ 0 በሆነ ሁኔታ ax2 + bx + c = 0 በሚለው መደበኛ ቅርጽ ሊዘጋጅ የሚችል የሁለተኛ ዲግሪ ፖሊኖሚያል እኩልታ ነው። የድግሪ ሁለት እኩልታዎች ቢበዛ ሁለት መፍትሄዎች ያሏቸው ሲሆን እነሱም ስር (Roots) ወይም ዜሮዎች (Zeros) በመባል ይታወቃሉ።\n\n## ዋና ዋና ሃሳቦች (Key ideas)\n### መደበኛ ቅርጽ እና አባሪ ቁጥሮች (Standard Form and Coefficients)\n- መደበኛ ቅርጹ ax2 + bx + c = 0 ሲሆን a ≠ 0 ነው።\n- a፣ b እና c ቁጥሮች በቅደም ተከተል የኳድራቲክ ኮፊሸንት (quadratic coefficient)፣ የሊኒየር ኮፊሸንት (linear coefficient) እና ቋሚ ቁጥር (constant coefficient) ይባላሉ።\n- a = 0 እና b ≠ 0 ከሆነ እኩልታው የድግሪ ሁለት ሳይሆን የሊኒየር (linear) ይሆናል።\n\n### በምክንያት መክፈል (Factoring by Inspection)\n- የድግሪ ሁለት እኩልታ አንዳንድ ጊዜ እንደ (px + q)(rx + s) = 0 ያሉ የሊኒየር ምክንያቶች (linear factors) ማባዛት ሊገለጽ ይችላል።\n- እንደ x2 + bx + c = 0 ተጽፈው ላሉ እኩልታዎች፣ ድምራቸው b እና ማባዛታቸው c የሚሆኑ ሁለት ቁጥሮች ይፈለጋሉ።\n- በምክንያት መክፈል (Factoring by inspection) አብዛኛውን ጊዜ የሚሰራው መዋቅራዊ ስሮች (rational roots) ላላቸው የድግሪ ሁለት እኩልታዎች ብቻ ነው።\n\n### ካሬ ማሟላት እና የኳድራቲክ ፎርሙላ (Completing the Square and the Quadratic Formula)\n- ካሬ ማሟላት (Completing the square) አንድን ጎን ወደ ፍጹም ካሬ በመቀየር ማንኛውንም የድግሪ ሁለት እኩልታ ለመፍታት የሚያገለግል ስልተ-ቀመር ነው።\n- ከካሬ ማሟላት የተገኘው የኳድራቲክ ፎርሙላ (Quadratic formula) መፍትሄዎችን x = (-b ± √(b2 - 4ac)) / (2a) በማለት ይገልጻቸዋል።\n- መሪው ኮፊሸንት አንድ የሆነበት የተቀነሰ የድግሪ ሁለት እኩልታ ያሉ ሌሎች አማራጭ ቅርጾች አሉ።\n\n### መለያ (The Discriminant)\n- ከካሬ ስር ምልክት ስር ያለው አገላለጽ Δ = b2 - 4ac መለያ (Discriminant) ተብሎ ይጠራል።\n- መለያው  सकारात्मक (positive) ከሆነ፣ ሁለት የተለያዩ እውነተኛ ስሮች (real roots) አሉ።\n- መለያው ዜሮ ከሆነ፣ ድርብ ስር (double root) በመባል የሚታወቅ ακριβώς አንድ እውነተኛ ስር አለ።\n- መለያው አሉታዊ (negative) ከሆነ፣ እውነተኛ ስሮች የሉም፣ ይልቅ ሁለት የተለያዩ ውስብስብ ተጓዳኝ ስሮች (complex conjugate roots) አሉ።\n\n### ጂኦሜትሪ ትርጓሜ (Geometric Interpretation)\n- የድግሪ ሁለት ተግባር (quadratic function) f(x) = ax2 + bx + c ግራፍ ፓራቦላ (parabola) ነው።\n- a > 0 ከሆነ፣ ፓራቦላው ወደ ላይ ይከፈታል እና ዝቅተኛ ነጥብ (minimum point) አለው፤ a < 0 ከሆነ፣ ወደ ታች ይከፈታል እና ከፍተኛ ነጥብ (maximum point) አለው።\n- የድግሪ ሁለት እኩልታ መፍትሄዎች ግራፉ ከ x- αξ (x-axis) ጋር ከሚገናኝባቸው ነጥቦች የ x-ኮርዲኔቶች ጋር ይዛመዳሉ።\n\n## ቁልፍ ቃላት (Key terms)\n- **የድግሪ ሁለት እኩልታ (Quadratic equation)** — ከ a ≠ 0 ጋር በመደበኛ ቅርጽ ax2 + bx + c = 0 ሊዘጋጅ የሚችል እኩልታ\n- **ስሮች (Roots)** — የድግሪ ሁለት እኩልታን የሚያሟሉ የ x እሴቶች፣ እንዲሁም መፍትሄዎች ወይም ዜሮዎች በመባል ይታወቃሉ\n- **መለያ (Discriminant)** — የስሮቹን ብዛት እና ተፈጥሮ የሚወስነው በኳድራቲክ ፎርሙላ ውስጥ ያለው b2 - 4ac አገላለጽ\n- **ፓራቦላ (Parabola)** — የማንኛውም የድግሪ ሁለት ተግባር ግራፍ አጠቃላይ የ U ቅርጽ\n- **ድርብ ስር (Double root)** — ተመሳሳይ እሴት ያላቸው ሁለት ስሮች ተደርጎ የሚተረጎም የድግሪ ሁለት እኩልታ ነጠላ ስር\n- **ውስብስብ ተጓዳኝዎች (Complex conjugates)** — ተመሳሳይ እውነተኛ ክፍሎች እና እኩል መጠን ያላቸው ነገር ግን ተቃራኒ ምልክቶች ያሉት φantasic ክፍሎች ያሉት ውስብስብ ቁጥሮች ጥንዶች\n\n## ምሳሌ (Example)\nየድግሪ ሁለት እኩልታውን 2x2 + 4x − 4 = 0 ካሬ ማሟላት ዘዴን በመጠቀም ለመፍታት:\n1. x2 + 2x − 2 = 0 ለማግኘት እያንዳንዱን ጎን በ 2 አካፍል።\n2. x2 + 2x = 2 ለማግኘት በሁለቱም በኩል 2 ጨምር።\n3. ካሬውን ለማሟላት x2 + 2x + 1 = 3 በመስጠት በሁለቱም በኩል 1 ጨምር።\n4. የግራውን ጎን እንደ ካሬ ጻፍ: (x + 1)2 = 3።\n5. የሊኒየር እኩልታዎችን ለማምረት የሁለቱን ጎኖች ካሬ ስር ውሰድ: x + 1 = ±√3።\n6. መፍትሄዎችን ለማግኘት x ን ፍታ: x = -1 ± √3።\n\n## አስታውስ (Remember)\n- እኩልታው የድግሪ ሁለት ሆኖ እንዲቀጥል ኮፊሸንቱ a ከዜሮ ጋር እኩል እንዳልሆነ ሁע ጊዜ አረጋግጥ።\n- ውስብስብ ስሮች እና ድርብ ስሮች በትክክል ከተቆጠሩ የድግሪ ሁለት እኩልታ ሁልጊዜ ሁለት ስሮች አሉት።\n-  सकारात्मक (positive) መለያ ሁለት እውነተኛ ስሮችን ይሰጣል፣ የዜሮ መለያ ድርብ ስር ይሰጣል፣ እና አሉታዊ መለያ ውስብስብ ስሮችን ይሰጣል\n- የፓራቦላው ቨርቴክስ (vertex) የ x-ኮርዲኔት በ x = --b / (2a) ላይ ይገኛል።\n- የኳድራቲክ ፎርሙላ x = (-b ± √(b2 - 4ac)) / (2a) ማንኛውንም እውነተኛ ወይም ውስብስብ ኮፊሸንቶች ያሉት የድግሪ ሁለት እኩልታ መፍታት ይችላል።"
+  },
+  "cards": {
+    "en": [
+      {
+        "question": "What is the standard form of a quadratic equation?",
+        "answer": "ax2 + bx + c = 0, where a does not equal zero.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What is the name of the graph of any quadratic function?",
+        "answer": "A parabola.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What is the quadratic formula used to find the solutions?",
+        "answer": "x = (-b plus or minus the square root of (b2 - 4ac)) divided by 2a.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What expression is called the discriminant in the quadratic formula?",
+        "answer": "b2 - 4ac.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "How many real solutions does a quadratic equation have if its discriminant is positive?",
+        "answer": "Two distinct real roots.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What does a discriminant of zero indicate about the roots of a quadratic equation?",
+        "answer": "There is exactly one real root, sometimes called a repeated or double root.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What kind of roots does a quadratic equation have if its discriminant is negative?",
+        "answer": "No real roots, but two distinct complex roots that are complex conjugates.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What is a reduced quadratic equation?",
+        "answer": "An equation where the leading coefficient is one, written as x2 + px + q = 0.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What do Vieta's formulas state about the sum and product of the roots x1 and x2?",
+        "answer": "The sum is -b/a and the product is c/a.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "Where is the x-coordinate of the vertex of a parabola located?",
+        "answer": "At x = -b / (2a).",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What is the maximum number of solutions a quadratic equation can have?",
+        "answer": "At most two solutions.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What is a quadratic equation called if a = 0 and b does not equal 0?",
+        "answer": "A linear equation.",
+        "difficulty": "easy"
+      }
+    ],
+    "am": [
+      {
+        "question": "የሁለተኛ ዲግሪ (quadratic equation) መደበኛ ቅርጽ ምንድን ነው?",
+        "answer": "ax2 + bx + c = 0፣ እዚህ ላይ a ከዜሮ ጋር እኩል አይደለም።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "የማንኛውም የሁለተኛ ዲግሪ ተግባር (quadratic function) ግራፍ ስም ማን ይባላል?",
+        "answer": "ፓራቦላ (parabola)።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "መፍትሄዎችን ለማግኘት የሚያገለግለው የሁለተኛ ዲግሪ ፎርሙላ (quadratic formula) ምንድን ነው?",
+        "answer": "x = (-b ከደመር ወይም ከቀነስ የካሬ ስር (b2 - 4ac)) ለ 2a ተካፍሎ።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "በሁለተኛ ዲግሪ ፎርሙላ ውስጥ ഡിስክሪሚናንት (discriminant) ተብሎ የሚጠራው አገላለጽ کومው ነው?",
+        "answer": "b2 - 4ac።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የሁለተኛ ዲግሪ እኩልታ ഡിስክሪሚናንት (discriminant) ፖዘቲቭ ከሆነ ስንት እውነተኛ መፍትሄዎች አሉት?",
+        "answer": "ሁለት የተለያዩ እውነተኛ ስሮች (real roots)።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የዲስትሪሚናንት ዜሮ መሆን ስለ ሁለተኛ ዲግሪ እኩልታ ስሮች ምን ያመለክታል?",
+        "answer": "အတክሮ አንድ እውነተኛ ስር አለ፣ አንዳንዴ ተደጋጋሚ ወይም ድርብ ስር (repeated or double root) ይባላል።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "የሁለተኛ ዲግሪ እኩልታ ഡിስክሪሚናንት (discriminant) ኔጌቲቭ ከሆነ ምን ዓይነት ስሮች አሉት?",
+        "answer": "ምንም እውነተኛ ስሮች የሉም፣ ነገር ግን ውስብስብ ኮንጁጌቶች (complex conjugates) የሆኑ ሁለት የተለያዩ ኮምፕሌክስ ስሮች አሉት።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "የተቀነሰ የሁለተኛ ዲግሪ እኩልታ (reduced quadratic equation) ማለት ምን ማለት ነው?",
+        "answer": "ዋናው ኮፊሸንት (leading coefficient) አንድ የሆነ እኩልታ፣ እንደ x2 + px + q = 0 ተጽፎ።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የቪዬታ ፎርሙላዎች (Vieta's formulas) ስለ x1 እና x2 ስሮች ድምር እና ብዜት ምን ይላሉ?",
+        "answer": "ድምሩ -b/a ሲሆን ብዜቱ ደግሞ c/a ነው።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "የፓራቦላ ቨርቴክስ (vertex) የ x-መጋጠሚያ የየት ይገኛል?",
+        "answer": "በ x = -b / (2a) ላይ።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የሁለተኛ ዲግሪ እኩልታ ሊኖረው የሚችለው ከፍተኛው የመፍትሄዎች ብዛት ስንት ነው?",
+        "answer": "ቢበዛ ሁለት መፍትሄዎች።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "a = 0 ሆኖ b ከዜሮ ጋር እኩል ካልሆነ የሁለተኛ ዲግሪ እኩልታ ምን ተብሎ ይጠራል?",
+        "answer": "የመጀመሪያ ዲግሪ እኩልታ (linear equation)።",
+        "difficulty": "easy"
+      }
+    ]
+  },
+  "quiz": {
+    "en": [
+      {
+        "question": "What is the standard form of a quadratic equation?",
+        "options": [
+          "ax2 + bx + c = 0",
+          "ax + b = 0",
+          "ax3 + bx2 + cx + d = 0",
+          "ax2 + by = c"
+        ],
+        "correctAnswer": "ax2 + bx + c = 0",
+        "explanation": "A quadratic equation is defined as an equation that can be rearranged in standard form as ax2 + bx + c = 0, where a does not equal 0.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What condition must be met by the coefficient 'a' in the standard quadratic equation ax2 + bx + c = 0?",
+        "options": [
+          "a can be any real number",
+          "a must equal 0",
+          "a cannot equal 0",
+          "a must equal 1"
+        ],
+        "correctAnswer": "a cannot equal 0",
+        "explanation": "In a quadratic equation, a cannot equal 0 because if a = 0 and b does not equal 0, the equation becomes linear instead of quadratic.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What is the expression underneath the square root sign in the quadratic formula called?",
+        "options": [
+          "The coefficient",
+          "The discriminant",
+          "The vertex",
+          "The conjugate"
+        ],
+        "correctAnswer": "The discriminant",
+        "explanation": "The expression underneath the square root sign in the quadratic formula is called the discriminant, represented as Delta = b2 - 4ac.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "How many roots does a quadratic equation always have if complex roots are included and a double root is counted as two?",
+        "options": [
+          "At most one root",
+          "Always exactly two roots",
+          "Always exactly one root",
+          "At least three roots"
+        ],
+        "correctAnswer": "Always exactly two roots",
+        "explanation": "A quadratic equation always has two roots if complex roots are included and a double root is counted for two.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What is the x-coordinate of the vertex of the parabola described by the quadratic function f(x) = ax2 + bx + c?",
+        "options": [
+          "x = -b / (2a)",
+          "x = -b / a",
+          "x = b2 - 4ac",
+          "x = c / a"
+        ],
+        "correctAnswer": "x = -b / (2a)",
+        "explanation": "The extreme point or vertex of the parabola has its x-coordinate located at x = -b / (2a).",
+        "difficulty": "medium"
+      },
+      {
+        "question": "According to Vieta's formulas, what is the product of the roots (x1 and x2) of a quadratic polynomial in standard form?",
+        "options": [
+          "-b / a",
+          "b2 - 4ac",
+          "c / a",
+          "-c / a"
+        ],
+        "correctAnswer": "c / a",
+        "explanation": "Vieta's formulas state that the relations between the roots and coefficients include x1 times x2 = c / a.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What does it mean for a quadratic equation if its discriminant is equal to zero?",
+        "options": [
+          "There are no real roots",
+          "There are two distinct real roots",
+          "There is exactly one real root, sometimes called a double root",
+          "The coefficients are complex numbers"
+        ],
+        "correctAnswer": "There is exactly one real root, sometimes called a double root",
+        "explanation": "If the discriminant is zero, then there is exactly one real root, which is a repeated or double root.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "In a field of characteristic 2, why does the standard quadratic formula not hold?",
+        "options": [
+          "Because 2a is zero and it is impossible to divide by it",
+          "Because the discriminant is always negative",
+          "Because quadratic equations do not exist in fields",
+          "Because every equation has three roots"
+        ],
+        "correctAnswer": "Because 2a is zero and it is impossible to divide by it",
+        "explanation": "In a field of characteristic 2, the element 2a is zero, making division by 2a impossible.",
+        "difficulty": "hard"
+      }
+    ],
+    "am": [
+      {
+        "question": "የኳድራቲክ እኩልታ (quadratic equation) መደበኛ ቅርጽ (standard form) ምንድን ነው?",
+        "options": [
+          "ax2 + bx + c = 0",
+          "ax + b = 0",
+          "ax3 + bx2 + cx + d = 0",
+          "ax2 + by = c"
+        ],
+        "correctAnswer": "ax2 + bx + c = 0",
+        "explanation": "የኳድራቲክ እኩልታ (quadratic equation) እንደ ax2 + bx + c = 0 ሆኖ በመደበኛ ቅርጽ ሊዘጋጅ የሚችል እኩልታ ተብሎ ይገለጻል፤ እዚህ ላይ a ከ 0 ጋር እኩል መሆን የለበትም።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "በመደበኛው የኳድራቲክ እኩልታ ax2 + bx + c = 0 ውስጥ 'a' የተባለው አብዝቶ (coefficient) ምን ዓይነት ሁኔታ ማሟላት አለበት?",
+        "options": [
+          "a ማንኛውም እውነተኛ ቁጥር (real number) ሊሆን ይችላል",
+          "a ከ 0 ጋር እኩል መሆን አለበት",
+          "a ከ 0 ጋር እኩል መሆን አይችልም",
+          "a ከ 1 ጋር እኩል መሆን አለበት"
+        ],
+        "correctAnswer": "a ከ 0 ጋር እኩል መሆን አይችልም",
+        "explanation": "በኳድራቲክ እኩልታ ውስጥ a ከ 0 ጋር እኩል መሆን አይችልም፤ ምክንያቱም a = 0 ሆኖ b ከ 0 ጋር እኩል ካልሆነ እኩልታው ከኳድራቲክ ይልቅ ሊኒየር (linear) ይሆናል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "በኳድራቲክ ፎርሙላ ውስጥ ካሬ ስር (square root) ምልክት ስር የሚገኘው አገላለጽ ምን ይባላል?",
+        "options": [
+          "አብዝቶ (The coefficient)",
+          "ዲስክሪሚናንት (The discriminant)",
+          "ቨርቴክስ (The vertex)",
+          "ኮንጁጌት (The conjugate)"
+        ],
+        "correctAnswer": "ዲስክሪሚናንት (The discriminant)",
+        "explanation": "በኳድራቲክ ፎርሙላ ውስጥ ካሬ ስር ስር ያለው አገላለጽ ዲስክሪሚናንት (discriminant) ተብሎ ይጠራል፣ ይህም Delta = b2 - 4ac ተብሎ ይወከላል።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "ውስብስብ ስሮች (complex roots) ተካተው እና ድርብ ስር (double root) እንደ ሁለት ተቆጥሮ፣ የኳድራቲክ እኩልታ ምንጊዜም ስንት ስሮች (roots) አሉት?",
+        "options": [
+          "ቢበዛ አንድ ስር",
+          "ምንጊዜም በትክክል ሁለት ስሮች",
+          "ምንጊዜም በትክክል አንድ ስር",
+          "ቢያንስ ሶስት ስሮች"
+        ],
+        "correctAnswer": "ምንጊዜም በትክክል ሁለት ስሮች",
+        "explanation": "ውስብስብ ስሮች ተካተው እና ድርብ ስር ለሁለት ከተቆጠረ የኳድራቲክ እኩልታ ምንጊዜም ሁለት ስሮች አሉት።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "በ f(x) = ax2 + bx + c በኳድራቲክ ተግባር (quadratic function) ለተገለጸው ፓራቦላ (parabola) ቨርቴክስ (vertex) x-መጋጠሚያ (x-coordinate) ምንድን ነው?",
+        "options": [
+          "x = -b / (2a)",
+          "x = -b / a",
+          "x = b2 - 4ac",
+          "x = c / a"
+        ],
+        "correctAnswer": "x = -b / (2a)",
+        "explanation": "የፓራቦላው ጽንፈኛ ነጥብ ወይም ቨርቴክስ (vertex) x-መጋጠሚያው በ x = -b / (2a) ላይ ይገኛል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የቪዬታ ፎርሙላዎችን (Vieta's formulas) መሠረት በማድረግ፣ በመደበኛ ቅርጽ ላይ ያለ የኳድራቲክ ፖሊኖሚያል ስሮች (x1 እና x2) ብዜት (product) ምን ያህል ነው?",
+        "options": [
+          "-b / a",
+          "b2 - 4ac",
+          "c / a",
+          "-c / a"
+        ],
+        "correctAnswer": "c / a",
+        "explanation": "የቪዬታ ፎርሙላዎች እንደሚያሳዩት በስሮቹ እና በአብዝቶዎች (coefficients) መካከል ካሉት ግንኙነቶች አንዱ x1 ጊዜ x2 = c / a ነው።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "ለኳድራቲክ እኩልታ ዲስክሪሚናንቱ (discriminant) ከዜሮ ጋር እኩል ከሆነ ምን ማለት ነው?",
+        "options": [
+          "ምንም እውነተኛ ስሮች የሉም",
+          "ሁለት የተለያዩ እውነተኛ ስሮች አሉ",
+          "አንድ ብቻ እውነተኛ ስር አለ፣ አንዳንድ ጊዜ ድርብ ስር (double root) ይባላል",
+          "አብዝቶዎቹ ውስብስብ ቁጥሮች (complex numbers) ናቸው"
+        ],
+        "correctAnswer": "አንድ ብቻ እውነተኛ ስር አለ፣ አንዳንድ ጊዜ ድርብ ስር (double root) ይባላል",
+        "explanation": "ዲስክሪሚናንቱ ዜሮ ከሆነ፣ በትክክል አንድ እውነተኛ ስር አለ፣ይህም ተደጋጋሚ ወይም ድርብ ስር (double root) ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "ባህሪው 2 በሆነ ሜዳ (field of characteristic 2) ውስጥ፣ መደበኛው የኳድራቲክ ፎርሙላ የማይሰራው ለምንድን ነው?",
+        "options": [
+          "ምክንያቱም 2a ዜሮ ስለሆነ እና በሱ ማካፈል የማይቻል ስለሆነ",
+          "ምክንያቱም ዲስክሪሚናንቱ ምንጊዜም አሉታዊ ስለሆነ",
+          "ምክንያቱም የኳድራቲክ እኩልታዎች በሜዳ ውስጥ ስለማይኖሩ",
+          "ምክንያቱም እያንዳንዱ እኩልታ ሶስት ስሮች ስላሉት"
+        ],
+        "correctAnswer": "ምክንያቱም 2a ዜሮ ስለሆነ እና በሱ ማካፈል የማይቻል ስለሆነ",
+        "explanation": "ባህሪው 2 በሆነ ሜዳ ውስጥ፣ አካሉ 2a ዜሮ ስለሚሆን በ 2a ማካፈል የማይቻል ያደርገዋል።",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  "estimatedMinutes": 9,
+  "source": {
+    "title": "Quadratic equation",
+    "url": "https://en.wikipedia.org/wiki/Quadratic_equation",
+    "revisionId": 1386689252,
+    "publisher": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "sourceText": "In mathematics, a quadratic equation (from Latin  quadratus 'square') is an equation that can be rearranged in standard form as\nax2+bx+c=0,\nwhere the variable ⁠x⁠ represents an unknown number, and a, b, and c represent known numbers, where a ≠ 0. (If a = 0 and b ≠ 0 then the equation is linear, not quadratic.) The numbers a, b, and c are the coefficients of the equation and may be distinguished by calling them the quadratic coefficient, the linear coefficient and the constant coefficient or free term, respectively.\nThe values of ⁠x⁠ that satisfy the equation are called solutions of the equation, and roots or zeros of the quadratic function on its left-hand side. A quadratic equation has at most two solutions. If there is only one solution, one says that it is a double root. If all the coefficients are real numbers, there are either two real solutions, or a real double root, or two complex solutions that are complex conjugates of each other. A quadratic equation always has two roots, if complex roots are included and a double root is counted for two. A quadratic equation can be factored into an equivalent equation \nax2+bx+c=a(x−r)(x−s)=0\nwhere r and s are the solutions for ⁠x⁠. \nThe quadratic formula\nx=−b±b2−4ac2a\nexpresses the solutions in terms of a, b, and c. Completing the square is one of several ways for deriving the formula.\nSolutions to problems that can be expressed in terms of quadratic equations were known as early as 2000 BC.\nThe quadratic equation contains only powers of ⁠x⁠ that are non-negative integers, and therefore it is a polynomial equation. In particular, it is a second-degree polynomial equation, since the greatest power is two.\n\n## Solving the quadratic equation\n\nA quadratic equation whose coefficients are real numbers can have either zero, one, or two distinct real-valued solutions, also called roots. When there is only one distinct root, it can be interpreted as two roots with the same value, called a double root. When there are no real roots, the coefficients can be considered as complex numbers with zero imaginary part, and the quadratic equation still has two complex-valued roots, complex conjugates of each-other with a non-zero imaginary part. A quadratic equation whose coefficients are arbitrary complex numbers always has two complex-valued roots which may or may not be distinct.\nThe solutions of a quadratic equation can be found by several alternative methods.\n\n### Factoring by inspection\nIt may be possible to express a quadratic equation ax2 + bx + c = 0 as a product (px + q)(rx + s) = 0. In some cases, it is possible, by simple inspection, to determine values of p, q, r, and s that make the two forms equivalent to one another. If the quadratic equation is written in the second form, then the \"Zero Factor Property\" states that the quadratic equation is satisfied if px + q = 0 or rx + s = 0. Solving these two linear equations provides the roots of the quadratic.\nFor most students, factoring by inspection is the first method of solving quadratic equations to which they are exposed. If one is given a quadratic equation in the form x2 + bx + c = 0, the sought factorization has the form (x + q)(x + s), and one has to find two numbers q and s that add up to  b and whose product is c (this is sometimes called \"Vieta's rule\" and is related to Vieta's formulas). As an example, x2 + 5x + 6 factors as (x + 3)(x + 2). The more general case where a does not equal 1 can require a considerable effort in trial and error guess-and-check, assuming that it can be factored at all by inspection.\nExcept for special cases such as where b = 0 or c = 0, factoring by inspection only works for quadratic equations that have rational roots. This means that the great majority of quadratic equations that arise in practical applications cannot be solved by factoring by inspection.\n\n### Completing the square\n\nThe process of completing the square makes use of the algebraic identity\nx2+2hx+h2=(x+h)2,\nwhich represents a well-defined algorithm that can be used to solve any quadratic equation. Starting with a quadratic equation in standard form, ax2 + bx + c = 0 \n\nDivide each side by a, the coefficient of the squared term.\nSubtract the constant term c/a from both sides.\nAdd the square of one-half of b/a, the coefficient of x, to both sides. This \"completes the square\", converting the left side into a perfect square.\nWrite the left side as a square and simplify the right side if necessary.\nProduce two linear equations by equating the square root of the left side with the positive and negative square roots of the right side.\nSolve each of the two linear equations.\nWe illustrate use of this algorithm by solving 2x2 + 4x − 4 = 0\n2x2+4x−4=0\n x2+2x−2=0\n x2+2x=2\n x2+2x+1=2+1\n(x+1)2=3\n x+1=±3\n x=−1±3\nThe plus–minus symbol \"±\" indicates that both x=−1+3 and x=−1−3 are solutions of the quadratic equation.\n\n### Quadratic formula and its derivation\n\nCompleting the square can be used to derive a general formula for solving quadratic equations, called the quadratic formula. The mathematical proof will now be briefly summarized. It can easily be seen, by polynomial expansion, that the following equation is equivalent to the quadratic equation:\n(x+b2a)2=b2−4ac4a2.\nTaking the square root of both sides, and isolating x, gives:\nx=−b±b2−4ac2a.\nSome sources, particularly older ones, use alternative parameterizations of the quadratic equation such as ax2 + 2bx + c = 0 or ax2 − 2bx + c = 0 , where b has a magnitude one half of the more common one, possibly with opposite sign. These result in slightly different forms for the solution, but are otherwise equivalent.\nA number of alternative derivations can be found in the literature. These proofs are simpler than the standard completing the square method, represent interesting applications of other frequently used techniques in algebra, or offer insight into other areas of mathematics.\nA lesser known quadratic formula, as used in Muller's method, provides the same roots via the equation\nx=2c−b±b2−4ac. \nThis can be deduced from the standard quadratic formula by Vieta's formulas, which assert that the product of the roots is c/a. It also follows from dividing the quadratic equation by x2 giving cx−2+bx−1+a=0, solving this for x−1, and then inverting.\nOne property of this form is that it yields one valid root when a = 0, while the other root contains division by zero, because when a = 0, the quadratic equation becomes a linear equation, which has one root. By contrast, in this case, the more common formula has a division by zero for one root and an indeterminate form 0/0 for the other root. On the other hand, when c = 0, the more common formula yields two correct roots whereas this form yields the zero root and an indeterminate form 0/0.\nWhen neither a nor c is zero, the equality between the standard quadratic formula and Muller's method,\n2c−b−b2−4ac=−b+b2−4ac2a,\ncan be verified by cross multiplication, and similarly for the other choice of signs.\n\n### Reduced quadratic equation\nIt is sometimes convenient to reduce a quadratic equation so that its leading coefficient is one. This is done by dividing both sides by a, which is always possible since a is non-zero. This produces the reduced quadratic equation:\nx2+px+q=0,\nwhere p = b/a and q = c/a. This monic polynomial equation has the same solutions as the original.\nThe quadratic formula for the solutions of the reduced quadratic equation, written in terms of its coefficients, is\nx=−p2±(p2)2−q.\n\n### Discriminant\n\nIn the quadratic formula, the expression underneath the square root sign is called the discriminant of the quadratic equation, and is often represented using an upper case D or an upper case Greek delta:\nΔ=b2−4ac.\nA quadratic equation with real coefficients can have either one or two distinct real roots, or two distinct complex roots. In this case the discriminant determines the number and nature of the roots. There are three cases:\n\nIf the discriminant is positive, then there are two distinct roots −b+Δ2aand−b−Δ2a, both of which are real numbers. For quadratic equations with rational coefficients, if the discriminant is a square number, then the roots are rational—in other cases they may be quadratic irrationals.\nIf the discriminant is zero, then there is exactly one real root −b2a, sometimes called a repeated or double root or two equal roots.\nIf the discriminant is negative, then there are no real roots. Rather, there are two distinct (non-real) complex roots−b2a+i−Δ2aand−b2a−i−Δ2a, which are complex conjugates of each other. In these expressions i is the imaginary unit.\nThus the roots are distinct if and only if the discriminant is non-zero, and the roots are real if and only if the discriminant is non-negative.\n\n### Geometric interpretation\n\nThe function f(x) = ax2 + bx + c is a quadratic function. The graph of any quadratic function has the same general shape, which is called a parabola. The location and size of the parabola, and how it opens, depend on the values of a, b, and c. If a > 0, the parabola has a minimum point and opens upward. If a < 0, the parabola has a maximum point and opens downward. The extreme point of the parabola, whether minimum or maximum, corresponds to its vertex. The x-coordinate of the vertex will be located at x=−b2a, and the y-coordinate of the vertex may be found by substituting this x-value into the function. The y-intercept is located at the point (0, c).\nThe solutions of the quadratic equation ax2 + bx + c = 0 correspond to the roots of the function f(x) = ax2 + bx + c, since they are the values of x for which f(x) = 0. If a, b, and c are real numbers and the domain of f is the set of real numbers, then the roots of f are exactly the x-coordinates of the points where the graph touches the x-axis. If the discriminant is positive, the graph touches the x-axis at two points; if zero, the graph touches at one point; and if negative, the graph does not touch the x-axis.\n\n### Quadratic factorization\nThe term\nx−r\nis a factor of the polynomial\nax2+bx+c\nif and only if r is a root of the quadratic equation\nax2+bx+c=0.\nIt follows from the quadratic formula that\nax2+bx+c=a(x−−b+b2−4ac2a)(x−−b−b2−4ac2a).\nIn the special case b2 = 4ac where the quadratic has only one distinct root (i.e. the discriminant is zero), the quadratic polynomial can be factored as\nax2+bx+c=a(x+b2a)2.\n\n### Graphical solution\n\nThe solutions of the quadratic equation \nax2+bx+c=0\nmay be obtained from the graph of the quadratic function\nf(x)=ax2+bx+c,\nwhich is a parabola.\nIf the parabola intersects the x-axis in two points, there are two real roots, which are the x-coordinates of these two points (also called x-intercept).\nIf the parabola is tangent to the x-axis, there is a double root, which is the x-coordinate of the contact point between the graph and parabola.\nIf the parabola does not intersect the x-axis, there are two complex conjugate roots. Although these roots cannot be visualized on the graph, their real and imaginary parts can be.\nLet h and k be respectively the x-coordinate and the y-coordinate of the vertex of the parabola (that is the point with maximal or minimal y-coordinate. The quadratic function may be rewritten\ny=a(x−h)2+k.\nLet d be the distance between the point of y-coordinate 2k on the axis of the parabola, and a point on the parabola with the same y-coordinate (see the figure; there are two such points, which give the same distance, because of the symmetry of the parabola). Then the real part of the roots is h, and their imaginary part are ±d. That is, the roots are \nh+idandh−id,\nor in the case of the example of the figure\n5+3iand5−3i.\n\n### Avoiding loss of significance\nAlthough the quadratic formula provides an exact solution, the result is not exact if real numbers are approximated during the computation, as usual in numerical analysis, where real numbers are approximated by floating point numbers (called \"reals\" in many programming languages). In this context, the quadratic formula is not completely stable.\nThis occurs when the roots have different order of magnitude, or, equivalently, when b2 and b2 − 4ac are close in magnitude. In this case, the subtraction of two nearly equal numbers will cause loss of significance or catastrophic cancellation in the smaller root. To avoid this, the root that is smaller in magnitude, r, can be computed as (c/a)/R where R is the root that is bigger in magnitude. This is equivalent to using the formula\nx=−2cb±b2−4ac\nusing the plus sign if b>0 and the minus sign if b<0.\nA second form of cancellation can occur between the terms b2 and 4ac of the discriminant, that is when the two roots are very close. This can lead to loss of up to half of correct significant figures in the roots.\n\n## Examples and applications\n\nThe golden ratio is found as the positive solution of the quadratic equation x2−x−1=0.\nThe equations of the circle and the other conic sections—ellipses, parabolas, and hyperbolas—are quadratic equations in two variables.\nGiven the cosine or sine of an angle, finding the cosine or sine of the angle that is half as large involves solving a quadratic equation.\nThe process of simplifying expressions involving the square root of an expression involving the square root of another expression involves finding the two solutions of a quadratic equation.\nDescartes' theorem states that for every four kissing (mutually tangent) circles, their radii satisfy a particular quadratic equation.\nThe equation given by Fuss' theorem, giving the relation among the radius of a bicentric quadrilateral's inscribed circle, the radius of its circumscribed circle, and the distance between the centers of those circles, can be expressed as a quadratic equation for which the distance between the two circles' centers in terms of their radii is one of the solutions. The other solution of the same equation in terms of the relevant radii gives the distance between the circumscribed circle's center and the center of the excircle of an ex-tangential quadrilateral.\nCritical points of a cubic function and inflection points of a quartic function are found by solving a quadratic equation.\nIn chemistry, the pH of a solution of weak acid can be calculated from the negative base-10 logarithm of the positive root of a quadratic equation in terms of the acidity constant and the analytical concentration of the acid.\n\n## History\nBabylonian mathematicians, as early as 2000 BC (displayed on Old Babylonian clay tablets) could solve problems relating the areas and sides of rectangles. There is evidence dating this algorithm as far back as the Third Dynasty of Ur.  It was standard practice for scribes to calculate the areas and perimeters of rectangles based on the lengths of the sides.  As a challenge, students were asked to solve the inverse problem -- given the semiperimeter and area of a rectangle, could one determine the lengths of the sides of the rectangle? . In modern notation, the problems typically involved solving a pair of simultaneous equations of the form:\nx+y=S,  xy=A.\nThe steps given by Babylonian scribes for solving the above rectangle problem, in terms of x and y, were as follows:\n\nCompute half of the semiperimeter S.\nSquare the result.\nSubtract the area A.\nFind the (positive) square root using a table of squares.\nAdd together the results of steps (1) and (4) to give x.\nIn modern notation, this equivalent to saying\nS2+(S2)2−A\nis a solution of the quadratic equationx and y are the roots of the equation:\nz2−Sz+A=0.\nGeometric methods like the Babylonian approach were used to solve quadratic equations in Egypt, Greece, China, and India. The Egyptian Berlin Papyrus, dating back to the Middle Kingdom (2050 BC to 1650 BC), contains the solution to a two-term quadratic equation. Babylonian mathematicians from circa 400 BC and Chinese mathematicians from circa 200 BC used geometric methods of dissection to solve quadratic equations with positive roots. Rules for quadratic equations were given in The Nine Chapters on the Mathematical Art, a Chinese treatise on mathematics. These early geometric methods do not appear to have had a general formula. Euclid, the Greek mathematician, produced a more abstract geometrical method around 300 BC. With a purely geometric approach Pythagoras and Euclid created a general procedure to find solutions of the quadratic equation. In his work Arithmetica, the Greek mathematician Diophantus solved the quadratic equation, but giving only one root, even when both roots were positive.\nIn 628 AD, Brahmagupta, an Indian mathematician, gave in his book Brāhmasphuṭasiddhānta the first explicit (although still not completely general) solution of the quadratic equation ax2 + bx = c as follows: \"To the absolute number multiplied by four times the [coefficient of the] square, add the square of the [coefficient of the] middle term; the square root of the same, less the [coefficient of the] middle term, being divided by twice the [coefficient of the] square is the value.\" This is equivalent to\nx=4ac+b2−b2a.\nThe Bakhshali Manuscript written in India in the 7th century AD contained an algebraic formula for solving quadratic equations, as well as linear indeterminate equations (originally of type ax/c = y).\nMuhammad ibn Musa al-Khwarizmi (9th century) developed a set of formulas that worked for positive solutions. Al-Khwarizmi goes further in providing a full solution to the general quadratic equation, accepting one or two numerical answers for every quadratic equation, while providing geometric proofs in the process. He also described the method of completing the square and recognized that the discriminant must be positive, which was proven by his contemporary 'Abd al-Hamīd ibn Turk (Central Asia, 9th century) who gave geometric figures to prove that if the discriminant is negative, a quadratic equation has no solution. While al-Khwarizmi himself did not accept negative solutions, later Islamic mathematicians that succeeded him accepted negative solutions, as well as irrational numbers as solutions. Abū Kāmil Shujā ibn Aslam (Egypt, 10th century) in particular was the first to accept irrational numbers (often in the form of a square root, cube root or fourth root) as solutions to quadratic equations or as coefficients in an equation. The 9th century Indian mathematician Sridhara wrote down rules for solving quadratic equations.\nThe Jewish mathematician Abraham bar Hiyya Ha-Nasi (12th century, Spain) authored the first European book to include the full solution to the general quadratic equation. His solution was largely based on Al-Khwarizmi's work. The writing of the Chinese mathematician Yang Hui (1238–1298 AD) is the first known one in which quadratic equations with negative coefficients of 'x' appear, although he attributes this to the earlier Liu Yi. By 1545 Gerolamo Cardano compiled the works related to the quadratic equations. The quadratic formula covering all cases was first obtained by Simon Stevin in 1594. In 1637 René Descartes published La Géométrie containing the quadratic formula in the form we know today.\n\n## Advanced topics\n\n### Alternative methods of root calculation\n\n#### Vieta's formulas\n\nVieta's formulas (named after François Viète) are the relations\nx1+x2=−ba,x1x2=ca \nbetween the roots of a quadratic polynomial and its coefficients. They result from comparing term by term the relation\n(x−x1)(x−x2)=x2−(x1+x2)x+x1x2=0\nwith the equation\nx2+bax+ca=0.\nThe first Vieta's formula is useful for graphing a quadratic function. Since the graph is symmetric with respect to a vertical line through the vertex, the vertex's x-coordinate is located at the average of the roots (or intercepts). Thus the x-coordinate of the vertex is\nxV=x1+x22=−b2a.\nThe y-coordinate can be obtained by substituting the above result into the given quadratic equation, giving\nyV=−b24a+c=−b2−4ac4a.\nAlso, these formulas for the vertex can be deduced directly from the formula (see Completing the square)\nax2+bx+c=a(x+b2a)2−b2−4ac4a.\nFor numerical computation, Vieta's formulas provide a useful method for finding the roots of a quadratic equation in the case where one root is much smaller than the other. If |x2| << |x1|, then x1 + x2 ≈ x1, and we have the estimate:\nx1≈−ba.\nThe second Vieta's formula then provides:\nx2=cax1≈−cb.\nThese formulas are much easier to evaluate than the quadratic formula under the condition of one large and one small root, because the quadratic formula evaluates the small root as the difference of two very nearly equal numbers (the case of large b), which causes round-off error in a numerical evaluation. The figure shows the difference between (i) a direct evaluation using the quadratic formula (accurate when the roots are near each other in value) and (ii) an evaluation based upon the above approximation of Vieta's formulas (accurate when the roots are widely spaced). As the linear coefficient b increases, initially the quadratic formula is accurate, and the approximate formula improves in accuracy, leading to a smaller difference between the methods as b increases. However, at some point the quadratic formula begins to lose accuracy because of round off error, while the approximate method continues to improve. Consequently, the difference between the methods begins to increase as the quadratic formula becomes worse and worse.\nThis situation arises commonly in amplifier design, where widely separated roots are desired to ensure a stable operation (see Step response).\n\n#### Trigonometric solution\nIn the days before calculators, people would use mathematical tables—lists of numbers showing the results of calculation with varying arguments—to simplify and speed up computation. Tables of logarithms and trigonometric functions were common in math and science textbooks. Specialized tables were published for applications such as astronomy, celestial navigation and statistics. Methods of numerical approximation existed, called prosthaphaeresis, that offered shortcuts around time-consuming operations such as multiplication and taking powers and roots. Astronomers, especially, were concerned with methods that could speed up the long series of computations involved in celestial mechanics calculations.\nIt is within this context that we may understand the development of means of solving quadratic equations by the aid of trigonometric substitution. Consider the following alternate form of the quadratic equation,\n\nwhere the sign of the ± symbol is chosen so that a and c may both be positive. By substituting\n\nand then multiplying through by cos2(θ) / c, we obtain\n\nIntroducing functions of 2θ and rearranging, we obtain\n\nwhere the subscripts n and p correspond, respectively, to the use of a negative or positive sign in equation [1]. Substituting the two values of θn or θp found from equations [4] or [5] into [2] gives the required roots of [1]. Complex roots occur in the solution based on equation [5] if the absolute value of sin 2θp exceeds unity. The amount of effort involved in solving quadratic equations using this mixed trigonometric and logarithmic table look-up strategy was two-thirds the effort using logarithmic tables alone. Calculating complex roots would require using a different trigonometric form.\nTo illustrate, let us assume we had available seven-place logarithm and trigonometric tables, and wished to solve the following to six-significant-figure accuracy:\n4.16130x2+9.15933x−11.4207=0\n\nA seven-place lookup table might have only 100,000 entries, and computing intermediate results to seven places would generally require interpolation between adjacent entries.\nlog⁡a=0.6192290,log⁡b=0.9618637,log⁡c=1.0576927\n2ac/b=2×10(0.6192290+1.0576927)/2−0.9618637=1.505314\nθ=(tan−11.505314)/2=28.20169∘ or −61.79831∘\nlog⁡|tan⁡θ|=−0.2706462 or 0.2706462\nlog⁡c/a=(1.0576927−0.6192290)/2=0.2192318\nx1=100.2192318−0.2706462=0.888353 (rounded to six significant figures) x2=−100.2192318+0.2706462=−3.08943\n\n#### Solution for complex roots in polar coordinates\nIf the quadratic equation ax2+bx+c=0 with real coefficients has two complex roots—the case where b2−4ac<0, requiring a and c to have the same sign as each other—then the solutions for the roots can be expressed in polar form as\nx1,x2=r(cos⁡θ±isin⁡θ),\nwhere r=ca and θ=cos−1(−b2ac).\n\n#### Geometric solution\n\nThe quadratic equation may be solved geometrically in a number of ways. One way is via Lill's method. The three coefficients a, b, c are drawn with right angles between them as in SA, AB, and BC in Figure 6. A circle is drawn with the start and end point SC as a diameter. If this cuts the middle line AB of the three then the equation has a solution, and the solutions are given by negative of the distance along this line from A divided by the first coefficient a or SA. If a is 1 the coefficients may be read off directly. Thus the solutions in the diagram are −AX1/SA and −AX2/SA.\n\nThe Carlyle circle, named after Thomas Carlyle, has the property that the solutions of the quadratic equation are the horizontal coordinates of the intersections of the circle with the horizontal axis. Carlyle circles have been used to develop ruler-and-compass constructions of regular polygons.\n\n### Generalization of quadratic equation\nThe formula and its derivation remain correct if the coefficients a, b and c are complex numbers, or more generally members of any field whose characteristic is not 2. (In a field of characteristic 2, the element 2a is zero and it is impossible to divide by it.)\nThe symbol\n±b2−4ac\nin the formula should be understood as \"either of the two elements whose square is b2 − 4ac, if such elements exist\". In some fields, some elements have no square roots and some have two; only zero has just one square root, except in fields of characteristic 2. Even if a field does not contain a square root of some number, there is always a quadratic extension field which does, so the quadratic formula will always make sense as a formula in that extension field.\n\n#### Characteristic 2\nIn a field of characteristic 2, the quadratic formula, which relies on 2 being a unit, does not hold. Consider the monic quadratic polynomial\nx2+bx+c\nover a field of characteristic 2. If b = 0, then the solution reduces to extracting a square root, so the solution is\nx=c\nand there is only one root since\n−c=−c+2c=c.\nIn summary,\nx2+c=(x+c)2.\nSee quadratic residue for more information about extracting square roots in finite fields.\nIn the case that b ≠ 0, there are two distinct roots, but if the polynomial is irreducible, they cannot be expressed in terms of square roots of numbers in the coefficient field. Instead, define the 2-root R(c) of c to be a root of the polynomial x2 + x + c, an element of the splitting field of that polynomial. One verifies that R(c) + 1 is also a root. In terms of the 2-root operation, the two roots of the (non-monic) quadratic ax2 + bx + c are\nbaR(acb2)\nand\nba(R(acb2)+1).\nFor example, let a denote a multiplicative generator of the group of units of F4, the Galois field of order four (thus a and a + 1 are roots of x2 + x + 1 over F4. Because (a + 1)2 = a, a + 1 is the unique solution of the quadratic equation x2 + a = 0. On the other hand, the polynomial x2 + ax + 1 is irreducible over F4, but it splits over F16, where it has the two roots ab and ab + a, where b is a root of x2 + x + a in F16.\nThis is a special case of Artin–Schreier theory.",
+  "generated": {
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "at": "2026-12-02T15:13:41.438Z"
+  }
+}

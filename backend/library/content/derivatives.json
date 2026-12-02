@@ -1,0 +1,360 @@
+{
+  "slug": "derivatives",
+  "audience": "university",
+  "subject": {
+    "en": "Calculus",
+    "am": "חשבון דיפרנציאלי ואינטגרלי (Calculus)"
+  },
+  "title": {
+    "en": "Derivatives",
+    "am": "נגזרቶች"
+  },
+  "summary": {
+    "en": "This study guide introduces the fundamental concept of the derivative in calculus, detailing its definitions via limits and infinitesimals, rules of computation, and various extensions to higher dimensions and multivariable functions.",
+    "am": "מדריך לימוד זה מציג את מושג היסוד של הנגזרת בחשבון דיפרנציאלי, ומפרט את הגדרותיו באמצעות גבולות ואינפיניטסימלים, כללי חישוב והרחבות שונות לממדים גבוהים ולפונקציות של מספר משתנים."
+  },
+  "notes": {
+    "en": "## Overview\nThe derivative is a fundamental tool in mathematics that quantifies the sensitivity to change of a function's output with respect to its input. For a function of a single variable, the derivative represents the slope of the tangent line to the graph at a given point, acting as the best linear approximation of the function near that value.\n\n## Key ideas\n### Definition as a Limit\n- A function $f(x)$ is differentiable at a point $a$ if the limit of the difference quotient exists as $h$ approaches zero.\n- The difference quotient is given by $\\frac{f(a+h)-f(a)}{h}$, which represents the slope of the secant line through two points on the graph.\n- As $h$ tends to zero, the secant line approaches the tangent line, and its slope becomes the derivative $f'(a)$.\n\n### Infinitesimals and Nonstandard Analysis\n- Derivatives can be interpreted using infinitesimals through the hyperreal number system, which extends real numbers to include infinite and infinitesimal quantities.\n- Using an infinitesimal $dx$, the derivative is computed by taking the standard part function of the ratio of changes: $f'(x) = \\text{st}\\left(\\frac{f(x+dx)-f(x)}{dx}\\right)$.\n\n### Continuity and Differentiability\n- Differentiability implies continuity: if a function has a derivative at a point, it must be continuous there.\n- However, continuity does not guarantee differentiability; continuous functions may have cusps, kinks, vertical tangents, or fail to be differentiable anywhere (such as the Weierstrass function).\n\n### Notation\n- **Leibniz notation** ($\nrac{dy}{dx}$): Expresses the derivative as a ratio of differentials, specifying the independent variable in the denominator and allowing for easy generalization via the chain rule.\n- **Prime notation** ($f'(x)$ or $y'$): Uses a prime mark to denote the derivative, introduced by Joseph-Louis Lagrange.\n- **Dot notation ($\n170$):** Used exclusively in physics for time derivatives.\n- **D-notation / Euler notation ($Df(x)$):** Represents the differential operator with the symbol $D$.\n\n### Rules of Computation\n- Basic derivative rules exist for powers, exponential functions, natural logarithms, trigonometric functions, and their inverses.\n- Combined functions are evaluated using algebraic rules including the **Constant rule**, **Sum rule**, **Product rule**, **Quotient rule**, and **Chain rule** for composite functions.\n\n### Higher-Dimensional Generalizations\n- **Vector-valued functions:** Differentiated coordinate-wise to yield a tangent vector.\n- **Partial derivatives:** Measure the rate of change of a multivariable function with respect to a single variable while holding others constant, compiling into the **gradient vector** or the **Jacobian matrix**.\n- **Directional derivatives:** Measure variation along any arbitrary vector direction.\n\n## Key terms\n- **Derivative** — A fundamental tool that quantifies the sensitivity to change of a function's output with respect to its input, representing the slope of the tangent line.\n- **Differentiation** — The process of finding a derivative.\n- **Tangent line** — The best linear approximation of a function near a chosen input value.\n- **Leibniz notation** — A notation representing a derivative as the ratio of two differentials, such as $\\frac{dy}{dx}$.\n- **Prime notation** — A notation for differentiation using a prime mark, such as $f'(x)$.\n- **Antiderivative** — A function whose derivative is the given function.\n- **Partial derivative** — The derivative of a function of several variables with respect to one of those variables, with the others held constant.\n- **Jacobian matrix** — The matrix representing the total derivative linear transformation with respect to chosen bases, composed of partial derivatives.\n\n## Example\nTo compute the derivative of the squaring function $f(x) = x^2$ using the limit definition:\n1. Form the difference quotient: $\\frac{f(a+h)-f(a)}{h} = \\frac{(a+h)^2 - a^2}{h}$\n2. Expand the numerator: $\\frac{a^2 + 2ah + h^2 - a^2}{h} = \\frac{2ah + h^2}{h}$\n3. Simplify the expression for $h \\neq 0$: $2a + h$\n4. Take the limit as $h$ approaches $0$: $\\lim_{h \\to 0} (2a + h) = 2a$.\nThus, the derivative of the squaring function is the doubling function $f'(x) = 2x$.\n\n## Remember\n- Differentiability at a point implies that the function is also continuous at that point, but continuity does not guarantee differentiability.\n- The derivative of a constant function is always zero.\n- The product rule states that $(fg)' = f'g + fg'$, while the quotient rule handles fractions where the denominator is non-zero.\n- Higher-order derivatives in physics represent physical quantities like velocity (first derivative) and acceleration (second derivative) relative to position.\n- Partial derivatives measure the rate of change of a multivariable function in the direction of specific coordinate axes, whereas directional derivatives extend this to arbitrary vectors.",
+    "am": "## סקירה (Overview)\nהנגזרת היא כלי יסוד במתמטיקה המכמת את רגישות השינוי של פלט הפונקציה ביחס לקלט שלה. עבור פונקציה של משתנים בודדים, הנגזרת מייצגת את שיפוע המשיק לגרף בנקודה נתונה, המשמש כקירוב ליניארי מיטבי של הפונקציה בקרבת ערך זה.\n\n## רעיונות מרכזיים (Key Ideas)\n### הגדרה כגבול (Definition as a Limit)\n- פונקציה $f(x)$ היא גזירה בנקודה $a$ אם גבול מנת ההפרשים קיים כאשר $h$ שואף לאפס.\n- מנת ההפרשים נתונה על ידי $\\frac{f(a+h)-f(a)}{h}$, המייצגת את שיפוע החותך דרך שתי נקודות על הגרף.\n- כאשר $h$ שואף לאפס, החותך מתכנס למשיק, ושיפועו הופך לנגזרת $f'(a)$.\n\n### אינפיניטסימלים וניתוח לא סטנדרטי (Infinitesimals and Nonstandard Analysis)\n- ניתן לפרש ננגזרות באמצעות אינפיניטסימלים דרך מערכת המספרים ההיפר-ממשיים, המרחיבה מספרים ממשיים כך שיכללו גדודים אינסופיים ואינפיניטסימליים.\n- באמצעות אינפיניטסימל $dx$, הנגזרת מחושבת על ידי לקיחת פונקציית החלק הסטנדרטי של יחס השינויים: $f'(x) = \\text{st}\\left(\\frac{f(x+dx)-f(x)}{dx}\\right)$.\n\n### רציפות וגזירות (Continuity and Differentiability)\n- גזירות גוררת רציפות: אם לפונקציה יש ננגזרת בנקודה, היא חייבת להיות רציפה שם.\n- עם זאת, רציפות אינה מבטיחה גזירות; פונקציות רציפות עשויות להכיל פינות, קפלים, משיקים אנכיים או להיות לא גזירות באף נקודה (כגון פונקציית ויירשטראס).\n\n### סימון (Notation)\n- **סימון לייבניץ (Leibniz notation)** ($\\frac{dy}{dx}$): מבטא את הנגזרת כיחס בין דיפרנציאלים, ומציין את המשתנה הבלתי תלוי במכנה ומאפשר הכללה קלה באמצעות כלל השרשרת.\n- **סימון תג (Prime notation)** ($f'(x)$ או $y'$): משתמש בסימן תג לציון הנגזרת, הומצא על ידי ז'וזף-לואי לגראנג'.\n- **סימון נקודה (Dot notation)**: משמש בפיזיקה בלבד עבור נגזרות לפי זמן.\n- **סימון D / סימון אוילר (D-notation / Euler notation)** ($Df(x)$): מייצג את האופטור הדיפרנציאלי עם הסימן $D$.\n\n## מונחים מרכזיים (Key terms)\n- **נגזרת (Derivative)** — כלי יסוד המכמת את רגישות השינוי של פלט פונקציה ביחס לקלט שלה, המייצג את שיפוע המשיק.\n- **גזירה (Differentiation)** — תהליך מציאת הנגזרת.\n- **קו משיק (Tangent line)** — הקירוב הליניארי המיטבי של פונקציה בקרבת ערך קלט נבחר.\n- **סימון לייבניץ (Leibniz notation)** — סימון המייצג נגזרת כיחס בין שני דיפרנציאלים, כגון $\\frac{dy}{dx}$.\n\n## דוגמה (Example)\nלחישוב נגזרת פונקציית הריבוע $f(x) = x^2$ באמצעות הגדרת הגבול:\n1. הרכיבו את מנת ההפרשים: $\\frac{f(a+h)-f(a)}{h} = \\frac{(a+h)^2 - a^2}{h}$\n2. פתחו את המונה: $\\frac{a^2 + 2ah + h^2 - a^2}{h} = \\frac{2ah + h^2}{h}$\n3. פשטו את הביטוי עבור $h \\neq 0$: $2a + h$\n4. קחו את הגבול כאשר $h$ שואף ל-$0$: $\\lim_{h \\to 0} (2a + h) = 2a$.\nלפיכך, הנגזרת של פונקציית הריבוע היא פונקציית הכפלים $f'(x) = 2x$."
+  },
+  "cards": {
+    "en": [
+      {
+        "question": "What is the derivative of a function of a single variable at a chosen input value?",
+        "answer": "When it exists, the derivative is the slope of the tangent line to the graph of the function at that point.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What is the process of finding a derivative called?",
+        "answer": "The process of finding a derivative is called differentiation.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What is the derivative of the squaring function f(x) = x^2?",
+        "answer": "The derivative of the squaring function is the doubling function, f'(x) = 2x.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What relation exists between continuity and differentiability at a point?",
+        "answer": "If a function is differentiable at a point, it must also be continuous there, but continuous functions may not be differentiable.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What is prime notation?",
+        "answer": "Prime notation is a notation for differentiation due to Joseph-Louis Lagrange, written by adding a prime mark to the symbol of a function, such as f'(x).",
+        "difficulty": "easy"
+      },
+      {
+        "question": "How is Leibniz notation represented?",
+        "answer": "Leibniz notation is represented as the ratio of two differentials, such as dydx.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What do the first and second derivatives of an object's position with respect to time represent in physics?",
+        "answer": "The first derivative represents velocity, and the second derivative represents acceleration.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What is a partial derivative?",
+        "answer": "A partial derivative of a function of several variables is its derivative with respect to one of those variables, with the others held constant.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What vector is formed by the partial derivatives of a real-valued function of several variables?",
+        "answer": "The partial derivatives define the gradient vector, denoted as ∇f.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What matrix represents the total derivative of a function from an open subset of ℝ^n to ℝ^m with respect to independent and dependent variables?",
+        "answer": "The Jacobian matrix is the matrix that represents this linear transformation with respect to the basis given by the choice of variables.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What is an antiderivative of a function f?",
+        "answer": "An antiderivative of a function f is a function whose derivative is f.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What is a function called if it has infinitely many derivatives?",
+        "answer": "A function with infinitely many derivatives is called infinitely differentiable or smooth.",
+        "difficulty": "medium"
+      }
+    ],
+    "am": [
+      {
+        "question": "በተመረጠ የግቤት እሴት ላይ የአንድ ተለዋዋጭ ተግባር (function) ተዋጽኦ (derivative) ምንድን ነው?",
+        "answer": "ተዋጽኦው (derivative) ሲኖር፣ በዚያ ነጥብ ላይ ላለው የተግባሩ ግራፍ የTangent መስመር ስሎፕ (slope) ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "ተዋጽኦ (derivative)ን የማግኘት ሂደት ምን ይባላል?",
+        "answer": "ተዋጽኦን (derivative) የማግኘት ሂደት ዲፈረንሴሽን (differentiation) ይባላል።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "የካሬ (squaring) ተግባር f(x) = x^2 ተዋጽኦ (derivative) ምንድን ነው?",
+        "answer": "የካሬ ተግባር ተዋጽኦ እጥፍ አድራጊው ተግባር ነው፣ f'(x) = 2x።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "በአንድ ነጥብ ላይ ባለው ቀጣይነት (continuity) እና ተለዋዋጭነት (differentiability) መካከል ያለው ዝምድና ምንድን ነው?",
+        "answer": "አንድ ተግባር በአንድ ነጥብ ላይ ዲፈረንሼብል (differentiable) ከሆነ፣ በዚያም ቦታ ቀጣይ (continuous) መሆን አለበት፤ ነገር ግን ቀጣይ ተግባራት ዲፈረንሼብል ላይሆኑ ይችላሉ።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የፕራይም ምልክት (prime notation) ምንድን ነው?",
+        "answer": "የፕራይም ምልክት በጆሴፍ-ሉዊ ላግራንጅ የተፈጠረ ለዲፈረንሴሽን የሚያገለግል ምልክት ሲሆን፣ እንደ f'(x) ባሉ የተግባር ምልክቶች ላይ የፕራይም ምልክት በመጨመር ይጻፋል።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "የሊብኒዝ ምልክት (Leibniz notation) እንዴት ይወከላል?",
+        "answer": "የሊብኒዝ ምልክት እንደ dydx ባሉ የሁለት ዲፈረንሻሎች (differentials) ሬሾ ይወከላል።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "በፊዚክስ ውስጥ የአንድ ነገር አቀማመጥ ከጊዜ አንፃር ያለው አንደኛ እና ሁለተኛ ተዋጽኦ (derivative) ምንን ይወክላሉ?",
+        "answer": "አንደኛ ተዋጽኦ ፍጥነትን (velocity) ይወክላል፣ ሁለተኛው ተዋጽኦ ደግሞ ፍጥነት መቀየር/ማፋጠን (acceleration) ይወክላል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": " ከፊል ተዋጽኦ (partial derivative) ምንድን ነው?",
+        "answer": "የብዙ ተለዋዋጮች ተግባር ከፊል ተዋጽኦ ማለት ከነዚያ ተለዋዋጮች አንዱን ብቻ እንደ ተለዋዋጭ በመውሰድ፣ ቀሪዎቹን እንደ ቋሚ (constant) በመያዝ የሚገኝ ተዋጽኦ ነው።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "በበርካታ ተለዋዋጮች እውነተኛ ዋጋ ያለው ተግባር ከፊል ተዋጽኦዎች ምን ዓይነት ቬክተር ይመሰርታሉ?",
+        "answer": "ከፊል ተዋጽኦዎቹ ∇f ተብሎ የሚታወቀውን ግራዲየንት ቬክተር (gradient vector) ይገልፃሉ።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "ከ ℝ^n ክፍት ንዑስ ስብስብ ወደ ℝ^m ካለ ተግባር አጠቃላይ ተዋጽኦ (total derivative) ነፃ እና ጥገኛ ከሆኑ ተለዋዋጮች አንፃር ምን ዓይነት ማትሪክስ ይወክላል?",
+        "answer": "የያኮቢያን ማትሪክስ (Jacobian matrix) ከተለዋዋጮች ምርጫ በተሰጠው መሰረት ይህንን ሊኒያር ትራንስፎርሜሽን የሚወክለው ማትሪክስ ነው።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "የተግባር f ፀረ-ተዋጽኦ (antiderivative) ምንድን ነው?",
+        "answer": "የተግባር f ፀረ-ተዋጽኦ (antiderivative) ተዋጽኦው f የሆነ ተግባር ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "ወሰን የለሽ ተዋጽኦዎች ያሉት ተግባር ምን ይባላል?",
+        "answer": "ወሰን የለሽ ተዋጽኦዎች ያሉት ተግባር ወሰን የለሽ ዲፈረንሼብል (infinitely differentiable) ወይም ለስላሳ (smooth) ይባላል።",
+        "difficulty": "medium"
+      }
+    ]
+  },
+  "quiz": {
+    "en": [
+      {
+        "question": "What is the geometric interpretation of the derivative of a function of a single variable at a chosen input value, when it exists?",
+        "options": [
+          "The slope of the tangent line to the graph of the function at that point",
+          "The area under the graph of the function over a closed interval",
+          "The total integral of the function over its entire domain",
+          "The radius of the best-fit circle to the graph at that point"
+        ],
+        "correctAnswer": "The slope of the tangent line to the graph of the function at that point",
+        "explanation": "The source text states that the derivative of a function of a single variable at a chosen input value, when it exists, is the slope of the tangent line to the graph of the function at that point.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Which of the following statements correctly describes the relationship between continuity and differentiability at a point according to the text?",
+        "options": [
+          "A function that has a derivative at a point must be continuous at that point, but a function can be continuous at a point and not be differentiable there.",
+          "Continuity and differentiability are entirely independent properties, meaning neither implies the other.",
+          "If a function is continuous at a point, it is guaranteed to be differentiable at that point.",
+          "A function must be differentiable everywhere in its domain to be continuous anywhere."
+        ],
+        "correctAnswer": "A function that has a derivative at a point must be continuous at that point, but a function can be continuous at a point and not be differentiable there.",
+        "explanation": "The text notes that if a function is differentiable at a point, it must also be continuous there, but there are continuous functions that do not have a derivative (such as |x| at x=0).",
+        "difficulty": "medium"
+      },
+      {
+        "question": "In Leibniz notation, how is the derivative of a function represented?",
+        "options": [
+          "As the ratio of two differentials, such as dy and dx",
+          "By adding a prime mark to the symbol of the function",
+          "By placing a dot over the function symbol",
+          "By using the operator symbol D with a superscript"
+        ],
+        "correctAnswer": "As the ratio of two differentials, such as dy and dx",
+        "explanation": "Leibniz notation represents a derivative as the quotient of two differentials, such as dy and dx.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "When generalizing the derivative to functions of several real variables, how is the derivative reinterpreted?",
+        "options": [
+          "As a linear transformation whose graph is the best linear approximation to the graph of the original function",
+          "As a scalar value representing the absolute maximum of the function",
+          "As an infinite series of polynomial terms",
+          "As the total area bounded by the coordinate axes"
+        ],
+        "correctAnswer": "As a linear transformation whose graph is the best linear approximation to the graph of the original function",
+        "explanation": "The text explains that for functions of several real variables, the derivative is reinterpreted as a linear transformation whose graph is the best linear approximation to the graph of the original function.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What does the Jacobian matrix represent for a real-valued function of several variables?",
+        "options": [
+          "It reduces to the gradient vector.",
+          "It represents the inverse function of the original mapping.",
+          "It yields the second-order acceleration tensor.",
+          "It transforms the domain into a compact support."
+        ],
+        "correctAnswer": "It reduces to the gradient vector.",
+        "explanation": "The source text explicitly states that for a real-valued function of several variables, the Jacobian matrix reduces to the gradient vector.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What does nonstandard analysis provide regarding the foundations of calculus?",
+        "options": [
+          "A way to define basic concepts like the derivative and integral in terms of infinitesimals using hyperreal numbers",
+          "A method to compute derivatives without ever using limits or quotients",
+          "An algebraic proof that all continuous functions are differentiable",
+          "A translation of differential equations into discrete finite differences"
+        ],
+        "correctAnswer": "A way to define basic concepts like the derivative and integral in terms of infinitesimals using hyperreal numbers",
+        "explanation": "Nonstandard analysis provides a way to define the basic concepts of calculus such as the derivative and integral in terms of infinitesimals by using the system of hyperreal numbers.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What does Stefan Banach's 1931 proof establish regarding continuous functions?",
+        "options": [
+          "The set of functions that have a derivative at some point is a meager set in the space of all continuous functions.",
+          "Every continuous function is differentiable at at least one point.",
+          "The Weierstrass function is the only continuous function that is nowhere differentiable.",
+          "Monotone continuous functions are differentiable everywhere."
+        ],
+        "correctAnswer": "The set of functions that have a derivative at some point is a meager set in the space of all continuous functions.",
+        "explanation": "Banach proved that the set of functions that have a derivative at some point is a meager set in the space of all continuous functions, meaning hardly any random continuous functions have a derivative at even one point.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "Which of the following notations is used exclusively for derivatives with respect to time or arc length, typically in physics and differential equations?",
+        "options": [
+          "Newton's notation or the dot notation",
+          "Leibniz notation",
+          "Euler D-notation",
+          "Lagrange prime notation"
+        ],
+        "correctAnswer": "Newton's notation or the dot notation",
+        "explanation": "The dot notation places a dot over a symbol and is used exclusively for derivatives with respect to time or arc length, typically in physics and differential equations.",
+        "difficulty": "easy"
+      }
+    ],
+    "am": [
+      {
+        "question": "የአንድ ተለዋዋጭ (single variable) ተግባር (function) ተዋጽኦ (derivative) በየትኛውም የተመረጠ የግቤት ዋጋ ሲኖር የጂኦሜትሪ ትርጓሜው ምንድን ነው?",
+        "options": [
+          "በዚያ ነጥብ ላይ ለተግባሩ ግራፍ የተንጣለለ መስመር (tangent line) pendiente (slope)",
+          "ከተዘጋጀ ክፍተት በላይ ባለው የተግባር ግራፍ ስር ያለ ቦታ",
+          "በጠቅላላው ጎራ (domain) ላይ ያለው የተግባር ጠቅላላ ውህድ (integral)",
+          "በዚያ ነጥብ ላይ ለተግባሩ ግራፍ በጣም ተስማሚ የሆነው ክበብ ራዲየስ"
+        ],
+        "correctAnswer": "በዚያ ነጥብ ላይ ለተግባሩ ግራፍ የተንጣለለ መስመር (tangent line) pendiente (slope)",
+        "explanation": "ምንጩ ጽሑፍ እንደሚያመለክተው የአንድ ተለዋዋጭ ተግባር ተዋጽኦ (derivative) በዚያ ነጥብ ላይ ለተግባሩ ግራፍ የተንጣለለ መስመር (tangent line) slope ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "በጽሑፉ መሠረት ከሚከተሉት መግለጫዎች ውስጥ በነጥብ ላይ ቀጣይነት (continuity) እና ተዋጽኦነት (differentiability) መካከል ያለውን ዝምድና በትክክል የሚገልጸው የቱ ነው?",
+        "options": [
+          "በአንድ ነጥብ ላይ ተዋጽኦ ያለው ተግባር በዚያ ነጥብ ላይ ቀጣይ (continuous) መሆን አለበት፣ ነገር ግን አንድ ተግባር በአንድ ነጥብ ላይ ቀጣይ ሆኖ በዚያ ቦታ ላይ ተዋጽኦ ሊኖረው ይችላል ወይም ላይኖረው ይችላል።",
+          "ቀጣይነት (continuity) እና ተዋጽኦነት (differentiability) ሙሉ በሙሉ ነፃ ንብረቶች ናቸው፣ ይህም አንዱ ሌላውን አያመለክትም።",
+          "አንድ ተግባር በአንድ ነጥብ ላይ ቀጣይ ከሆነ፣ በዚያ ነጥብ ላይ ተዋጽኦ (differentiable) መሆኑ የተረጋገጠ ነው።",
+          "በየትኛውም ቦታ ቀጣይ ለመሆን አንድ ተግባር በጎራው ውስጥ በሁሉም ቦታ ተዋጽኦ (differentiable) ሊኖረው ይገባል።"
+        ],
+        "correctAnswer": "በአንድ ነጥብ ላይ ተዋጽኦ ያለው ተግባር በዚያ ነጥብ ላይ ቀጣይ (continuous) መሆን አለበት፣ ነገር ግን አንድ ተግባር በአንድ ነጥብ ላይ ቀጣይ ሆኖ በዚያ ቦታ ላይ ተዋጽኦ ሊኖረው ይችላል ወይም ላይኖረው ይችላል።",
+        "explanation": "ጽሑፉ እንደሚያስተውለው አንድ ተግባር በአንድ ነጥብ ላይ ተዋጽኦ (differentiable) ከሆነ፣ እዚያም ቀጣይ መሆን አለበት፣ ነገር ግን ተዋጽኦ የሌላቸው ቀጣይ ተግባራት አሉ።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "በላይብኒዝ ኖቴሽን (Leibniz notation)፣ የተግባር ተዋጽኦ እንዴት ይወከላል?",
+        "options": [
+          "እንደ dy እና dx ያሉ የሁለት ዲፈረንሻል (differentials) ምጣኔ ሆኖ",
+          "ከተግባር ምልክት ጋር የፕራይም ምልክት (prime mark) በመጨመር",
+          "ከተግባር ምልክቱ በላይ ነጥብ በማስቀመጥ",
+          "ከላይኛው ሱፐርስክሪፕት ጋር የኦፕሬተር ምልክት D በመጠቀም"
+        ],
+        "correctAnswer": "እንደ dy እና dx ያሉ የሁለት ዲፈረንሻል (differentials) ምጣኔ ሆኖ",
+        "explanation": "ላይብኒዝ ኖቴሽን ተዋጽኦን እንደ dy እና dx ያሉ የሁለት ዲፈረንሻል (differentials) ውድር አድርጎ ይወክላል።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "ተዋጽኦን ለብዙ እውነተኛ ተለዋዋጮች (several real variables) ተግባራት ሲያስተካክሉ፣ ተዋጽኦው እንዴት እንደገና ይተረጎማል?",
+        "options": [
+          "ግራፉ የမူል ተግባር ግራፍ በጣም ጥሩው መስመራዊ ግምታዊ (linear approximation) የሆነ እንደ መስመራዊ ትራንስፎርሜሽን (linear transformation)",
+          "የተግባሩን ፍጹም ከፍተኛ (absolute maximum) የሚወክል እንደ ስካላር ዋጋ",
+          "እንደ ማለቂያ የሌለው የፖሊኖሚያል ቃላት ቅደም ተከተል",
+          "በመጋጠሚያ ዘንጎች (coordinate axes) የተገደበ ጠቅላላ ስፋት እንደመሆኑ"
+        ],
+        "correctAnswer": "ግራፉ የမူል ተግባር ግራፍ በጣም ጥሩው መስመራዊ ግምታዊ (linear approximation) የሆነ እንደ መስመራዊ ትራንስፎርሜሽን (linear transformation)",
+        "explanation": "ጽሑፉ እንደሚያብራራው ለብዙ እውነተኛ ተለዋዋጮች ተግባራት ተዋጽኦው እንደ መስመራዊ ትራንስፎርሜሽን (linear transformation) እንደገና ይተረጎማል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "ለብዙ ተለዋዋጮች በእውነተኛ ዋጋ ለተሰጠ ተግባር የጃኮቢያን ማትሪክስ (Jacobian matrix) ምንን ይወክላል?",
+        "options": [
+          "ወደ ግራዲየንት ቬክተር (gradient vector) ይቀንሳል።",
+          "የመጀመሪያውን ካርታ (mapping) ተገላቢጦሽ ተግባር ይወክላል።",
+          "ሁለተኛ ደረጃ የማፋጠን ቴንሰር (acceleration tensor) ይሰጣል።",
+          "ጎራውን (domain) ወደ የታመቀ ድጋፍ (compact support) ይለውጠዋል።"
+        ],
+        "correctAnswer": "ወደ ግራዲየንት ቬክተር (gradient vector) ይቀንሳል።",
+        "explanation": "ምንጩ ጽሑፍ በግልጽ እንደሚያሳየው ለብዙ ተለዋዋጮች በእውነተኛ ዋጋ ላለው ተግባር የጃኮቢያን ማትሪክስ (Jacobian matrix) ወደ ግራዲየንት ቬክተር ይቀንሳል።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "መደበኛ ያልተለመደ ትንተና (nonstandard analysis) ስለ ካልኩለስ መሠረቶች ምን ይሰጣል?",
+        "options": [
+          "ሃይፐርሪያል ቁጥሮችን (hyperreal numbers) በመጠቀም እንደ ተዋጽኦ እና ውህድ ያሉ መሰረታዊ ጽንሰ-ሀሳቦችን በኢንፊኒቲሲማል (infinitesimals) መልክ የሚገልጹበት መንገድ",
+          "ወሰን (limits) ወይም ውድር ፈጽሞ ሳይጠቀሙ ተዋጽኦዎችን የማስላት ዘዴ",
+          "ሁሉም ቀጣይ ተግባራት ተዋጽኦ እንዳላቸው የሚያሳይ አልጀብራዊ ማረጋገጫ",
+          "የልዩነት እኩልታዎችን (differential equations) ወደ የተወሰኑ ውሱን ልዩነቶች መተርጎም"
+        ],
+        "correctAnswer": "ሃይፐርሪያል ቁጥሮችን (hyperreal numbers) በመጠቀም እንደ ተዋጽኦ እና ውህድ ያሉ መሰረታዊ ጽንሰ-ሀሳቦችን በኢንፊኒቲሲማል (infinitesimals) መልክ የሚገልጹበት መንገድ",
+        "explanation": "መደበኛ ያልተለመደ ትንተና (nonstandard analysis) የሃይፐርሪያል ቁጥሮችን በመጠቀም እንደ ተዋጽኦ እና ውህድ ያሉ መሰረታዊ የካልኩለስ ጽንሰ-ሀሳቦችን በኢንፊኒቲሲማል መልክ ለመግለጽ መንገድ ይሰጣል።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "የስቴፋን ባናክ (Stefan Banach) የ 1931 ማረጋገጫ ስለ ቀጣይ ተግባራት ምን ይመሰርታል?",
+        "options": [
+          "በአንድ የተወሰነ ነጥብ ላይ ተዋጽኦ ያላቸው ተግባራት ስብስብ በሁሉም ቀጣይ ተግባራት ቦታ ላይ አነስተኛ (meager) ስብስብ ነው።",
+          "እያንዳንዱ ቀጣይ ተግባር ቢያንስ በአንድ ነጥብ ላይ ተዋጽኦ አለው።",
+          "የዋይየርስትራስ ተግባር (Weierstrass function) በየትኛውም ቦታ ተዋጽኦ የሌለው ብቸኛው ቀጣይ ተግባር ነው።",
+          "ሞኖቶን ቀጣይ ተግባራት በሁሉም ቦታ ተዋጽኦ አላቸው።"
+        ],
+        "correctAnswer": "በአንድ የተወሰነ ነጥብ ላይ ተዋጽኦ ያላቸው ተግባራት ስብስብ በሁሉም ቀጣይ ተግባራት ቦታ ላይ አነስተኛ (meager) ስብስብ ነው።",
+        "explanation": "ባናክ በአንድ ነጥብ ላይ ተዋጽኦ ያላቸው ተግባራት ስብስብ በሁሉም ቀጣይ ተግባራት ቦታ ላይ አነስተኛ (meager) ስብስብ መሆኑን አረጋግጧል።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "በፊዚክስ እና በልዩነት እኩልታዎች (differential equations) ውስጥ በተለይም ከጊዜ ወይም ከቀስት ርዝመት አንጻር ለሚገኙ ተዋጽኦዎች ብቻ ከሚከተሉት ምልክቶች የቱ ጥቅም ላይ ይውላል?",
+        "options": [
+          "የኒውተን ኖቴሽን (Newton's notation) ወይም የነጥብ ኖቴሽን (dot notation)",
+          "ላይብኒዝ ኖቴሽን (Leibniz notation)",
+          "የአይለር ዲ-ኖቴሽን (Euler D-notation)",
+          "የላግራንጅ ፕራይም ኖቴሽን (Lagrange prime notation)"
+        ],
+        "correctAnswer": "የኒውተን ኖቴሽን (Newton's notation) ወይም የነጥብ ኖቴሽን (dot notation)",
+        "explanation": "የነጥብ ኖቴሽን በምልክት ላይ ነጥብ የሚያስቀምጥ ሲሆን በፊዚክስ እና በልዩነት እኩልታዎች ውስጥ ከጊዜ ወይም ከቀስት ርዝመት አንጻር ለሚገኙ ተዋጽኦዎች ብቻ ያገለግላል።",
+        "difficulty": "easy"
+      }
+    ]
+  },
+  "estimatedMinutes": 9,
+  "source": {
+    "title": "Derivative",
+    "url": "https://en.wikipedia.org/wiki/Derivative",
+    "revisionId": 1382704127,
+    "publisher": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "sourceText": "In mathematics, the derivative is a fundamental tool that quantifies the sensitivity to change of a function's output with respect to its input. The derivative of a function of a single variable at a chosen input value, when it exists, is the slope of the tangent line to the graph of the function at that point. The tangent line is the best linear approximation of the function near that input value. The derivative is often described as the instantaneous rate of change, the ratio of the instantaneous change in the dependent variable to that of the independent variable. The process of finding a derivative is called differentiation.\nThere are multiple different notations for differentiation. Leibniz notation, named after Gottfried Wilhelm Leibniz, is represented as the ratio of two differentials, whereas prime notation is written by adding a prime mark. Higher order notations represent repeated differentiation, and they are usually denoted in Leibniz notation by adding superscripts to the differentials, and in prime notation by adding additional prime marks. Higher order derivatives are used in physics; for example, the first derivative  with respect to time of the position of a moving object is its velocity, and the second derivative is its acceleration.\nDerivatives can be generalized to functions of several real variables. In this case, the derivative is reinterpreted as a linear transformation whose graph is (after an appropriate translation) the best linear approximation to the graph of the original function. The Jacobian matrix is the matrix that represents this linear transformation with respect to the basis given by the choice of independent and dependent variables.  It can be calculated in terms of the partial derivatives with respect to the independent variables.  For a real-valued function of several variables, the Jacobian matrix reduces to the gradient vector.\n\n## Definition\n\n### As a limit\nA function of a real variable f(x) is differentiable at a point a of its domain, if its domain contains an open interval containing ⁠a⁠, and the limit\nL=limh→0f(a+h)−f(a)h\nexists.  This means that, for every positive real number ⁠ε⁠, there exists a positive real number δ such that, for every h such that |h|<δ and h≠0 then f(a+h) is defined, and \n|L−f(a+h)−f(a)h|<ε,\nwhere the vertical bars denote the absolute value. This is an example of the (ε, δ)-definition of limit.\nIf the function f is differentiable at ⁠a⁠, that is if the limit L exists, then this limit is called the derivative of f at ⁠a⁠. Multiple notations for the derivative exist. The derivative of f at a can be denoted ⁠f′(a)⁠, read as \"⁠f⁠ prime of ⁠a⁠\"; or it can be denoted ⁠dfdx(a)⁠, read as \"the derivative of f with respect to x at ⁠a⁠\" or \"⁠df⁠ by (or over) dx at ⁠a⁠\". See § Notation below. If f is a function that has a derivative at every point in its domain, then a function can be defined by mapping every point x to the value of the derivative of f at ⁠x⁠. This function is written f′ and is called the derivative function or the derivative of ⁠f⁠. The function f sometimes has a derivative at most, but not all, points of its domain. The function whose value at a equals f′(a) whenever f′(a) is defined and elsewhere is undefined is also called the derivative of ⁠f⁠. It is still a function, but its domain may be smaller than the domain of ⁠f⁠.\nFor example, let f be the squaring function: ⁠f(x)=x2⁠. Then the quotient in the definition of the derivative is\nf(a+h)−f(a)h=(a+h)2−a2h=a2+2ah+h2−a2h=2a+h.\nThe division in the last step is valid as long as ⁠h≠0⁠. The closer h is to ⁠0⁠, the closer this expression becomes to the value ⁠2a⁠. The limit exists, and for every input a the limit is ⁠2a⁠. So, the derivative of the squaring function is the doubling function: ⁠f′(x)=2x⁠.\nThe ratio in the definition of the derivative is the slope of the line through two points on the graph of the function ⁠f⁠, specifically the points (a,f(a)) and ⁠(a+h,f(a+h))⁠. As h is made smaller, these points grow closer together, and the slope of this line approaches the limiting value, the slope of the tangent to the graph of f at ⁠a⁠. In other words, the derivative is the slope of the tangent.\n\n### Using infinitesimals\nOne way to think of the derivative dfdx(a) is as the ratio of an infinitesimal change in the output of the function f to an infinitesimal change in its input. In order to make this intuition rigorous, a system of rules for manipulating infinitesimal quantities is required. The system of hyperreal numbers is a way of treating infinite and infinitesimal quantities.  The hyperreals are an extension of the real numbers that contain numbers greater than anything of the form 1+1+⋯+1 for any finite number of terms. Such numbers are infinite, and their reciprocals are infinitesimals. The application of hyperreal numbers to the foundations of calculus is called nonstandard analysis. This provides a way to define the basic concepts of calculus such as the derivative and integral in terms of infinitesimals, thereby giving a precise meaning to the d in the Leibniz notation. Thus, the derivative of f(x) becomes f′(x)=st⁡(f(x+dx)−f(x)dx) for an arbitrary infinitesimal ⁠dx⁠, where st denotes the standard part function, which \"rounds off\" each finite hyperreal to the nearest real. Taking the squaring function f(x)=x2 as an example again,\nf′(x)=st⁡(x2+2x⋅dx+(dx)2−x2dx)=st⁡(2x⋅dx+(dx)2dx)=st⁡(2x⋅dxdx+(dx)2dx)=st⁡(2x+dx)=2x.\n\n## Continuity and differentiability\n\nIf f is differentiable at ⁠a⁠, then f must also be continuous at ⁠a⁠. As an example, choose a point a and let f be the step function that returns the value 1 for all x less than ⁠a⁠, and returns a different value 10 for all x greater than or equal to ⁠a⁠.  The function f cannot have a derivative at ⁠a⁠. If h is negative, then a+h is on the low part of the step, so the secant line from a to a+h is very steep; as h tends to zero, the slope tends to infinity. If h is positive, then a+h is on the high part of the step, so the secant line from a to a+h has slope zero. Consequently, the secant lines do not approach any single slope, so the limit of the difference quotient does not exist. However, even if a function is continuous at a point, it may not be differentiable there. For example, the absolute value function given by f(x)=|x| is continuous at ⁠x=0⁠, but it is not differentiable there. If h is positive, then the slope of the secant line from 0 to h is one; if h is negative, then the slope of the secant line from 0 to h is ⁠−1⁠.  This can be seen graphically as a \"kink\" or a \"cusp\" in the graph at ⁠x=0⁠. Even a function with a smooth graph is not differentiable at a point where its tangent is vertical: For instance, the function given by f(x)=x1/3 is not differentiable at ⁠x=0⁠. In summary, a function that has a derivative is continuous, but there are continuous functions that do not have a derivative.\nMost functions that occur in practice have derivatives at all points or almost every point. Early in the history of calculus, many mathematicians assumed that a continuous function was differentiable at most points. Under mild conditions (for example, if the function is a monotone or a Lipschitz function), this is true. However, in 1872, Weierstrass found the first example of a function that is continuous everywhere but differentiable nowhere.  This example is now known as the Weierstrass function. In 1931, Stefan Banach proved that the set of functions that have a derivative at some point is a meager set in the space of all continuous functions. Informally, this means that hardly any random continuous functions have a derivative at even one point.\n\n## Notation\n\nOne common way of writing the derivative of a function is Leibniz notation, introduced by Gottfried Wilhelm Leibniz in 1675, which denotes a derivative as the quotient of two differentials, such as dy and ⁠dx⁠. It is still commonly used when the equation y=f(x) is viewed as a functional relationship between dependent and independent variables. The first derivative is denoted by ⁠dydx⁠, read as \"the derivative of y with respect to ⁠x⁠\". This derivative can alternately be treated as the application of a differential operator to a function, dydx=ddxf(x). Higher derivatives are expressed using the notation dnydxn for the nth derivative of ⁠y=f(x)⁠. These are abbreviations for multiple applications of the derivative operator; for example, d2ydx2=ddx(ddxf(x)). Unlike some alternatives, Leibniz notation involves explicit specification of the variable for differentiation, in the denominator, which removes ambiguity when working with multiple interrelated quantities. The derivative of a composed function can be expressed using the chain rule: if u=g(x) and y=f(g(x)) then dydx=dydu⋅dudx.\nAnother common notation for differentiation is by using the prime mark in the symbol of a function ⁠f(x)⁠. This notation, due to Joseph-Louis Lagrange, is now known as prime notation. The first derivative is written as ⁠f′(x)⁠, read as \"⁠f⁠ prime of ⁠x⁠\", or ⁠y′⁠, read as \"⁠y⁠ prime\". Similarly, the second and the third derivatives can be written as f″ and ⁠f‴⁠, respectively. For denoting the number of higher derivatives beyond this point, some authors use Roman numerals in superscript, whereas others place the number in parentheses, such as fiv or ⁠f(4)⁠. The latter notation generalizes to yield the notation f(n) for the ⁠n⁠th derivative of ⁠f⁠.\nIn Newton's notation or the dot notation, a dot is placed over a symbol to represent a time derivative. If y is a function of ⁠t⁠, then the first and second derivatives can be written as y˙ and ⁠y¨⁠, respectively. This notation is used exclusively for derivatives with respect to time or arc length. It is typically used in differential equations in physics and differential geometry. However, the dot notation becomes unmanageable for high-order derivatives (of order 4 or more) and cannot deal with multiple independent variables.\nAnother notation is D-notation, which represents the differential operator by the symbol ⁠D⁠. The first derivative is written Df(x) and higher derivatives are written with a superscript, so the nth derivative is ⁠Dnf(x)⁠. This notation is sometimes called Euler notation, although it seems that Leonhard Euler did not use it, and the notation was introduced by Louis François Antoine Arbogast. To indicate a partial derivative, the variable differentiated by is indicated with a subscript, for example given the function ⁠u=f(x,y)⁠, its partial derivative with respect to x can be written Dxu or ⁠Dxf(x,y)⁠. Higher partial derivatives can be indicated by superscripts or multiple subscripts, e.g. Dxyf(x,y)=∂∂y(∂∂xf(x,y)) and ⁠Dx2f(x,y)=∂∂x(∂∂xf(x,y))⁠.\n\n## Rules of computation\n\nIn principle, the derivative of a function can be computed from the definition by considering the difference quotient and computing its limit. Once the derivatives of a few simple functions are known, the derivatives of functions obtained from these simple functions by applying elementary operations, such as products, sums, quotients, or function composition, to them can be determined by applying rules for differentiation. This process of finding a derivative is called differentiation.\n\n### Rules for basic functions\nThe following are the rules for the derivatives of the most common basic functions. Here, a is a real number, and e is the base of the natural logarithm, approximately 2.71828. \n\nDerivatives of powers\nddxxa=axa−1\nFunctions of exponential, natural logarithm, and logarithm with general base\n\nddxex=ex\n⁠ddxax=axln⁡(a)⁠, for a>0\n⁠ddxln⁡(x)=1x⁠, for x>0\n⁠ddxloga(x)=1xln⁡(a)⁠, for x,a>0\nTrigonometric functions\n\nddxsin⁡(x)=cos⁡(x)\nddxcos⁡(x)=−sin⁡(x)\nddxtan⁡(x)=sec2(x)=1cos2(x)=1+tan2(x)\nInverse trigonometric functions\n\n⁠ddxarcsin⁡(x)=11−x2⁠, for −1<x<1\n⁠ddxarccos⁡(x)=−11−x2⁠, for −1<x<1\nddxarctan⁡(x)=11+x2\n\n### Rules for combined functions\nThe following rules allow deducing derivatives of many functions from the derivatives of the basic functions:\n\nConstant rule\nIf f is a constant function, then for all ⁠x⁠, f′(x)=0.\nSum rule\n(αf+βg)′=αf′+βg′ for all functions f and g and all real numbers α and ⁠β⁠.\nProduct rule\n(fg)′=f′g+fg′ for all functions f and ⁠g⁠. As a special case, this rule includes the fact (αf)′=αf′ whenever α is a constant because α′f=0⋅f=0 by the constant rule.\nQuotient rule\n(fg)′=f′g−fg′g2  for all functions f and g at all inputs where ⁠g≠0⁠.\nChain rule for composite functions\nIf ⁠f(x)=h(g(x))⁠, then f′(x)=h′(g(x))⋅g′(x).\n\n### Computation example\nThe derivative of the function given by f(x)=x4+sin⁡(x2)−ln⁡(x)ex+7 is\nf′(x)=4x(4−1)+d(x2)dxcos⁡(x2)−d(ln⁡x)dxex−ln⁡(x)d(ex)dx+0=4x3+2xcos⁡(x2)−1xex−ln⁡(x)ex.\nHere the second term was computed using the chain rule and the third term using the product rule. The known derivatives of the elementary functions ⁠x2⁠, ⁠x4⁠, ⁠sin⁡(x)⁠, ⁠ln⁡(x)⁠, and ⁠exp⁡(x)⁠, as well as the constant ⁠7⁠, were also used.\n\n## Antidifferentiation\n\nAn antiderivative of a function f is a function whose derivative is ⁠f⁠. Antiderivatives are not unique: if A is an antiderivative of ⁠f⁠, then so is ⁠A+c⁠, where c is any constant, because the derivative of a constant is zero. The fundamental theorem of calculus shows that finding an antiderivative of a function gives a way to compute the areas of shapes bounded by that function. More precisely, the integral of a function over a closed interval is equal to the difference between the values of an antiderivative evaluated at the endpoints of that interval.\n\n## Higher-order derivatives\nHigher-order derivatives are the result of differentiating a function repeatedly. Given that f is a differentiable function, the derivative of f is the first derivative, denoted as ⁠f′⁠. The derivative of f′ is the second derivative, denoted as ⁠f″⁠, and the derivative of f″ is the third derivative, denoted as ⁠f‴⁠. By continuing this process, if it exists, the ⁠n⁠th derivative is the derivative of the ⁠(n−1)⁠th derivative or the derivative of order ⁠n⁠. As has been discussed above, the generalization of derivative of a function f may be denoted as ⁠f(n)⁠.  A function that has k successive derivatives is called k times differentiable. If the k-th derivative is continuous, then the function is said to be of differentiability class ⁠Ck⁠. A function that has infinitely many derivatives is called infinitely differentiable or smooth. Any polynomial function is infinitely differentiable; taking derivatives repeatedly will eventually result in a constant function, and all subsequent derivatives of that function are zero.\nOne application of higher-order derivatives is in physics. For example, if the function ⁠x⁠ represents an object's position with respect to time, ⁠x′⁠ represents the object's velocity, ⁠x″⁠ represents the object's acceleration, and ⁠x‴⁠ represents the object's jerk.\n\n## In other dimensions\n\n### Vector-valued functions\nA vector-valued function 𝐲 of a real variable sends real numbers to vectors in some vector space ⁠ℝn⁠. A vector-valued function can be split up into its coordinate functions ⁠y1(t),y2(t),…,yn(t)⁠, meaning that ⁠𝐲=(y1(t),y2(t),…,yn(t))⁠. This includes, for example, parametric curves in ℝ2 or ⁠ℝ3⁠. The coordinate functions are real-valued functions, so the above definition of derivative applies to them. The derivative of 𝐲(t) is defined to be the vector, called the tangent vector, whose coordinates are the derivatives of the coordinate functions. That is,\n𝐲′(t)=limh→0𝐲(t+h)−𝐲(t)h,\nif the limit exists. The subtraction in the numerator is the subtraction of vectors, not scalars. If the derivative of 𝐲 exists for every value of ⁠t⁠, then 𝐲′ is another vector-valued function.\n\n### Partial derivatives\n\nFunctions can depend upon more than one variable. A partial derivative of a function of several variables is its derivative with respect to one of those variables, with the others held constant. Partial derivatives are used in vector calculus and differential geometry. As with ordinary derivatives, multiple notations exist: the partial derivative of a function f(x,y,…) with respect to the variable x is variously denoted by\n\namong other possibilities. It can be thought of as the rate of change of the function in the x-direction. Here ∂ is a rounded d called the partial derivative symbol.  To distinguish it from the letter d, ∂ is sometimes pronounced \"der\", \"del\", or \"partial\" instead of \"dee\". For example, let ⁠f(x,y)=x2+xy+y2⁠, then the partial derivative of function f with respect to both variables x and y are, respectively:\n∂f∂x=2x+y,∂f∂y=x+2y.\nIn general, the partial derivative of a function f(x1,…,xn) in the direction xi at the point (a1,…,an) is defined to be:\n∂f∂xi(a1,…,an)=limh→0f(a1,…,ai+h,…,an)−f(a1,…,ai,…,an)h.\nThis is fundamental for the study of the functions of several real variables. Let f(x1,…,xn) be such a real-valued function. If all partial derivatives f with respect to xj are defined at the point ⁠(a1,…,an)⁠, these partial derivatives define the vector\n∇f(a1,…,an)=(∂f∂x1(a1,…,an),…,∂f∂xn(a1,…,an)),\nwhich is called the gradient of f at ⁠a⁠. If f is differentiable at every point in some domain, then the gradient is a vector-valued function ∇f that maps the point (a1,…,an) to the vector ⁠∇f(a1,…,an)⁠. Consequently, the gradient determines a vector field.\n\n### Directional derivatives\n\nIf f is a real-valued function on ⁠ℝn⁠, then the partial derivatives of f measure its variation in the direction of the coordinate axes. For example, if f is a function of x and ⁠y⁠, then its partial derivatives measure the variation in f in the x and y direction. However, they do not directly measure the variation of f in any other direction, such as along the diagonal line ⁠y=x⁠. These are measured using directional derivatives. Given a vector ⁠𝐯=(v1,…,vn)⁠, then the directional derivative of f in the direction of 𝐯 at the point 𝐱 is:\nD𝐯f(𝐱)=limh→0f(𝐱+h𝐯)−f(𝐱)h.\nIf all the partial derivatives of f exist and are continuous at ⁠𝐱⁠, then they determine the directional derivative of f in the direction 𝐯 by the formula:\nD𝐯f(𝐱)=∑j=1nvj∂f∂xj.\n\n### Total derivative and Jacobian matrix\n\nWhen f is a function from an open subset of ℝn to ⁠ℝm⁠, then the directional derivative of f in a chosen direction is the best linear approximation to f at that point and in that direction. However, when ⁠n>1⁠, no single directional derivative can give a complete picture of the behavior of ⁠f⁠. The total derivative gives a complete picture by considering all directions at once. That is, for any vector 𝐯 starting at ⁠𝐚⁠, the linear approximation formula holds:\nf(𝐚+𝐯)≈f(𝐚)+f′(𝐚)𝐯.\nSimilarly with the single-variable derivative, f′(𝐚) is chosen so that the error in this approximation is as small as possible. The total derivative of f at 𝐚 is the unique linear transformation f′(𝐚):ℝn→ℝm such that\nlim𝐡→0‖f(𝐚+𝐡)−(f(𝐚)+f′(𝐚)𝐡)‖‖𝐡‖=0.\nHere 𝐡 is a vector in ⁠ℝn⁠, so the norm in the denominator is the standard length on ⁠ℝn⁠. However, f′(𝐚)𝐡 is a vector in ⁠ℝm⁠, and the norm in the numerator is the standard length on ⁠ℝm⁠. If v is a vector starting at ⁠a⁠, then f′(𝐚)𝐯 is called the pushforward of 𝐯 by ⁠f⁠.\nIf the total derivative exists at ⁠𝐚⁠, then all the partial derivatives and directional derivatives of f exist at ⁠𝐚⁠, and for all ⁠𝐯⁠, f′(𝐚)𝐯 is the directional derivative of f in the direction ⁠𝐯⁠.  If f is written using coordinate functions, so that ⁠f=(f1,f2,…,fm)⁠, then the total derivative can be expressed using the partial derivatives as a matrix. This matrix is called the Jacobian matrix of f at 𝐚:\nf′(𝐚)=Jac𝐚=(∂fi∂xj)ij.\n\n## Generalizations\n\nThe concept of a derivative can be extended to many other settings. The common thread is that the derivative of a function at a point serves as a linear approximation of the function at that point.\n\nAn important generalization of the derivative concerns complex functions of complex variables, such as functions from (a domain in) the complex numbers ℂ to ⁠ℂ⁠. The notion of the derivative of such a function is obtained by replacing real variables with complex variables in the definition. If ℂ is identified with ℝ2 by writing a complex number z as ⁠x+iy⁠ then a differentiable function from ℂ to ℂ is certainly differentiable as a function from ℝ2 to ℝ2 (in the sense that its partial derivatives all exist), but the converse is not true in general: the complex derivative only exists if the real derivative is complex linear and this imposes relations between the partial derivatives called the Cauchy–Riemann equations – see holomorphic functions.\nAnother generalization concerns functions between differentiable or smooth manifolds. Intuitively speaking such a manifold M is a space that can be approximated near each point x by a vector space called its tangent space: the prototypical example is a smooth surface in ⁠ℝ3⁠. The derivative (or differential) of a (differentiable) map f:M→N between manifolds, at a point x in ⁠M⁠, is then a linear map from the tangent space of M at x to the tangent space of N at ⁠f(x)⁠. The derivative function becomes a map between the tangent bundles of M and ⁠N⁠. This definition is used in differential geometry.\nDifferentiation can also be defined for maps between vector space, such as Banach space, in which those generalizations are the Gateaux derivative and the Fréchet derivative.\nOne deficiency of the classical derivative is that very many functions are not differentiable. Nevertheless, there is a way of extending the notion of the derivative so that all continuous functions and many other functions can be differentiated using a concept known as the weak derivative. The idea is to embed the continuous functions in a larger space called the space of distributions and only require that a function is differentiable \"on average\".\nProperties of the derivative have inspired the introduction and study of many similar objects in algebra and topology; an example is differential algebra. Here, it consists of the derivation of some topics in abstract algebra, such as rings, ideals, field, and so on.\nThe discrete equivalent of differentiation is finite differences. The study of differential calculus is unified with the calculus of finite differences in time scale calculus.\nThe arithmetic derivative involves the function that is defined for the integers by the prime factorization. This is an analogy with the product rule.\nDerivations generalize derivatives to algebraic settings, such as rings.",
+  "generated": {
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "at": "2026-12-02T15:21:48.878Z"
+  }
+}

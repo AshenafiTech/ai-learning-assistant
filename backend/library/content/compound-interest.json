@@ -1,0 +1,360 @@
+{
+  "slug": "compound-interest",
+  "audience": "general",
+  "subject": {
+    "en": "Personal finance",
+    "am": "የግል ፋይናንስ (Personal finance)"
+  },
+  "title": {
+    "en": "Compound interest",
+    "am": "ውህድ ወለድ (Compound interest)"
+  },
+  "summary": {
+    "en": "Compound interest is the interest accumulated from a principal sum and previously accumulated interest, growing faster than simple interest over time. Understanding its frequency and formulas helps learners evaluate retail products, loans, and investments.",
+    "am": "ውህድ ወለድ (Compound interest) ማለት ከመጀመሪያው ዋና ገንዘብ እና ከዚህ ቀደም ከተከማቸ ወለድ ላይ የሚሰላ ወለድ ሲሆን፣ ከቀላል ወለድ (Simple interest) በበለጠ ፍጥነት እያደገ ይሄዳል። የውህድ ወለድን ድግግሞሽ እና ቀመሮች መረዳት ተማሪዎች የችርቻሮ ምርቶችን፣ ብንዎችን እና ኢንቨስትመንቶችን እንዲገመግሙ ይረዳል።"
+  },
+  "notes": {
+    "en": "## Overview\nCompound interest occurs when interest is earned on both the original principal and previously accumulated interest. It contrasts with simple interest, where past interest is not added to the principal amount of the current period.\n\n## Key ideas\n### Compounding frequency\n- Compounding frequency refers to how many times per given unit of time accumulated interest is capitalized on a regular basis.\n- Frequencies can be yearly, half-yearly, quarterly, monthly, weekly, daily, continuously, or not at all until maturity.\n\n### Annual equivalent rate\n- Many countries require financial institutions to disclose annual compound interest rates so consumers can compare products fairly.\n- This rate may be referred to as effective annual percentage rate (EAPR), annual equivalent rate (AER), effective interest rate, effective annual rate, or annual percentage yield.\n- It represents the total accumulated interest payable up to the end of one year divided by the principal sum, often including charges like taxes and fees.\n\n### Calculation and formulas\n- The periodic compounding formula for total accumulated value is A = P(1 + r/n)^nt, where A is the final amount, P is the principal, r is the nominal annual interest rate, n is the compounding frequency, and t is time.\n- The accumulation function shows what $1 grows to after any length of time: a(t) = (1 + r/n)^nt.\n- Continuous compounding happens when the number of compounding periods per year increases without limit, reaching an upper limit expressed with the constant e.\n\n## Key terms\n- **Compound interest** — Interest accumulated from a principal sum and previously accumulated interest.\n- **Simple interest** — Interest where previously accumulated interest is not added to the principal amount of the current period.\n- **Compounding frequency** — The number of times per given unit of time the accumulated interest is capitalized on a regular basis.\n- **Effective annual rate** — The total accumulated interest payable up to the end of one year, divided by the principal sum.\n- **Force of interest** — The continuous compound interest rate when the number of compounding periods tends to infinity.\n\n## Example\nSuppose $1,000 earns 5% interest per year. After 1 year, it will earn $1,050. After 2 years, it will be worth $1,102.50 because the second year's interest is calculated on the new value rather than the original principal.\n\n## Remember\n- Compound interest reinvests or retains interest rather than paying it out immediately.\n- Compounded interest depends on the simple interest rate and the frequency at which it is compounded.\n- Luca Pacioli's Summa de arithmetica states the Rule of 72, which finds the number of years for an investment to double by dividing 72 by the interest rate.\n- The accumulation function tracks how $1 grows over time by dropping the principal P for simplicity.\n- Continuous compounding uses the mathematical constant e and can be modeled when compounding periods become infinitesimally small.",
+    "am": "## አጠቃላይ እይታ (Overview)\nውህድ ወለድ (Compound interest) የሚከሰተው በመጀመሪያው ዋና ገንዘብ እና በቅደም ተከተል በተከማቸ ወለድ ላይ ወለድ ሲገኝ ነው። ይህ ካለፈው ጊዜ ጀምሮ የተከማቸ ወለድ ለአሁን ጊዜ ዋና ገንዘብ የማይጨመርበት ቀላል ወለድ (Simple interest) ተቃራኒ ነው።\n\n## ዋና ዋና ሀሳቦች (Key ideas)\n### የውህደት ድግግሞሽ (Compounding frequency)\n- የውህደት ድግግሞሽ (Compounding frequency) ማለት የተከማቸ ወለድ በመደበኛነት በየትኛው የጊዜ ክፍፍል ውስጥ ስንት ጊዜ ዋና ገንዘብ ላይ እንደሚጨመር ያሳያል።\n- ድግግሞሾች በዓመት፣ በግማሽ ዓመት፣ በሩብ ዓመት፣ በወር፣ በሳምንት፣ በቀን፣ በቀጣይነት (Continuously)፣ ወይም እስከ ብስለት ጊዜ (Maturity) ድረስ ጨርሶ ላይሆን ይችላል።\n\n### ዓመታዊ ተመጣጣኝ ተመን (Annual equivalent rate)\n- ብዙ አገሮች የፋይናንስ ተቋማት ሸማቾች ምርቶችን ፍትሃዊ በሆነ መንገድ ማወዳደር እንዲችሉ ዓመታዊ ውህድ ወለድ ተመኖችን እንዲገልጹ ይጠይቃሉ።\n- ይህ ተመን ውጤታማ ዓመታዊ መቶኛ ተመን (Effective annual percentage rate - EAPR)፣ ዓመታዊ ተመጣጣኝ ተመን (Annual equivalent rate - AER)፣ ውጤታማ የወለድ ተመን (Effective interest rate)፣ ውጤታማ ዓመታዊ ተመን (Effective annual rate) ወይም ዓመታዊ መቶኛ ምርት (Annual percentage yield) ተብሎ ሊጠራ ይችላል።\n- ይህ እስከ አንድ ዓመት መጨረሻ ድረስ የሚከፈል አጠቃላይ የተከማቸ ወለድ ዋናውን ገንዘብ በማካፈል የሚገኝ ሲሆን፣ብዙውን ጊዜ እንደ ግብር እና ክፍያዎች ያሉ ወጪዎችን ይጨምራል።\n\n### ስሌት እና ቀመሮች (Calculation and formulas)\n- ለአጠቃላይ የተከማቸ ዋጋ ወቅታዊው የውህደት ቀመር A = P(1 + r/n)^nt ሲሆን፣ A የመጨረሻው መጠን፣ P ዋናው ገንዘብ፣ r የስም ዓመታዊ የወለድ ተመን (Nominal annual interest rate)፣ n የውህደት ድግግሞሽ፣ እና t ጊዜን ያሳያል።\n- የመከማቸት ተግባር (Accumulation function) $1 ከማንኛውም የጊዜ ርዝመት በኋላ ምን ያህል እንደሚያድግ ያሳያል፡ a(t) = (1 + r/n)^nt።\n- ቀጣይነት ያለው ውህደት (Continuous compounding) የሚከሰተው በዓመት ውስጥ ያሉት የውህደት ጊዜዎች ገደብ ሳይኖራቸው ሲጨምሩ እና በቋሚው e የተገለጸውን የላይኛው ገደብ ሲደርስ ነው።\n\n## ዋና ዋና ቃላት (Key terms)\n- **ውህድ ወለድ (Compound interest)** — ከመጀመሪያው ዋና ገንዘብ እና ከዚህ ቀደም ከተከማቸ ወለድ ላይ የሚከማች ወለድ።\n- **ቀላል ወለድ (Simple interest)** — ቀደም ሲል የተከማቸ ወለድ የአሁኑን ወቅት ዋና ገንዘብ የማይቀላቀልበት ወለድ።\n- **የውህደት ድግግሞሽ (Compounding frequency)** — የተከማቸ ወለድ በመደበኛነት ዋና ገንዘብ ላይ የሚጨመርበት የጊዜ ብዛት።\n- **ውጤታማ ዓመታዊ ተመን (Effective annual rate)** — እስከ አንድ ዓመት መጨረሻ ድረስ የሚከፈል አጠቃላይ የተከማቸ ወለድ፣ በዋናው ገንዘብ ተከፍሎ።\n- **የወለድ ኃይል (Force of interest)** — የውህደት ጊዜያት ወደ ማለቂያ የሌለው (Infinity) ሲጠጉ ያለው ቀጣይነት ያለው ውህድ ወለድ ተመን።\n\n## ምሳሌ (Example)\nእስቲ 1,000 ዶላር በዓመት 5% ወለድ እንደሚያስገኝ እናስብ። ከ 1 ዓመት በኋላ 1,050 ዶላር ያስገኛል። ከ 2 ዓመት በኋላ ደግሞ ዋጋው 1,102.50 ዶላር ይሆናል ምክንያቱም የሁለተኛው ዓመት ወለድ የሚሰላው ከመጀመሪያው ዋና ገንዘብ ይልቅ በአዲሱ ዋጋ ላይ በመሆኑ ነው።\n\n## ማስታወስ ያለብዎት (Remember)\n- ውህድ ወለድ ወለድን ወዲያውኑ ከመክፈል ይልቅ እንደገና ኢንቨስት ያደርጋል ወይም ይይዛል።\n- የተዋሃደ ወለድ በቀላል የወለድ ተመን እና በሚዋሃድበት ድግግሞሽ ላይ የተመሰረተ ነው።\n- የሉካ ፓቺዮሊ (Luca Pacioli) ሱማ ዴ አሪቲሜቲካ (Summa de arithmetica) የ 72 ህግን (Rule of 72) ይገልፃል፣ ይህም 72 ን በወለድ ተመን በመክፈል የኢንቨስትመንት ገንዘብ በእጥፍ ለመጨመር የሚወስደውን ዓመታት ብዛት ይፈልጋል።\n- የመከማቸት ተግባር (Accumulation function) ዋናውን ገንዘብ P በቀለለ ሁኔታ በመተው $1 በጊዜ ሂደት እንዴት እንደሚያድግ ይከታተላል።\n- ቀጣይነት ያለው ውህደት (Continuous compounding) የሂሳብ ቋሚውን e ይጠቀማል እና የውህደት ጊዜያት እጅግ በጣም አነስተኛ ሲሆኑ ሊመሰረል ይችላል።"
+  },
+  "cards": {
+    "en": [
+      {
+        "question": "What is compound interest?",
+        "answer": "Compound interest is interest accumulated from a principal sum and previously accumulated interest. It happens by reinvesting or retaining interest that would otherwise be paid out.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "How does compound interest differ from simple interest?",
+        "answer": "Unlike simple interest, compound interest adds previously accumulated interest to the principal amount of the current period.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What is compounding frequency?",
+        "answer": "Compounding frequency is the number of times per given unit of time that accumulated interest is capitalized on a regular basis.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What does the effective annual rate represent?",
+        "answer": "The effective annual rate is the total accumulated interest that would be payable up to the end of one year, divided by the principal sum.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What is an example of an investment that usually pays interest twice yearly?",
+        "answer": "The interest on corporate bonds and government bonds is usually payable twice yearly.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "How are U.S. mortgages typically structured?",
+        "answer": "U.S. mortgages use an amortizing loan where interest generated is not added to the principal, but is paid off monthly as payments are applied.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What is continuous compounding?",
+        "answer": "Continuous compounding occurs when the number of compounding periods per year increases without limit, allowing the compounding period to become infinitesimally small.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "Who discovered the constant e by studying a question about compound interest?",
+        "answer": "Jacob Bernoulli discovered the constant e in 1683 while studying a question about compound interest.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What historical text gives the Rule of 72 for doubling an investment?",
+        "answer": "Luca Pacioli's book Summa de arithmetica from 1494 gives the Rule of 72 to find the number of years for an investment at compound interest to double.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What was Richard Witt's 1613 book Arithmeticall Questions known for?",
+        "answer": "It was a landmark book wholly devoted to compound interest, notable for its clarity of expression, depth of insight, and accuracy of calculation with 124 worked examples.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What does the accumulation function show?",
+        "answer": "The accumulation function shows what $1 grows to after any length of time under compound interest.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "How did ancient or medieval lenders sometimes view compound interest when it was charged?",
+        "answer": "Compound interest when charged by lenders was once regarded as the worst kind of usury and was severely condemned by Roman law and common laws.",
+        "difficulty": "easy"
+      }
+    ],
+    "am": [
+      {
+        "question": "ውህብ ወለድ (Compound interest) ምንድን ነው?",
+        "answer": "ውህብ ወለድ (Compound interest) ከዋና ገንዘብ (principal sum) እና ከዚህ ቀደም ከተከማቸ ወለድ የሚከማች ወለድ ነው። ይህ የሚሆነው አለበለዚያ ሊወጣ የሚችለውን ወለድ እንደገና በማፍሰስ ወይም በመያዝ ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "ውህብ ወለድ (Compound interest) ከተለመደው ወለድ (Simple interest) እንዴት ይለያል?",
+        "answer": "እንደ ተለመደው ወለድ (Simple interest) ሳይሆን፣ ውህብ ወለድ ከዚህ ቀደም የተከማቸ ወለድን አሁን ባለው የጊዜ ገደብ ዋና ገንዘብ ላይ ይጨምራል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የመዋሃድ ድግግሞሽ (Compounding frequency) ምንድን ነው?",
+        "answer": "የመዋሃድ ድግግሞሽ (Compounding frequency) የተከማቸ ወለድ በመደበኛነት በካፒታል የሚሰላበት በተሰጠ የጊዜ ክፍል ውስጥ ያሉ ጊዜያት ብዛት ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "ውጤታማው ዓመታዊ ምጣኔ (Effective annual rate) ምንን ይወክላል?",
+        "answer": "ውጤታማው ዓመታዊ ምጣኔ (Effective annual rate) እስከ አንድ ዓመት መጨረሻ ድረስ ሊከፈል የሚችለው አጠቃላይ የተከማቸ ወለድ ሲሆን, በዋናው ገንዘብ የተከፈለ ነው።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "ብዙውን ጊዜ በዓመት ሁለት ጊዜ ወለድ የሚከፍል ኢንቨስትመንት ምሳሌ ምንድን ነው?",
+        "answer": "የኮርፖሬት ቦንዶች እና የመንግስት ቦንዶች ወለድ ብዙውን ጊዜ በዓመት ሁለት ጊዜ ሊከፈል የሚችል ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "የአሜሪካ የቤት ብድሮች (U.S. mortgages) እንዴት ተዋቅረዋል?",
+        "answer": "የአሜሪካ የቤት ብድሮች የሚመነጨው ወለድ ከዋናው ገንዘብ ጋር የማይጨመርበት፣ ይልቁንም ክፍያዎች ሲፈጸሙ በወር የሚከፈልበት ብድር (Amortizing loan) ይጠቀማሉ።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "ቀጣይነት ያለው ውህደት (Continuous compounding) ምንድን ነው?",
+        "answer": "ቀጣይነት ያለው ውህደት (Continuous compounding) የሚከሰተው በዓመት ውስጥ ያለው የመዋሃድ ጊዜዎች ብዛት ገደብ ሳይኖር ሲጨምር፣ የመዋሃድ ጊዜው እጅግ በጣም አነስተኛ እንዲሆን ሲፈቅድ ነው።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "ስለ ውህብ ወለድ (Compound interest) ጥያቄ በማጥናት ቋሚውን 'e' ያገኘው ማን ነው?",
+        "answer": "ጃኮብ በርኑሊ (Jacob Bernoulli) በ 1683 ስለ ውህብ ወለድ ጥያቄ በማጥናት ላይ እያለ ቋሚውን 'e' አገኘ።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "ኢንቨስትመንትን በእጥፍ ለማሳደግ የ72 ህግን (Rule of 72) የሚሰጠው የትኛው ታሪካዊ ጽሑፍ ነው?",
+        "answer": "የሉካ ፓቺዮሊ (Luca Pacioli) ከ1494 የመጽሐፍ ሱማ ዴ አሪቲሜቲካ (Summa de arithmetica) በውህብ ወለድ ላይ ያለ ኢንቨስትመንት በእጥፍ የሚጨምርበትን ዓመታት ብዛት ለማግኘት የ72 ህግን (Rule of 72) ይሰጣል።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "የሪቻርድ ዊት (Richard Witt) የ1613 መጽሐፍ አሪቲሜቲካል ኪዌስቲዮንስ (Arithmeticall Questions) በምን ይታወቃል?",
+        "answer": "በ124 የተሰሩ ምሳሌዎች በግልጽ አገላለጽ፣ በጥልቅ ግንዛቤ እና በሂሳብ ትክክለኛነት የሚታወቅ ሙሉ በሙሉ ለውህብ ወለድ የተሰጠ ታሪካዊ መጽሐፍ ነው።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "የመከማቸት ተግባር (Accumulation function) ምን ያሳያል?",
+        "answer": "የመከማቸት ተግባር (Accumulation function) ከማንኛውም የጊዜ ርዝመት በኋላ በውህብ ወለድ ስር 1 ዶላር ወደ ምን እንደሚለወጥ ያሳያል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "ጥንታዊ ወይም መካከለኛው ዘመን አበዳሪዎች ውህብ ወለድ (Compound interest) ሲከፈል እንዴት ይመለከቱት ነበር?",
+        "answer": "በአበዳሪዎች የሚከፍለው ውህብ ወለድ አንዴ የከፋ የወለድ አተገባበር (usury) ተደርጎ ይታይ ነበር እና በሮማውያን ሕግ እና በጋራ ሕጎች በጥብቅ ተወግዞ ነበር።",
+        "difficulty": "easy"
+      }
+    ]
+  },
+  "quiz": {
+    "en": [
+      {
+        "question": "What is compound interest primarily based on?",
+        "options": [
+          "A principal sum and previously accumulated interest",
+          "Only the original principal amount without any additions",
+          "The simple interest rate divided by the number of years",
+          "Fixed fees and taxes charged by financial institutions"
+        ],
+        "correctAnswer": "A principal sum and previously accumulated interest",
+        "explanation": "Compound interest accumulates from both a principal sum and previously accumulated interest.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "How does compound interest differ from simple interest?",
+        "options": [
+          "Simple interest adds previously accumulated interest to the current period principal",
+          "Simple interest does not add previously accumulated interest to the principal amount of the current period",
+          "Simple interest is only used for corporate bonds",
+          "Simple interest is always calculated continuously"
+        ],
+        "correctAnswer": "Simple interest does not add previously accumulated interest to the principal amount of the current period",
+        "explanation": "In simple interest, previously accumulated interest is not added to the principal amount of the current period.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What does compounding frequency refer to?",
+        "options": [
+          "The total amount of fees paid over the loan term",
+          "The number of times per given unit of time the accumulated interest is capitalized on a regular basis",
+          "The maximum legal interest rate allowed on loans",
+          "The total length of time an investment is held"
+        ],
+        "correctAnswer": "The number of times per given unit of time the accumulated interest is capitalized on a regular basis",
+        "explanation": "Compounding frequency is defined as the number of times per given unit of time the accumulated interest is capitalized on a regular basis.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "If you invest $1,000 at 5% interest per year, why is it worth $1,102.50 after 2 years instead of just $1,100?",
+        "options": [
+          "Because the second year's interest is calculated on a new value rather than on the original principal",
+          "Because a monthly compounding fee was added",
+          "Because taxes were deducted from the first year",
+          "Because simple interest was applied in the second year"
+        ],
+        "correctAnswer": "Because the second year's interest is calculated on a new value rather than on the original principal",
+        "explanation": "After 1 year it is worth $1,050 and after 2 years it is worth $1,102.50 because the second year's interest is calculated on a new value, not on the original principal.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Who discovered the constant e by studying a question about compound interest?",
+        "options": [
+          "Luca Pacioli",
+          "Francesco Balducci Pegolotti",
+          "Jacob Bernoulli",
+          "Richard Witt"
+        ],
+        "correctAnswer": "Jacob Bernoulli",
+        "explanation": "Jacob Bernoulli discovered the constant e in 1683 by studying a question about compound interest.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What historical text gives the Rule of 72, stating that to find the number of years for an investment at compound interest to double, one should divide the interest rate into 72?",
+        "options": [
+          "Pratica della mercatura",
+          "Arithmeticall Questions",
+          "Summa de arithmetica",
+          "Itô calculus manuals"
+        ],
+        "correctAnswer": "Summa de arithmetica",
+        "explanation": "Luca Pacioli's book Summa de arithmetica (1494) gives the Rule of 72.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What is the term used in various markets for the annual equivalent rate to help consumers compare retail financial products fairly?",
+        "options": [
+          "Effective annual percentage rate, annual equivalent rate, or annual percentage yield",
+          "The base principal rate",
+          "The continuous force of interest",
+          "The amortized mortgage rate"
+        ],
+        "correctAnswer": "Effective annual percentage rate, annual equivalent rate, or annual percentage yield",
+        "explanation": "Financial institutions may refer to the annual equivalent basis variously as effective annual percentage rate, annual equivalent rate, effective interest rate, effective annual rate, annual percentage yield, and other terms.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "How is the interest on corporate bonds and government bonds usually payable?",
+        "options": [
+          "Monthly",
+          "Twice yearly",
+          "Continuously",
+          "Only at maturity"
+        ],
+        "correctAnswer": "Twice yearly",
+        "explanation": "The source states that the interest on corporate bonds and government bonds is usually payable twice yearly.",
+        "difficulty": "easy"
+      }
+    ],
+    "am": [
+      {
+        "question": "ውህብ ወለድ (compound interest) በመሠረቱ በምን ላይ የተመሠረተ ነው?",
+        "options": [
+          "ዋና ገንዘብ (principal sum) እና ከዚህ በፊት የተከማቸ ወለድ",
+          "ምንም ተጨማሪ ሳይኖር የመጀመሪያው ዋና ገንዘብ ብቻ",
+          "ቀላል ወለድ (simple interest) በዓመታት ብዛት ተካፍሎ",
+          "በፋይናንስ ተቋማት የሚከፈሉ ቋሚ ክፍያዎች እና ግብሮች"
+        ],
+        "correctAnswer": "ዋና ገንዘብ (principal sum) እና ከዚህ በፊት የተከማቸ ወለድ",
+        "explanation": "ውህብ ወለድ ከዋና ገንዘብ እና ከዚህ በፊት ከተከማቸ ወለድ ይሰላል።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "ውህብ ወለድ (compound interest) ከቀላል ወለድ (simple interest) እንዴት ይለያል?",
+        "options": [
+          "ቀላል ወለድ ከዚህ በፊት የተከማቸ ወለድን ለአሁን ጊዜ ዋና ገንዘብ ይጨምራል",
+          "ቀላል ወለድ ከዚህ በፊት የተከማቸ ወለድን ለአሁን ጊዜ ዋና ገንዘብ ላይ አያክልም",
+          "ቀላል ወለድ ለኮርፖሬት ቦንዶች ብቻ ያገለግላል",
+          "ቀላል ወለድ ሁልጊዜ በቀጣይነት ይሰላል"
+        ],
+        "correctAnswer": "ቀላል ወለድ ከዚህ በፊት የተከማቸ ወለድን ለአሁን ጊዜ ዋና ገንዘብ ላይ አያክልም",
+        "explanation": "በቀላል ወለድ፣ ከዚህ በፊት የተከማቸ ወለድ ለአሁን ጊዜ ዋና ገንዘብ ላይ አይጨመርም።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የውህደት ድግግሞሽ (compounding frequency) ምንን ያመለክታል?",
+        "options": [
+          "ብድሩ በሚቆይበት ጊዜ ውስጥ የተከፈለው አጠቃላይ ክፍያ መጠን",
+          "በተሰጠው የጊዜ ክፍል ውስጥ የተከማቸ ወለድ በመደበኛነት የሚዋሃድበት ጊዜ ብዛት",
+          "በብድር ላይ የሚፈቀደው ከፍተኛው ሕጋዊ የወለድ መጠን",
+          "ኢንቨስትመንቱ የሚቆይበት አጠቃላይ የጊዜ ርዝመት"
+        ],
+        "correctAnswer": "በተሰጠው የጊዜ ክፍል ውስጥ የተከማቸ ወለድ በመደበኛነት የሚዋሃድበት ጊዜ ብዛት",
+        "explanation": "የውህደት ድግግሞሽ ማለት በተሰጠው የጊዜ ክፍል ውስጥ የተከማቸ ወለድ በመደበኛነት የሚዋሃድበት ጊዜ ብዛት ነው።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "$1,000 በዓመት 5% ወለድ ኢንቨስት ቢያደርጉ፣ ከ2 ዓመት በኋላ ልክ $1,100 ሳይሆን ለምን $1,102.50 ይሆናል?",
+        "options": [
+          "ምክንያቱም የሁለተኛው ዓመት ወለድ የሚሰላው ከመጀመሪያው ዋና ገንዘብ ይልቅ በአዲሱ እሴት ላይ ነው",
+          "ምክንያቱም ወርሃዊ የውህደት ክፍያ ስለተጨመረበት",
+          "ምክንያቱም ከቀዳሚው ዓመት ግብር ስለተቀነሰ",
+          "ምክንያቱም በሁለተኛው ዓመት ቀላል ወለድ (simple interest) ስለተተገበረ"
+        ],
+        "correctAnswer": "ምክንያቱም የሁለተኛው ዓመት ወለድ የሚሰላው ከመጀመሪያው ዋና ገንዘብ ይልቅ በአዲሱ እሴት ላይ ነው",
+        "explanation": "ከ 1 ዓመት በኋላ $1,050 ሲሆን ከ 2 ዓመት በኋላ ደግሞ $1,102.50 ይሆናል ምክንያቱም የሁለተኛው ዓመት ወለድ የሚሰላው በአዲሱ እሴት እንጂ በመጀመሪያው ዋና ገንዘብ ላይ አይደለም።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "ስለ ውህብ ወለድ ጥናት በማድረግ ቋሚውን 'e' (constant e) የፈጠረው ማነው?",
+        "options": [
+          "ሉካ ፓቺዮሊ (Luca Pacioli)",
+          "ፍራንቼስኮ ባልዱቺ ፔጎሎቲ (Francesco Balducci Pegolotti)",
+          "ያኮብ በርኑሊ (Jacob Bernoulli)",
+          "ሪቻርድ ዊት (Richard Witt)"
+        ],
+        "correctAnswer": "ያኮብ በርኑሊ (Jacob Bernoulli)",
+        "explanation": "ያኮብ በርኑሊ በ 1683 ስለ ውህብ ወለድ ጥናት በማድረግ ቋሚውን e አገኘ።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "ለኢንቨስትመንት በውህብ ወለድ ማደግ የሚወስደውን የዓመታት ብዛት ለማግኘት የወለድ መጠኑን በ 72 ማካፈል እንደሚገባ የሚገልጸው የትኛው ታሪካዊ ጽሑፍ ነው?",
+        "options": [
+          "ፕራቲካ ዴላ መርካቱራ (Pratica della mercatura)",
+          "አሪቲሜቲካል QtWidgets (Arithmeticall Questions)",
+          "ሱማ ዴ አሪቲሜቲካ (Summa de arithmetica)",
+          "የኢቶ ካልኩለስ መመሪያዎች (Itô calculus manuals)"
+        ],
+        "correctAnswer": "ሱማ ዴ አሪቲሜቲካ (Summa de arithmetica)",
+        "explanation": "የሉካ ፓቺዮሊ መጽሐፍ 'ሱማ ዴ አሪቲሜቲካ' (1494) የ 72 ደንብን ይሰጣል።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "ሸማቾች የችርቻሮ ፋይናንስ ምርቶችን በትክክል እንዲያወዳድሩ ለመርዳት በተለያዩ ገበያዎች ውስጥ ለዓመታዊ እኩል ተመን (annual equivalent rate) የሚጠቀሙበት ቃል ምንድነው?",
+        "options": [
+          "ውጤታማ ዓመታዊ መቶኛ ተመን፣ ዓመታዊ እኩል ተመን፣ ወይም ዓመታዊ መቶኛ ምርት (Effective annual percentage rate, annual equivalent rate, or annual percentage yield)",
+          "መሠረታዊው ዋና የወለድ መጠን (The base principal rate)",
+          "ቀጣይነት ያለው የወለድ ኃይል (The continuous force of interest)",
+          "የተከፈለው המשכן ብድር ተመን (The amortized mortgage rate)"
+        ],
+        "correctAnswer": "ውጤታማ ዓመታዊ መቶኛ ተመን፣ ዓመታዊ እኩል ተመን፣ ወይም ዓመታዊ መቶኛ ምርት (Effective annual percentage rate, annual equivalent rate, or annual percentage yield)",
+        "explanation": "የፋይናንስ ተቋማት ዓመታዊውን እኩል መሠረት እንደ ውጤታማ ዓመታዊ መቶኛ ተመን እና ሌሎች ቃላት ሊጠቅሱት ይችላሉ።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "በኮርፖሬት ቦንዶች እና በመንግስት ቦንዶች ላይ የሚገኘው ወለድ通常 እንዴት ይከፈላል?",
+        "options": [
+          "በወር (Monthly)",
+          "በዓመት ሁለት ጊዜ (Twice yearly)",
+          "በቀጣይነት (Continuously)",
+          "በዕድሜ ልክ ማብቂያ ላይ ብቻ (Only at maturity)"
+        ],
+        "correctAnswer": "በዓመት ሁለት ጊዜ (Twice yearly)",
+        "explanation": "ምንጩ እንደሚያመለክተው በኮርፖሬት ቦንዶች እና በመንግስት ቦንዶች ላይ የሚገኘው ወለድ ብዙውን ጊዜ በዓመት ሁለት ጊዜ የሚከፈል ነው።",
+        "difficulty": "easy"
+      }
+    ]
+  },
+  "estimatedMinutes": 8,
+  "source": {
+    "title": "Compound interest",
+    "url": "https://en.wikipedia.org/wiki/Compound_interest",
+    "revisionId": 1377563152,
+    "publisher": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "sourceText": "Compound interest or anatocism is interest accumulated from a principal sum and previously accumulated interest. It is the result of reinvesting or retaining interest that would otherwise be paid out, or of the accumulation of debts from a borrower.\nCompound interest is contrasted with simple interest, where previously accumulated interest is not added to the principal amount of the current period. Compounded interest depends on the simple interest rate applied and the frequency at which the interest is compounded.\n\n## Compounding frequency\nThe compounding frequency is the number of times per given unit of time the accumulated interest is capitalized, on a regular basis. The frequency could be yearly, half-yearly, quarterly, monthly, weekly, daily, continuously, or not at all until maturity.\nFor example, monthly capitalization with interest expressed as an annual rate means that the compounding frequency is 12, with time periods measured in months.\n\n## Annual equivalent rate\nTo help consumers compare retail financial products more fairly and easily, many countries require financial institutions to disclose the annual compound interest rate on deposits or advances on a comparable basis. The interest rate on an annual equivalent basis may be referred to variously in different markets as effective annual percentage rate (EAPR), annual equivalent rate (AER), effective interest rate, effective annual rate, annual percentage yield  and other terms. The effective annual rate is the total accumulated interest that would be payable up to the end of one year, divided by the principal sum. These rates are usually the annualised compound interest rate alongside charges other than interest, such as taxes and other fees.\n\n## Examples\n\nThe interest on corporate bonds and government bonds is usually payable twice yearly. The amount of interest paid every six months is the disclosed interest rate divided by two and multiplied by the principal. The yearly compounded rate is higher than the disclosed rate.\nCanadian mortgage loans are generally compounded semi-annually with monthly or more frequent payments.\nU.S. mortgages use an amortizing loan, not compound interest. With these loans, an amortization schedule is used to determine how to apply payments toward principal and interest.  Interest generated on these loans is not added to the principal, but rather is paid off monthly as the payments are applied.\nIt is sometimes mathematically simpler, for example, in the valuation of derivatives, to use continuous compounding. Continuous compounding in pricing these instruments is a natural consequence of Itô calculus, where financial derivatives are valued at ever-increasing frequency, until the limit is approached and the derivative is valued in continuous time.\nSuppose $1,000 earns 5% interest per year. After 1 year, it will earn $1,050 and after 2 years it will be worth $1,102.50 because the second year's interest is calculated on a new value, not on the original principal.\n\n## History\n\nCompound interest was known to ancient civilisations, but the first traces of mathematicians analysing it are from medieval era. A clay tablet from Babylon, dating from about 2000–1700 B.C., might be the first display of the compound interest problem.\nCompound interest when charged by lenders was once regarded as the worst kind of usury and was severely condemned by Roman law and the common laws of many other countries.\nThe Florentine merchant Francesco Balducci Pegolotti provided a table of compound interest in his book Pratica della mercatura of about 1340. It gives the interest on 100 lire, for rates from 1% to 8%, for up to 20 years. The Summa de arithmetica of Luca Pacioli (1494) gives the Rule of 72, stating that to find the number of years for an investment at compound interest to double, one should divide the interest rate into 72.\nRichard Witt's book Arithmeticall Questions, published in 1613, was a landmark in the history of compound interest. It was wholly devoted to the subject (previously called anatocism), whereas previous writers had usually treated compound interest briefly in just one chapter in a mathematical textbook. Witt's book gave tables based on 10% (the maximum rate of interest allowable on loans) and other rates for different purposes, such as the valuation of property leases. Witt was a London mathematical practitioner and his book is notable for its clarity of expression, depth of insight, and accuracy of calculation, with 124 worked examples.\nJacob Bernoulli discovered the constant e in 1683 by studying a question about compound interest.\nIn the 19th century, and possibly earlier, Persian merchants used a slightly modified linear Taylor approximation to the monthly payment formula that could be computed easily in their heads.\n\n## Calculation\n\n### Periodic compounding\nThe total accumulated value, including the principal sum P plus compounded interest I, is given by the formula:\nA=P(1+rn)tn\nwhere:\n\nA is the final amount\nP is the original principal sum\nr is the nominal annual interest rate\nn is the compounding frequency (1: annually, 12: monthly, 52: weekly, 365: daily)\nt is the overall length of time the interest is applied (expressed using the same time units as r, usually years).\nThe total compound interest generated is the final amount minus the initial principal, since the final amount is equal to principal plus interest:\nI=P(1+rn)tn−P\n\n### Accumulation function\nSince the principal P is simply a coefficient, it is often dropped for simplicity, and the resulting accumulation function is used instead. The accumulation function shows what $1 grows to after any length of time. The accumulation function for compound interest is:a(t)=(1+rn)tn\n\n### Continuous compounding\n\nWhen the number of compounding periods per year increases without limit, continuous compounding occurs, in which case the effective annual rate approaches an upper limit of er − 1. Continuous compounding can be regarded as letting the compounding period become infinitesimally small, achieved by taking the limit as n goes to infinity. The amount after t periods of continuous compounding can be expressed in terms of the initial amount P0 as:\nP(t)=P0ert.\n\n### Force of interest\nAs the number of compounding periods n tends to infinity in continuous compounding, the continuous compound interest rate is referred to as the force of interest δ. For any continuously differentiable accumulation function a(t), the force of interest, or more generally the logarithmic or continuously compounded return, is a function of time as follows:\nδt=a′(t)a(t)=ddtln⁡a(t)\nThis is the logarithmic derivative of the accumulation function.\nConversely:\na(t)=e∫0tδsds, (Since a(0)=1, this can be viewed as a particular case of a product integral.)\nWhen the above formula is written in differential equation format, then the force of interest is simply the coefficient of amount of change:\nda(t)=δta(t)dt\nFor compound interest with a constant annual interest rate r, the force of interest is a constant, and the accumulation function of compounding interest in terms of force of interest is a simple power of e:\nδ=ln⁡(1+r) or\na(t)=etδ\nThe force of interest is less than the annual effective interest rate, but more than the annual effective discount rate. It is the reciprocal of the e-folding time.\nA way of modeling the force of inflation is with Stoodley's formula: δt=p+s1+rsest where p, r and s are estimated.\n\n### Compounding basis\n\nTo convert an interest rate from one compounding basis to another compounding basis, so that\n(1+r1n1)n1=(1+r2n2)n2\nuse\nr2=[(1+r1n1)n1n2−1]n2,\nwhere r1 is the interest rate with compounding frequency n1, and r2 is the interest rate with compounding frequency n2.\nWhen interest is continuously compounded, use\nδ=nln⁡(1+rn),\nwhere δ is the interest rate on a continuous compounding basis, and\nr is the stated interest rate with a compounding frequency n.\n\n### Monthly amortized loan or mortgage payments\n\nThe interest on loans and mortgages that are amortized—that is, have a smooth monthly payment until the loan has been paid off—is often compounded monthly. The formula for payments is found from the following argument.\n\n#### Exact formula for monthly payment\nAn exact formula for the monthly payment (c) is\nc=rP1−1(1+r)n\nor equivalently\nc=rP1−e−nln⁡(1+r)\nwhere:\n\nc = monthly payment\nP = principal\nr = monthly interest rate\nn = number of payment periods\n\n#### Spreadsheet formula\nIn spreadsheets, the PMT() function is used.  The syntax is:\n\nPMT(interest_rate, number_payments, present_value, future_value, [Type])\n\n#### Approximate formula for monthly payment\nA formula that is accurate to within a few percent can be found by noting that for typical U.S. note rates (I<8% and terms T=10–30 years), the monthly note rate is small compared to 1. r<<1 so that the ln⁡(1+r)≈r which yields the simplification:\nc≈Pr1−e−nr=Pnnr1−e−nr\nwhich suggests defining auxiliary variables\nY≡nr=ITc0≡Pn.\nHere c0 is the monthly payment required for a zero–interest loan paid off in n installments. In terms of these variables the approximation can be written c≈c0Y1−e−Y.\nLet X=12Y.\nThe expansion c≈c0(1+X+X23) is valid to better than 1% provided X≤1.\n\n#### Example of mortgage payment\nFor a $120,000 mortgage with a term of 30 years and a note rate of 4.5%, payable monthly, we find:\nT=30I=0.045c0=$120,000360=$333.33\nwhich gives\nX=12IT=.675\nso that\nc≈c0(1+X+13X2)=$333.33(1+.675+.6752/3)=$608.96\nThe exact payment amount is c=$608.02 so the approximation is an overestimate of about a sixth of a percent.\n\n### Monthly deposits\nGiven a principal deposit and a recurring deposit, the total return of an investment can be calculated via the compound interest gained per unit of time. If required, the interest on additional non-recurring and recurring deposits can also be defined within the same formula (see below).\n\nP = principal deposit\nr = rate of return (monthly)\nM = monthly deposit, and\nt = time, in months\nThe compound interest for each deposit is:\nM′=M(1+r)t\nAdding all recurring deposits over the total period t, (i starts at 0 if deposits begin with the investment of principal; i starts at 1 if deposits begin the next month):\nM′=∑i=0t−1M(1+r)t−i\nRecognizing the geometric series: M′=M∑i=0t−1(1+r)t1(1+r)i and applying the closed-form formula (common ratio: 1/(1+r)):\nP′=M(1+r)t−1r+P(1+r)t\nIf two or more types of deposits occur (either recurring or non-recurring), the compound value earned can be represented as\nValue=M(1+r)t−1r+P(1+r)t+k(1+r)t−x−1r+C(1+r)t−y\nwhere C is each lump sum and k are non-monthly recurring deposits, respectively, and x and y are the differences in time between a new deposit and the total period t is modeling.\nA practical estimate for reverse calculation of the rate of return when the exact date and amount of each recurring deposit is not known, a formula that assumes a uniform recurring monthly deposit over the period, is:\nr=(P′−P−∑MP+∑M/2)1/t or r=(P′−∑M/2P+∑M/2)1/t−1",
+  "generated": {
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "at": "2026-12-02T15:28:51.025Z"
+  }
+}

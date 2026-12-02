@@ -8,6 +8,7 @@ import ChatHistory from '../models/ChatHistory.js';
 import { extractTextFromPdf } from '../utils/pdfParser.js';
 import { chunkText } from '../utils/textChunker.js';
 import { httpError } from '../utils/httpError.js';
+import { libraryNotesFor } from './libraryController.js';
 
 const MAX_FILE_SIZE = parseInt(process.env.MAX_FILE_SIZE, 10) || 10 * 1024 * 1024; // 10 MB
 
@@ -187,6 +188,10 @@ export const getDocument = async (req, res, next) => {
         documentData.quizCount = quizCount;
         // Files uploaded to the old server's local disk no longer exist
         documentData.fileAvailable = isOwnBlobUrl(document.filePath);
+        // Library topics have study notes instead of a PDF
+        if (document.sourceType === 'library' && document.libraryItemId) {
+            documentData.library = await libraryNotesFor(document.libraryItemId, req.user.language);
+        }
 
         res.status(200).json({
             success: true,

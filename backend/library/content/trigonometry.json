@@ -1,0 +1,360 @@
+{
+  "slug": "trigonometry",
+  "audience": "high-school",
+  "subject": {
+    "en": "Mathematics",
+    "am": "ሂሳብ (Mathematics)"
+  },
+  "title": {
+    "en": "Trigonometry basics",
+    "am": "የትሪጎኖሜትሪ መሰረታዊ ጉዳዮች (Trigonometry basics)"
+  },
+  "summary": {
+    "en": "Trigonometry studies the relationships between the angles and side lengths of triangles, primarily right triangles using specific ratios. It has expanded through history into a major mathematical branch with applications in science, navigation, and engineering.",
+    "am": "ትሪጎኖሜትሪ የሶስት ማዕዘኖችን ማዕዘኖች እና የምንጭ (ጎን) ርዝማኔዎች መካከል ያለውን ግንኙነት ያጠናል። በተለይም በቀጥታ ሶስት ማዕዘኖች (right triangles) ላይ ልዩ ምጣኔዎችን በመጠቀም ያተኩራል። በታሪክ ሂደት ውስጥ እንደ ሳይንስ፣ አሰሳ እና ምህንድስና ባሉ ዘርፎች ሰፊ አገልግሎት ያለው ዋና የሂሳብ ዘርፍ ሆኖ አድጓል።"
+  },
+  "notes": {
+    "en": "## Overview\nTrigonometry is a branch of mathematics concerned with relationships between angles and side lengths of triangles. The field emerged in the Hellenistic world during the 3rd century BC from applications of geometry to astronomical studies.\n\n## Key ideas\n### Trigonometric ratios\n- Trigonometric ratios are the ratios between edges of a right triangle and depend on one acute angle.\n- The hypotenuse is the side opposite the 90-degree angle and is the longest side.\n- **Sine (sin)** is the ratio of the side opposite the angle to the hypotenuse.\n- **Cosine (cos)** is the ratio of the adjacent leg to the hypotenuse.\n- **Tangent (tan)** is the ratio of the opposite leg to the adjacent leg.\n- Reciprocals of these ratios are cosecant (csc), secant (sec), and cotangent (cot).\n\n### Mnemonics\n- Facts and relationships can be remembered using letter strings like **SOH-CAH-TOA**.\n- SOH stands for Sine equals Opposite over Hypotenuse.\n- CAH stands for Cosine equals Adjacent over Hypotenuse.\n- TOA stands for Tangent equals Opposite over Adjacent.\n\n### The unit circle and common values\n- Trigonometric ratios can be represented using the unit circle, which has a radius of 1 and is centered at the origin.\n- The terminal side of an angle placed in standard position intersects the unit circle at a point (x, y), where x equals the cosine of the angle and y equals the sine of the angle.\n- This allows the calculation of commonly found trigonometric values.\n\n### Identities and triangle laws\n- Trigonometric identities are equations true for all possible inputs and are used to simplify expressions or solve equations.\n- The **law of sines** relates the ratios of side lengths to the sines of their opposite angles.\n- The **law of cosines** extends the Pythagorean theorem to arbitrary triangles.\n\n## Key terms\n- **Hypotenuse** — The side opposite to the 90-degree angle in a right triangle; the longest side.\n- **Trigonometric identities** — Equations involving only angles that are true for all possible inputs.\n- **Unit circle** — The circle of radius 1 centered at the origin in the plane.\n- **Inverse trigonometric functions** — Functions that invert trigonometric functions by restricting their domains since the main functions are periodic.\n\n## Example\nIn a right triangle, if you know the length of the hypotenuse and the length of the side opposite to an acute angle A, you can find the sine of angle A by dividing the length of the opposite side by the length of the hypotenuse.\n\n## Remember\n- Trigonometric ratios depend only on one acute angle of a right triangle because right triangles with the same acute angle are similar.\n- SOH-CAH-TOA helps you remember the definitions for sine, cosine, and tangent.\n- The cosine, cotangent, and cosecant are named using the prefix \"co-\" because they are the respective functions of the complementary angle.\n- The Pythagorean identity states that the square of sine of an angle plus the square of cosine of that same angle equals one.\n- Trigonometry has widespread applications in astronomy, navigation, surveying, physics, and engineering.",
+    "am": "## አጠቃላይ እይታ (Overview)\nትሪጎኖሜትሪ ከሶስት ማዕዘን ማዕዘኖች እና ከጎኖች ርዝማኔ ጋር የተያያዙ ግንኙነቶችን የሚያጠና የሂሳብ ዘርፍ ነው። ይህ ዘርፍ በሄለናዊው አለም በ3ተኛው ክፍለ ዘመን ዓ.ዓ. ከጂኦሜትሪ ትግበራዎች ወደ አስትሮኖሚ (astronomical) ጥናቶች በማደግ ወጣ።\n\n## ዋና ዋና ሃሳቦች (Key ideas)\n### የትሪጎኖሜትሪ ምጣኔዎች (Trigonometric ratios)\n- የትሪጎኖሜትሪ ምጣኔዎች በቀጥታ ሶስት ማዕዘን (right triangle) ጎኖች መካከል ያሉ ምጣኔዎች ሲሆኑ በአንድ አጣዳፊ ማዕዘን (acute angle) ላይ ይመሰረታሉ።\n- ሃይፖቴኑስ (Hypotenuse) ከ90 ዲግሪ ማዕዘን ተቃራኒ ያለው እና ረጅሙ የሶስት ማዕዘን ጎን ነው።\n- **ሳይን (Sine - sin)** ማለት ከተቃራኒ ጎን ለሃይፖቴኑስ ያለዉ ምጣኔ ነዉ።\n- **ኮሳይን (Cosine - cos)** ማለት ከጎንዮሽ ጎን ለሃይፖቴኑስ ያለዉ ምጣኔ ነዉ።\n- **ታንጀንት (Tangent - tan)** ማለት ከተቃራኒ ጎን ለጎንዮሽ ጎን ያለዉ ምጣኔ ነዉ።\n- የነዚህ ምጣኔዎች መስተጋብር ኮሴካንት (csc)፣ ሴካንት (sec) እና ኮታንጀንት (cot) በመባል ይታወቃሉ።\n\n### የማስታወሻ ዘዴዎች (Mnemonics)\n- እውነታዎችን እና ግንኙነቶችን እንደ **SOH-CAH-TOA** ያሉ የፊደል ቃላትን በመጠቀም ማስታወስ ይቻላል።\n- SOH ማለት ሳይን ከ ተቃራኒ ጎን ሲካፈል ለ ሃይፖቴኑስ ማለቱ ነዉ።\n- CAH ማለት ኮሳይን ከ ጎንዮሽ ጎን ሲካፈል ለ ሃይፖቴኑስ ማለቱ ነዉ።\n- TOA ማለት ታንጀንት ከ ተቃራኒ ጎን ሲካፈል ለ ጎንዮሽ ጎን ማለቱ ነዉ።\n\n### የመለኪያ ክበብ እና የተለመዱ እሴቶች (The unit circle and common values)\n- የትሪጎኖሜትሪ ምጣኔዎች ራዲየሳቸው 1 የሆነ እና መነሻውን በመሃል ያደረገ የመለኪያ ክበብ (unit circle) በመጠቀም ሊወከሉ ይችላሉ።\n- በመደበኛ አቀማመጥ የተቀመጠ ማዕዘን የመጨረሻ ጎን የመለኪያ ክበቡን በነጥብ (x, y) ላይ ይቋረጣል፤ እዚህ ላይ x የኮሳይን ማዕዘንን ሲወክል y ደግሞ የሳይን ማዕዘንን ይወክላል።\n- ይህ በተደጋጋሚ የሚገኙ የትሪጎኖሜትሪ እሴቶችን ለማስላት ያስችላል።\n\n### መታወቂያዎች እና የሶስት ማዕዘን ህጎች (Identities and triangle laws)\n- የትሪጎኖሜትሪ መታወቂያዎች ለሁሉም ሊሆኑ ለሚችሉ ግብአቶች እውነተኛ የሆኑ እኩልታዎች ሲሆኑ አገላለጾችን ለማቃለል ወይም እኩልታዎችን ለመፍታት ያገለግላሉ።\n- **የሳይን ህግ (law of sines)** የጎን ርዝማኔዎችን ምጣኔዎች ከተቃራኒ ማዕዘኖቻቸው ሳይኖች ጋር ያገናኛል።\n- **የኮሳይን ህግ (law of cosines)** የፓይታጎረስን ቲዎረም ወደማንኛውም ሶስት ማዕዘኖች ያስፋፋል።\n\n## ቁልፍ ቃላት (Key terms)\n- **ሃይፖቴኑስ (Hypotenuse)** — በቀጥታ ሶስት ማዕዘን ውስጥ ከ90 ዲግሪ ማዕዘን ተቃራኒ ያለው ጎን፤ የሶስት ማዕዘኑ ረጅሙ ጎን።\n- **የሰንጠረዥ መታወቂያዎች (Trigonometric identities)** — ለሁሉም ሊሆኑ ለሚችሉ ግብአቶች እውነተኛ የሆኑ ማዕዘኖችን ብቻ የሚያካትቱ እኩልታዎች።\n- **የመለኪያ ክበብ (Unit circle)** — በአውሮፕላኑ ውስጥ መነሻውን ያማከለ ራዲየስ 1 የሆነ ክበብ።\n- **የተገላቢጦሽ የትሪጎኖሜትሪ ተግባራት (Inverse trigonometric functions)** — ዋናዎቹ ተግባራት ተደጋጋሚ (periodic) በመሆናቸው ስፈራዎቻቸውን (domains) በመገደብ የትሪጎኖሜትሪ ተግባራትን የሚገልብጡ ተግባራት።\n\n## ምሳሌ (Example)\nበቀጥታ ሶስት ማዕዘን ውስጥ፣ የሃይፖቴኑስን ርዝመት እና ከአንድ አጣዳፊ ማዕዘን A ተቃራኒ የሆነውን ጎን ርዝመት ካወቁ፣ የተቃራኒውን ጎን ርዝመት በሃይፖቴኑስ ርዝመት በማካፈል የማዕዘን Aን ሳይን ማግኘት ይችላሉ።\n\n## ማስታወስ የሚገባ (Remember)\n- የትሪጎኖሜትሪ ምጣኔዎች በአንድ አጣዳፊ ማዕዘን ላይ ብቻ ይመሰረታሉ ምክንያቱም ተመሳሳይ አጣዳፊ ማዕዘን ያላቸው ቀጥታ ሶስት ማዕዘኖች ተመሳሳይ (similar) ናቸው።\n- SOH-CAH-TOA የሳይን፣ ኮሳይን እና ታንጀንት ትርጓሜዎችን እንዲያስታውሱ ይረዳዎታል።\n- ኮሳይን፣ ኮታንጀንት እና ኮሴካንት \"co-\" ቅድመ ቅጥያ ይጠቀማሉ ምክንያቱም እነሱ የተሟላ ማዕዘን (complementary angle) ተዛማጅ ተግባራት ስለሆኑ።\n- የፓይታጎረስ መታወቂያ እንደሚያሳየው የአንድ ማዕዘን ሳይን ካሬ እና የዚያው ማዕዘን ኮሳይን ካሬ ድምር ከአንድ ጋር እኩል ነው።\n- ትሪጎኖሜትሪ በአስትሮኖሚ፣ በአሰሳ፣ በቅየሳ፣ በፊዚክስ እና በምህንድስና ውስጥ ሰፊ መተግበሪያዎች አሉት።"
+  },
+  "cards": {
+    "en": [
+      {
+        "question": "What is the origin of the word trigonometry?",
+        "answer": "It comes from the Ancient Greek words trígōnon meaning triangle and métron meaning measure.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What is the hypotenuse in a right triangle?",
+        "answer": "It is the side opposite to the 90-degree angle, the longest side, and adjacent to angle A.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "How is the sine of angle A defined in a right triangle?",
+        "answer": "Sine A is defined as the ratio of the opposite side to the hypotenuse.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What does the mnemonic SOH-CAH-TOA stand for?",
+        "answer": "Sine equals Opposite over Hypotenuse, Cosine equals Adjacent over Hypotenuse, and Tangent equals Opposite over Adjacent.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What is the unit circle used in trigonometry?",
+        "answer": "It is the circle of radius 1 centered at the origin in the plane.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What do x and y represent where the terminal side of an angle intersects the unit circle?",
+        "answer": "x equals cosine of A and y equals sine of A.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What is the law of sines for an arbitrary triangle?",
+        "answer": "It states that a over sine of A equals b over sine of B equals c over sine of C.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What is the law of cosines?",
+        "answer": "It is c squared equals a squared plus b squared minus 2ab times cosine of C.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What are the Pythagorean identities in trigonometry?",
+        "answer": "They are sine squared A plus cosine squared A equals 1, tangent squared A plus 1 equals secant squared A, and cotangent squared A plus 1 equals cosecant squared A.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "Who is described as the creator of trigonometry as a mathematical discipline in its own right?",
+        "answer": "The Persian polymath Nasir al-Din al-Tusi.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What is Euler's formula in trigonometry?",
+        "answer": "It states that e to the power of i times x equals cosine of x plus i times sine of x.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "Why are the six main trigonometric functions not invertible in their natural domains?",
+        "answer": "Because they are periodic, they are not injective and therefore not invertible without domain restriction.",
+        "difficulty": "hard"
+      }
+    ],
+    "am": [
+      {
+        "question": "የ ትሪጎኖሜትሪ (trigonometry) ቃል ምንጭ ምንድን ነው?",
+        "answer": "ሶስት ማዕዘን (triangle) ማለት ከሆኑት 'trígōnon' እና ልኬት (measure) ከሚለው 'métron' ከሚሉ የጥንታዊ ግሪክ ቃላት የመጣ ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "በቀኝ ማዕዘን ሶስት ማዕዘን (right triangle) ውስጥ ሃይፖቴኑዝ (hypotenuse) ማለት ምን ማለት ነው?",
+        "answer": "እሱ ከ 90 ዲግሪ ማዕዘን ተቃራኒ ያለው ጎን, በጣም ረዥሙ ጎን እና ከማዕዘን A አጠገብ ያለው ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "በቀኝ ማዕዘን ሶስት ማዕዘን ውስጥ የማዕዘን A ሳይን (sine) እንዴት ይገለፃል?",
+        "answer": "ሳይን A (Sine A) የተቃራኒው ጎን ለሃይፖቴኑዝ (hypotenuse) ያላቸው ጥምርታ ተብሎ ይገለጻል።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "SOH-CAH-TOA የሚለው ምህጻረ ቃል ምንን ያመለክታል?",
+        "answer": "ሳይን ከ ተቃራኒ ሲካፈል ለ ሃይፖቴኑዝ (Opposite over Hypotenuse)፣ ኮሳይን ከአጠገብ ሲካፈል ለ ሃይፖቴኑዝ (Adjacent over Hypotenuse)፣ እና ታንጀንት ከ ተቃራኒ ሲካፈል ለአጠገብ (Opposite over Adjacent) ነው።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "በ ትሪጎኖሜትሪ (trigonometry) ውስጥ ዩኒት ሰርክል (unit circle) ለምን ይጠቅማል?",
+        "answer": "እሱ በጠፍጣፋው (plane) መነሻ (origin) ላይ ያተኮረ ራዲየስ 1 የሆነ ክበብ ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "የማዕዘን ተርሚናል ጎን ከ ዩኒት ሰርክል (unit circle) ጋር የሚገናኝበት x እና y ምንን ይወክላሉ?",
+        "answer": "x ከ ኮሳይን A (cosine of A) ጋር እኩል ነው እና y ከ ሳይን A (sine of A) ጋር እኩል ነው።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "ለማንኛውም ሶስት ማዕዘን የ ሳይኖች ህግ (law of sines) ምንድን ነው?",
+        "answer": "a ለ ሳይን A ሲካፈል ከ b ለ ሳይን B ሲካፈል ከ c ለ ሳይን C ጋር እኩል ነው ይላል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የ ኮሳይኖች ህግ (law of cosines) ምንድን ነው?",
+        "answer": "c ስኩዌር ከ a ስኩዌር ሲደመር b ስኩዌር ሲቀነስ 2ab ማባዛት ኮሳይን C ጋር እኩል ነው።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "በ ትሪጎኖሜትሪ (trigonometry) ውስጥ የ პይታጎራስ ማንነቶች (Pythagorean identities) ምንድን ናቸው?",
+        "answer": "እነሱም ሳይን ስኩዌር A ሲደመር ኮሳይን ስኩዌር A ከ 1 ጋር እኩል ነው፣ ታንጀንት ስኩዌር A ሲደመር 1 ከ ሴካንት ስኩዌር A ጋር እኩል ነው፣ እና ኮታንጀንት ስኩዌር A ሲደመር 1 ከ ኮሴካንት ስኩዌር A ጋር እኩል ናቸው።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "እንደ ራሱ የሂሳብ ዘርፍ የ ትሪጎኖሜትሪ (trigonometry) ፈጣሪ ተብሎ የሚታወቀው ማን ነው?",
+        "answer": "የፐርሺያ ፖሊማት ናስር አል-ዲን አል-ቱሲ (Nasir al-Din al-Tusi)።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "በ ትሪጎኖሜትሪ (trigonometry) ውስጥ የ ኦይለር ፎርሙላ (Euler's formula) ምንድን ነው?",
+        "answer": "e የ i ማባዛት x ሃይል ከ ኮሳይን x ሲደመር i ማባዛት ሳይን x ጋር እኩል ነው ይላል።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "ስድስቱ ዋና ዋና የ ትሪጎኖሜትሪክ ተግባራት (trigonometric functions) በተፈጥሮ ዶሜኖቻቸው ውስጥ የማይገለባበጡት (not invertible) ለምንድን ነው?",
+        "answer": "የጊዜ ርዝመት (periodic) ስለሆኑ፣ አንድ ለአንድ (injective) አይደሉም ስለዚህ ያለ ዶሜይን ገደብ መገለበጥ አይችሉም።",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  "quiz": {
+    "en": [
+      {
+        "question": "What does the word 'trigonometry' mean based on its Ancient Greek origins?",
+        "options": [
+          "Triangle measure",
+          "Circle calculation",
+          "Angle addition",
+          "Side division"
+        ],
+        "correctAnswer": "Triangle measure",
+        "explanation": "Trigonometry comes from the Ancient Greek words τρίγωνον (trígōnon) meaning 'triangle' and μέτρον (métron) meaning 'measure'.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "In a right triangle, how is the sine of an acute angle A defined?",
+        "options": [
+          "Adjacent leg divided by hypotenuse",
+          "Opposite side divided by hypotenuse",
+          "Opposite side divided by adjacent leg",
+          "Hypotenuse divided by opposite side"
+        ],
+        "correctAnswer": "Opposite side divided by hypotenuse",
+        "explanation": "Sine is defined as the ratio of the side opposite the angle to the hypotenuse.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Which mathematician is described as the creator of trigonometry as a mathematical discipline independent from astronomy?",
+        "options": [
+          "Nasir al-Din al-Tusi",
+          "Hipparchus",
+          "Aryabhata",
+          "Ptolemy"
+        ],
+        "correctAnswer": "Nasir al-Din al-Tusi",
+        "explanation": "The Persian polymath Nasir al-Din al-Tusi is described as the creator of trigonometry as a mathematical discipline in its own right, treating it independently from astronomy.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What is the reciprocal of the sine ratio called?",
+        "options": [
+          "Secant",
+          "Cotangent",
+          "Cosecant",
+          "Cosine"
+        ],
+        "correctAnswer": "Cosecant",
+        "explanation": "The reciprocal of sine (1/sin A) is named the cosecant (csc).",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Which of the following is a fundamental Pythagorean trigonometric identity?",
+        "options": [
+          "sin^2 A + cos^2 A = 1",
+          "tan^2 A - 1 = sec^2 A",
+          "sin A + cos A = 1",
+          "cot^2 A - 1 = csc^2 A"
+        ],
+        "correctAnswer": "sin^2 A + cos^2 A = 1",
+        "explanation": "The Pythagorean identity states that sin^2 A + cos^2 A = 1.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What extension of the Pythagorean theorem to arbitrary triangles states that c^2 = a^2 + b^2 - 2ab cos C?",
+        "options": [
+          "The Law of sines",
+          "The Law of cosines",
+          "The Law of tangents",
+          "Euler's formula"
+        ],
+        "correctAnswer": "The Law of cosines",
+        "explanation": "The law of cosines is an extension of the Pythagorean theorem to arbitrary triangles and is given by c^2 = a^2 + b^2 - 2ab cos C.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "Why are the six main trigonometric functions not invertible in their natural domains?",
+        "options": [
+          "Because they are periodic and thus not injective",
+          "Because they only apply to right-angled triangles",
+          "Because their values are always complex numbers",
+          "Because they do not have any known power series representations"
+        ],
+        "correctAnswer": "Because they are periodic and thus not injective",
+        "explanation": "Because the six main trigonometric functions are periodic, they are not injective (or 1 to 1), and thus are not invertible unless their domain is restricted.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "Which historical figure developed infinite series expansion for trigonometric functions such as sine and cosine in the 14th century?",
+        "options": [
+          "François Viète",
+          "Madhava of Sangamagrama",
+          "Leonhard Euler",
+          "Bartholomaeus Pitiscus"
+        ],
+        "correctAnswer": "Madhava of Sangamagrama",
+        "explanation": "In the 14th century, Madhava of Sangamagrama developed infinite series expansion for trigonometric functions sine, cosine, and arctangent.",
+        "difficulty": "hard"
+      }
+    ],
+    "am": [
+      {
+        "question": "ከጥንታዊ ግሪክ (Ancient Greek) መነሻው በመነሳት 'ትሪጎኖሜትሪ' (trigonometry) የሚለው ቃል ምን ማለት ነው?",
+        "options": [
+          "የሶስት ማዕዘን ልኬት (Triangle measure)",
+          "የክብ ስሌት (Circle calculation)",
+          "የማዕዘን ድምር (Angle addition)",
+          "የጎን ክፍፍል (Side division)"
+        ],
+        "correctAnswer": "የሶስት ማዕዘን ልኬት (Triangle measure)",
+        "explanation": "ትሪጎኖሜትሪ ከጥንታዊው የግሪክ ቃል τρίγωνον (trígōnon) 'ሶስት ማዕዘን' እና μέτρον (métron) 'ልኬት' ከሚሉ ቃላት የመጣ ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "በቀኝ ማዕዘን ሶስት ማዕዘን (right triangle) ውስጥ የሰላ ማዕዘን A ሳይን (sine) እንዴት ይገለፃል?",
+        "options": [
+          "የጎንዮሽ ጎን በሃይፖቴኑስ ሲካፈል (Adjacent leg divided by hypotenuse)",
+          "ተቃራኒ ጎን በሃይፖቴኑስ ሲካፈል (Opposite side divided by hypotenuse)",
+          "ተቃራኒ ጎን በጎንዮሽ ጎን ሲካፈል (Opposite side divided by adjacent leg)",
+          "ሃይፖቴኑስ በተቃራኒ ጎን ሲካፈል (Hypotenuse divided by opposite side)"
+        ],
+        "correctAnswer": "ተቃራኒ ጎን በሃይፖቴኑስ ሲካፈል (Opposite side divided by hypotenuse)",
+        "explanation": "ሳይን (Sine) ተብሎ የሚታወቀው ከማዕዘኑ ተቃራኒ ያለው ጎን ለሃይፖቴኑስ ያለው ምጣኔ ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "ትሪጎኖሜትሪን ከሥነ ፈለክ (astronomy) ነፃ የሆነ የሂሳብ ዘርፍ አድርጎ የፈጠረው የሂሳብ ሊቅ ማን ተብሎ ይገለፃል?",
+        "options": [
+          "ናስር አል-ዲን አል-ቱሲ (Nasir al-Din al-Tusi)",
+          "ሂፓርከስ (Hipparchus)",
+          "አርያብሃታ (Aryabhata)",
+          "ፕቶሌሚ (Ptolemy)"
+        ],
+        "correctAnswer": "ናስር አል-ዲን አል-ቱሲ (Nasir al-Din al-Tusi)",
+        "explanation": "Persian polymath የሆነው ናስር አል-ዲን አል-ቱሲ ትሪጎኖሜትሪን ከሥነ ፈለክ (astronomy) ነፃ የሆነ የራሱን የሂሳብ ዘርፍ አድርጎ በመቅረጽ ይታወቃል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የሳይን ምጣኔ መቀልበስ (reciprocal) ምን ይባላል?",
+        "options": [
+          "ሴካንት (Secant)",
+          "ኮታንጀንት (Cotangent)",
+          "ኮሴካንት (Cosecant)",
+          "ኮሳይን (Cosine)"
+        ],
+        "correctAnswer": "ኮሴካንት (Cosecant)",
+        "explanation": "የሳይን መቀልበስ (1/sin A) ኮሴካንት (csc) ተብሎ ይጠራል።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "ከሚከተሉት ውስጥ መሰረታዊ የፓይታጎሪያን ትሪጎኖሜትሪክ ማንነት (Pythagorean trigonometric identity) የሆነው የቱ ነው?",
+        "options": [
+          "sin^2 A + cos^2 A = 1",
+          "tan^2 A - 1 = sec^2 A",
+          "sin A + cos A = 1",
+          "cot^2 A - 1 = csc^2 A"
+        ],
+        "correctAnswer": "sin^2 A + cos^2 A = 1",
+        "explanation": "የፓይታጎሪያን ማንነት sin^2 A + cos^2 A = 1 ይላል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የፓይታጎሪያን ቲዎረም ወደማንኛውም ሶስት ማዕዘኖች ሲያሰፋ c^2 = a^2 + b^2 - 2ab cos C የሚለውን ህግ የሰጠው የቱ ነው?",
+        "options": [
+          "የሳይን ህግ (The Law of sines)",
+          "የኮሳይን ህግ (The Law of cosines)",
+          "የታንጀንት ህግ (The Law of tangents)",
+          "የኦይለር ፎርሙላ (Euler's formula)"
+        ],
+        "correctAnswer": "የኮሳይን ህግ (The Law of cosines)",
+        "explanation": "የኮሳይን ህግ (Law of cosines) የፓይታጎሪያን ቲዎረም ወደ ማናቸውም ሶስት ማዕዘኖች ማራዘሚያ ሲሆን c^2 = a^2 + b^2 - 2ab cos C ተብሎ ይገለፃል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "ስድስቱ ዋና ዋና ትሪጎኖሜትሪክ  funciones በተፈጥሮ ጎራዎቻቸው ውስጥ መቀልበስ የማይችሉት (not invertible) ለምንድነው?",
+        "options": [
+          "ወቅታዊ (periodic) ስለሆኑ እና እንጂክቲቭ (injective) ስለማይሆኑ",
+          "ለቀን ማዕዘን ሶስት ማዕዘኖች ብቻ ስለሚሠሩ",
+          "እሴቶቻቸው ሁልጊዜ ውስብስብ ቁጥሮች (complex numbers) ስለሆኑ",
+          "ምንም የታወቁ የኃይል ተከታታይ ውክልናዎች (power series representations) ስለሌለቸው"
+        ],
+        "correctAnswer": "ወቅታዊ (periodic) ስለሆኑ እና እንጂክቲቭ (injective) ስለማይሆኑ",
+        "explanation": "ስድስቱ ዋና ዋና ትሪጎኖሜትሪክ פונקציוኖች ወቅታዊ (periodic) ስለሆኑ እንጂክቲቭ (injective) አይደሉም፣ ስለዚህ ጎራቸው ካልተገደበ በቀር መቀልበስ (invertible) አይችሉም።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "በ 14ኛው ክፍለ ዘመን ለሳይን እና ኮሳይን ላሉ ትሪጎኖሜትሪክ ተግባራት ማለቂያ የሌለው ተከታታይ መስፋፋት (infinite series expansion) ያዳበረው ታሪካዊ ሰው ማን ነው?",
+        "options": [
+          "ፍራንሷ ቪዬቴ (François Viète)",
+          "ማዳቫ ኦፍ ሳንጋማግራማ (Madhava of Sangamagrama)",
+          "ሊዮንሃርድ ኦይለር (Leonhard Euler)",
+          "ባርቶሎሜዎስ ፒቲስከስ (Bartholomaeus Pitiscus)"
+        ],
+        "correctAnswer": "ማዳቫ ኦፍ ሳንጋማግራማ (Madhava of Sangamagrama)",
+        "explanation": "በ 14ኛው ክፍለ ዘመን ማዳቫ ኦፍ ሳንጋማግራማ ለሳይን፣ ኮሳይን እና አርክታንጀንት ትሪጎኖሜትሪክ ተግባራት ማለቂያ የሌለው ተከታታይ መስፋፋት አዳብሯል።",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  "estimatedMinutes": 8,
+  "source": {
+    "title": "Trigonometry",
+    "url": "https://en.wikipedia.org/wiki/Trigonometry",
+    "revisionId": 1385398260,
+    "publisher": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "sourceText": "Trigonometry (from Ancient Greek  τρίγωνον (trígōnon) 'triangle' and  μέτρον (métron) 'measure') is a branch of mathematics concerned with relationships between angles and side lengths of triangles. In particular, the trigonometric functions relate the angles of a right triangle with ratios of its side lengths. The field emerged in the Hellenistic world during the 3rd century BC from applications of geometry to astronomical studies. The Greeks focused on the calculation of chords, while mathematicians in India created the earliest-known tables of values for trigonometric ratios (also called trigonometric functions) such as sine.\nThroughout history, trigonometry has been applied in areas such as geodesy, surveying, celestial mechanics, and navigation.\nTrigonometry is known for its many identities. These \ntrigonometric identities are commonly used for rewriting trigonometrical expressions with the aim to simplify an expression, to find a more useful form of an expression, or to solve an equation.\n\n## Trigonometric ratios\n\nTrigonometric ratios are the ratios between edges of a right triangle. These ratios depend only on one acute angle of the right triangle, since any two right triangles with the same acute angle are similar. \nSo, these ratios define functions of this angle that are called trigonometric functions. Explicitly, they are defined below as functions of the known angle A, where a, b and h refer to the lengths of the sides in the accompanying figure.\nIn the following definitions, the hypotenuse is the side opposite to the 90-degree angle in a right triangle; it is the longest side of the triangle and one of the two sides adjacent to angle A. The adjacent leg is the other side that is adjacent to angle A. The opposite side is the side that is opposite to angle A. The terms perpendicular and base are sometimes used for the opposite and adjacent sides respectively. See below under Mnemonics.\n\nSine (denoted sin), defined as the ratio of the side opposite the angle to the hypotenuse.\nsin⁡A=oppositehypotenuse=ah.\nCosine (denoted cos), defined as the ratio of the adjacent leg (the side of the triangle joining the angle to the right angle) to the hypotenuse.\ncos⁡A=adjacenthypotenuse=bh.\nTangent (denoted tan), defined as the ratio of the opposite leg to the adjacent leg.\ntan⁡A=oppositeadjacent=ab=a/hb/h=sin⁡Acos⁡A.\nThe reciprocals of these ratios are named the cosecant (csc), secant (sec), and cotangent (cot), respectively:\n\ncsc⁡A=1sin⁡A=hypotenuseopposite=ha,\nsec⁡A=1cos⁡A=hypotenuseadjacent=hb,\ncot⁡A=1tan⁡A=adjacentopposite=cos⁡Asin⁡A=ba.\nThe cosine, cotangent, and cosecant are so named because they are respectively the sine, tangent, and secant of the complementary angle abbreviated to \"co-\".\nWith these functions, one can answer virtually all questions about arbitrary triangles by using the law of sines and the law of cosines. These laws can be used to compute the remaining angles and sides of any triangle as soon as two sides and their included angle or two angles and a side or three sides are known.\n\n### Mnemonics\n\nA common use of mnemonics is to remember facts and relationships in trigonometry. For example, the sine, cosine, and tangent ratios in a right triangle can be remembered by representing them and their corresponding sides as strings of letters. For instance, a mnemonic is SOH-CAH-TOA:\n\nSine = Opposite ÷ Hypotenuse\nCosine = Adjacent ÷ Hypotenuse\nTangent = Opposite ÷ Adjacent\nOne way to remember the letters is to sound them out phonetically (i.e.  SOH-kə-TOH-ə, similar to Krakatoa). Another method is to expand the letters into a sentence, such as \"Some Old Hippie Caught Another Hippie Trippin' On Acid\".\n\n### The unit circle and common trigonometric values\n\nTrigonometric ratios can also be represented using the unit circle, which is the circle of radius 1 centered at the origin in the plane. In this setting, the terminal side of an angle A placed in standard position will intersect the unit circle in a point (x,y), where x=cos⁡A and y=sin⁡A. This representation allows for the calculation of commonly found trigonometric values, such as those in the following table:\n\n## Trigonometric functions of real or complex variables\n\nUsing the unit circle, one can extend the definitions of trigonometric ratios to all positive and negative arguments (see trigonometric function).\n\n### Graphs of trigonometric functions\nThe following table summarizes the properties of the graphs of the six main trigonometric functions:\n\n### Inverse trigonometric functions\n\nBecause the six main trigonometric functions are periodic, they are not injective (or, 1 to 1), and thus are not invertible. By restricting the domain of a trigonometric function, however, they can be made invertible.\nThe names of the inverse trigonometric functions, together with their domains and range, can be found in the following table:\n\n### Power series representations\nWhen considered as functions of a real variable, the trigonometric ratios can be represented by Maclaurin series. For instance, sine and cosine have the following representations\n\nsin⁡x=x−x33!+x55!−x77!+⋯=∑n=0∞(−1)nx2n+1(2n+1)!cos⁡x=1−x22!+x44!−x66!+⋯=∑n=0∞(−1)nx2n(2n)!\nWith these definitions the trigonometric functions can be defined for complex numbers. When extended as functions of real or complex variables, the following formula holds for the complex exponential:\n\nex+iy=ex(cos⁡y+isin⁡y).\nThis complex exponential function, written in terms of trigonometric functions, is particularly useful.\n\n### Calculating trigonometric functions\n\nTrigonometric functions were among the earliest uses for mathematical tables. Such tables were incorporated into mathematics textbooks and students were taught to look up values and how to interpolate between the values listed to get higher accuracy. Slide rules had special scales for trigonometric functions.\nScientific calculators have buttons for calculating the main trigonometric functions (sin, cos, tan, and sometimes cis and their inverses). Most allow a choice of angle measurement methods: degrees, radians, and sometimes gradians. Most computer programming languages provide function libraries that include the trigonometric functions. The floating point unit hardware incorporated into the microprocessor chips used in most personal computers has built-in instructions for calculating trigonometric functions.\n\n### Other trigonometric functions\n\nIn addition to the six ratios listed earlier, there are additional trigonometric functions that were historically important, though seldom used today. These include the chord (crd θ = 2 sin ⁠θ/2⁠), the versine (vers θ = 1 − cos θ = 2 sin2 ⁠θ/2⁠) (which appeared in the earliest tables), the coversine (covers θ = 1 − sin θ = vers ⁠π/2⁠ − θ), the haversine (hav θ = ⁠1/2⁠vers θ = sin2 ⁠θ/2⁠), the exsecant (exsec θ = sec θ − 1). See List of trigonometric identities for more relations between these functions.\n\n## Applications\n\n### Astronomy\n\nFor centuries, spherical trigonometry has been used for locating solar, lunar, and stellar positions, predicting eclipses, and describing the orbits of the planets.\nIn modern times, the technique of triangulation is used in astronomy to measure the distance to nearby stars, as well as in satellite navigation systems.\n\n### Navigation\n\nHistorically, trigonometry has been used for locating latitudes and longitudes of sailing vessels, plotting courses, and calculating distances during navigation.\nTrigonometry is still used in navigation through such means as the Global Positioning System and artificial intelligence for autonomous vehicles.\n\n### Surveying\n\nIn land surveying, trigonometry is used in the calculation of lengths, areas, and relative angles between objects.\nOn a larger scale, trigonometry is used in geography to measure distances between landmarks.\n\n### Periodic functions\n\nThe sine and cosine functions are fundamental to the theory of periodic functions, such as those that describe sound and light waves. Fourier discovered that every continuous, periodic function could be described as an infinite sum of trigonometric functions.\nEven non-periodic functions can be represented as an integral of sines and cosines through the Fourier transform. This has applications to quantum mechanics and communications, among other fields.\n\n### Optics and acoustics\n\nTrigonometry is useful in many physical sciences, including acoustics, and optics. In these areas, they are used to describe sound and light waves, and to solve boundary- and transmission-related problems.\n\n### Other applications\nOther fields that use trigonometry or trigonometric functions include music theory, geodesy, audio synthesis, architecture, electronics, biology, medical imaging (CT scans and ultrasound), chemistry, number theory (and hence cryptology), seismology, meteorology, oceanography, image compression, phonetics, economics, electrical engineering, mechanical engineering, civil engineering, computer graphics, cartography, crystallography and game development.\n\n## Identities\n\nTrigonometry has been noted for its many identities, that is, equations that are true for all possible inputs.\nIdentities involving only angles are known as trigonometric identities. Other equations, known as triangle identities, relate both the sides and angles of a given triangle.\n\n### Triangle identities\n\nIn the following identities, A, B and C are the angles of a triangle and a, b and c are the lengths of sides of the triangle opposite the respective angles (as shown in the diagram).\n\n#### Law of sines\nThe law of sines (also known as the \"sine rule\") for an arbitrary triangle states:\n\nasin⁡A=bsin⁡B=csin⁡C=2R=abc2Δ,\nwhere Δ is the area of the triangle and R is the radius of the circumscribed circle of the triangle:\n\nR=abc(a+b+c)(a−b+c)(a+b−c)(b+c−a).\n\n#### Law of cosines\nThe law of cosines (known as the cosine formula, or the \"cos rule\") is an extension of the Pythagorean theorem to arbitrary triangles:\n\nc2=a2+b2−2abcos⁡C,\nor equivalently:\n\ncos⁡C=a2+b2−c22ab.\n\n#### Law of tangents\nThe law of tangents, developed by François Viète, is an alternative to the law of cosines when solving for the unknown edges of a triangle, providing simpler computations when using trigonometric tables. It is given by:\n\na−ba+b=tan⁡[12(A−B)]tan⁡[12(A+B)]\n\n#### Area\nGiven two sides a and b and the angle between the sides C, the area of the triangle is given by half the product of the lengths of two sides and the sine of the angle between the two sides:\n\nArea=Δ=12absin⁡C\n\n### Trigonometric identities\n\n#### Pythagorean identities\nThe following trigonometric identities are related to the Pythagorean theorem and hold for any value:\n\nsin2A+cos2A=1 \ntan2A+1=sec2A \ncot2A+1=csc2A \n\nThe second and third equations are derived from dividing the first equation by cos2A and sin2A, respectively.\n\n#### Euler's formula\nEuler's formula, which states that eix=cos⁡x+isin⁡x, produces the following analytical identities for sine, cosine, and tangent in terms of e and the imaginary unit i:\n\nsin⁡x=eix−e−ix2i,cos⁡x=eix+e−ix2,tan⁡x=i(e−ix−eix)eix+e−ix.\n\n#### Other trigonometric identities\n\nOther commonly used trigonometric identities include the half-angle identities, the angle sum and difference identities, and the product-to-sum identities.\n\n## History\n\nSumerian astronomers studied angle measure, using a division of circles into 360 degrees. They, and later the Babylonians, studied the ratios of the sides of similar triangles and discovered some properties of these ratios but did not turn that into a systematic method for finding sides and angles of triangles. The ancient Nubians used a similar method.\nIn the 3rd century BC, Hellenistic mathematicians such as Euclid and Archimedes studied the properties of chords and inscribed angles in circles, and they proved theorems that are equivalent to modern trigonometric formulae, although they presented them geometrically rather than algebraically. In 140 BC, Hipparchus (from Nicaea, Asia Minor) gave the first tables of chords, analogous to modern tables of sine values, and used them to solve problems in trigonometry and spherical trigonometry. In the 2nd century AD, the Greco-Egyptian astronomer Ptolemy (from Alexandria, Egypt) constructed detailed trigonometric tables (Ptolemy's table of chords) in Book 1, chapter 11 of his Almagest. Ptolemy used chord length to define his trigonometric functions, a minor difference from the sine convention we use today. (The value we call sin(θ) can be found by looking up the chord length for twice the angle of interest (2θ) in Ptolemy's table, and then dividing that value by two.) Centuries passed before more detailed tables were produced, and Ptolemy's treatise remained in use for performing trigonometric calculations in astronomy throughout the next 1200 years in the medieval Byzantine, Islamic, and, later, Western European worlds.\nThe modern definition of the sine is first attested in the Surya Siddhanta, and its properties were further documented in the 5th century (AD) by Indian mathematician and astronomer Aryabhata. These Greek and Indian works were translated and expanded by medieval Islamic mathematicians. In 830 AD, Persian mathematician Habash al-Hasib al-Marwazi produced the first table of cotangents. By the 10th century AD, in the work of Persian mathematician Abū al-Wafā' al-Būzjānī, all six trigonometric functions were used. Abu al-Wafa had sine tables in 0.25° increments, to 8 decimal places of accuracy, and accurate tables of tangent values. He also made important innovations in spherical trigonometry The Persian polymath Nasir al-Din al-Tusi has been described as the creator of trigonometry as a mathematical discipline in its own right. He was the first to treat trigonometry as a mathematical discipline independent from astronomy, and he developed spherical trigonometry into its present form. He listed the six distinct cases of a right-angled triangle in spherical trigonometry, and in his On the Sector Figure, he stated the law of sines for plane and spherical triangles, discovered the law of tangents for spherical triangles, and provided proofs for both these laws. In the 14th century, Madhava of Sangamagrama developed infinite series expansion for trigonometric functions sine, cosine, and arctangent. Madhava's original mathematical treatises have not survived; his infinite series and sine tables are preserved through the works of later Kerala astronomers, primarily Nilakantha Somayaji's Aryabhatiyabhasya and Tantrasamgraha. Nilakantha provided geometric demonstrations (upapatti) for these series expansions and applied them to spherical astronomy calculations. Knowledge of trigonometric functions and methods reached Western Europe via Latin translations of Ptolemy's Greek Almagest as well as the works of Persian and Arab astronomers such as Al Battani and Nasir al-Din al-Tusi. One of the earliest works on trigonometry by a northern European mathematician is De Triangulis by the 15th century German mathematician Regiomontanus, who was encouraged to write, and provided with a copy of the Almagest, by the Byzantine Greek scholar cardinal Basilios Bessarion with whom he lived for several years. At the same time, another translation of the Almagest from Greek into Latin was completed by the Cretan George of Trebizond. Trigonometry was still so little known in 16th-century northern Europe that Nicolaus Copernicus devoted two chapters of De revolutionibus orbium coelestium to explain its basic concepts.\nDriven by the demands of navigation and the growing need for accurate maps of large geographic areas, trigonometry grew into a major branch of mathematics. Bartholomaeus Pitiscus was the first to use the word, publishing his Trigonometria in 1595. Gemma Frisius described for the first time the method of triangulation still used today in surveying. It was Leonhard Euler who fully incorporated complex numbers into trigonometry. The works of the Scottish mathematicians James Gregory in the 17th century and Colin Maclaurin in the 18th century were influential in the development of trigonometric series. Also in the 18th century, Brook Taylor defined the general Taylor series.",
+  "generated": {
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "at": "2026-12-02T15:14:29.573Z"
+  }
+}

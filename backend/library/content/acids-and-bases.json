@@ -1,0 +1,360 @@
+{
+  "slug": "acids-and-bases",
+  "audience": "high-school",
+  "subject": {
+    "en": "Chemistry",
+    "am": "Chemistry (ኬሚስትሪ)"
+  },
+  "title": {
+    "en": "Acids and bases",
+    "am": "acids and bases (አሲዶች እና ቤዞች)"
+  },
+  "summary": {
+    "en": "This study guide covers various historical and modern theoretical frameworks for understanding acids and bases, ranging from Arrhenius and Br&oslash;nsted-Lowry to Lewis definitions. Students will learn how these chemical species interact, neutralize, form equilibria, and exhibit specific acid-base strengths.",
+    "am": "ይህ የጥናት መመሪያ አሲዶችን እና ቤዞችን ለመረዳት የሚረዱ ከታሪክ እስከ ዘመናዊ የንድፈ ሀሳብ ማዕቀፎችን ይሸፍናል፤ ከ አሬንየስ (Arrhenius)፣ ከ ብሮንስቴድ-ሎውሪ (Br&oslash;nsted-Lowry) እስከ ሉዊስ (Lewis) ትርጓሜዎች ድረስ። ተማሪዎች እነዚህ የኬሚካል ውህዶች እንዴት እንደሚተሳሰሩ፣ እንደሚገለሉ (እንደሚዋሃዱ/እንደሚያለሰልሱ)፣ ሚዛናዊነትን እንደሚፈጥሩ እና የተወሰኑ አሲድ-ቤዝ ጥንካሬዎችን እንደሚያሳዩ ይማራሉ።"
+  },
+  "notes": {
+    "en": "## Overview\nAcids and bases are fundamental chemical species that participate in various reactions to determine pH and form salts and water. Different theoretical frameworks explain their mechanisms, ranging from early oxygen and hydrogen theories to modern electron-pair sharing models.\n\n## Key ideas\n### Early Definitions and Historical Development\n- Antoine Lavoisier first proposed an oxygen theory of acids in 1776, believing acids contained oxygen.\n- Humphry Davy later disproved this by showing certain acids lacked oxygen, leading Justus von Liebig to propose that acids contain replaceable hydrogen.\n- Guillaume-Fran&ccedil;ois Rouelle introduced the word \"base\" in 1754 to mean a substance that reacts with an acid to form a solid salt.\n\n### The Arrhenius Definition\n- Svante Arrhenius defined an acid as a substance that ionises in water to increase the concentration of hydrogen cations (H+ or H3O+).\n- An Arrhenius base is a substance that dissociates in water to increase the concentration of hydroxide ions (OH-).\n- The neutralisation reaction between an Arrhenius acid and base produces a salt and water.\n- This definition is strictly limited to aqueous solutions.\n\n### The Br&oslash;nsted–Lowry Definition\n- Formulated in 1923, this model defines acids as proton (H+) donors and bases as proton acceptors.\n- An acid-base reaction produces a conjugate base and a conjugate acid.\n- Water is amphoteric, meaning it can act as both an acid and a base.\n- This model is not restricted to aqueous solutions and applies to gas, liquid, and solid phases.\n\n### The Lewis Definition\n- Gilbert N. Lewis defined a Lewis acid as an electron-pair acceptor and a Lewis base as an electron-pair donor.\n- This model removes the hydrogen requirement found in earlier definitions.\n- Reactions between Lewis acids and bases form adducts containing dative covalent bonds.\n\n### Alternative Theories and Strength Interactions\n- The Solvent System definition generalizes Arrhenius concepts to aprotic solvents using solvonium and solvate ions.\n- The Lux-Flood definition describes an acid as an oxide ion acceptor and a base as an oxide ion donor.\n- Usanovich defined an acid as anything accepting negative species or donating positive ones, making redox reactions a special case.\n- HSAB (Hard and Soft Acids and Bases) and the ECW model describe and predict the quantitative strengths of Lewis acid-base interactions.\n\n## Key terms\n- **Arrhenius acid** — A substance that ionises in water to increase hydrogen cation concentration.\n- **Arrhenius base** — A substance that dissociates in water to increase hydroxide ion concentration.\n- **Br&oslash;nsted–Lowry acid** — A substance that donates a proton (H+).\n- **Br&oslash;nsted–Lowry base** — A substance that accepts a proton (H+).\n- **Lewis acid** — A compound that can receive an electron pair.\n- **Lewis base** — A compound that can donate an electron pair.\n- **Amphoteric** — Able to act as both an acid and a base, such as water.\n- **Neutralization reaction** — A reaction between an acid and a base yielding water and a salt.\n\n## Example\nBaking powder uses a solid acid-base reaction to make dough rise by releasing tiny carbon dioxide bubbles. It is a mixture of sodium bicarbonate (baking soda) and acidic salts such as monocalcium phosphate or sodium aluminium sulfate. When combined with water, the sodium bicarbonate reacts with the acid salts to produce gaseous carbon dioxide, water, and a salt.\n\n## Remember\n- Arrhenius definitions apply exclusively to aqueous solutions, producing H+ and OH- ions.\n- Br&oslash;nsted–Lowry theory focuses on proton (H+) transfer and creates conjugate acid-base pairs.\n- Lewis theory broadens the concept by focusing on electron-pair donation and acceptance without requiring hydrogen.\n- The neutralisation reaction between a strong acid and a strong base simplifies to the combination of H+ and OH- to form water.\n- Water is amphoteric because it can donate or accept a proton depending on the reacting species.",
+    "am": "## አጠቃላይ እይታ (Overview)\nአሲዶች እና ቤዞች ፒኤች (pH)ን ለመወሰን፣ ጨዎችን እና ውሃን ለመፍጠር በተለያዩ ምላሾች ውስጥ የሚሳተፉ መሰረታዊ የኬሚካል ውህዶች ናቸው። የተለያዩ የንድፈ ሀሳብ ማዕቀፎች የእነሱን አሰራር ያብራራሉ፤ ከቀደምት የኦክስጅን እና የሃይድሮጂን ንድፈ ሀሳቦች አንስቶ እስከ ዘመናዊ የኤሌክትሮን-ጥንድ መጋራት ሞዴሎች ድረስ።\n\n## ዋና ዋና ሃሳቦች (Key ideas)\n### ቀደምት ትርጓሜዎች እና ታሪካዊ እድገት (Early Definitions and Historical Development)\n- አንቱዋን ላቮዋዚዬ (Antoine Lavoisier) እ.ኤ.አ. በ 1776 የመጀመሪያውን የአሲድ ኦክስጅን ንድፈ ሀሳብ ያቀረበ ሲሆን፣ አሲዶች ኦክስጅን ይዘዋል ብሎ ያምን ነበር።\n- ሀምፍሪ ዳቪ (Humphry Davy) በኋላ ላይ የተወሰኑ አሲዶች ኦክስጅን እንደሌላቸው በማሳየት ይህንን አስተባብሏል፤ ይህም ጁስቱስ ቮን ሊቢግ (Justus von Liebig) አሲዶች ሊተኩ የሚችሉ ሃይድሮጂን ይዘዋል ብሎ እንዲያቀርብ ምክንያት ሆኗል።\n- ጊዮም-ፍራንሷ ሩኤል (Guillaume-Fran&ccedil;ois Rouelle) እ.ኤ.አ. በ 1754 \"ቤዝ\" (base) የሚለውን ቃል አስተዋወቀ፤ ትርጉሙም ከ አሲድ ጋር በመዋሃድ ጠንካራ ጨው የሚፈጥር ንጥረ ነገር ማለት ነው።\n\n### የአሬንየስ ትርጓሜ (The Arrhenius Definition)\n- ስቫንቴ አሬንየስ (Svante Arrhenius) አሲድን በውሃ ውስጥ ሲሟሟ የሃይድሮጂን ካቲኖችን (H+ ወይም H3O+) ክምችት የሚጨምር ንጥረ ነገር አድርጎ ገልጾታል።\n- የአሬንየስ ቤዝ (Arrhenius base) በውሃ ውስጥ ሲበሰብስ የሃይድሮክሳይድ አየኖችን (OH-) ክምችት የሚጨምር ንጥረ ነገር ነው።\n- በአሬንየስ አሲድ እና ቤዝ መካከል ያለው የገለልተኛነት ምላሽ (neutralization reaction) ጨው እና ውሃ ያመነጫል።\n- ይህ ትርጓሜ በጥብቅ የተገደበው በውሃማ መፍትሄዎች (aqueous solutions) ላይ ነው።\n\n### የብሮንስቴድ-ሎውሪ ትርጓሜ (The Br&oslash;nsted–Lowry Definition)\n- እ.ኤ.አ. በ 1923 የተቀረፀው ይህ ሞዴል አሲዶችን የፕሮቶን (H+) ለጋሾች እና ቤዞችን የፕሮቶን ተቀባዮች አድርጎ ይገልጻል።\n- የአሲድ-ቤዝ ምላሽ የተጣመረ ቤዝ (conjugate base) እና የተጣመረ አሲድ (conjugate acid) ያመነጫል።\n- ውሃ አምፎተሪክ (amphoteric) ነው፣ ማለትም እንደ አሲድም እና እንደ ቤዝም ሆኖ ሊሠራ ይችላል።\n- ይህ ሞዴል በውሃማ መፍትሄዎች የተገደበ አይደለም፤ በጋዝ፣ በፈሳሽ እና በጠንካራ ደረጃዎች ላይም ይሠራል።\n\n### የሉዊስ ትርጓሜ (The Lewis Definition)\n- ጊልበርት ኤን. ሉዊስ (Gilbert N. Lewis) የሉዊስ አሲድን የኤሌክትሮን-ጥንድ ተቀባይ እና የሉዊስ ቤዝ የኤሌክትሮን-ጥንድ ለጋሽ አድርጎ ገልጾታል።\n- ይህ ሞዴል በቀድሞ ትርጓሜዎች ውስጥ የነበረውን የሃይድሮጂን መስፈርት ያስወግዳል።\n- በሉዊስ አሲዶች እና ቤዞች መካከል የሚደረጉ ምላሾች ዳቲቭ ኮቫለንት ቦንዶችን (dative covalent bonds) የያዙ አዳክቶችን (adducts) ይፈጥራሉ።\n\n### አማራጭ ንድፈ ሀሳቦች እና የጥንካሬ መስተጋብር (Alternative Theories and Strength Interactions)\n- የሟሟ ስርዓት ትርጓሜ (Solvent System definition) የአሬንየስ ጽንሰ-ሀሳቦችን ሶልቮኒየም እና ሶልቫት አየኖችን በመጠቀም ወደ አፕሮቲክ (aprotic) መፍትሄዎች አስፍቷል።\n- የሉክስ-ፍሉድ ትርጓሜ (Lux-Flood definition) አሲድን የኦክሳይድ አየን ተቀባይ እና ቤዝን የኦክሳይድ አየን ለጋሽ አድርጎ ይገልጻል።\n- ኡሳኖቪች (Usanovich) አሲድ ማለት አሉታዊ ዝርያዎችን የሚቀበል ወይም አዎንታዊ ዝርያዎችን የሚለግስ ማንኛውም ነገር ነው ብሎ ገልጾታል፤ ይህም ሬዶክስ ምላሾችን (redox reactions) ልዩ ጉዳይ አድርጎታል።\n- የኤችኤስኤቢ (HSAB - Hard and Soft Acids and Bases) እና የኢሲደብሊው ሞዴል (ECW model) የሉዊስ አሲድ-ቤዝ መስተጋብርን መጠናዊ ጥንካሬዎች ይገልፃሉ እንዲሁም ይተነብያሉ።\n\n## ቁልፍ ቃላት (Key terms)\n- **የአሬንየስ አሲድ (Arrhenius acid)** — በውሃ ውስጥ ሲሟሟ የሃይድሮጂን ካቲን ክምችት የሚጨምር ንጥረ ነገር።\n- **የአሬንየስ ቤዝ (Arrhenius base)** — በውሃ ውስጥ ሲበሰብስ የሃይድሮክሳይድ አየን ክምችት የሚጨምር ንጥረ ነገር።\n- **የብሮንስቴድ-ሎውሪ አሲድ (Br&oslash;nsted–Lowry acid)** — ፕሮቶን (H+) የሚለግስ ንጥረ ነገር።\n- **የብሮንስቴድ-ሎውሪ ቤዝ (Br&oslash;nsted–Lowry base)** — ፕሮቶን (H+) የሚቀበል ንጥረ ነገር።\n- **የሉዊስ አሲድ (Lewis acid)** — የኤሌክትሮን ጥንድ መቀበል የሚችል ውህድ።\n- **የሉዊስ ቤዝ (Lewis base)** — የኤሌክትሮን ጥንድ መለገስ የሚችል ውህድ።\n- **አምፎተሪክ (Amphoteric)** — ልክ እንደ ውሃ, እንደ አሲድም እና እንደ ቤዝም ሆኖ መስራት የሚችል።\n- **የገለልተኛነት ምላሽ (Neutralization reaction)** — ውሃ እና ጨው የሚያመነጭ በአሲድ እና በቤዝ መካከል የሚደረግ ምላሽ።\n\n## ምሳሌ (Example)\nየመጋገሪያ ዱቄት (Baking powder) ትናንሽ የካርቦን ዳይኦክሳይድ አረፋዎችን በመልቀቅ ሊጥ እንዲነሳ ለማድረግ ጠንካራ የአሲድ-ቤዝ ምላሽ ይጠቀማል። እሱ የሶዲየም ባይካርቦኔት (የመጋገሪያ ሶዳ) እና እንደ ሞኖካልሲየም ፋስፌት ወይም ሶዲየም አላሙኒየም ሰልፌት ያሉ አሲዳማ ጨዎች ድብልቅ ነው። ከውሃ ጋር ሲዋሃድ፣ ሶዲየም ባይካርቦኔት ከእነዚህ አሲዳማ ጨዎች ጋር በመ反應 (ምላሽ በመስጠት) ጋዝ የሆነ ካርቦን ዳይኦክሳይድ፣ ውሃ እና ጨው ያመነጫል።\n\n## ማስታወሻ (Remember)\n- የአሬንየስ ትርጓሜዎች በልዩ ሁኔታ በውሃማ መፍትሄዎች ላይ ብቻ የሚተገበሩ ሲሆን፣ የ H+ እና OH- አየኖችን ያመነጫሉ።\n- የብሮንስቴድ-ሎውሪ ንድፈ ሃሳብ በፕሮቶን (H+) ዝውውር ላይ ያተኩራል እና የተጣመሩ አሲድ-ቤዝ ጥንዶችን ይፈጥራል።\n- የሉዊስ ንድፈ ሃሳብ ሃይድሮጂን ሳያስፈልገው በኤሌክትሮን-ጥንድ ልገሳ እና ተቀባይነት ላይ በማተኮር ጽንሰ-ሀሳቡን ያሰፋዋል።\n- በጠንካራ አሲድ እና በጠንካራ ቤዝ መካከል ያለው የገለልተኛነት ምላሽ ውሃን ለመመስረት ወደ H+ እና OH- ውህደት ይቀንሳል።\n- ከሚመለከቱት ዝርያዎች አንፃር ፕሮቶን መለገስ ወይም መቀበል ስለሚችል ውሃ አምፎተሪክ ነው።"
+  },
+  "cards": {
+    "en": [
+      {
+        "question": "Who introduced the word 'base' into chemistry in 1754?",
+        "answer": "Guillaume-François Rouelle introduced the word base to mean a substance which reacts with an acid to give it solid form as a salt.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What did Antoine Lavoisier's 1776 oxygen theory state about acids?",
+        "answer": "Lavoisier defined acids in terms of them containing oxygen, which he named from Greek words meaning acid-former.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What did Svante Arrhenius define as an acid?",
+        "answer": "An Arrhenius acid is a substance that ionises in water to form hydrogen cations, increasing the concentration of H+ ions.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What are the products of a traditional Arrhenius neutralization reaction?",
+        "answer": "The products of a neutralization reaction between an acid and a base are a salt and water.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What causes the 'rise' of dough when using baking powder?",
+        "answer": "Baking powder reacts with water to produce millions of tiny carbon dioxide bubbles.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "How does the Brønsted–Lowry definition describe acids and bases?",
+        "answer": "Acids are defined as proton donors and bases are defined as proton acceptors.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What does it mean for water to be amphoteric?",
+        "answer": "Water can act as both an acid and a base.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "How does the Lewis definition classify acids and bases?",
+        "answer": "A Lewis acid is a compound that can receive an electron pair, and a Lewis base is a compound that can donate an electron pair.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What is the main limitation of the Arrhenius acid-base definition?",
+        "answer": "The Arrhenius definition is restricted to aqueous solutions and is not valid for most non-aqueous solutions.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "How does the Lux-Flood theory define an acid and a base?",
+        "answer": "An acid is defined as an oxide ion acceptor and a base as an oxide ion donor.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "According to Usanovich's theory, how is an acid defined?",
+        "answer": "An acid is defined as anything that accepts negative species or donates positive ones.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What are the characteristics of 'hard' species in the HSAB theory?",
+        "answer": "Hard species are small, have high charge states, and are weakly polarizable.",
+        "difficulty": "hard"
+      }
+    ],
+    "am": [
+      {
+        "question": "በ1754 ዓ.ም. 'ቤዝ' (base) የሚለውን ቃል ወደ ኬሚስትሪ ያስተዋወቀው ማን ነው?",
+        "answer": "ጊዮም-ፍራንሷ ሩኤል (Guillaume-François Rouelle) ቤዝ የሚለውን ቃል ያስተዋወቀው ከአሲድ ጋር በመነካካት እንደ ጨው አድርጎ የሚያጠነክር ንጥረ ነገር ለማመልከት ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "የአንቶዋን ላቮዋዚዬ (Antoine Lavoisier) የ1776 የኦክስጅን ንድፈ ሃሳብ ስለ አሲዶች ምን አላቸው?",
+        "answer": "ላቮዋዚዬ አሲዶችን የገለፃቸው ከግሪክ ቋንቋ አሲድ አውጪ ማለት ከሆኑት ቃላት የተሰየመውን ኦክስጅን የያዙ በመሆናቸው ነው።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "ስቫንቴ አሬኒየስ (Svante Arrhenius) አሲድ ማለት ምን እንደሆነ እንዴት ገለጸው?",
+        "answer": "አሬኒየስ አሲድ ማለት በውሃ ውስጥ ሲሟሟ ሃይድሮጅን ካቲዮኖችን በመፍጠር የH+ ion ክምችትን የሚጨምር ንጥረ ነገር ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "የባህላዊው የአሬኒየስ (Arrhenius) ገለልተኛ ምላሽ (neutralization reaction) ውጤቶች ምንድናቸው?",
+        "answer": "በአሲድ እና በቤዝ መካከል በሚደረግ የገለልተኛ ምላሽ የሚገኙት ውጤቶች ጨው እና ውሃ ናቸው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "የመጋገሪያ ዱቄት (baking powder) ሲጠቀሙ ሊጥ 'እንዲነፋፋ' የሚያደርገው ምንድን ነው?",
+        "answer": "የመጋገሪያ ዱቄት ከውሃ ጋር በመነካካት ሚሊዮኖች የሚቆጠሩ ትናንሽ የካርቦን ዳይኦክሳይድ አረፋዎችን ይፈጥራል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የብሮንስተድ-ሎውሪ (Brønsted–Lowry) ትርጉም አሲዶችን እና ቤዞችን እንዴት ይገልፃቸዋል?",
+        "answer": "አሲዶች ፕሮቶን ሰጪዎች (proton donors) ሲሆኑ ቤዞች ደግሞ ፕሮቶን ተቀባዮች (proton acceptors) ተብለው ይገለፃሉ።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "ውሃ አምፎተሪክ (amphoteric) መሆኑ ምን ማለት ነው?",
+        "answer": "ውሃ እንደ አሲድም እና እንደ ቤዝም ሆኖ መስራት ይችላል።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "የሉዊስ (Lewis) ትርጉም አሲዶችን እና ቤዞችን እንዴት ይመድባቸዋል?",
+        "answer": "የሉዊስ አሲድ የኤሌክትሮን ጥንድ መቀበል የሚችል ውህድ ሲሆን፣ የሉዊስ ቤዝ ደግሞ የኤሌክትሮን ጥንድ መስጠት የሚችል ውህድ ነው።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የአሬኒየስ የአሲድ-ቤዝ ትርጉም ዋናው ገደብ ምንድን ነው?",
+        "answer": "የአሬኒየስ ትርጉም የተገደበው በውሃ ላይ በተመሰረቱ መፍትሄዎች (aqueous solutions) ላይ ብቻ ነው፤ ለአብዛኞቹ ውሃ-ነክ ያልሆኑ መፍትሄዎች አያገለግልም።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የሉክስ-ፍለድ (Lux-Flood) ንድፈ ሃሳብ አሲድን እና ቤዝን እንዴት ይገልፃቸዋል?",
+        "answer": "አሲድ የኦክሳይድ አዮን ተቀባይ (oxide ion acceptor) ሲሆን ቤዝ ደግሞ የኦክሳይድ አዮን ሰጪ (oxide ion donor) ተብሎ ይገለፃል።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "በኡሳኖቪች (Usanovich) ንድፈ ሃሳብ መሰረት አሲድ እንዴት ይገለፃል?",
+        "answer": "አሲድ ማለትሉታዊ (positive) የሆኑትን የሚሰጥ ወይም አሉታዊ (negative) ዝርያዎችን የሚቀበል ማንኛውም ነገር ነው።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "በHSAB ንድፈ ሃሳብ ውስጥ የ'ጠንካራ' (hard) ዝርያዎች መለያ ባህሪያት ምንድናቸው?",
+        "answer": "ጠንካራ ዝርያዎች ትናንሽ ናቸው፣ ከፍተኛ የኃይል ክፍያ (charge states) አላቸው፣ እና በድክመት የሚፖላራይዝ (weakly polarizable) ናቸው።",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  "quiz": {
+    "en": [
+      {
+        "question": "Who introduced the word 'base' into chemistry in 1754 to mean a substance which reacts with an acid to give it solid form as a salt?",
+        "options": [
+          "Guillaume-François Rouelle",
+          "Antoine Lavoisier",
+          "Svante Arrhenius",
+          "Gilbert N. Lewis"
+        ],
+        "correctAnswer": "Guillaume-François Rouelle",
+        "explanation": "Guillaume-François Rouelle proposed the concept of an acid-base reaction in 1754 and introduced the word base.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "According to Antoine Lavoisier's oxygen theory of acids around 1776, what did he believe all strong acids contained?",
+        "options": [
+          "Hydrogen",
+          "Oxygen",
+          "Nitrogen",
+          "Chlorine"
+        ],
+        "correctAnswer": "Oxygen",
+        "explanation": "Lavoisier defined acids in terms of their containing oxygen, since his knowledge was mainly restricted to oxoacids.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "Which scientist proposed in 1838 that an acid is a hydrogen-containing compound whose hydrogen can be replaced by a metal?",
+        "options": [
+          "Sir Humphry Davy",
+          "Jöns Jacob Berzelius",
+          "Justus von Liebig",
+          "Johannes Nicolaus Brønsted"
+        ],
+        "correctAnswer": "Justus von Liebig",
+        "explanation": "Justus von Liebig proposed the hydrogen theory of acids based on organic acids, completing the shift from oxygen-based acids.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "In the Arrhenius definition, what is an Arrhenius acid defined as?",
+        "options": [
+          "A substance that increases the concentration of hydroxide ions in a solution",
+          "A substance that accepts a pair of electrons",
+          "A substance that donates a proton",
+          "A substance that ionises in water to increase the concentration of hydrogen ions"
+        ],
+        "correctAnswer": "A substance that ionises in water to increase the concentration of hydrogen ions",
+        "explanation": "An Arrhenius acid is a substance that ionises in water to form hydrogen cations, increasing H+ concentration.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What is water described as in the Brønsted–Lowry model because it can act as both an acid and a base?",
+        "options": [
+          "Amphoteric",
+          "Aprotic",
+          "Spectator",
+          "Anhydrous"
+        ],
+        "correctAnswer": "Amphoteric",
+        "explanation": "Water is amphoteric, meaning it can act as both an acid by donating an H+ and a base by accepting an H+.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "How does the Lewis definition describe a Lewis acid?",
+        "options": [
+          "A compound that donates an electron pair",
+          "A compound that can receive an electron pair",
+          "A substance that increases hydroxide ion concentration",
+          "A substance containing replaceable hydrogen"
+        ],
+        "correctAnswer": "A compound that can receive an electron pair",
+        "explanation": "A Lewis acid is defined as a compound that can receive an electron pair, while a Lewis base is a compound that can donate an electron pair.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "According to the Lux–Flood definition, what role does an acid play in the reaction?",
+        "options": [
+          "Proton donor",
+          "Electron pair acceptor",
+          "Oxide ion acceptor",
+          "Oxide ion donor"
+        ],
+        "correctAnswer": "Oxide ion acceptor",
+        "explanation": "The Lux-Flood definition describes an acid as an oxide ion (O2-) acceptor and a base as an oxide ion donor.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "In Usanovich's general theory of acids and bases, how are oxidation-reduction (redox) reactions classified?",
+        "options": [
+          "As reactions unrelated to acid-base chemistry",
+          "As a special case of acid-base reactions",
+          "As reactions requiring water as a solvent",
+          "As reactions exclusively involving proton transfers"
+        ],
+        "correctAnswer": "As a special case of acid-base reactions",
+        "explanation": "Usanovich's theory defined the concept of redox as a special case of acid-base reactions by including electron exchange.",
+        "difficulty": "hard"
+      }
+    ],
+    "am": [
+      {
+        "question": "እ.ኤ.አ በ1754 'ቤዝ' (base) የሚለውን ቃል በኬሚስትሪ ውስጥ ከእርሻ (acid) ጋር በመប្រតិመል እንደ ጨው ጠጣር ቅርጽ የሚሰጥ ንጥረ ነገር መሆኑን አስተዋውቆ የጀመረው ማን ነው?",
+        "options": [
+          "ጊዮም-ፍራንሷ ሩኤል (Guillaume-François Rouelle)",
+          "አንቷን ላቮዋዝዬ (Antoine Lavoisier)",
+          "ስቫንቴ አሬኒየስ (Svante Arrhenius)",
+          "ግልበርት ኤን. ሉዊስ (Gilbert N. Lewis)"
+        ],
+        "correctAnswer": "ጊዮም-ፍራንሷ ሩኤል (Guillaume-François Rouelle)",
+        "explanation": "ጊዮም-ፍራንሷ ሩኤል በ1754 የአሲድ-ቤዝ (acid-base) ምላሽ ጽንሰ-ሀሳብ አቅርቧል እና 'ቤዝ' (base) የሚለውን ቃል አስተዋውቋል።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "እ.ኤ.አ በ1776 ገደማ በአንቷን ላቮዋዝዬ (Antoine Lavoisier) የኦክስጅን የአሲድ ጽንሰ-ሀሳብ መሠረት፣ ሁሉም ጠንካራ አሲዶች ምን ይዘዋል ብሎ ያምን ነበር?",
+        "options": [
+          "ሃይድሮጂን (Hydrogen)",
+          "ኦክስጅን (Oxygen)",
+          "ናይትሮጂን (Nitrogen)",
+          "ክሎሪን (Chlorine)"
+        ],
+        "correctAnswer": "ኦክስጅን (Oxygen)",
+        "explanation": "ላቮዋዝዬ አሲዶችን የገለፃቸው ኦክስጅን በመያዛቸው ነው፣ ምክንያቱም እውቀቱ በዋናነት ከኦክሶአሲዶች (oxoacids) ጋር የተገደበ ስለነበር።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "አሲድ ማለት ሃይድሮጂን የያዘ ውህድ ሲሆን ሃይድሮጂኑ በብረት ሊተካ የሚችል ነው ብሎ በ1838 ያቀረበው ሳይንቲስት ማን ነው?",
+        "options": [
+          "ሰር ሃምፍሪ ዳቪ (Sir Humphry Davy)",
+          "ዮንስ ጃኮብ በርዜሊየስ (Jöns Jacob Berzelius)",
+          "ዩስቱስ ፎን ሊቢግ (Justus von Liebig)",
+          "ጆሃንስ ኒኮላስ ብሮንስተድ (Johannes Nicolaus Brønsted)"
+        ],
+        "correctAnswer": "ዩስቱስ ፎን ሊቢግ (Justus von Liebig)",
+        "explanation": "ዩስቱስ ፎን ሊቢግ ኦርጋኒክ አሲዶችን መሠረት በማድረግ የአሲድ ሃይድሮጂን ጽንሰ-ሀሳብ አቅርቧል፣ ይህም ከኦክስጅን ላይ የተመሰረተ አሲዶች ሽግግርን አጠናቋል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "በአሬኒየስ (Arrhenius) ትርጉም መሠረት የአሬኒየስ አሲድ ማለት ምን ማለት ነው?",
+        "options": [
+          "በመፍትሔ ውስጥ የሃይድሮክሳይድ አየኖችን (hydroxide ions) መጠን የሚጨምር ንጥረ ነገር",
+          "አንድ ጥንድ ኤሌክትሮኖችን የሚቀበል ንጥረ ነገር",
+          "ፕሮቶን የሚለግስ ንጥረ ነገር",
+          "የሃይድሮጂን አየኖች መጠን ለመጨመር በውሃ ውስጥ የሚነጣጠል ንጥረ ነገር"
+        ],
+        "correctAnswer": "የሃይድሮጂን አየኖች መጠን ለመጨመር በውሃ ውስጥ የሚነጣጠል ንጥረ ነገር",
+        "explanation": "የአሬኒየስ አሲድ በውሃ ውስጥ በመነጣጠል የሃይድሮጂን ካቲየኖችን (H+ concentration) የሚፈጥር ንጥረ ነገር ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "ውሃ እንደ አሲድም እና እንደ ቤዝም (base) ሆኖ ሊሠራ ስለሚችል በብሮንስተድ-ሎውሪ (Brønsted–Lowry) ሞዴል ውስጥ እንዴት ተብሎ ይገለፃል?",
+        "options": [
+          "አምፎተሪክ (Amphoteric)",
+          "አፕሮቲክ (Aprotic)",
+          "ስፔክተተር (Spectator)",
+          "አንሃይድሮስ (Anhydrous)"
+        ],
+        "correctAnswer": "አምፎተሪክ (Amphoteric)",
+        "explanation": "ውሃ አምፎተሪክ (amphoteric) ነው, ማለትም H+ በመለገስ እንደ አሲድ እና H+ በመቀበል እንደ ቤዝ (base) ሆኖ ሊሠራ ይችላል።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "የሉዊስ (Lewis) ትርጉም የሉዊስ አሲድን እንዴት ይገልፃል?",
+        "options": [
+          "የኤሌክትሮን ጥንድ የሚለግስ ውህድ",
+          "የኤሌክትሮን ጥንድ መቀበል የሚችል ውህድ",
+          "የሃይድሮክሳይድ አየን መጠን የሚጨምር ንጥረ ነገር",
+          "ሊተካ የሚችል ሃይድሮጂን የያዘ ንጥረ ነገር"
+        ],
+        "correctAnswer": "የኤሌክትሮን ጥንድ መቀበል የሚችል ውህድ",
+        "explanation": "የሉዊስ አሲድ የኤሌክትሮን ጥንድ መቀበል የሚችል ውህድ ተብሎ ይገለጻል፣ የሉዊስ ቤዝ (base) ደግሞ የኤሌክትሮን ጥንድ መለገስ የሚችል ውህድ ነው።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "በሉክ-ፍሉድ (Lux–Flood) ትርጉም መሠረት አሲድ በምላሹ ውስጥ ምን ሚና ይጫወታል?",
+        "options": [
+          "ፕሮቶን ለጋሽ",
+          "የኤሌክትሮን ጥንድ ተቀባይ",
+          "የኦክሳይድ አየን ተቀባይ (oxide ion acceptor)",
+          "የኦክሳይድ አየን ለጋሽ (oxide ion donor)"
+        ],
+        "correctAnswer": "የኦክሳይድ አየን ተቀባይ (oxide ion acceptor)",
+        "explanation": "የሉክ-ፍሉድ ትርጉም አሲድን እንደ ኦክሳይድ አየን (O2-) ተቀባይ እና ቤዝ (base) ደግሞ እንደ ኦክሳይድ አየን ለጋሽ ይገልፃል።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "በኡሳኖቪች (Usanovich) አጠቃላይ የአሲዶች እና ቤዞች ጽንሰ-ሀሳብ ውስጥ፣ የኦክሳይድ-ቅነሳ (redox) ምላሾች እንዴት ይመደባሉ?",
+        "options": [
+          "ከአሲድ-ቤዝ ኬሚስትሪ ጋር የማይዛመዱ ምላሾች ሆኖ",
+          "የአሲድ-ቤዝ ምላሾች ልዩ ሁኔታ ሆኖ",
+          "ውሃ እንደ ፈሳሽ (solvent) የሚፈልጉ ምላሾች ሆኖ",
+          "በልዩ ሁኔታ የፕሮቶን ዝውውሮችን ብቻ የሚያካትቱ ምላሾች ሆኖ"
+        ],
+        "correctAnswer": "የአሲድ-ቤዝ ምላሾች ልዩ ሁኔታ ሆኖ",
+        "explanation": "የኡሳኖቪች ጽንሰ-ሀሳብ የኤሌክትሮን ልውውጥን በማካተት የሬዶክስ (redox) ጽንሰ-ሀሳብን እንደ አሲድ-ቤዝ ምላሾች ልዩ ሁኔታ ገልጿል።",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  "estimatedMinutes": 9,
+  "source": {
+    "title": "Acid–base reaction",
+    "url": "https://en.wikipedia.org/wiki/Acid%E2%80%93base_reaction",
+    "revisionId": 1387826519,
+    "publisher": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "sourceText": "In chemistry, an acid–base reaction is a chemical reaction that occurs between an acid and a base. It can be used to determine pH via titration. Several theoretical frameworks provide alternative conceptions of the reaction mechanisms and their application in solving related problems; these are called the acid–base theories, for example, Brønsted–Lowry acid–base theory.\nTheir importance becomes apparent in analyzing acid–base reactions for gaseous or liquid species, or when acid or base character may be somewhat less apparent. The first of these concepts was provided by the French chemist Antoine Lavoisier, around 1776.\nIt is important to think of the acid–base reaction models as theories that complement each other. For example, the current Lewis model has the broadest definition of what an acid and base are, with the Brønsted–Lowry theory being a subset of what acids and bases are, and the Arrhenius theory being the most restrictive.The Arrhenius theory describes an acid as a substance that increases the concentration of hydrogen ions (H3O+ or H+) in a solution. A base is a substance that increases the concentration of hydroxide ions (OH-) in a solution. However, Arrhenius's definition only applies to substances that are in water.\n\n## Acid–base definitions\n\n### Historic development\nThe concept of an acid–base reaction was first proposed in 1754 by Guillaume-François Rouelle, who introduced the word \"base\" into chemistry to mean a substance which reacts with an acid to give it solid form (as a salt). Bases are mostly bitter in nature.\n\n#### Lavoisier's oxygen theory of acids\nThe first scientific concept of acids and bases was provided by Lavoisier in around 1776. Since Lavoisier's knowledge of strong acids was mainly restricted to oxoacids, such as HNO3 (nitric acid) and H2SO4 (sulfuric acid), which tend to contain central atoms in high oxidation states surrounded by oxygen, and since he was not aware of the true composition of the hydrohalic acids (HF, HCl, HBr, and HI), he defined acids in terms of their containing oxygen, which in fact he named from Greek words meaning \"acid-former\" (from Greek  ὀξύς (oxys) 'acid, sharp' and  γεινομαι (geinomai) 'engender'). The Lavoisier definition held for over 30 years, until the 1810 article and subsequent lectures by Sir Humphry Davy in which he proved the lack of oxygen in hydrogen sulfide (H2S), hydrogen telluride (H2Te), and the hydrohalic acids. However, Davy failed to develop a new theory, concluding that \"acidity does not depend upon any particular elementary substance, but upon peculiar arrangement of various substances\". One notable modification of oxygen theory was provided by Jöns Jacob Berzelius, who stated that acids are oxides of nonmetals while bases are oxides of metals.\n\n#### Liebig's hydrogen theory of acids\nIn 1838, Justus von Liebig proposed that an acid is a hydrogen-containing compound whose hydrogen can be replaced by a metal. This redefinition was based on his extensive work on the chemical composition of organic acids, finishing the doctrinal shift from oxygen-based acids to hydrogen-based acids started by Davy. Liebig's definition, while completely empirical, remained in use for almost 50 years until the adoption of the Arrhenius definition.\n\n### Arrhenius definition\n\nThe first modern definition of acids and bases in molecular terms was devised by Svante Arrhenius. A hydrogen theory of acids, it followed from his 1884 work with Friedrich Wilhelm Ostwald in establishing the presence of ions in aqueous solution and led to Arrhenius receiving the Nobel Prize in Chemistry in 1903.\nAs defined by Arrhenius:\n\nAn Arrhenius acid is a substance that ionises in water to form hydrogen cations (H+); that is, an acid increases the concentration of H+ ions in an aqueous solution.\nThis causes the protonation of water, or the creation of the hydronium (H3O+) ion. Thus, in modern times, the symbol H+ is interpreted as a shorthand for H3O+, because it is now known that a bare proton does not exist as a free species in aqueous solution. This is the species which is measured by pH indicators to measure the acidity or basicity of a solution. \n\nAn Arrhenius base is a substance that dissociates in water to form hydroxide (OH−) ions; that is, a base increases the concentration of OH− ions in an aqueous solution.\nThe Arrhenius definitions of acidity and alkalinity are restricted to aqueous solutions and are not valid for most non-aqueous solutions, and refer to the concentration of the solvent ions. Under this definition, pure H2SO4 and HCl dissolved in toluene are not acidic, and molten NaOH and solutions of calcium amide in liquid ammonia are not alkaline. This led to the development of the Brønsted–Lowry theory and subsequent Lewis theory to account for these non-aqueous exceptions.\nThe reaction of an acid with a base is called a neutralization reaction. The products of this reaction are a salt and water.\nacid + base ⟶ salt + water\nIn this traditional representation an acid–base neutralization reaction is formulated as a double-replacement reaction. For example, the reaction of hydrochloric acid (HCl) with sodium hydroxide (NaOH) solutions produces a solution of sodium chloride (NaCl) and some additional water molecules.\nHClA(aq) +NaOHA(aq)⟶NaClA(aq) +HA2O\nThe modifier (aq) in this equation was implied by Arrhenius, rather than included explicitly. It indicates that the substances are dissolved in water. Though all three substances, HCl, NaOH and NaCl are capable of existing as pure compounds, in aqueous solutions they are fully dissociated into the aquated ions H+, Cl−, Na+ and OH−.\n\n#### Example: Baking powder\nBaking powder is used to cause the dough for breads and cakes to \"rise\" by creating millions of tiny carbon dioxide bubbles. Baking powder is not to be confused with baking soda, which is sodium bicarbonate (NaHCO3). Baking powder is a mixture of baking soda (sodium bicarbonate) and acidic salts. The bubbles are created because, when the baking powder is combined with water, the sodium bicarbonate and acid salts react to produce gaseous carbon dioxide.\nWhether commercially or domestically prepared, the principles behind baking powder formulations remain the same. The acid–base reaction can be generically represented as shown:\nNaHCOA3+HA+⟶NaA++COA2+HA2O\nThe real reactions are more complicated because the acids are complicated. For example, starting with sodium bicarbonate and monocalcium phosphate (Ca(H2PO4)2), the reaction produces carbon dioxide by the following stoichiometry:\n14NaHCOA3+5Ca(HA2POA4)A2⟶14COA2+CaA5(POA4)A3OH+7NaA2HPOA4+13HA2O\n\nA typical formulation (by weight) could call for 30% sodium bicarbonate, 5–12% monocalcium phosphate, and 21–26% sodium aluminium sulfate. Alternately, a commercial baking powder might use sodium acid pyrophosphate as one of the two acidic components instead of sodium aluminium sulfate. Another typical acid in such formulations is cream of tartar (KC4H5O6), a derivative of tartaric acid.\n\n### Brønsted–Lowry definition\n\nThe Brønsted–Lowry definition, formulated in 1923, independently by Johannes Nicolaus Brønsted in Denmark and Martin Lowry in England, is based upon the idea of protonation of bases through the deprotonation of acids – that is, the ability of acids to \"donate\" hydrogen cations (H+) –  otherwise known as protons –  to bases, which \"accept\" them.\nAn acid–base reaction is, thus, the removal of a proton from the acid and its addition to the base. The removal of a proton from an acid produces its conjugate base, which is the acid with a proton removed. The reception of a proton by a base produces its conjugate acid, which is the base with a proton added.\nUnlike the previous definitions, the Brønsted–Lowry definition does not refer to the formation of salt and solvent, but instead to the formation of conjugate acids and conjugate bases, produced by the transfer of a proton from the acid to the base. In this approach, acids and bases are fundamentally different in behavior from salts, which are seen as electrolytes, subject to the theories of Debye, Onsager, and others. An acid and a base react not to produce a salt and a solvent, but to form a new acid and a new base. The concept of neutralization is thus absent. Brønsted–Lowry acid–base behavior is formally independent of any solvent, making it more all-encompassing than the Arrhenius model. The calculation of pH under the Arrhenius model depended on alkalis (bases) dissolving in water (aqueous solution). The Brønsted–Lowry model expanded what could be pH tested using insoluble and soluble solutions (gas, liquid, solid).\nThe general formula for acid–base reactions according to the Brønsted–Lowry definition is:\nHA+B⟶BHA++AA−\nwhere HA represents the acid, B represents the base, BH+ represents the conjugate acid of B, and A− represents the conjugate base of HA.\nFor example, a Brønsted–Lowry model for the dissociation of hydrochloric acid (HCl) in aqueous solution would be the following:\nHClAacid + HA2Obase↽−−⇀HA3OA+conjugate acid  +ClAA−conjugatebase\nThe removal of H+ from the HCl produces the chloride ion, Cl−, the conjugate base of the acid. The addition of H+ to the H2O (acting as a base) forms the hydronium ion, H3O+, the conjugate acid of the base.\nWater is amphoteric –  that is, it can act as both an acid and a base. The Brønsted–Lowry model explains this, showing the dissociation of water into low concentrations of hydronium and hydroxide ions:\nHA2O+HA2O↽−−⇀HA3OA++OHA−\nThis equation is demonstrated in the image below:\n\nHere, one molecule of water acts as an acid, donating an H+ and forming the conjugate base, OH−, and a second molecule of water acts as a base, accepting the H+ ion and forming the conjugate acid, H3O+.\nAs an example of water acting as an acid, consider an aqueous solution of pyridine, C5H5N.\nCA5HA5N+HA2O↽−−⇀[CA5HA5NH]A++OHA−\nIn this example, a water molecule is split into a hydrogen cation, which is donated to a pyridine molecule, and a hydroxide ion.\nIn the Brønsted–Lowry model, the solvent does not necessarily have to be water, as is required by the Arrhenius Acid–Base model. For example, consider what happens when acetic acid, CH3COOH, dissolves in liquid ammonia.\nCHA3COOH+NHA3↽−−⇀NHA4A++CHA3COOA−\nAn H+ ion is removed from acetic acid, forming its conjugate base, the acetate ion, CH3COO−. The addition of an H+ ion to an ammonia molecule of the solvent creates its conjugate acid, the ammonium ion, NH+4.\nThe Brønsted–Lowry model calls hydrogen-containing substances (like HCl) acids. Thus, some substances, which many chemists considered to be acids, such as SO3 or BCl3, are excluded from this classification due to lack of hydrogen. Gilbert N. Lewis wrote in 1938, \"To restrict the group of acids to those substances that contain hydrogen interferes as seriously with the systematic understanding of chemistry as would the restriction of the term oxidizing agent to substances containing oxygen.\" Furthermore, KOH and KNH2 are not considered Brønsted bases, but rather salts containing the bases OH− and NH−2.\n\n### Lewis definition\n\nThe hydrogen requirement of Arrhenius and Brønsted–Lowry was removed by the Lewis definition of acid–base reactions, devised by Gilbert N. Lewis in 1923, in the same year as Brønsted–Lowry, but it was not elaborated by him until 1938. Instead of defining acid–base reactions in terms of protons or other bonded substances, the Lewis definition defines a base (referred to as a Lewis base) to be a compound that can donate an electron pair, and an acid (a Lewis acid) to be a compound that can receive this electron pair.\nFor example, boron trifluoride, BF3 is a typical Lewis acid. It can accept a pair of electrons as it has a vacancy in its octet. The fluoride ion has a full octet and can donate a pair of electrons. Thus\nBFA3+FA−⟶BFA4A−\nis a typical Lewis acid, Lewis base reaction. All compounds of group 13 elements with a formula AX3 can behave as Lewis acids. Similarly, compounds of group 15 elements with a formula DY3, such as amines, NR3, and phosphines, PR3, can behave as Lewis bases. Adducts between them have the formula X3A←DY3 with a dative covalent bond, shown symbolically as ←, between the atoms A (acceptor) and D (donor). Compounds of group 16 with a formula DX2 may also act as Lewis bases; in this way, a compound like an ether, R2O, or a thioether, R2S, can act as a Lewis base. The Lewis definition is not limited to these examples. For instance, carbon monoxide acts as a Lewis base when it forms an adduct with boron trifluoride, of formula F3B←CO.\nAdducts involving metal ions are referred to as co-ordination compounds; each ligand donates a pair of electrons to the metal ion. The reaction\n[Ag(HA2O)A4]A++2NHA3⟶[Ag(NHA3)A2]A++4HA2O\ncan be seen as an acid–base reaction in which a stronger base (ammonia) replaces a weaker one (water).\nThe Lewis and Brønsted–Lowry definitions are consistent with each other since the reaction\nHA++OHA−↽−−⇀HA2O\nis an acid–base reaction in both theories.\n\n### Solvent system definition\nOne of the limitations of the Arrhenius definition is its reliance on water solutions. Edward Curtis Franklin studied the acid–base reactions in liquid ammonia in 1905 and pointed out the similarities to the water-based Arrhenius theory. Albert F.O. Germann, working with liquid phosgene, COCl2, formulated the solvent-based theory in 1925, thereby generalizing the Arrhenius definition to cover aprotic solvents.\nGermann pointed out that in many solutions, there are ions in equilibrium with the neutral solvent molecules:\n\nsolvonium ions: a generic name for positive ions. These are also sometimes called solvo-acids; when protonated solvent, they are lyonium ions.\nsolvate ions: a generic name for negative ions. These are also sometimes called solve-bases; when deprotonated solvent, they are lyate ions.\nFor example, water and ammonia undergo such dissociation into hydronium and hydroxide, and ammonium and amide, respectively:\n2HA2O↽−−⇀HA3OA++OHA−2NHA3↽−−⇀NHA4A++NHA2A−\nSome aprotic systems also undergo such dissociation, such as dinitrogen tetroxide into nitrosonium and nitrate, antimony trichloride into dichloroantimonium and tetrachloroantimonate, and phosgene into chlorocarboxonium and chloride:\nNA2OA4↽−−⇀NOA++NOA3A−2SbClA3↽−−⇀SbClA2A++SbClA4A−COClA2↽−−⇀COClA++ClA−\nA solute that causes an increase in the concentration of the solvonium ions and a decrease in the concentration of solvate ions is defined as an acid. A solute that causes an increase in the concentration of the solvate ions and a decrease in the concentration of the solvonium ions is defined as a base.\nThus, in liquid ammonia, KNH2 (supplying NH−2) is a strong base, and NH4NO3 (supplying NH+4) is a strong acid. In liquid sulfur dioxide (SO2), thionyl compounds (supplying SO2+) behave as acids, and sulfites (supplying SO2−3) behave as bases.\nThe non-aqueous acid–base reactions in liquid ammonia are similar to the reactions in water:\n2NaNHA2base+Zn(NHA2)A2amphiphilicamide⟶NaA2[Zn(NHA2)A4]2NHA4Iacid + Zn(NHA2)A2⟶[Zn(NHA3)A4]IA2\nNitric acid can be a base in liquid sulfuric acid:\nHNOA3base+2HA2SOA4⟶NOA2A++HA3OA++2HSOA4A−\nThe unique strength of this definition shows in describing the reactions in aprotic solvents; for example, in liquid N2O4:\nAgNOA3base+NOClA acid⟶NA2OA4solvent+AgClA salt\nBecause the solvent system definition depends on the solute as well as on the solvent itself, a particular solute can be either an acid or a base depending on the choice of the solvent: HClO4 is a strong acid in water, a weak acid in acetic acid, and a weak base in fluorosulfonic acid; this characteristic of the theory has been seen as both a strength and a weakness, because some substances (such as SO3 and NH3) have been seen to be acidic or basic on their own right. On the other hand, solvent system theory has been criticized as being too general to be useful. Also, it has been thought that there is something intrinsically acidic about hydrogen compounds, a property not shared by non-hydrogenic solvonium salts.\n\n### Lux–Flood definition\nThis acid–base theory was a revival of the oxygen theory of acids and bases proposed by German chemist Hermann Lux in 1939, further improved by Håkon Flood c. 1947 and is still used in modern geochemistry and electrochemistry of molten salts. This definition describes an acid as an oxide ion (O2−) acceptor and a base as an oxide ion donor. For example:\n(base)(acid)MgO+COA2⟶MgCOA3CaO+SiOA2⟶CaSiOA3NOA3A−+SA2OA7A2−⟶NOA2A++2SOA4A2−\nThis theory is also useful in the systematisation of the reactions of noble gas compounds, especially the xenon oxides, fluorides, and oxofluorides.\n\n### Usanovich definition\nMikhail Usanovich developed a general theory that does not restrict acidity to hydrogen-containing compounds, but his approach, published in 1938, was even more general than Lewis theory. Usanovich's theory can be summarized as defining an acid as anything that accepts negative species or donates positive ones, and a base as the reverse. This defined the concept of redox (oxidation-reduction) as a special case of acid–base reactions.\nSome examples of Usanovich acid–base reactions include:\n(base)(acid)NaA2O+SOA3⟶2NaA+ + SOA4A2−(species exchanged: OA2−anion)3(NHA4)A2S+SbA2SA5⟶6NHA4A+ + 2SbSA4A3−(species exchanged: 3SA2− anions)2Na+ClA2⟶2NaA+ + 2ClA−(species exchanged: 2 electrons)\n\n## Rationalizing the strength of Lewis acid–base interactions\n\n### HSAB theory\n\nIn 1963, Ralph Pearson proposed a qualitative concept known as the Hard and Soft Acids and Bases principle. later made quantitative with help of Robert Parr in 1984. 'Hard' applies to species that are small, have high charge states, and are weakly polarizable. 'Soft' applies to species that are large, have low charge states and are strongly polarizable. Acids and bases interact, and the most stable interactions are hard–hard and soft–soft. This theory has found use in organic and inorganic chemistry.\n\n### ECW model\n\nThe ECW model created by Russell S. Drago is a quantitative model that describes and predicts the strength of Lewis acid base interactions, −ΔH. The model assigned E and C parameters to many Lewis acids and bases. Each acid is characterized by an EA and a CA. Each base is likewise characterized by its own EB and CB. The E and C parameters refer, respectively, to the electrostatic and covalent contributions to the strength of the bonds that the acid and base will form. The equation is\n−ΔH=EAEB+CACB+W\nThe W term represents a constant energy contribution for acid–base reaction such as the cleavage of a dimeric acid or base. The equation predicts reversal of acids and base strengths. The graphical presentations of the equation show that there is no single order of Lewis base strengths or Lewis acid strengths.\n\n## Acid–base equilibrium\n\nThe reaction of a strong acid with a strong base is essentially a quantitative reaction. For example,\nHClA(aq) +Na(OH)A(aq)⟶HA2O+NaClA(aq)\nIn this reaction both the sodium and chloride ions are spectators as the neutralization reaction,\nHA++OHA−⟶HA2O\ndoes not involve them. With weak bases addition of acid is not quantitative because a solution of a weak base is a buffer solution. A solution of a weak acid is also a buffer solution. When a weak acid reacts with a weak base an equilibrium mixture is produced. For example, adenine, written as AH, can react with a hydrogen phosphate ion, HPO2−4.\nAH+HPOA4A2−↽−−⇀AA−+HA2POA4A−\nThe equilibrium constant for this reaction can be derived from the acid dissociation constants of adenine and of the dihydrogen phosphate ion.\n[AA−][HA+]=Ka1[AH][HPOA4A2−][HA+]=Ka2[HA2POA4A−]\nThe notation [X] signifies \"concentration of X\". When these two equations are combined by eliminating the hydrogen ion concentration, an expression for the equilibrium constant, K is obtained.\n[AA−][HA2POA4A−]=K[AH][HPOA4A2−];K=Ka1Ka2\n\n## Acid–alkali reaction\n\nAn acid–alkali reaction is a special case of an acid–base reaction, where the base used is also an alkali. When an acid reacts with an alkali salt (a metal hydroxide), the product is a metal salt and water. Acid–alkali reactions are also neutralization reactions.\nIn general, acid–alkali reactions can be simplified to\n\nOHA(aq)A−+HA+A(aq)⟶HA2O\nby omitting spectator ions.\nAcids are in general pure substances that contain hydrogen cations (H+) or cause them to be produced in solutions. Hydrochloric acid (HCl) and sulfuric acid (H2SO4) are common examples. In water, these break apart into ions:\n\nHCl⟶HA(aq)A+ +ClA(aq)A−HA2SOA4⟶HA(aq)A+ +HSOA4A(aq)A−\nThe alkali breaks apart in water, yielding dissolved hydroxide ions:\n\nNaOH⟶NaA+A(aq) +OHA(aq)A−.",
+  "generated": {
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "at": "2026-12-02T15:11:28.963Z"
+  }
+}

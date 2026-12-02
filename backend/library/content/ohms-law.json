@@ -1,0 +1,360 @@
+{
+  "slug": "ohms-law",
+  "audience": "high-school",
+  "subject": {
+    "en": "Physics",
+    "am": "ፊዚክስ (Physics)"
+  },
+  "title": {
+    "en": "Electric circuits and Ohm's law",
+    "am": "የኤሌክትሪክ ዑደቶች እና የኦም ህግ (Electric circuits and Ohm's law)"
+  },
+  "summary": {
+    "en": "Ohm's law states that the electric current flowing in a conductor is directly proportional to the voltage across it, with the constant of proportionality being resistance. This fundamental principle describes the behavior of ohmic materials and helps analyze electrical circuits.",
+    "am": "የኦም ህግ (Ohm's law) የሚያሳየው በአመጣጣኝ (conductor) ውስጥ የሚፈሰው የኤሌክትሪክ ጅረት (electric current) በቀጥታ ከቮልቴጅ ጋር ተመጣጣኝ መሆኑን ሲሆን፣ የመመጣጣኛው ቋሚ (constant of proportionality) ደግሞ መቋቋም (resistance) ነው። ይህ መሰረታዊ መርህ የኦሚክ ቁሶችን (ohmic materials) ባህሪ ይገልፃል እና የኤሌክትሪክ ዑደቶችን (electrical circuits) ለመተንተን ይረዳል።"
+  },
+  "notes": {
+    "en": "## Overview\nOhm's law is a fundamental empirical relationship in physics that connects voltage, current, and resistance in a circuit. It accurately describes the behavior of most electrically conductive materials over many orders of magnitude.\n\n## Key ideas\n### The Basic Equations\n* Ohm's law can be written in three equivalent expressions: I = V / R, V = I * R, and R = V / I.\n* Here, I represents the electric current, V represents the voltage (electric potential difference), and R represents the resistance.\n* Alternatively, the relationship can be expressed using electrical conductance G, where G = 1 / R and I = G * V.\n\n### Ohmic and Non-Ohmic Devices\n* Materials and components that obey Ohm's law with a constant resistance are called ohmic devices.\n* For an ohmic device, the ratio of voltage to current (V / I) remains constant regardless of the applied voltage or whether the current is DC or AC.\n* Some materials and components, such as p-n junction diodes, do not obey Ohm's law and are called non-ohmic because their I-V curve is nonlinear.\n\n### Microscopic Origins and the Drude Model\n* Paul Drude developed a classical model in 1900 treating electrons like pinballs bouncing among ions in a material structure.\n* An applied voltage causes an electric field that accelerates electrons, creating a net drift of electrons that forms the electric current.\n* Collisions with atoms randomize electron motion and convert kinetic energy into heat, leading to material resistance.\n\n## Key terms\n* **Voltage (V)** — The difference of electric potential between the ends of a conductor.\n* **Current (I)** — The electric flow of charge through a conductor.\n* **Resistance (R)** — The opposition to the passage of electric charge in a conductor, measured in ohms.\n* **Conductance (G)** — The reciprocal of resistance, defined as G = 1 / R.\n* **Ohmic device** — A circuit element that behaves according to Ohm's law over a specific operating range with a constant resistance value.\n* **Non-ohmic** — A material or device that does not obey Ohm's law, having a nonlinear relationship between current and voltage.\n\n## Example\nConsider an electrical circuit where a resistor is connected across a voltage source. If the voltage (V) applied across the resistor is 12 volts and the resistance (R) of the resistor is 4 ohms, you can calculate the electric current (I) using Ohm's law. By applying the formula I = V / R, you divide 12 by 4 to find that the current flowing through the circuit is 3 amperes.\n\n## Remember\n* Ohm's law is expressed mathematically as V = I * R, I = V / R, or R = V / I.\n* Resistance is constant in true ohmic devices, meaning the V / I ratio does not change with applied voltage.\n* Temperature affects resistivity, so maintaining constant temperature conditions is important when testing Ohm's law.\n* Non-ohmic devices like diodes have nonlinear I-V curves and do not have a single constant resistance.\n* The microscopic Drude model explains electric current as the average drift of electrons colliding with lattice ions in a conductor.",
+    "am": "## አጠቃላይ እይታ (Overview)\nየኦም ህግ በፊዚክስ ውስጥ ቮልቴጅን፣ ጅረትን እና መቋቋምን በኤሌክትሪክ ዑደት ውስጥ የሚያገናኝ መሰረታዊ የልምድ ግንኙነት ነው። አብዛኛዎቹ ኤሌክትሪክን የሚያስተላልፉ ቁሶችን ባህሪ በትክክል ይገልፃል።\n\n## ዋና ዋና ሃሳቦች (Key ideas)\n### መሰረታዊ ቀመሮች (The Basic Equations)\n* የኦም ህግ በሶስት እኩል አገላለጾች ሊጻፍ ይችላል፡ I = V / R፣ V = I * R፣ እና R = V / R።\n* እዚህ ላይ I የኤሌክትሪክ ጅረትን (electric current)፣ V ቮልቴጅን (የኤሌክትሪክ እምቅ ልዩነት)፣ እና R መቋቋምን (resistance) ይወክላሉ።\n* በአማራጭነት፣ ግንኙነቱ የኤሌክትሪክ አስተላላፊነትን G በመጠቀም ሊገለጽ ይችላል፣ እሱም G = 1 / R እና I = G * V ነው።\n\n### የኦሚክ እና ኦሚክ ያልሆኑ መሳሪያዎች (Ohmic and Non-Ohmic Devices)\n* የኦም ህግን በቋሚ መቋቋም የሚከተሉ ቁሶች እና አካላት የኦሚክ መሳሪያዎች (ohmic devices) ይባላሉ።\n* ለኦሚክ መሳሪያ፣ የቮልቴጅ እና የጅረት ውድር (V / I) ከተተገበረው ቮልቴጅ ወይም ጅረቱ ዲሲ (DC) ወይም ኤሲ (AC) መሆኑ ሳይወሰን ቋሚ ሆኖ ይቆያል።\n* እንደ ፒ-ኤን ጀትክሽን ዳዮዶች (p-n junction diodes) ያሉ አንዳንድ ቁሶች እና አካላት የኦም ህግን አይከተሉም እና የ I-V ከርቫቸው (curve) ቀጥተኛ (nonlinear) ስላልሆነ ኦሚክ ያልሆኑ (non-ohmic) ይባላሉ።\n\n### ማይክሮስኮፒክ አመጣጥ እና የድሩድ ሞዴል (Microscopic Origins and the Drude Model)\n* ፓውል ድሩድ (Paul Drude) በ1900 ዓ.ም ኤሌክትሮኖችን በቁስ መዋቅር ውስጥ ከሚገኙ አየኖች ጋር እንደሚጋጩ ፒንቦል (pinballs) አድርጎ የሚይዝ ክላሲካል ሞዴል አዘጋጅቷል።\n* የተተገበረ ቮልቴጅ ኤሌክትሮኖችን የሚያፋጥን የኤሌክትሪክ መስክ (electric field) ይፈጥራል፣ ይህም የኤሌክትሪክ ጅረት የሚፈጥር የተጣራ የኤሌክትሮኖች ዝንባሌ (drift) ያስከትላል።\n* ከአተሞች ጋር መጋጨት የኤሌክትሮን እንቅስቃሴን ያለአግባብ ያሰራጫል እና የኪነቲክ ሃይልን (kinetic energy) ወደ ሙቀት ይለውጣል፣ ይህም ወደ ቁስ መቋቋም (resistance) ይመራል።\n\n## ቁልፍ ቃላት (Key terms)\n* **ቮልቴጅ (Voltage - V)** — በአስተላላፊው ጫፎች መካከል ያለው የኤሌክትሪክ እምቅ ልዩነት።\n* **ጅረት (Current - I)** — በአስተላላፊ በኩል ያለው የኤሌክትሪክ ክፍያ ፍሰት።\n* **መቋቋም (Resistance - R)** — በአስተላላፊ ውስጥ የኤሌክትሪክ ክፍያ እንዳያልፍ የሚደረግ ተቃውሞ፣ በኦም (ohms) ይለካል።\n* **አስተላላፊነት (Conductance - G)** — የመቋቋም ተገላቢጦሽ፣ እንደ G = 1 / R ተገልጿል።\n* **ኦሚክ መሳሪያ (Ohmic device)** — በወሰን ኦፕሬቲንግ ክልል ውስጥ ከቋሚ የመቋቋም እሴት ጋር በኦም ህግ መሰረት የሚሰራ የዑደት አካል።\n* **ኦሚክ ያልሆነ (Non-ohmic)** — የኦም ህግን የማይከተል፣ በጅረት እና በቮልቴጅ መካከል ቀጥተኛ ያልሆነ ግንኙነት ያለው ቁስ ወይም መሳሪያ።\n\n## ምሳሌ (Example)\nአንድ መቋቋሚያ ከቮልቴጅ ምንጭ ጋር የተገናኘበትን የኤሌክትሪክ ዑደት አስቡ። በመቋቋሚያው ላይ የተተገበረው ቮልቴጅ (V) 12 ቮልት እና የመቋቋሚያው መቋቋም (R) 4 ኦም ከሆነ፣ የኤሌክትሪክ ጅረቱን (I) በኦም ህግ በመጠቀም ማስላት ይችላሉ። ቀመሩን I = V / R በመተግበር፣ 12ን በ4 በማካፈል በዑደቱ ውስጥ የሚፈሰው ጅረት 3 አምፔር (amperes) መሆኑን ማግኘት ይችላሉ።\n\n## ማስታወስ ያለብዎት (Remember)\n* የኦም ህግ በሂሳብ መልኩ V = I * R፣ I = V / R፣ ወይም R = V / I ተብሎ ይገለጻል።\n* በእውነተኛ ኦሚክ መሳሪያዎች ውስጥ መቋቋም ቋሚ ነው፣ ማለትም የ V / I ውድር ከተተገበረው ቮልቴጅ ጋር አይለወጥም።\n* የሙቀት መጠን በሪስቲቪቲ (resistivity) ላይ ተጽዕኖ ያሳድራል፣ ስለዚህ የኦም ህግን ሲፈትኑ ቋሚ የሙቀት ሁኔታዎችን መጠበቅ አስፈላጊ ነው።\n* እንደ ዳዮዶች ያሉ ኦሚክ ያልሆኑ መሳሪያዎች ቀጥተኛ ያልሆኑ የ I-V ከርቮች አላቸው እና አንድ ነጠላ ቋሚ መቋቋም የላቸውም።\n* ማይክሮስኮፒክ የድሩድ ሞዴል የኤሌክትሪክ ጅረትን በአስተላላፊ ውስጥ ካሉ ጥልፍልፍ አየኖች ጋር የሚጋጩ የኤሌክትሮኖች አማካኝ ዝንባሌ አድርጎ ያብራራል።"
+  },
+  "cards": {
+    "en": [
+      {
+        "question": "What does Ohm's law state about electric current in a conductor?",
+        "answer": "It states that the electric current is directly proportional to the voltage between the ends of the conductor.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What is the formula for Ohm's law using voltage, current, and resistance?",
+        "answer": "V = IR or I = V/R, where V is voltage, I is current, and R is resistance.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Who was Ohm's law named after?",
+        "answer": "It was named after the German physicist Georg Ohm, who published his measurements in 1827.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What is electrical conductance G?",
+        "answer": "Conductance G is the reciprocal of resistance R, expressed as G = 1/R.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What are materials called that do not obey Ohm's law?",
+        "answer": "They are called non-ohmic materials.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What is the vector form of Ohm's law used in electromagnetics?",
+        "answer": "J = sigma * E, where J is current density, E is the electric field, and sigma is conductivity.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "Which scientist proposed the classical Drude model of electrical conduction in 1900?",
+        "answer": "Paul Drude proposed the model, treating electrons like pinballs bouncing among ions.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What is the SI unit of electrical conductance adopted in 1971?",
+        "answer": "The siemens, named after Ernst Werner von Siemens.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What causes resistance in a real metal according to microscopic theory?",
+        "answer": "Electrons scatter off crystallographic defects, impurities, multiple isotopes, and thermal motion.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What does water pressure represent in the hydraulic analogy of Ohm's law?",
+        "answer": "Water pressure is the analog of voltage because it causes water to flow just as voltage causes current to flow.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "Why is temperature an important factor when verifying Ohm's law?",
+        "answer": "Because the resistivity of materials is usually temperature-dependent, and current causes heating.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What is the continuum form of Ohm's law using resistivity?",
+        "answer": "E = rho * J, where E is the electric field, J is the current density, and rho is the resistivity.",
+        "difficulty": "hard"
+      }
+    ],
+    "am": [
+      {
+        "question": "የኦም ሕግ (Ohm's law) በአስተላላፊ (conductor) ውስጥ ስለሚኖር የኤሌክትሪክ ፍሰት (electric current) ምን ይላል?",
+        "answer": "የኤሌክትሪክ ፍሰቱ በአስተላላፊው ጫፎች መካከል ካለው ቮልቴጅ (voltage) ጋር በቀጥታ ተመጣጣኝ መሆኑን ይገልጻል።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "ቮልቴጅን (voltage)፣ ከረንትን (current) እና ሪዚስታንስን (resistance) በመጠቀም የኦም ሕግ (Ohm's law) ቀመር ምንድን ነው?",
+        "answer": "V = IR ወይም I = V/R ሲሆን፣ V ቮልቴጅን፣ I ከረንትን (current) እና R ሪዚስታንስን (resistance) ያመለክታሉ።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "የኦም ሕግ (Ohm's law) ስሙን ያገኘው ከማን ነው?",
+        "answer": "የተሰየመው በ1827 ልኬቶቹን ባሳተመው ጀርመናዊ ፊዚቀኛ ጆርጅ ኦም (Georg Ohm) ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "የኤሌክትሪክ ኮንዳክታንስ G (electrical conductance G) ማለት ምን ማለት ነው?",
+        "answer": "ኮንዳክታንስ G የሪዚስታንስ (resistance) R ተገልባጭ (reciprocal) ሲሆን፣ G = 1/R ተብሎ ይገለጻል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የኦም ሕግን (Ohm's law) የማይከተሉ ቁሶች ምን ይባላሉ?",
+        "answer": "ኦሚክ ያልሆኑ ቁሶች (non-ohmic materials) ይባላሉ።",
+        "difficulty": "medium"
+      },
+      {
+        "question": " በኤሌክትሮማግኔቲክስ ውስጥ የሚያገለግለው የኦም ሕግ (Ohm's law) ቬክተር ፎርም (vector form) ምንድን ነው?",
+        "answer": "J = sigma * E ሲሆን፣ J የከረንት መጠነ-ጥግግት (current density)፣ E የኤሌክትሪክ መስክ (electric field)፣ እና sigma ኮንዳክቲቪቲ (conductivity) ናቸው።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "እ.አ.አ በ1900 ክላሲካላዊውን የድሩድ የኤሌክትሪክ ማስተላለፊያ ሞዴል (Drude model) ያቀረበው የሳይንስ ሊቅ ማን ነው?",
+        "answer": "ፖል ድሩድ (Paul Drude) ኤሌክትሮኖችን በአዮኖች መካከል እንደሚንጠባጠቡ ፒንቦሎች አድርጎ በመቁጠር ሞዴሉን አቅርቧል።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "እ.አ.አ በ1971 ተቀባይነት ያገኘው የኤሌክትሪክ ኮንዳክታንስ የኤስአይ ዩኒት (SI unit) ምንድን ነው?",
+        "answer": "በኤርነስት ቬርነር ፎን ሲመንስ (Ernst Werner von Siemens) ስም የተሰየመው ሲመንስ (siemens) ነው።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "በማይክሮስኮፒክ ንድፈ ሃሳብ መሰረት በእውነተኛ ብረት ውስጥ ሪዚስታንስን (resistance) የሚያስከትለው ምንድን ነው?",
+        "answer": "ኤሌክትሮኖች በክሪስታሎግራፊክ ጉድለቶች፣ እድፍ (impurities)፣ በርካታ አይዞቶፖች እና በሙቀት እንቅስቃሴ (thermal motion) ምክንያት ይበተናሉ።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "በኦም ሕግ (Ohm's law) የሃይድሮሊክ አናሎጂ (hydraulic analogy) ውስጥ የውሃ ግፊት (water pressure) ምንን ይወክላል?",
+        "answer": "የውሃ ግፊት የቮልቴጅ አናሎጂ ነው ምክንያቱም ልክ ቮልቴጅ ከረንት እንዲፈስ እንደሚያደርግ ሁሉ ውሃ እንዲፈስ ስለሚያደርግ ነው።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የኦም ሕግን (Ohm's law) ስናረጋግጥ ሙቀት (temperature) ለምን አስፈላጊ ምክንያት ይሆናል?",
+        "answer": "የቁሶች ሪዚቲቪቲ (resistivity) በአብዛኛው በሙቀት ላይ የተመሰረተ ስለሆነ እና ከረንት ማሞቅ ስለሚያስከትል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "ሪዚቲቪቲን (resistivity) የሚጠቀመው የኦም ሕግ ቀጣይነት ያለው ፎርም (continuum form) ምንድን ነው?",
+        "answer": "E = rho * J ሲሆን፣ E የኤሌክትሪክ መስክ (electric field)፣ J የከረንት መጠነ-ጥግግት (current density)፣ እና rho ሪዚቲቪቲ (resistivity) ናቸው።",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  "quiz": {
+    "en": [
+      {
+        "question": "What is the relationship between electric current and voltage in a conductor according to Ohm's law?",
+        "options": [
+          "Current is directly proportional to voltage",
+          "Current is inversely proportional to voltage",
+          "Current is independent of voltage",
+          "Current is equal to voltage squared"
+        ],
+        "correctAnswer": "Current is directly proportional to voltage",
+        "explanation": "Ohm's law states that the electric current flowing in a conductor is directly proportional to the voltage between the ends of the conductor.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Which of the following scientists formulated the vector form of Ohm's law used in electromagnetics and material science?",
+        "options": [
+          "Georg Ohm",
+          "Gustav Kirchhoff",
+          "Paul Drude",
+          "James Clerk Maxwell"
+        ],
+        "correctAnswer": "Gustav Kirchhoff",
+        "explanation": "The text notes that the reformulation of Ohm's law into the vector form J = sigma * E is due to Gustav Kirchhoff.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What does the symbol G represent in the equation I = GV?",
+        "options": [
+          "Resistance",
+          "Conductivity",
+          "Electrical conductance",
+          "Current density"
+        ],
+        "correctAnswer": "Electrical conductance",
+        "explanation": "G represents the electrical conductance of the conductor, which is the reciprocal of the resistance R.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "In the Drude model of electrical conduction, what causes electrons to scatter and randomizes their motion, converting kinetic energy to heat?",
+        "options": [
+          "Magnetic fields",
+          "Collisions with atoms",
+          "Quantum band gaps",
+          "Thermodynamic fluctuations"
+        ],
+        "correctAnswer": "Collisions with atoms",
+        "explanation": "According to the Drude model, electrons collide with atoms which causes them to scatter and randomizes their motion, converting kinetic energy to thermal energy.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What happens to the resistance of a typical material when its temperature changes, making the qualifier 'in a given state' important in statements of Ohm's law?",
+        "options": [
+          "Resistivity is usually temperature dependent",
+          "Resistance drops to zero at room temperature",
+          "Temperature has no effect on resistance",
+          "Resistance becomes a complex number"
+        ],
+        "correctAnswer": "Resistivity is usually temperature dependent",
+        "explanation": "The text states that the resistivity of materials is usually temperature dependent, which is why 'in a given state' is interpreted as meaning at a constant temperature.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "Which term replaced the old term 'mho' for electrical conductance in formal papers in 1971?",
+        "options": [
+          "Weber",
+          "Tesla",
+          "Siemens",
+          "Joule"
+        ],
+        "correctAnswer": "Siemens",
+        "explanation": "The siemens was adopted in 1971 to honor Ernst Werner von Siemens and is preferred over the old term mho in formal papers.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Why does a real metal have resistance to the flow of electrons?",
+        "options": [
+          "Due to a lack of voltage sources",
+          "Because electrons move in constant closed loops",
+          "Because of crystallographic defects, impurities, multiple isotopes, and thermal motion",
+          "Due to the absence of any magnetic fields"
+        ],
+        "correctAnswer": "Because of crystallographic defects, impurities, multiple isotopes, and thermal motion",
+        "explanation": "A real metal has crystallographic defects, impurities, multiple isotopes, and thermal motion of atoms, causing electrons to scatter and resulting in resistance.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What physical phenomenon causes statistical fluctuations in the current through a practical resistor even when voltage and resistance are constant?",
+        "options": [
+          "Johnson-Nyquist noise",
+          "Seebeck thermoelectromotive force",
+          "Peltier effect",
+          "Lorentz force"
+        ],
+        "correctAnswer": "Johnson-Nyquist noise",
+        "explanation": "Statistical fluctuations in the current through a practical resistor are known as Johnson-Nyquist noise, which is due to the discrete nature of charge.",
+        "difficulty": "hard"
+      }
+    ],
+    "am": [
+      {
+        "question": "በኦህም ህግ (Ohm's law) መሰረት በ导体 (conductor) ውስጥ ባለው የኤሌክትሪክ ንሰር (electric current) እና በቮልቴጅ (voltage) መካከል ያለው ግንኙነት ምንድን ነው?",
+        "options": [
+          "የኤሌክትሪክ ንሰር (Current) ከቮልቴጅ ጋር ቀጥተኛ ተዋጽኦ (directly proportional) አለው",
+          "የኤሌክትሪክ ንሰር (Current) ከቮልቴጅ ጋር ተገልባጭ ተዋጽኦ (inversely proportional) አለው",
+          "የኤሌክትሪክ ንሰር (Current) ከቮልቴጅ ነፃ ነው",
+          "የኤሌክትሪክ ንሰር (Current) ከቮልቴጅ ቋሚ ድርብ (squared) ጋር እኩል ነው"
+        ],
+        "correctAnswer": "የኤሌክትሪክ ንሰር (Current) ከቮልቴጅ ጋር ቀጥተኛ ተዋጽኦ (directly proportional) አለው",
+        "explanation": "የኦህም ህግ እንደሚያመለክተው በ导体 (conductor) ውስጥ የሚፈሰው የኤሌክትሪክ ንሰር (electric current) በ conductor ጫፎች መካከል ካለው ቮልቴጅ ጋር ቀጥተኛ ተዋጽኦ (directly proportional) አለው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "በኤሌክትሮማግኔቲክስ እና በቁሳቁስ ሳይንስ (material science) ውስጥ ጥቅም ላይ የሚውለውን የኦህም ህግ የቬክተር ፎርም (vector form) የቀረጸው ሳይንቲስት ማን ነው?",
+        "options": [
+          "ጆርጅ ኦህም (Georg Ohm)",
+          "ጉስታቭ ኪርኮፍ (Gustav Kirchhoff)",
+          "ፖል ድሩድ (Paul Drude)",
+          "ጄምስ ክላርክ ማክስዌል (James Clerk Maxwell)"
+        ],
+        "correctAnswer": "ጉስታቭ ኪርኮፍ (Gustav Kirchhoff)",
+        "explanation": "ጽሑፉ እንደሚያሳየው የኦህም ህግን ወደ ቬክተር ፎርም J = sigma * E ማሻሻል የጉስታቭ ኪርኮፍ (Gustav Kirchhoff) ስራ ነው።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "በ I = GV እኩልታ ውስጥ ምልክቱ G ምንን ይወክላል?",
+        "options": [
+          "ተቃውሞ (Resistance)",
+          "የማስተላለፍ አቅም (Conductivity)",
+          "የኤሌክትሪክ ንሰር ማስተላለፍ አቅም (Electrical conductance)",
+          "የንሰር ጥግግት (Current density)"
+        ],
+        "correctAnswer": "የኤሌክትሪክ ንሰር ማስተላለፍ አቅም (Electrical conductance)",
+        "explanation": "G የ conductor ን የኤሌክትሪክ ንሰር ማስተላለፍ አቅም (electrical conductance) ይወክላል፣ ይህም ከተቃውሞው R ጋር ተገልባጭ (reciprocal) ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "በኤሌክትሪክ ንሰር ማስተላለፍ (electrical conduction) የድሩድ ሞዴል (Drude model) ውስጥ ኤሌክትሮኖች እንዲበተኑ እና እንቅስቃሴያቸው በዘፈቀደ እንዲሆን በማድረግ የኪነቲክ ሃይልን (kinetic energy) ወደ ሙቀት የሚለውጠው ምንድን ነው?",
+        "options": [
+          "መግነጢሳዊ መስኮች (Magnetic fields)",
+          "ከአቶሞች ጋር መጋጨት (Collisions with atoms)",
+          "የኳንተም ባንድ ክፍተቶች (Quantum band gaps)",
+          "የቴርሞዳይናሚክስ መዋዠቅ (Thermodynamic fluctuations)"
+        ],
+        "correctAnswer": "ከአቶሞች ጋር መጋጨት (Collisions with atoms)",
+        "explanation": "እንደ ድሩድ ሞዴል ገለጻ፣ ኤሌክትሮኖች ከአቶሞች ጋር በመጋጨታቸው ምክንያት ይበተናሉ እንዲሁም እንቅስቃሴያቸው በዘፈቀደ (randomizes) ይሆናል፣ ይህም የኪነቲክ ሃይልን ወደ  térmica ሃይል (thermal energy) ይለውጣል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የአንድ የተለመደ ቁሳቁስ (material) ሙቀት ሲለወጥ በኦህም ህግ መግለጫዎች ውስጥ ' በተሰጠ ሁኔታ ውስጥ ' (in a given state) የሚለው መግለጫ አስፈላጊ እንዲሆን የሚያደርገው ተቃውሞው ምን ይሆናል?",
+        "options": [
+          "ተቃውሞ (Resistivity) በአብዛኛው በሙቀት ላይ የተመሰረተ ነው",
+          "ተቃውሞ በክፍል ሙቀት ውስጥ ወደ ዜሮ ይወርዳል",
+          "ሙቀት በተቃውሞ ላይ ምንም ተጽዕኖ የለውም",
+          "ተቃውሞ ውስብስብ ቁጥር (complex number) ይሆናል"
+        ],
+        "correctAnswer": "ተቃውሞ (Resistivity) በአብዛኛው በሙቀት ላይ የተመሰረተ ነው",
+        "explanation": "ጽሑፉ እንደሚያመለክተው የቁሳቁሶች ተቃውሞ (resistivity) በአብዛኛው በሙቀት ላይ የተመሰረተ ነው፣ ለዚህም ነው 'በተሰጠ ሁኔታ ውስጥ' የሚለው ሀረግ በቋሚ ሙቀት ውስጥ ማለት እንደሆነ የሚተረጎመው።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "እ.ኤ.አ. በ 1971 በይፋዊ ወረቀቶች ውስጥ ለኤሌክትሪክ ንሰር ማስተላለፍ አቅም (electrical conductance) ከቀድሞው ቃል 'mho' ጋር የተተካው ቃል کومው ነው?",
+        "options": [
+          "ዌበር (Weber)",
+          "ቴስላ (Tesla)",
+          "ሲመንስ (Siemens)",
+          "ጆል (Joule)"
+        ],
+        "correctAnswer": "ሲመንስ (Siemens)",
+        "explanation": "ሲመንስ (siemens) የተባለው ቃል በ 1971 ኤርነስት ቨርነር ቮን ሲመንስን ለማክበር ተቀባይነት አግኝቷል እና በይፋዊ ወረቀቶች ውስጥ ከቀድሞው 'mho' ይልቅ ይመረጣል።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "እውነተኛ ብረት (real metal) ለኤሌክትሮኖች ፍሰት ተቃውሞ (resistance) የሚኖረው ለምንድን ነው?",
+        "options": [
+          "የቮልቴጅ ምንጮች ባለመኖሩ ምክንያት",
+          "ኤሌክትሮኖች ያለማቋረጥ በተዘጉ ሉፕ (closed loops) ውስጥ ስለሚንቀሳቀሱ",
+          "በክሪስታሎግራፊክ ጉድለቶች፣ ጸዳጆች (impurities), በርካታ አይሶቶፖች እና የሙቀት እንቅስቃሴዎች የተነሳ",
+          "ምንም አይነት መግነጢሳዊ መስኮች ባለመኖሩ ምክንያት"
+        ],
+        "correctAnswer": "በክሪስታሎግራፊክ ጉድለቶች፣ ጸዳጆች (impurities), በርካታ አይሶቶፖች እና የሙቀት እንቅስቃሴዎች የተነሳ",
+        "explanation": "እውነተኛ ብረት ክሪስታሎግራፊክ ጉድለቶች፣ ጸዳጆች (impurities)፣ በርካታ አይሶቶፖች እና የአቶሞች የሙቀት እንቅስቃሴ አለው፣ ይህም ኤሌክትሮኖች እንዲበተኑ እና ተቃውሞ እንዲፈጠር ያደርጋል።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "ቮልቴጅ እና ተቃውሞ ቋሚ ቢሆኑም እንኳ በተግባራዊ ሪዚስተር (practical resistor) ውስጥ ባለ ንሰር ላይ የስታቲስቲክስ መዋዠቅን (statistical fluctuations) የሚያስከትለው የትኛው ፊዚካዊ ክስተት ነው?",
+        "options": [
+          "ጆንሰን-ናይኩዊስት ጫጫታ (Johnson-Nyquist noise)",
+          "ሴቤክ ቴርሞኤሌክትሮሞቲቭ ሃይል (Seebeck thermoelectromotive force)",
+          "የፔልቲየር ውጤት (Peltier effect)",
+          "የሎረንትዝ ሃይል (Lorentz force)"
+        ],
+        "correctAnswer": "ጆንሰን-ናይኩዊስት ጫጫታ (Johnson-Nyquist noise)",
+        "explanation": "በተግባራዊ ሪዚስተር ውስጥ ባለው ንሰር ላይ የሚታየው የስታቲስቲክስ መዋዠቅ ጆንሰን-ናይኩዊስት ጫጫታ (Johnson-Nyquist noise) በመባል ይታወቃል፣ ይህም በኤሌክትሪክ ቻርጅ የተወሰነ (discrete) ባህሪ የተነሳ ነው።",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  "estimatedMinutes": 8,
+  "source": {
+    "title": "Ohm's law",
+    "url": "https://en.wikipedia.org/wiki/Ohm%27s_law",
+    "revisionId": 1387779407,
+    "publisher": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "sourceText": "Ohm's law states that the electric current flowing in a conductor is directly proportional to the voltage (the difference of electric potential) between the ends of the conductor. Introducing the constant of proportionality, the resistance R, this relationship can be described using the following equation:\nI=VR.\nSimilarly, Ohm's law states that the voltage V between the ends of a conductor is directly proportional to the current I flowing in the conductor:\nV=IR.\nEquivalently, the equation can be expressed in terms of the electrical conductance G which is the reciprocal of the resistance R, \nI=GV\nwhere I is the current through the conductor, V is the voltage measured across the conductor, R is the resistance of the conductor, and G=1/R is the conductance of the conductor. More specifically, Ohm's law states that the R (or, equivalently, G) in this relation is constant, independent of the current. If the resistance is not constant, the previous equation cannot be called Ohm's law, but it can still be used as a definition of static/DC resistance. Ohm's law is an empirical relation which accurately describes the conductivity of the vast majority of electrically conductive materials over many orders of magnitude of current. However some materials do not obey Ohm's law; these are called non-ohmic.\nThe law was named after the German physicist Georg Ohm, who, in a treatise published in 1827, described measurements of applied voltage and current through simple electrical circuits containing various lengths of wire. Ohm explained his experimental results by a slightly more complex equation than the modern form above (see History below).\nIn physics, the term Ohm's law is also used to refer to various generalizations of the law; for example the vector form of the law used in electromagnetics and material science:\n𝐉=σ𝐄,\nwhere J is the current density at a given location in a resistive material, E is the electric field at that location, and σ (sigma) is a material-dependent parameter called the conductivity, defined as the inverse of resistivity ρ (rho). This reformulation of Ohm's law is due to Gustav Kirchhoff.\n\n## History\n\nIn January 1781, before Georg Ohm's work, Henry Cavendish experimented with Leyden jars and glass tubes of varying diameter and length filled with salt solution. He measured the current by noting how strong a shock he felt as he completed the circuit with his body. Cavendish wrote that the \"velocity\" (current) varied directly as the \"degree of electrification\" (voltage). He did not communicate his results to other scientists at the time, and his results were unknown until James Clerk Maxwell published them in 1879.\nFrancis Ronalds delineated \"intensity\" (voltage) and \"quantity\" (current) for the dry pile—a high voltage source—in 1814 using a gold-leaf electrometer. He found for a dry pile that the relationship between the two parameters was not proportional under certain meteorological conditions.\nOhm did his work on resistance in the years 1825 and 1826, and published his results in 1827 as the book Die galvanische Kette, mathematisch bearbeitet (\"The galvanic circuit investigated mathematically\"). He drew considerable inspiration from Joseph Fourier's work on heat conduction in the theoretical explanation of his work. For experiments, he initially used voltaic piles, but later used a thermocouple as this provided a more stable voltage source in terms of internal resistance and constant voltage. He used a galvanometer to measure current, and knew that the voltage between the thermocouple terminals was proportional to the junction temperature. He then added test wires of varying length, diameter, and material to complete the circuit. He found that his data could be modeled through the equation\nx=ab+ℓ,\nwhere x was the reading from the galvanometer, ℓ was the length of the test conductor, a depended on the thermocouple junction temperature, and b was a constant of the entire setup. From this, Ohm determined his law of proportionality and published his results.\n\nIn modern notation we would write,\nI=ℰr+R,\nwhere ℰ is the open-circuit emf of the thermocouple, r is the internal resistance of the thermocouple and R is the resistance of the test wire. In terms of the length of the wire this becomes,\nI=ℰr+ℛℓ,\nwhere ℛ is the resistance of the test wire per unit length. Thus, Ohm's coefficients are,\na=ℰℛ,b=𝓇ℛ.\n\nOhm's law was probably the most important of the early quantitative descriptions of the physics of electricity. We consider it almost obvious today. When Ohm first published his work, this was not the case; critics reacted to his treatment of the subject with hostility. They called his work a \"web of naked fancies\" and the Minister of Education proclaimed that \"a professor who preached such heresies was unworthy to teach science.\" The prevailing scientific philosophy in Germany at the time asserted that experiments need not be performed to develop an understanding of nature because nature is so well ordered, and that scientific truths may be deduced through reasoning alone. Also, Ohm's brother Martin, a mathematician, was battling the German educational system. These factors hindered the acceptance of Ohm's work, and his work did not become widely accepted until the 1840s. However, Ohm received recognition for his contributions to science well before he died.\nIn the 1850s, Ohm's law was widely known and considered proved. Alternatives such as \"Barlow's law\", were discredited, in terms of real applications to telegraph system design, as discussed by Samuel F. B. Morse in 1855.\nThe electron was discovered in 1897 by J. J. Thomson, and it was quickly realized that it was the particle (charge carrier) that carried electric currents in electric circuits. In 1900, the first (classical) model of electrical conduction, the Drude model, was proposed by Paul Drude, which finally gave a scientific explanation for Ohm's law. In this model, a solid conductor consists of a stationary lattice of atoms (ions), with conduction electrons moving randomly in it. A voltage across a conductor causes an electric field, which accelerates the electrons in the direction of the electric field, causing a drift of electrons which is the electric current. However the electrons collide with atoms which causes them to scatter and randomizes their motion, thus converting kinetic energy to heat (thermal energy). Using statistical distributions, it can be shown that the average drift velocity of the electrons, and thus the current, is proportional to the electric field, and thus the voltage, over a wide range of voltages.\nThe development of quantum mechanics in the 1920s modified this picture somewhat, but in modern theories the average drift velocity of electrons can still be shown to be proportional to the electric field, thus deriving Ohm's law. In 1927 Arnold Sommerfeld applied the quantum Fermi-Dirac distribution of electron energies to the Drude model, resulting in the free electron model. A year later, Felix Bloch showed that electrons move in waves (Bloch electrons) through a solid crystal lattice, so scattering off the lattice atoms as postulated in the Drude model is not a major process; the electrons scatter off impurity atoms and defects in the material. The final successor, the modern quantum band theory of solids, showed that the electrons in a solid cannot take on any energy as assumed in the Drude model but are restricted to energy bands, with gaps between them of energies that electrons are forbidden to have. The size of the band gap is a characteristic of a particular substance which has a great deal to do with its electrical resistivity, explaining why some substances are electrical conductors, some semiconductors, and some insulators.\nWhile the old term for electrical conductance, the mho (the inverse of the resistance unit ohm), is still used, a new name, the siemens, was adopted in 1971, honoring Ernst Werner von Siemens. The siemens is preferred in formal papers.\nIn the 1920s, it was discovered that the current through a practical resistor actually has statistical fluctuations, which depend on temperature, even when voltage and resistance are exactly constant; this fluctuation, now known as Johnson–Nyquist noise, is due to the discrete nature of charge. This thermal effect implies that measurements of current and voltage that are taken over sufficiently short periods of time will yield ratios of V/I that fluctuate from the value of R implied by the time average or ensemble average of the measured current; Ohm's law remains correct for the average current, in the case of ordinary resistive materials.\nOhm's work long preceded Maxwell's equations and any understanding of frequency-dependent effects in AC circuits. Modern developments in electromagnetic theory and circuit theory do not contradict Ohm's law when they are evaluated within the appropriate limits.\n\n## Scope\nOhm's law is an empirical law, a generalization from many experiments that have shown that current is approximately proportional to electric field for most materials. It is less fundamental than Maxwell's equations and is not always obeyed. Any given material will break down under a strong-enough electric field, and some materials of interest in electrical engineering are \"non-ohmic\" under weak fields.\nOhm's law has been observed on a wide range of length scales. In the early 20th century, it was thought that Ohm's law would fail at the atomic scale, but experiments have not borne out this expectation. As of 2012, researchers have demonstrated that Ohm's law works for silicon wires as small as four atoms wide and one atom high.\n\n## Microscopic origins\n\nThe dependence of the current density on the applied electric field is essentially quantum mechanical in nature; (see Classical and quantum conductivity.) A qualitative description leading to Ohm's law can be based upon classical mechanics using the Drude model developed by Paul Drude in 1900.\nThe Drude model treats electrons (or other charge carriers) like pinballs bouncing among the ions that make up the structure of the material. Electrons will be accelerated in the opposite direction to the electric field by the average electric field at their location. With each collision, though, the electron is deflected in a random direction with a velocity that is much larger than the velocity gained by the electric field. The net result is that electrons take a zigzag path due to the collisions, but generally drift in a direction opposing the electric field.\nThe drift velocity then determines the electric current density and its relationship to E and is independent of the collisions. Drude calculated the average drift velocity from p = −eEτ where p is the average momentum, −e is the charge of the electron and τ is the average time between the collisions. Since both the momentum and the current density are proportional to the drift velocity, the current density becomes proportional to the applied electric field; this leads to Ohm's law.\n\n## Hydraulic analogy\nA hydraulic analogy is sometimes used to describe Ohm's law. Water pressure, measured by pascals (or PSI), is the analog of voltage because establishing a water pressure difference between two points along a (horizontal) pipe causes water to flow. The water volume flow rate, as in liters per second, is the analog of current, as in coulombs per second. Finally, flow restrictors—such as apertures placed in pipes between points where the water pressure is measured—are the analog of resistors. We say that the rate of water flow through an aperture restrictor is proportional to the difference in water pressure across the restrictor. Similarly, the rate of flow of electrical charge, that is, the electric current, through an electrical resistor is proportional to the difference in voltage measured across the resistor. More generally, the hydraulic head may be taken as the analog of voltage, and Ohm's law is then analogous to Darcy's law which relates hydraulic head to the volume flow rate via the hydraulic conductivity.\nFlow and pressure variables can be calculated in fluid flow network with the use of the hydraulic ohm analogy. The method can be applied to both steady and transient flow situations. In the linear laminar flow region, Poiseuille's law describes the hydraulic resistance of a pipe, but in the turbulent flow region the pressure–flow relations become nonlinear.\nThe hydraulic analogy to Ohm's law has been used, for example, to approximate blood flow through the circulatory system.\n\n## Circuit analysis\n\nIn circuit analysis, three equivalent expressions of Ohm's law are used interchangeably:\nI=VRorV=IRorR=VI.\nEach equation is quoted by some sources as the defining relationship of Ohm's law,\nor all three are quoted, or derived from a proportional form,\nor even just the two that do not correspond to Ohm's original statement may sometimes be given.\nThe interchangeability of the equation may be represented by a triangle, where V (voltage) is placed on the top section, the I (current) is placed to the left section, and the R (resistance) is placed to the right. The divider between the top and bottom sections indicates division (hence the division bar).\n\n### Resistive circuits\nResistors are circuit elements that impede the passage of electric charge in agreement with Ohm's law, and are designed to have a specific resistance value R. In schematic diagrams, a resistor is shown as a long rectangle or zig-zag symbol. An element (resistor or conductor) that behaves according to Ohm's law over some operating range is referred to as an ohmic device (or an ohmic resistor) because Ohm's law and a single value for the resistance suffice to describe the behavior of the device over that range.\nOhm's law holds for circuits containing only resistive elements (no capacitances or inductances) for all forms of driving voltage or current, regardless of whether the driving voltage or current is constant (DC) or time-varying such as AC. At any instant of time Ohm's law is valid for such circuits.\nResistors which are in series or in parallel may be grouped together into a single \"equivalent resistance\" in order to apply Ohm's law in analyzing the circuit.\n\n### Reactive circuits with time-varying signals\nWhen reactive elements such as capacitors, inductors, or transmission lines are involved in a circuit to which AC or time-varying voltage or current is applied, the relationship between voltage and current becomes the solution to a differential equation, so Ohm's law (as defined above) does not directly apply since that form contains only resistances R (or conductances G) having real values, not complex impedances Z (or admittances Y) which may be expressed in terms of capacitance (C) or inductance (L).\nEquations for time-invariant AC circuits take the same form as Ohm's law. However, the variables are generalized to complex numbers and the current and voltage waveforms are complex exponentials.\nIn this approach, a voltage or current waveform takes the form Aest, where t is time, s is a complex parameter, and A is a complex scalar. In any linear time-invariant system, all of the currents and voltages can be expressed with the same s parameter as the input to the system, allowing the time-varying complex exponential term to be canceled out and the system described algebraically in terms of the complex scalars in the current and voltage waveforms.\nThe complex generalization of resistance is impedance, usually denoted Z; likewise, the complex generalization of conductance is admittance, usually denoted Y with Y=1/Z. It can be shown that for an inductor,\nZ=sLor, in terms of admittance,Y=1sL\nand for a capacitor,\nZ=1sCor, in terms of admittance,Y=sC.\nWe can now write,\nV=ZIorI=YV\nwhere V and I are the complex scalars in the voltage and current respectively and Z is the complex impedance.\nThis form of Ohm's law, with Z (or Y) taking the place of R (or G), generalizes the simpler form. When Z (or Y) is complex, only its real part is responsible for dissipating heat.\nIn a general AC circuit, Z (or Y) varies strongly with the frequency parameter s, and so also will the relationship between voltage and current.\nFor the common case of a steady sinusoid, the s parameter is taken to be jω (with j the imaginary unit and ω the angular frequency of the sinusoid), corresponding to a complex sinusoid Ae jωt. The real parts of such complex current and voltage waveforms describe the actual sinusoidal currents and voltages in a circuit, which can be in different phases due to the different complex scalars.\n\n### Linear approximations\n\nOhm's law is one of the basic equations used in the analysis of electrical circuits. It applies to both metal conductors and circuit components (resistors) specifically made for this behaviour. Both are ubiquitous in electrical engineering. Materials and components that obey Ohm's law are described as \"ohmic\" which means they produce the same value for resistance or conductance (R = V/I) regardless of the value of V or I which is applied and whether the applied voltage or current is DC (direct current) of either positive or negative polarity or AC (alternating current).\nIn a true ohmic device, the same value of resistance will be calculated from R = V/I regardless of the value of the applied voltage V. That is, the ratio of V/I is constant, and when current is plotted as a function of voltage the curve is linear (a straight line). If voltage is forced to some value V, then that voltage V divided by measured current I will equal R. Or if the current is forced to some value I, then the measured voltage V divided by that current I is also R. Since the plot of I versus V is a straight line, then it is also true that for any set of two different voltages V1 and V2 applied across a given device of resistance R, producing currents I1 = V1/R and I2 = V2/R, that the ratio (V1 − V2)/(I1 − I2) is also a constant equal to R. The operator \"delta\" (Δ) is used to represent a difference in a quantity, so we can write ΔV = V1 − V2 and ΔI = I1 − I2. Summarizing, for any truly ohmic device having resistance R, V/I = ΔV/ΔI = R for any applied voltage or current or for the difference between any set of applied voltages or currents.\n\nThere are, however, components of electrical circuits which do not obey Ohm's law; that is, their relationship between current and voltage (their I–V curve) is nonlinear (or non-ohmic). An example is the p–n junction diode (curve at right). As seen in the figure, the current does not increase linearly with applied voltage for a diode. One can determine a value of current (I) for a given value of applied voltage (V) from the curve, but not from Ohm's law, since the value of \"resistance\" is not constant as a function of applied voltage. Further, the current only increases significantly if the applied voltage is positive, not negative. The ratio V/I for some point along the nonlinear curve is sometimes called the static, or chordal, or DC, resistance, but as seen in the figure the value of total V over total I varies depending on the particular point along the nonlinear curve which is chosen. This means the \"DC resistance\" V/I at some point on the curve is not the same as what would be determined by applying an AC signal having peak amplitude ΔV volts or ΔI amps centered at that same point along the curve and measuring ΔV/ΔI. However, in some diode applications, the AC signal applied to the device is small and it is possible to analyze the circuit in terms of the dynamic, small-signal, or incremental resistance, defined as the one over the slope of the V–I curve at the average value (DC operating point) of the voltage (that is, one over the derivative of current with respect to voltage). For sufficiently small signals, the dynamic resistance allows the Ohm's law small signal resistance to be calculated as approximately one over the slope of a line drawn tangentially to the V–I curve at the DC operating point.\n\n## Temperature effects\nOhm's law has sometimes been stated as, \"for a conductor in a given state, the electromotive force is proportional to the current produced. \"That is, that the resistance, the ratio of the applied electromotive force (or voltage) to the current, \"does not vary with the current strength.\"The qualifier \"in a given state\" is usually interpreted as meaning \"at a constant temperature,\" since the resistivity of materials is usually temperature dependent. Because the conduction of current is related to Joule heating of the conducting body, according to Joule's first law, the temperature of a conducting body may change when it carries a current. The dependence of resistance on temperature therefore makes resistance depend upon the current in a typical experimental setup, making the law in this form difficult to directly verify. Maxwell and others worked out several methods to test the law experimentally in 1876, controlling for heating effects. Usually, the measurements of a sample resistance are carried out at low currents to prevent Joule heating. However, even a small current causes heating(cooling) at the first(second) sample contact due to the Peltier effect. The temperatures at the sample contacts become different, their difference is linear in current. The voltage drop across the circuit includes additionally the Seebeck thermoelectromotive force which again is again linear in current. As a result, there exists a thermal correction to the sample resistance even at negligibly small current. The magnitude of the correction could be comparable with the sample resistance.\n\n## Relation to heat conduction\n\nOhm's principle predicts the flow of electrical charge (i.e. current) in electrical conductors when subjected to the influence of voltage differences; Jean-Baptiste-Joseph Fourier's principle predicts the flow of heat in heat conductors when subjected to the influence of temperature differences.\nThe same equation describes both phenomena, the equation's variables taking on different meanings in the two cases. Specifically, solving a heat conduction (Fourier) problem with temperature (the driving \"force\") and flux of heat (the rate of flow of the driven \"quantity\", i.e. heat energy) variables also solves an analogous electrical conduction (Ohm) problem having electric potential (the driving \"force\") and electric current (the rate of flow of the driven \"quantity\", i.e. charge) variables.\nThe basis of Fourier's work was his clear conception and definition of thermal conductivity. He assumed that, all else being the same, the flux of heat is strictly proportional to the gradient of temperature. Although undoubtedly true for small temperature gradients, strictly proportional behavior will be lost when real materials (e.g. ones having a thermal conductivity that is a function of temperature) are subjected to large temperature gradients.\nA similar assumption is made in the statement of Ohm's law: other things being alike, the strength of the current at each point is proportional to the gradient of electric potential. The accuracy of the assumption that flow is proportional to the gradient is more readily tested, using modern measurement methods, for the electrical case than for the heat case.\n\n## Other versions\nOhm's law, in the form above, is an extremely useful equation in the field of electrical/electronic engineering because it describes how voltage, current and resistance are interrelated on a \"macroscopic\" level, that is, commonly, as circuit elements in an electrical circuit. Physicists who study the electrical properties of matter at the microscopic level use a closely related and more general vector equation, sometimes also referred to as Ohm's law, having variables that are closely related to the V, I, and R scalar variables of Ohm's law, but which are each functions of position within the conductor. Physicists often use this continuum form of Ohm's law:\n𝐄=ρ𝐉\nwhere E is the electric field vector with units of volts per meter (analogous to V of Ohm's law which has units of volts), J is the current density vector with units of amperes per unit area (analogous to I of Ohm's law which has units of amperes), and ρ \"rho\" is the resistivity with units of ohm·meters (analogous to R of Ohm's law which has units of ohms). The above equation is also written as J = σE where σ \"sigma\" is the conductivity which is the reciprocal of ρ.\n\nThe voltage between two points is defined as:\nΔV=−∫𝐄⋅dℓ\nwith dℓ the element of path along the integration of electric field vector E. If the applied E field is uniform and oriented along the length of the conductor as shown in the figure, then defining the voltage V in the usual convention of being opposite in direction to the field (see figure), and with the understanding that the voltage V is measured differentially across the length of the conductor allowing us to drop the Δ symbol, the above vector equation reduces to the scalar equation:\nV=Eℓ  or  E=Vℓ.\nSince the E field is uniform in the direction of wire length, for a conductor having uniformly consistent resistivity ρ, the current density J will also be uniform in any cross-sectional area and oriented in the direction of wire length, so we may write:\nJ=Ia.\nSubstituting the above 2 results (for E and J respectively) into the continuum form shown at the beginning of this section:\nVℓ=IaρorV=Iρℓa.\nThe electrical resistance of a uniform conductor is given in terms of resistivity by:\nR=ρℓa\nwhere ℓ is the length of the conductor in SI units of meters, a is the cross-sectional area (for a round wire a = πr2 if r is radius) in units of meters squared, and ρ is the resistivity in units of ohm·meters.\nAfter substitution of R from the above equation into the equation preceding it, the continuum form of Ohm's law for a uniform field (and uniform current density) oriented along the length of the conductor reduces to the more familiar form:\nV=IR.\nA perfect crystal lattice, with low enough thermal motion and no deviations from periodic structure, would have no resistivity, but a real metal has crystallographic defects, impurities, multiple isotopes, and thermal motion of the atoms. Electrons scatter from all of these, resulting in resistance to their flow.\nThe more complex generalized forms of Ohm's law are important to condensed matter physics, which studies the properties of matter and, in particular, its electronic structure. In broad terms, they fall under the topic of constitutive equations and the theory of transport coefficients.\n\n### Magnetic effects\nIf an external B-field is present and the conductor is not at rest but moving at velocity v, then an extra term must be added to account for the current induced by the Lorentz force on the charge carriers.\n𝐉=σ(𝐄+𝐯×𝐁)\nIn the rest frame of the moving conductor this term drops out because v = 0. There is no contradiction because the electric field in the rest frame differs from the E-field in the lab frame: E′  = E + v × B.\nElectric and magnetic fields are relative, see Lorentz transformation.\nIf the current J is alternating because the applied voltage or E-field varies in time, then reactance must be added to resistance to account for self-inductance, see electrical impedance. The reactance may be strong if the frequency is high or the conductor is coiled.\n\n### Conductive fluids\nIn a conductive fluid, such as a plasma, there is a similar effect. Consider a fluid moving with the velocity 𝐯 in a magnetic field 𝐁. The relative motion induces an electric field 𝐄 which exerts electric force on the charged particles giving rise to an electric current 𝐉. The equation of motion for the electron gas, with a number density ne, is written as\nmened𝐯edt=−nee𝐄+nemeν(𝐯i−𝐯e)−ene𝐯e×𝐁,\nwhere e, me and 𝐯e are the charge, mass and velocity of the electrons, respectively. Also, ν is the frequency of collisions of the electrons with ions which have a velocity field 𝐯i. Since, the electron has a very small mass compared with that of ions, we can ignore the left hand side of the above equation to write\nσ(𝐄+𝐯×𝐁)=𝐉,\nwhere we have used the definition of the current density, and also put σ=nee2νme which is the electrical conductivity. This equation can also be equivalently written as\n𝐄+𝐯×𝐁=ρ𝐉,\nwhere ρ=σ−1 is the electrical resistivity. It is also common to write η instead of ρ which can be confusing since it is the same notation used for the magnetic diffusivity defined as η=1/μ0σ.",
+  "generated": {
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "at": "2026-12-02T15:12:57.843Z"
+  }
+}

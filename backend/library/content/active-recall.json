@@ -1,0 +1,360 @@
+{
+  "slug": "active-recall",
+  "audience": "general",
+  "subject": {
+    "en": "Study skills",
+    "am": "የጥናት ክህሎቶች (Study skills)"
+  },
+  "title": {
+    "en": "Active recall (the testing effect)",
+    "am": "ንቁ የማስታወስ ዘዴ (Active recall) (የፈተና ውጤት ተፅዕኖ - The testing effect)"
+  },
+  "summary": {
+    "en": "Active recall, also known as the testing effect, improves long-term memory and learning by actively retrieving information rather than passively reviewing it. Utilizing challenging retrieval practices, feedback, and spaced repetition helps learners retain knowledge, identify gaps, and transfer concepts to new contexts.",
+    "am": "ንቁ የማስታወስ ዘዴ (Active recall) የፈተና ውጤት ተፅዕኖ (The testing effect) በመባልም ይታወቃል። መረጃዎችን በፓሲቭ (passive) መንገድ ከመድገም ይልቅ ከአእምሮ ውስጥ በንቃት በማውጣት የረጅም ጊዜ ማስታወስን እና ትምህርትን ያሻሽላል። ፈታኝ የማስታወስ ልምምዶችን፣ ግብረመልስን (feedback) እና የተራራቁ ድግግሞሾችን (spaced repetition) መጠቀም ተማሪዎች እውቀትን እንዲይዙ፣ ክፍተቶችን እንዲለዩ እና ፅንሰ-ሀሳቦችን ወደ አዲስ ሁኔታዎች እንዲያስተላልፉ ይረዳል።"
+  },
+  "notes": {
+    "en": "## Overview\nActive recall, also called the testing effect, retrieval practice, practice testing, or test-enhanced learning, improves long-term memory when part of the learning period is devoted to retrieving information from memory. Using tests as a teaching tool rather than just an assessment tool yields much better learning results compared to passive studying or reading alone.\n\n## Key ideas\n### The power of active repetition\n* Active repetition is far more effective than passive repetition like simply re-reading a text.\n* Alternating between reading and attempting to recall items enormously enhances the efficiency of learning and long-term retention.\n\n### Test difficulty and retrieval effort\n* Difficult but successful retrievals are better for memory than easier successful retrievals, a concept known as desirable difficulty.\n* Increased test difficulty leads to lower initial performance but results in much better long-term retention and transfer of knowledge.\n* Even unsuccessful retrieval can enhance learning because the effort of trying to generate the thought helps with future retention.\n\n### Test format and feedback\n* While the act of retrieval is what mainly drives learning, short-answer tests and essays produce greater gains than multiple-choice tests.\n* Combining retrieval practice with immediate feedback is significantly more beneficial than testing without feedback.\n* Cued recall makes retrieval easier in the short term, but reduces long-term retrieval strength over time compared to more effortful recall.\n\n### Pre-testing and spaced repetition\n* Pre-testing material before it has been formally learned (errorful generation) aids subsequent learning performance when feedback or further study is provided.\n* Spaced repetition and introducing a delay before testing increases the testing effect, though the optimal delay depends on the time of day the studying took place.\n\n## Key terms\n* **Active recall** — A learning strategy where information is actively retrieved from memory rather than passively reviewed.\n* **Storage strength** — A measure of how well an item is learned in memory.\n* **Retrieval strength** — A measure of how easily an item can be called back to mind.\n* **Desirable difficulty** — The principle that challenging learning tasks require more effort, which results in longer-lasting retention.\n* **Pre-testing effect** — The improvement in subsequent learning performance that happens when individuals are tested on material before they study it.\n* **Transfer-appropriate processing** — The idea that test results are higher when the format used to encode information matches the format used for retrieval.\n\n## Example\nWhen learning a new language, studying unfamiliar words instead of familiar ones creates a desirable difficulty. Although it feels harder at first, this increased effort leads to greater overall learning and better long-term retention of the vocabulary.\n\n## Remember\n* Active retrieval of information vastly outperforms passive reading and re-studying.\n* Difficult retrieval tasks require more effort, but they build much stronger, long-lasting memories.\n* Feedback combined with testing is crucial for identifying knowledge gaps and correcting errors.\n* Pre-testing material before a lecture or study session helps focus attention and improves later learning.\n* Using varied question formats and spaced repetition helps transfer knowledge effectively to new contexts.",
+    "am": "## አጠቃላይ እይታ (Overview)\nንቁ የማስታወስ ዘዴ (Active recall) የፈተና ውጤት ተፅዕኖ (The testing effect)፣ የማስታወስ ልምምድ (retrieval practice)፣ የልምምድ ፈተና ወይም በፈተና የታገዘ ትምህርት በመባልም ይጠራል። የትምህርት ጊዜ የተወሰነ ክፍል መረጃን ከአእምሮ ውስጥ በማስታወስ ላይ ሲውል የረጅም ጊዜ ማስታወስን ያሻሽላል። ፈተናዎችን እንደ መገምገሚያ መሣሪያ ብቻ ሳይሆን እንደ ማስተማሪያ መሣሪያ መጠቀም ከፓሲቭ (passive) ንባብ ወይም ብቻውን ከማንበብ ጋር ሲወዳደር እጅግ የተሻለ የትምህርት ውጤት ያስገኛል።\n\n## ዋና ዋና ሀሳቦች (Key ideas)\n### የንቁ ድግግሞሽ ኃይል (The power of active repetition)\n* ንቁ ድግግሞሽ (Active repetition) እንደ ጽሑፍን ዳግም ማንበብ ካሉ ፓሲቭ (passive) ድግግሞሾች እጅግ የላቀ ውጤት አለው።\n* ማንበብን እና ነገሮችን ለማስታወስ መሞከርን መቀያየር የትምህርትን ቅልጥፍና እና የረጅም ጊዜ ማስታወስን በከፍተኛ ሁኔታ ያሻሽላል።\n\n### የፈተና አስቸጋሪነት እና የማስታወስ ጥረት (Test difficulty and retrieval effort)\n* አስቸጋሪነታቸው የሰላ እና የተሳካ የማስታወስ ሂደቶች ከቀላል ስኬታማ ማስታወስ ይልቅ ለትውስታ የተሻሉ ናቸው፤ ይህ ጽንሰ-ሀሳብ ተፈላጊ አስቸጋሪነት (desirable difficulty) በመባል ይታወቃል።\n* የፈተና አስቸጋሪነት መጨመር የመጀመሪያ አፈጻጸም ዝቅ እንዲል ቢያደርግም፣ የተሻለ የረጅም ጊዜ ማስታወስን እና የእውቀት ማስተላለፍን ያስገኛል።\n* ያልተሳካ ማስታወስ እንኳን ትምህርትን ሊያሻሽል ይችላል፣ ምክንያቱም ሃሳብን ለማመንጨት የሚደረገው ጥረት ለወደፊት ማስታወስ ይረዳል።\n\n### የፈተና ቅርጸት እና ግብረመልስ (Test format and feedback)\n* የማስታወስ ተግባር ራሱ ትምህርትን ዋናው ነጂ ቢሆንም፣ አጭር መልስ የሚጠይቁ ፈተናዎች እና ድርሰቶች ከብዙ ምርጫ (multiple-choice) ፈተናዎች የበለጠ ዕድገት ያስገኛሉ።\n* የማስታወስ ልምምድን ከቀጥታ ግብረመልስ (feedback) ጋር ማቀናጀት ግብረመልስ ከሌለው ፈተና ጋር ሲወዳደር እጅግ የላቀ ጠቀሜታ አለው።\n* ፍንጭ የተሰጠበት ማስታወስ (Cued recall) በአጭር ጊዜ ውስጥ ማስታወስን ቀላል ያደርገዋል፣ ነገር ግን ከጠንካራ ማስታወስ ጋር ሲወዳደር የረጅም ጊዜ የማስታወስ ጥንካሬን ይቀንሳል።\n\n### ቅድመ-ፈተና እና የተራራቀ ድግግሞሽ (Pre-testing and spaced repetition)\n* ከመማሩ በፊት ቁሳቁሶችን በቅድመ-ፈተና መፈተሽ (የስህተት አመንጨነት - errorful generation) ግብረመልስ ወይም ተጨማሪ ጥናት ሲሰጥ ቀጣይ የትምህርት አፈጻጸምን ይረዳል።\n* የተራራቀ ድግግሞሽ (Spaced repetition) እና ከመፈተኑ በፊት መዘግየትን ማስተዋወቅ የፈተናውን ውጤት ይጨምራል፣ ምንም እንኳን ተስማሚው መዘግየት ጥናቱ በተካሄደበት የቀኑ ሰዓት ላይ የሚወሰን ቢሆንም።\n\n## ዋና ዋና ቃላት (Key terms)\n* **ንቁ የማስታወስ ዘዴ (Active recall)** — መረጃዎችን በፓሲቭ (passive) መንገድ ከመገምገም ይልቅ ከአእምሮ ውስጥ በንቃት የሚገኝበት የትምህርት ስትራቴጂ።\n* **የማከማቻ ጥንካሬ (Storage strength)** — አንድ ንጥል በአእምሮ ውስጥ ምን ያህል በጥሩ ሁኔታ እንደተማረ መለኪያ።\n* **የማስታወስ ጥንካሬ (Retrieval strength)** — አንድ ንጥል ወደ አእምሮ ለመመለስ ምን ያህል ቀላል እንደሆነ መለኪያ።\n* **ተፈላጊ አስቸጋሪነት (Desirable difficulty)** — ፈታኝ የትምህርት ተግባራት የበለጠ ጥረት የሚጠይቁ መሆናቸውን እና ይህም የረጅም ጊዜ ማስታወስን እንደሚያስገኝ የሚያሳይ መርህ።\n* **የቅድመ-ፈተና ተፅዕኖ (Pre-testing effect)** — ግለሰቦች ከማጥናታቸው በፊት ባሉት ቁሳቁሶች ላይ ሲፈተኑ በቀጣይ የትምህርት አፈጻጸም ላይ የሚታይ መሻሻልን የሚያሳይ።\n* **ከሂደት ጋር የተጣጣመ ትንተና (Transfer-appropriate processing)** — መረጃን ለመቅረጽ የሚያገለግለው ቅርጸት ከማስታወስ ጋር ጥቅም ላይ ከሚውለው ቅርጸት ጋር ሲዛመድ የፈተና ውጤቶች ከፍ ይላሉ የሚለው ሀሳብ።\n\n## ምሳሌ (Example)\nአዲስ ቋንቋ ሲማሩ፣ በደንብ ከሚታወቁ ቃላት ይልቅ ያልተለመዱ ቃላትን ማጥናት ተፈላጊ አስቸጋሪነትን (desirable difficulty) ይፈጥራል። ምንም እንኳን በመጀመሪያ ከባድ ቢመስልም፣ ይህ የጨመረው ጥረት ወደ አጠቃላይ ትምህርት እና የቃላት አጠቃቀም የተሻለ የረጅም ጊዜ ማስታወስ ይመራል።\n\n## አስታውሱ (Remember)\n* ንቁ መረጃዎችን ማስታወስ ከፓሲቭ (passive) ንባብ እና ድጋሚ ጥናት በእጅጉ ይበልጣል።\n* ፈታኝ የማስታወስ ተግባራት የበለጠ ጥረት ይጠይቃሉ፣ነገር ግን በጣም ጠንካራ እና የረጅም ጊዜ ትዝታዎችን ይገነባሉ።\n* ከፈተና ጋር የተጣመረ ግብረመልስ (feedback) የእውቀት ክፍተቶችን ለመለየት እና ስህተቶችን ለማስተካከል ወሳኝ ነው።\n* ከትምህርት ወይም ከጥናት ክፍለ ጊዜ በፊት ቁሳቁሶችን በቅድመ-ፈተና መፈተሽ ትኩረትን ለመሰብሰብ ይረዳል እንዲሁም የኋላ ትምህርትን ያሻሽላል።\n* የተለያዩ የጥያቄ ቅርጸቶችን እና የተራራቁ ድግግሞሾችን መጠቀም እውቀትን ውጤታማ በሆነ መንገድ ወደ አዲስ አውዶች ለማስተላለፍ ይረዳል።"
+  },
+  "cards": {
+    "en": [
+      {
+        "question": "What is the testing effect?",
+        "answer": "It is the suggestion that long-term memory is increased when part of the learning period is devoted to retrieving information from memory.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "How does testing compare to passive studying like reading?",
+        "answer": "Testing prior knowledge is more beneficial for learning compared to only reading or passively studying material.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What is passive repetition?",
+        "answer": "Passive repetition involves simply re-reading a list or text without trying to recall it from memory.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What is active repetition?",
+        "answer": "Active repetition means recalling information to mind without reference to the text before forgetting has begun.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What does the retrieval effort hypothesis state?",
+        "answer": "It states that difficult but successful retrievals are better for memory than easier successful retrievals.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "Does test format impact the results of retrieval practice?",
+        "answer": "The format does not heavily impact results because the core process of retrieval aids learning, though short-answer tests or essays show greater gains than multiple-choice tests.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What is the pre-testing effect?",
+        "answer": "It is testing material before it has been formally learned, which leads to better subsequent learning performance when feedback is provided.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "Why is getting feedback important during retrieval practice?",
+        "answer": "Combining a desirable test difficulty with feedback is more beneficial for learning than studying or testing without feedback.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "How does sleep affect the timing of tests?",
+        "answer": "Studying during the day should be tested in the evening with a delay, while studying in the evening should have an immediate test due to the effect sleep has on memory.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What are storage strength and retrieval strength?",
+        "answer": "Storage strength measures how well an item is learned, while retrieval strength measures how well an item can be retrieved.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What is the Read, Recite, Review method?",
+        "answer": "It is a proposed method that combines retrieval practice with feedback.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Can even unsuccessful retrieval enhance learning?",
+        "answer": "Yes, even unsuccessful retrieval can enhance learning because creating the thought helps with retention due to the generation effect.",
+        "difficulty": "medium"
+      }
+    ],
+    "am": [
+      {
+        "question": "የመሞከሪያ ውጤት (testing effect) ምንድን ነው?",
+        "answer": "የትምህርት ጊዜ አካል መረጃን ከማስታወስ (retrieving information) ጋር ሲያያዝ የረጅም ጊዜ ማስታወስ ችሎታ (long-term memory) ይጨምራል የሚል ሐሳብ ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "ሙከራ (testing) ከማንበብ ጋር ከመሳሰሉ ተገብሮ ጥናቶች ጋር ሲወዳደር ምን ይመስላል?",
+        "answer": "ቀደም ሲል ያለውን እውቀት መፈተሽ ከማንበብ ወይም ቁሳቁሶችን ተገብሮ ከማጥናት (passively studying) አንጻር ለትምህርት የበለጠ ይጠቅማል።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "ተገብሮ ድግግሞሽ (passive repetition) ምንድን ነው?",
+        "answer": "ተገብሮ ድግግሞሽ ማለት ከማስታወስ ለመመለስ ሳይሞክሩ ዝርዝር ወይም ጽሑፍን በቀላሉ እንደገና ማንበብ ነው።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "ንቁ ድግግሞሽ (active repetition) ምንድን ነው?",
+        "answer": "ንቁ ድግግሞሽ ማለት ከመረሳት በፊት ከጽሑፉ ማጣቀሻ ውጪ መረጃን ወደ አእምሮ ማስታወስ ማለት ነው።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የማስታወስ ጥረት ግምት (retrieval effort hypothesis) ምን ይላል?",
+        "answer": "ከባድ ነገር ግን የተሳካ ማስታወስ ከቀላል የተሳካ ማስታወስ ይልቅ ለትምህርት የተሻለ ነው ይላል።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "የፈተና ቅርጸት (test format) በማስታወስ ልምምድ (retrieval practice) ውጤቶች ላይ ተጽዕኖ ያሳድራል?",
+        "answer": "ዋናው የማስታወስ ሂደት ትምህርትን ስለሚረዳ ቅርጸቱ ከፍተኛ ተጽዕኖ የለውም፣ ሆኖም አጭር መልስ ወይም ανέክስት ፈተናዎች ከብዙ ምርጫ (multiple-choice) ፈተናዎች የበለጠ እድገት ያሳያሉ።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "ቅድመ-ፈተና ውጤት (pre-testing effect) ምንድን ነው?",
+        "answer": "ቁሳቁሶችን በይፋ ከመማርዎ በፊት መፈተሽ ነው፣ ይህም ግብረመልስ (feedback) ሲሰጥ የተሻለ የትምህርት አፈጻጸም ያስገኛል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "በማስታወስ ልምምድ (retrieval practice) ወቅት ግብረመልስ (feedback) ማግኘት ለምን አስፈለገ?",
+        "answer": "ተፈላጊውን የፈተና አስቸጋሪነት ከግብረመልስ ጋር ማጣመር ያለግብረመልስ ከማጥናት ወይም ከመፈተሽ ይልቅ ለትምህርት የበለጠ ይጠቅማል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "እንቅልፍ በፈተናዎች ሰዓት ላይ ምን ተጽዕኖ ያሳድራል?",
+        "answer": "እንቅልፍ በማስታወስ ላይ ባለው ተጽዕኖ ምክንያት በቀን ውስጥ የተጠናው ማታ ዘግይቶ መፈተሽ አለበት፣ ማታ የተጠናው ግን ወዲያውኑ መፈተሽ አለበት።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "የማከማቻ ጥንካሬ (storage strength) እና የማስታወስ ጥንካሬ (retrieval strength) ምንድናቸው?",
+        "answer": "የማከማቻ ጥንካሬ አንድ ንጥል ምን ያህል እንደተማረ ይለካል፣ የማስታወስ ጥንካሬ ግን ንጥሉ ምን ያህል ሊታወስ እንደሚችል ይለካል።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "አንብብ፣ አጥና፣ ግምገማ (Read, Recite, Review) ዘዴ ምንድን ነው?",
+        "answer": "ይህ የማስታወስ ልምምድን (retrieval practice) ከግብረመልስ ጋር የሚያጣምር የታቀደ ዘዴ ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "ያልተሳካ ማስታወስ (unsuccessful retrieval) እንኳ ትምህርትን ማሻሻል ይችላል?",
+        "answer": "አዎ፣ ያልተሳካ ማስታወስ እንኳ ትምህርትን ማሻሻል ይችላል ምክንያቱም ሐሳብን መፍጠር በትውልድ ውጤት (generation effect) ምክንያት ማስታወስን ይረዳል።",
+        "difficulty": "medium"
+      }
+    ]
+  },
+  "quiz": {
+    "en": [
+      {
+        "question": "What is the primary difference between the testing effect and simply reading or studying material passively?",
+        "options": [
+          "Testing actively retrieves information from memory, which is more beneficial for long-term learning.",
+          "Passively reading material results in better long-term memory retention than testing.",
+          "Testing only works when you are taking a formal grade assessment.",
+          "Passive studying requires more effort than trying to recall information from memory."
+        ],
+        "correctAnswer": "Testing actively retrieves information from memory, which is more beneficial for long-term learning.",
+        "explanation": "The text explains that testing acts as a teaching tool because retrieving prior knowledge is more beneficial for learning compared to passively reading material.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "According to the retrieval effort hypothesis, how does the difficulty of a test affect your memory?",
+        "options": [
+          "Easier tests always yield better long-term memory results because they prevent frustration.",
+          "Difficult but successful retrievals are better for memory than easier successful retrievals.",
+          "The difficulty level of a test has no measurable impact on how well you retain information.",
+          "Harder tests only improve short-term recall and decrease overall long-term retention."
+        ],
+        "correctAnswer": "Difficult but successful retrievals are better for memory than easier successful retrievals.",
+        "explanation": "The retrieval effort hypothesis states that difficult but successful retrievals are better for memory than easier successful retrievals.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "How does immediate retrieval strength compare to long-term retrieval strength when studying versus testing?",
+        "options": [
+          "Tested words always maintain lower retrieval strength than restudied words at all times.",
+          "Restudied words have higher retrieval strength immediately after practice, but tested words are higher as time moves on.",
+          "There is no difference in retrieval strength between tested words and restudied words over time.",
+          "Tested words have higher retrieval strength immediately, but restudied words improve as time moves on."
+        ],
+        "correctAnswer": "Restudied words have higher retrieval strength immediately after practice, but tested words are higher as time moves on.",
+        "explanation": "The text notes that retrieval strength is typically higher for restudied words when tested immediately, whereas tested words show higher strength as time moves on.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "When studying in the evening, what timing is suggested for your test to maximize the effect of sleep on memory?",
+        "options": [
+          "An immediate test is recommended after studying in the evening.",
+          "You should wait at least one full week before testing yourself.",
+          "Testing should always be delayed until the following morning regardless of when you study.",
+          "Evening study sessions should never be followed by a test."
+        ],
+        "correctAnswer": "An immediate test is recommended after studying in the evening.",
+        "explanation": "The text states that studying in the day should be tested in the evening with a delay, but studying in the evening should have an immediate test due to the effect sleep has on memory.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What happens when you use cued recall instead of more demanding retrieval formats?",
+        "options": [
+          "It improves long-term retrieval strength over extended periods.",
+          "It eliminates the need for any future review of the material.",
+          "It reduces required retrieval strength, which can help short-term results but hinder long-term retrieval over time.",
+          "It guarantees that you will never forget the information you studied."
+        ],
+        "correctAnswer": "It reduces required retrieval strength, which can help short-term results but hinder long-term retrieval over time.",
+        "explanation": "Cued recall reduces required retrieval strength, helping short-term results but potentially hindering long-term retrieval over time due to reduced retrieval demand during practice.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What is the 'pre-testing effect' (or errorful generation)?",
+        "options": [
+          "Testing material before it has been learned, which can lead to better subsequent learning if feedback is given.",
+          "Taking a final exam before completing the course lectures.",
+          "Guessing answers on a test without ever receiving any feedback on your score.",
+          "Studying a textbook after you have already failed a class."
+        ],
+        "correctAnswer": "Testing material before it has been learned, which can lead to better subsequent learning if feedback is given.",
+        "explanation": "Pre-testing involves testing material before it is learned, which aids subsequent learning performance provided that feedback is given on correct answers.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "How do short-answer tests or essays compare to multiple-choice tests in terms of learning outcomes?",
+        "options": [
+          "Multiple-choice tests always produce much greater gains in results.",
+          "Short-answer tests or essays show greater gains in results when compared to multiple-choice tests.",
+          "There is no difference in results between short-answer tests and multiple-choice tests.",
+          "Multiple-choice tests require more effortful retrieval than essays."
+        ],
+        "correctAnswer": "Short-answer tests or essays show greater gains in results when compared to multiple-choice tests.",
+        "explanation": "The text explicitly states that when short-answer tests or essays are used, greater gains in results are seen compared to multiple-choice tests.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Why can removing flashcards too early in retrieval practice result in lower long-term retention?",
+        "options": [
+          "Because flashcards are only useful for learning foreign languages.",
+          "Because individuals may misinterpret practice card outcomes and drop them prematurely, leading to increased forgetting.",
+          "Because physical flashcards disrupt the brain's hippocampus regions.",
+          "Because flashcards replace the need for conceptual mapping."
+        ],
+        "correctAnswer": "Because individuals may misinterpret practice card outcomes and drop them prematurely, leading to increased forgetting.",
+        "explanation": "Individuals may not correctly interpret the outcome of practice cards, contributing to dropped cards that impact future retrieval attempts and result in lower results due to increased forgetting.",
+        "difficulty": "medium"
+      }
+    ],
+    "am": [
+      {
+        "question": "በፈተና ውጤት (testing effect) እና በቀላሉ ማቴሪያሎችን በግዴለሽነት ማንበብ ወይም ማጥናት መካከል ያለው ዋና ልዩነት ምንድን ነው?",
+        "options": [
+          "ፈተና ከማስታወስ ውስጥ መረጃን በንቃት ያወጣል፣ ይህም ለረጅም ጊዜ ትምህርት የበለጠ ጠቃሚ ነው።",
+          "ማቴሪያሎችን በግዴለሽነት ማንበብ ከፈተና ይልቅ የተሻለ የረጅም ጊዜ የማስታወስ ችሎታን ያስከትላል።",
+          "ፈተና የሚሰራው መደበኛ የውጤት ግምገማ ሲወስዱ ብቻ ነው።",
+          "ተለዋዋጭ ጥናት ከመረጃ ማስታወስ ይልቅ ብዙ ጥረት ይጠይቃል።"
+        ],
+        "correctAnswer": "ፈተና ከማስታወስ ውስጥ መረጃን በንቃት ያወጣል፣ ይህም ለረጅም ጊዜ ትምህርት የበለጠ ጠቃሚ ነው።",
+        "explanation": "ቀዳሚ እውቀትን ማውጣት ከማቴሪያሎች ተራ ንባብ ጋር ሲነፃፀር ለትምህርት የበለጠ ጠቃሚ ስለሆነ ፈተና እንደ የማስተማሪያ መሣሪያ ሆኖ ያገለግላል ይላል ጽሑፉ።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "እንደ መልሶ ማግኛ ጥረት መላምት (retrieval effort hypothesis)፣ የፈተናው አስቸጋሪነት በማስታወስዎ ላይ ምን ተጽዕኖ ያሳድራል?",
+        "options": [
+          "ቀላል ፈተናዎች ብስጭት ስለሚያስወግዱ ሁልጊዜ የተሻለ የረጅም ጊዜ የማስታወስ ውጤት ይሰጣሉ።",
+          "አስቸጋሪ ነገር ግን የተሳካ የማስታወስ ሂደት ከቀላል የተሳካ የማስታወስ ሂደት ለትውስታ ይሻላል።",
+          "የፈተናው አስቸጋሪነት ደረጃ መረጃን ምን ያህል እንደሚያስታውሱት ላይ የሚለካ ተጽዕኖ የለውም።",
+          "የከበዱ ፈተናዎች የአጭር ጊዜ ማስታወስን ብቻ ያሻሽላሉ እና አጠቃላይ የረጅም ጊዜ ማቆየትን ይቀንሳሉ።"
+        ],
+        "correctAnswer": "አስቸጋሪ ነገር ግን የተሳካ የማስታወስ ሂደት ከቀላል የተሳካ የማስታወስ ሂደት ለትውስታ ይሻላል።",
+        "explanation": "የመልሶ ማግኛ ጥረት መላምት አስቸጋሪ ነገር ግን የተሳካ የማስታወስ ሂደቶች ከቀላል የተሳካ የማስታወስ ሂደቶች ለትውስታ የተሻሉ እንደሆኑ ይገልጻል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "ሲያጠኑ ከፈተና ጋር ሲወዳደር አፋጣኝ የመልሶ ማግኛ ጥንካሬ (immediate retrieval strength) ከረጅም ጊዜ የመልሶ ማግኛ ጥንካሬ ጋር እንዴት ይነፃፀራል?",
+        "options": [
+          "የተፈተኑ ቃላት ሁልጊዜ ከእንደገና ከተጠና ቃላት ያነሰ የመልሶ ማግኛ ጥንካሬ አላቸው።",
+          "እንደገና የተጠና ቃላት ከተለማመዱ በኋላ ወዲያውኑ ከፍ ያለ የመልሶ ማግኛ ጥንካሬ አላቸው፣ ነገር ግን ጊዜ ሲሄድ የተፈተኑ ቃላት ከፍ ይላሉ።",
+          "ጊዜ ሲሄድ በተፈተኑ ቃላት እና እንደገና በተጠና ቃላት መካከል በመልሶ ማግኛ ጥንካሬ ላይ ምንም ልዩነት የለም።",
+          "የተፈተኑ ቃላት ወዲያውኑ ከፍ ያለ የመልሶ ማግኛ ጥንካሬ አላቸው፣ ነገር ግን ጊዜ ሲሄድ እንደገና የተጠና ቃላት ይሻሻላሉ።"
+        ],
+        "correctAnswer": "እንደገና የተጠና ቃላት ከተለማመዱ በኋላ ወዲያውኑ ከፍ ያለ የመልሶ ማግኛ ጥንካሬ አላቸው፣ ነገር ግን ጊዜ ሲሄድ የተፈተኑ ቃላት ከፍ ይላሉ።",
+        "explanation": "ጽሑፉ ወዲያውኑ ሲፈተን የመልሶ ማግኛ ጥንካሬ እንደገና ለተጠና ቃላት ከፍ ያለ እንደሆነ፣ ነገር ግን ጊዜ ሲሄድ የተፈተኑ ቃላት ከፍ ያለ ጥንካሬ እንደሚያሳዩ ያስተውላል።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "ማታ ላይ ሲያጠኑ፣ የእንቅልፍ በማስታወስ ላይ ያለውን ተጽዕኖ ከፍ ለማድረግ ለፈተናዎ ምን ዓይነት ጊዜ ይመከራል?",
+        "options": [
+          "ማታ ላይ ካጠኑ በኋላ ወዲያውኑ ፈተና እንዲወስዱ ይመከራል።",
+          "እራስዎን ከመፈተንዎ በፊት ቢያንስ አንድ ሙሉ ሳምንት መጠበቅ አለብዎት።",
+          "ከማጥናትዎ ሰዓት ውጪ ፈተና ሁልጊዜ በሚቀጥለው ጠዋት ላይ እንዲዘገይ መደረግ አለበት።",
+          "የማታ የጥናት ክፍለ ጊዜዎች ፈተና መከተል የለባቸውም።"
+        ],
+        "correctAnswer": "ማታ ላይ ካጠኑ በኋላ ወዲያውኑ ፈተና እንዲወስዱ ይመከራል።",
+        "explanation": "በቀን ውስጥ ማጥናት በፈተና መዘግየት በሌሊት መፈተን እንዳለበት ጽሑፉ ይገልጻል፣ ነገር ግን የእንቅልፍ በማስታወስ ላይ ባለው ተጽዕኖ ምክንያት የማታ ጥናት ወዲያውኑ ፈተና ሊኖረው ይገባል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "ከሚጠይቁ የመልሶ ማግኛ ቅርጸቶች ይልቅ ፍንጭ የተሰጠበትን ማስታወስ (cued recall) ሲጠቀሙ ምን ይከሰታል?",
+        "options": [
+          "ለእጅግ ረጅም ጊዜዎች የረጅም ጊዜ የመልሶ ማግኛ ጥንካሬን ያሻሽላል።",
+          "ለወደፊቱ የማቴሪያሉን ክለሳ አስፈላጊነት ያስወግዳል።",
+          "የአጭር ጊዜ ውጤቶችን ሊረዳ የሚችል ነገር ግን በጊዜ ሂደት የረጅም ጊዜ ማግኘትን ሊያስተጓጉል የሚችል አስፈላጊ የመልሶ ማግኛ ጥንካሬን ይቀንሳል።",
+          "ያጠኑትን መረጃ ፈጽሞ እንደማይረሱ ዋስትና ይሰጣል።"
+        ],
+        "correctAnswer": "የአጭር ጊዜ ውጤቶችን ሊረዳ የሚችል ነገር ግን በጊዜ ሂደት የረጅም ጊዜ ማግኘትን ሊያስተጓጉል የሚችል አስፈላጊ የመልሶ ማግኛ ጥንካሬን ይቀንሳል።",
+        "explanation": "ፍንጭ የተሰጠበት ማስታወስ አስፈላጊውን የመልሶ ማግኛ ጥንካሬ ይቀንሳል፣ ይህም የአጭር ጊዜ ውጤቶችን ሊረዳ ይችላል ነገር ግን በልምምድ ወቅት በመቀነሱ ምክንያት የረጅም ጊዜ ማግኘትን ሊያስተጓጉል ይችላል።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "ቅድመ-ፈተና ውጤት (pre-testing effect ወይም errorful generation) ምንድን ነው?",
+        "options": [
+          "ግብረመልስ ከተሰጠ ለቀጣይ ትምህርት የተሻለ ሊያደርግ የሚችል፣ ማቴሪያሉ ከመማሩ በፊት መፈተን።",
+          "የኮርሱን ትምህርቶች ከመጨረስዎ በፊት የመጨረሻ ፈተና መውሰድ።",
+          "በውጤትዎ ላይ ምንም ዓይነት ግብረመልስ ሳይቀበሉ በፈተና ላይ መልሶችን መገመት።",
+          "ክፍል ካልሰለፉ በኋላ የመማሪያ መጽሐፍ ማጥናት።"
+        ],
+        "correctAnswer": "ግብረመልስ ከተሰጠ ለቀጣይ ትምህርት የተሻለ ሊያደርግ የሚችል፣ ማቴሪያሉ ከመማሩ በፊት መፈተን።",
+        "explanation": "ቅድመ-ፈተና ማቴሪያሉ ከመማሩ በፊት መፈተንን ያካትታል፣ ይህም በትክክለኛ መልሶች ላይ ግብረመልስ እስከተሰጠ ድረስ ቀጣይ የትምህርት አፈጻጸምን ይረዳል።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "አጭር መልስ ፈተናዎች ወይም ድርሰቶች (essays) ከብዙ ምርጫ ፈተናዎች (multiple-choice tests) ጋር በትምህርት ውጤቶች ሲነፃፀሩ እንዴት ናቸው?",
+        "options": [
+          "የብዙ ምርጫ ፈተናዎች ሁልጊዜ በውጤቶች ላይ በጣም ትልቅ ዕድገት ያመጣሉ።",
+          "አጭር መልስ ፈተናዎች ወይም ድርሰቶች ከብዙ ምርጫ ፈተናዎች ጋር ሲነፃፀሩ በውጤቶች ላይ ትልቅ ዕድገት ያሳያሉ።",
+          "በአጭር መልስ ፈተናዎች እና በብዙ ምርጫ ፈተናዎች መካከል በውጤቶች ላይ ምንም ልዩነት የለም።",
+          "የብዙ ምርጫ ፈተናዎች ከድርሰቶች ይልቅ ጥረት የሚጠይቅ መልሶ ማግኛ ይፈልጋሉ።"
+        ],
+        "correctAnswer": "አጭር መልስ ፈተናዎች ወይም ድርሰቶች ከብዙ ምርጫ ፈተናዎች ጋር ሲነፃፀሩ በውጤቶች ላይ ትልቅ ዕድገት ያሳያሉ።",
+        "explanation": "አጭር መልስ ፈተናዎች ወይም ድርሰቶች ጥቅም ላይ ሲውሉ፣ ከብዙ ምርጫ ፈተናዎች ጋር ሲነጻጸር በውጤቶች ላይ ትልቅ እድገት እንደሚታይ ጽሑፉ በግልጽ ይገልጻል።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "የፍላሽ ካርዶችን (flashcards) በመልሶ ማግኛ ልምምድ ውስጥ በጣም ገና ማስወገድ ለምን ዝቅተኛ የረጅም ጊዜ ማቆየት ያስከትላል?",
+        "options": [
+          "ምክንያቱም ፍላሽ ካርዶች வெளிநாட்டு ቋንቋዎችን ለመማር ብቻ ጠቃሚ ናቸው።",
+          "ምክንያቱም ግለሰቦች የልምምድ ካርድ ውጤቶችን ತಪ್ಪಾಗಿ በመተርጎም ያለጊዜው ሊተዋቸው ይችላሉ፣ ይህም መረሳትን ይጨምራል።",
+          "ምክንያቱም አካላዊ ፍላሽ ካርዶች የአንጎልን ሂፖካምፐስ (hippocampus) ክልሎች ያበላሻሉ።",
+          "ምክንያቱም ፍላሽ ካርዶች የፅንሰ-ሀሳብ ካርታ ስራን አስፈላጊነት ይተካሉ።"
+        ],
+        "correctAnswer": "ምክንያቱም ግለሰቦች የልምምድ ካርድ ውጤቶችን ತಪ್ಪಾಗಿ በመተርጎም ያለጊዜው ሊተዋቸው ይችላሉ፣ ይህም መረሳትን ይጨምራል።",
+        "explanation": "ግለሰቦች የልምምድ ካርዶችን ውጤት በትክክል ላይተረጎሙ ይችላሉ፣ ይህም ወደፊት በሚደረጉ የመልሶ ማግኛ ሙከራዎች ላይ ተጽዕኖ ከሚያሳድሩ የተተዉ ካርዶች ጋር ተያይዞ ጨምሮ በመረሳት ምክንያት ዝቅተኛ ውጤት ያስከትላል።",
+        "difficulty": "medium"
+      }
+    ]
+  },
+  "estimatedMinutes": 8,
+  "source": {
+    "title": "Testing effect",
+    "url": "https://en.wikipedia.org/wiki/Testing_effect",
+    "revisionId": 1386002470,
+    "publisher": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "sourceText": "The testing effect (also known as retrieval practice, active recall, practice testing, or test-enhanced learning) suggests long-term memory is increased when part of the learning period is devoted to retrieving information from memory. It is different from the more general practice effect, defined in the APA Dictionary of Psychology as \"any change or improvement that results from practice or repetition of task items or activities.\"\nCognitive psychologists are working with educators to look at how to take advantage of tests—not as an assessment tool, but as a teaching tool since testing prior knowledge is more beneficial for learning when compared to only reading or passively studying material (even more so when the test is more challenging for memory).\n\n## History\nBefore much experimental evidence had been collected, the utility of testing was already evident to some perceptive observers including Francis Bacon who discussed it as a learning strategy as early as 1620.  \n\"Hence if you read a piece of text through twenty times, you will not learn it by heart so easily as if you read it ten times while attempting to recite it from time to time and consulting the text when your memory fails.\"  \nTowards the end of the 17th century, John Locke made a similar observation regarding the importance of repeated retrieval for retention in his 1689 book \"An Essay Concerning Human Understanding\". \n\"But concerning the ideas themselves, it is easy to remark, that those that are oftenest refreshed (amongst which are those that are conveyed into the mind by more ways than one) by a frequent return of the objects or actions that produce them, fix themselves best in the memory, and remain clearest and longest there.\" \nTowards the end of the 19th century, Harvard psychologist William James described the testing effect in the following section of his 1890 book \"The Principles of Psychology\" \"A curious peculiarity of our memory is that things are impressed better by active than by passive repetition. I mean that in learning (by heart, for example), when we almost know the piece, it pays better to wait and recollect by an effort from within, than to look at the book again. If we recover the words in the former way, we shall probably know them the next time; if in the latter way, we shall very likely need the book once more.\" The first documented empirical studies on the testing effect were published in 1909 by Edwina E. Abbott  which was followed up by research into the transfer and retrieval of prior learning. In his 1932 book Psychology of Study, C. A. Mace said: \"On the matter of sheer repetitive drill there is another principle of the highest importance: Active repetition is very much more effective than passive repetition. ... there are two ways of introducing further repetitions. We may re-read this list: this is passive repetition. We may recall it to mind without reference to the text before forgetting has begun: this is active repetition. It has been found that when acts of reading and acts of recall alternate, i.e., when every reading is followed by an attempt to recall the items, the efficiency of learning and retention is enormously enhanced.\"  Studies in retrieval practice started in 1987 by John. L Richards, who published his findings in a newspaper in New York.  Much of the confusion around early studies could have been due to constrained approaches not accounting for context. In more recent research with contributions from Hal Pashler, Henry Roediger and many others, testing knowledge can produce better learning, transfer, and retrieval  results when compared to other forms of study  that often use recognition  like re-reading  or highlighting.\n\n## Retrieval practice\nIn recent research, storage strength (how well an item is learned) and retrieval strength (how well an item can be retrieved) have become separate measures for retrieval practice. Retrieval strength (also known as recall accuracy) is typically higher for restudied words when tested immediately after practice, whereas tested words were higher as time moves on. This suggests using tests is more beneficial for long-term memory and retrieval which some authors believe is due to limited retrieval success during practice supporting the idea that tests are learning opportunities.\nFunctional magnetic resonance imaging suggests that retrieval practice strengthens subsequent retention of learning through a \"dual action\" affecting the anterior and posterior hippocampus regions of the brain. This could support findings that individual differences in personality traits or with working memory capacity, don't seem to have any negative impacts of the testing effect, with a greater impact for lower ability individuals.\nDespite some doubting knowledge transfer across a topic when testing with some studies showing contradictory evidence suggesting recognition was better than recall, inferential thinking has been supported and the transfer of learning is at its strongest with application of theory to practice, inference questions, medical education, and problems involving medical diagnosis. The transfer can occur across domains, paradigms, and help retention for material not on a final test. Using retrieval practices also produces less forgetting than studying and restudying while helping to identify misconceptions and errors with effects lasting years.\n\n### Repeated testing\n\nRepeated testing have shown statistical significance and results getting better than repeated studying which could be due to testing creating multiple retrieval routes for memory, allowing individuals to form lasting connections between items, or blocking information together which can help with memory retention and schema recall. Using spaced repetition has shown an increase on the testing effect with a greater impact with a delay in testing, but the delay could lead to forgetting or retrieval-induced forgetting.\nDelaying the test after a session can have a greater impact so studying in the day should be tested in the evening with a delay, but studying in the evening should have an immediate test due the effect sleep has on memory. Despite divided attention being thought to decrease the testing effect, if it is from a different medium it could enhance the effect.\nThe rate of forgetting is not affected by the speed or degree of learning but by the type of practice involved.\n\n### Test difficulty\n\nAccording to the retrieval effort hypothesis, \"difficult but successful retrievals are better for memory than easier successful retrievals\" which supports the idea of finding a desirable difficulty within the retrieval practice considering our memory biases. Learning a language was better when using unfamiliar words compared to familiar words, supporting higher difficulty resulting in greater learning. The difficulty relates to the likelihood of forgetting as the harder it is to remember, the more likely you are to remember and retain the information supporting the notion that more effort is required for longer lasting retention similar to the depth of processing at encoding. Therefore, lack of effort from students studying could be a factor that reduces its efficiency.\nIncreased difficulty shows decreased initial performance but increased performance on harder tests in the future, so retention and transfer suffer less when training is difficult. Even unsuccessful retrieval can enhance learning, as creating the thought helps with retention due to the generation effect. Like with processing time, it is the qualitative nature of the information that determines retention.\nGetting feedback helps with learning but finding a desirable difficulty for the test combined with feedback is more beneficial than studying or testing without feedback. The Read, Recite, Review method has been proposed as a method to combine retrieval practice with feedback.\n\n### Test format\nThe test format doesn't seem to impact the results as it is the process of retrieval that aids the learning but transfer-appropriate processing suggests that if the encoding of information is through a format similar to the retrieval format then the test results are likely to be higher, with a mismatch causing lower results. However, when short-answer tests or essays are used  greater gains in results are seen when compared to multiple-choice test.\nCued recall can make retrieval easier as it reduces the required retrieval strength from an individual which can help short term results, but can hinder long term retrieval overtime due to reduced retrieval demand during practice. Quicker learning can reduce the rate of forgetting for a short period of time, but the effect doesn't last as long as more effortful retrieval. Cueing can be seen when encoding new information overlaps with prior knowledge making retrieval easier or from a visual or auditory aid.\nPrior knowledge seems to increase the impact of retrieval practice, but should not be seen as a boundary condition as individuals with higher prior knowledge and individuals with lower prior knowledge both benefit.  Pre-testing can be used to get greater results, and the post-testing can be used to facilitate learning and memory of newly studied information, known as the forward testing effect. Pre-test or practice test accuracy doesn't predict post test results as time affects forgetting.\n\n### Pre-testing effect\nThe pre-testing effect, also known as errorful generation or pre-questioning, is a related but distinct category where testing material before the material has been learned appears to lead to better subsequent learning performance than would have been the case without the pre-test, provided that feedback is given as to the correct answers once the pre-testing phase is completed or further study is undertaken. Pre-testing has been shown to aid learning in both laboratory. and classroom settings. In terms of specific examples, pre-testing appears to be a beneficial strategy in language learning, science classrooms generally, and specifically with lower ability learners in Chemistry. Pre-testing also seems to be a good way of introducing a lecture series and reduces mind-wandering during lectures. However, while some studies show that it does not seem to be as effective as post testing overall, others show that it is at least as effective as post-testing. The pre-testing effect does appear to be more target focused on the specific material to be learned and should not be seen as correlated with more generalised curiosity. While the strategy has been demonstrated to have learning benefits across different age groups and subject matters, it also appears to be more suited for more concrete material such as learning facts and concepts. It can be used with a variety of materials, including reading passages, videos, and live lectures.\n\n### Practice methods\nWhen compared to concept mapping alone, retrieval practice is more beneficial, despite students not seeing retrieval practice as a useful learning tool. When combined, learner performance was increased, suggesting concept mapping is a tool that should be combined with retrieval practice alongside other non-verbal responses. Retrieval helps with mental organization which can work well with concept mapping. Multimedia testing can be used alongside flashcards as a method of retrieval practice but removing cards too early can result in lower long term retention. Individuals may not correctly interpret the outcome of practice cards contributing to dropped cards which impact future retrieval attempts  therefore resulting in lower results due to increased forgetting.\nIt is advised that students, people in care units and teaching professionals use distributed retrieval practice with feedback to aid their studies. Interleaved practice, self-explanation, and elaborative interrogation can be useful but need more research.  Summarization can be useful for individuals trained how to use to get the most from it. Keyword mnemonics and imagery for text have been somewhat helpful but the effects are often short lived. However, if each of these methods are integrated with retrieval elements the testing effect is more likely to occur.\n\n### Test benefits\nA list of benefits of retrieval practice.\n\nAids later retention\nIdentifies knowledge gaps\nAids future related learning\nPrevents interference from prior material in future learning\nAids transfer of knowledge to new contexts\nAids knowledge organization\nAids retrieval of untested information\nImproves metacognitive monitoring\nProvides feedback to instructors\nFrequent testing encourages study intentions\n\n### Quizzes\nA meta-analysis found the following links between frequent low-stakes quizzes in real classes and improved student academic performance:\n\nThere was an association between the use of quizzes and academic performance.\nThis association was stronger in psychology classes\nThis association was stronger in all classes when quiz performance could improve class grades.\nStudents doing well on quizzes tended to lead to students doing well on final exams\nRegular quizzing increased the chances of students passing classes\n\n### Transfer of learning\nLearning using retrieval practice appears to be one of the most effective methods for promoting transfer of learning. In particular the following three techniques have been identified as particularly beneficial for transfer especially when combined with feedback: i) Implementing broad rather than narrow retrieval exercises ii) Encouraging meaningful explanations of concepts or topics iii) Using a variety of complexity and formats with questions such as retrieval questions that require inference.\n\n## Considerations\n\n### Complex materials\nSome researchers have applied aspects of cognitive load theory to suggest the testing effect may disappear with increasing task difficulty due to increased element interactivity. This has been addressed in the literature with studies that show complex learning is benefitted by retrieval practice. Further research has demonstrated that higher-order retrieval does not need to be based on a lower-level factual recall, and that from the beginning of the learning period, both should be combined for best effect.\n\n### Future research\nIt has been suggested that as most studies on the impact of retrieval practice were conducted in WEIRD countries, this could cause a bias which should be explored in further studies.",
+  "generated": {
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "at": "2026-12-02T15:27:19.222Z"
+  }
+}

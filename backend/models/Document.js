@@ -56,13 +56,29 @@ const documentSchema = new mongoose.Schema({
         type: String,
         enum: ['processing', 'ready', 'failed'],
         default: 'processing'
-    }
+    },
+    // Where the document came from: an uploaded PDF or a topic added from the library
+    sourceType: {
+        type: String,
+        enum: ['pdf', 'library'],
+        default: 'pdf',
+    },
+    libraryItemId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'LibraryItem',
+        default: null,
+    },
 }, {
     timestamps: true,
 });
 
 // Index for faster queries
 documentSchema.index({ userId: 1, uploadDate: -1 });
+// A library topic can be added to a user's documents only once
+documentSchema.index(
+    { userId: 1, libraryItemId: 1 },
+    { unique: true, partialFilterExpression: { libraryItemId: { $type: 'objectId' } } }
+);
 
 const Document = mongoose.model('Document', documentSchema);
 

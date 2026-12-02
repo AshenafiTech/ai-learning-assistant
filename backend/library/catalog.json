@@ -1,0 +1,41 @@
+{
+  "audiences": [
+    { "id": "high-school", "label": "High school (Grades 9–12)" },
+    { "id": "university", "label": "University first year" },
+    { "id": "general", "label": "Skills & general knowledge" }
+  ],
+  "topics": [
+    { "slug": "the-cell", "audience": "high-school", "subject": "Biology", "title": "The cell", "source": "Cell (biology)" },
+    { "slug": "photosynthesis", "audience": "high-school", "subject": "Biology", "title": "Photosynthesis", "source": "Photosynthesis" },
+    { "slug": "mendelian-genetics", "audience": "high-school", "subject": "Biology", "title": "Genetics: Mendel's laws", "source": "Mendelian inheritance" },
+    { "slug": "atomic-structure", "audience": "high-school", "subject": "Chemistry", "title": "Atomic structure", "source": "Atom" },
+    { "slug": "chemical-bonding", "audience": "high-school", "subject": "Chemistry", "title": "Chemical bonding", "source": "Chemical bond" },
+    { "slug": "acids-and-bases", "audience": "high-school", "subject": "Chemistry", "title": "Acids and bases", "source": "Acid–base reaction" },
+    { "slug": "newtons-laws", "audience": "high-school", "subject": "Physics", "title": "Newton's laws of motion", "source": "Newton's laws of motion" },
+    { "slug": "ohms-law", "audience": "high-school", "subject": "Physics", "title": "Electric circuits and Ohm's law", "source": "Ohm's law" },
+    { "slug": "quadratic-equations", "audience": "high-school", "subject": "Mathematics", "title": "Quadratic equations", "source": "Quadratic equation" },
+    { "slug": "trigonometry", "audience": "high-school", "subject": "Mathematics", "title": "Trigonometry basics", "source": "Trigonometry" },
+    { "slug": "battle-of-adwa", "audience": "high-school", "subject": "History", "title": "The Battle of Adwa", "source": "Battle of Adwa" },
+    { "slug": "kingdom-of-aksum", "audience": "high-school", "subject": "History", "title": "The Kingdom of Aksum", "source": "Kingdom of Aksum" },
+    { "slug": "geography-of-ethiopia", "audience": "high-school", "subject": "Geography", "title": "Geography of Ethiopia", "source": "Geography of Ethiopia" },
+
+    { "slug": "programming-fundamentals", "audience": "university", "subject": "Computer science", "title": "Programming fundamentals", "source": "Computer programming" },
+    { "slug": "processes-and-threads", "audience": "university", "subject": "Operating systems", "title": "Processes and threads", "source": "Thread (computing)" },
+    { "slug": "big-o-notation", "audience": "university", "subject": "Algorithms", "title": "Big O notation", "source": "Big O notation" },
+    { "slug": "linked-lists", "audience": "university", "subject": "Data structures", "title": "Linked lists", "source": "Linked list" },
+    { "slug": "limits", "audience": "university", "subject": "Calculus", "title": "Limits", "source": "Limit (mathematics)" },
+    { "slug": "derivatives", "audience": "university", "subject": "Calculus", "title": "Derivatives", "source": "Derivative" },
+    { "slug": "descriptive-statistics", "audience": "university", "subject": "Statistics", "title": "Descriptive statistics", "source": "Descriptive statistics" },
+    { "slug": "probability-basics", "audience": "university", "subject": "Statistics", "title": "Probability basics", "source": "Probability" },
+    { "slug": "supply-and-demand", "audience": "university", "subject": "Economics", "title": "Supply and demand", "source": "Supply and demand" },
+    { "slug": "human-memory", "audience": "university", "subject": "Psychology", "title": "How memory works", "source": "Memory" },
+
+    { "slug": "spaced-repetition", "audience": "general", "subject": "Study skills", "title": "Spaced repetition", "source": "Spaced repetition" },
+    { "slug": "active-recall", "audience": "general", "subject": "Study skills", "title": "Active recall (the testing effect)", "source": "Testing effect" },
+    { "slug": "critical-thinking", "audience": "general", "subject": "Thinking skills", "title": "Critical thinking", "source": "Critical thinking" },
+    { "slug": "compound-interest", "audience": "general", "subject": "Personal finance", "title": "Compound interest", "source": "Compound interest" },
+    { "slug": "personal-budgeting", "audience": "general", "subject": "Personal finance", "title": "Making a personal budget", "source": "Personal budget" },
+    { "slug": "machine-learning", "audience": "general", "subject": "AI basics", "title": "What is machine learning?", "source": "Machine learning" },
+    { "slug": "climate-change", "audience": "general", "subject": "Science & society", "title": "Climate change basics", "source": "Climate change" }
+  ]
+}

@@ -1,0 +1,360 @@
+{
+  "slug": "probability-basics",
+  "audience": "university",
+  "subject": {
+    "en": "Statistics",
+    "am": "ስታቲስቲክስ (Statistics)"
+  },
+  "title": {
+    "en": "Probability basics",
+    "am": "የዕድል ስሌት መሰረታዊ ሃሳቦች (Probability basics)"
+  },
+  "summary": {
+    "en": "Probability provides a mathematical framework for quantifying the likelihood of events occurring, ranging from zero to one. Students will understand fundamental rules such as independence, mutual exclusivity, conditional probability, and how different interpretations model uncertainty.",
+    "am": "የዕድል ስሌት (Probability) ክስተቶች የመከሰት ዕድልን ከዜሮ እስከ አንድ ባለው መጠን ለመለካት የሂሳብ ማዕቀፍ ያቀርባል። ተማሪዎች እንደ ነጻነት (independence)፣ እርስ በርስ መተላለፍ (mutual exclusivity)፣ ሁኔታዊ ዕድል (conditional probability) እና የተለያዩ ትርጓሜዎች እርግጠኛ አለመሆንን እንዴት እንደሚለኩ ይረዳሉ።"
+  },
+  "notes": {
+    "en": "## Overview\nProbability concerns events and numerical descriptions of how likely they are to occur. The probability of an event is always a number between 0 and 1, where larger values indicate a higher likelihood of occurrence.\n\n## Key ideas\n### Sample spaces and events\n- **Sample space**: The collection of all possible results of a random experiment, sometimes denoted as Omega.\n- **Event**: A subset of the sample space representing a collection of possible results.\n- **Complement**: The opposite of an event A, denoted as not A, whose probability is given by P(not A) = 1 - P(A).\n\n### Independent and mutually exclusive events\n- **Independent events**: Two events where the occurrence of one does not affect the probability of the other, meaning their joint probability is the product of their individual probabilities: P(A and B) = P(A)P(B).\n- **Mutually exclusive events**: Events that can never occur simultaneously, meaning their intersection probability is zero and the probability of either occurring is the sum of their individual probabilities.\n\n### Conditional probability and Bayes' rule\n- **Conditional probability**: The probability of an event A given the occurrence of another event B, denoted P(A|B) and defined as P(A intersection B) divided by P(B).\n- **Bayes' rule**: Relates the prior probability and likelihood to produce a posterior probability distribution, expressing that posterior is proportional to prior times likelihood.\n\n### Interpretations of probability\n- **Theoretical probability**: Described theoretically by the number of desired outcomes divided by the total number of all outcomes.\n- **Frequentist probability**: An objective interpretation viewing probability as the relative frequency of an outcome in the long run after indefinite repetitions.\n- **Subjective probability**: Assigns numbers as a degree of belief, famously utilized in Bayesian probability by combining expert prior knowledge with experimental data.\n\n## Key terms\n- **Probability** — A numerical description between 0 and 1 of how likely an event is to occur.\n- **Sample space** — The collection of all possible results of a random experiment.\n- **Event** — A specific collection of possible results from a sample space.\n- **Complementary event** — The event that a given event does not occur, calculated as 1 minus the probability of the event.\n- **Independent events** — Events where the occurrence of one provides no information about the probability of the other.\n- **Mutually exclusive events** — Events that cannot occur at the same time.\n- **Conditional probability** — The probability of an event occurring given that another specific event has already occurred.\n- **Bayesian probability** — A subjective interpretation of probability incorporating expert prior knowledge and data likelihood to yield a posterior distribution.\n\n## Example\nConsider rolling a fair six-sided die. The sample space consists of six possible outcomes: {1, 2, 3, 4, 5, 6}. The event of rolling an odd number corresponds to the subset {1, 3, 5}. Since each result is equally likely, the theoretical probability of rolling an odd number is the number of favorable outcomes divided by the total outcomes, which is 3 out of 6, or 1/2 (0.5 or 50%). If we instead consider the complement event of not rolling a six, its probability is 1 minus the chance of rolling a six, which equals 1 - (1/6) = 5/6.\n\n## Remember\n- The probability of any event is always a real number between 0 and 1 inclusive.\n- The sum of the probabilities of all mutually exclusive outcomes in a complete sample space equals 1.\n- For independent events A and B, the joint probability is calculated as P(A) multiplied by P(B).\n- The probability of an event not occurring is equal to 1 minus the probability that it does occur.\n- Conditional probability P(A|B) is defined mathematically as the joint probability P(A intersection B) divided by P(B).",
+    "am": "## አጠቃላይ እይታ (Overview)\nየዕድል ስሌት (Probability) ስለሚከሰቱ ክስተቶች እና የመከሰት ዕድላቸውን ስለሚገልጹ የቁጥር መግለጫዎች ይመለከታል። የክስተት ዕድል ሁልጊዜ ከ0 እስከ 1 መካከል ያለ ቁጥር ሲሆን፣ ትልልቅ እሴቶች የመከሰት ዕድላቸው ከፍ ያለ መሆኑን ያመለክታሉ።\n\n## ዋና ዋና ሃሳቦች (Key ideas)\n### የናሙና ክፍተቶች እና ክስተቶች (Sample spaces and events)\n- **የናሙና ክፍተት (Sample space)**: የዘፈቀደ የሙከራ ውጤቶች ሁሉ ስብስብ ሲሆን፣ አንዳንድ ጊዜ ኦሜጋ (Omega) ተብሎ ይጠራል።\n- **ክስተት (Event)**: ከናሙና ክፍተቱ ውስጥ ሊከሰቱ የሚችሉ ውጤቶች ስብስብን የሚወክል ንዑስ ስብስብ።\n- **ተቃራኒ (Complement)**: የክስተት A ተቃራኒ (not A) በመባል ይታወቃል፤ ዕድሉም P(not A) = 1 - P(A) ተብሎ ይሰላል።\n\n### ነጻ እና እርስ በርስ የማይገናኙ ክስተቶች (Independent and mutually exclusive events)\n- **ነጻ ክስተቶች (Independent events)**: አንዱ መከሰት የሌላውን ዕድል በማይጎዳበት ጊዜ፣ የሁለቱ የጋራ ዕድል የእያንዳንዳቸው ዕድል ማባዛት ውጤት ነው፦ P(A and B) = P(A)P(B)።\n- **እርስ በርስ የማይገናኙ ክስተቶች (Mutually exclusive events)**: በአንድ ጊዜ ሊከሰቱ የማይችሉ ክስተቶች፤ የሁለቱ መገናኛ ዕድል ዜሮ ነው እና ከሁለቱ አንዱ የመከሰት ዕድል የእያንዳንዳቸው ድምር ነው።\n\n### ሁኔታዊ ዕድል እና የባየስ ህግ (Conditional probability and Bayes' rule)\n- **ሁኔታዊ ዕድል (Conditional probability)**: ሌላ ክስተት B ከተከሰተ በኋላ የክስተት A የመከሰት ዕድል P(A|B) ተብሎ ይጠራል፤ ይህም የ A እና B መገናኛ በ P(B) ሲካፈል ይሰላል።\n- **የባየስ ህግ (Bayes' rule)**: የድህረ-ዕድል ስርጭትን (posterior probability distribution) ለማግኘት የቀድሞ ዕድልን (prior probability) እና ተገቢነትን (likelihood) ያገናኛል።\n\n### የዕድል ስሌት ትርጓሜዎች (Interpretations of probability)\n- **ቲዎሬቲካል ዕድል (Theoretical probability)**: በሚፈለጉት ውጤቶች ብዛት እና በጠቅላላ ውጤቶች ብዛት መካከል በቲዎሪ የሚሰላ።\n- **ፍሪኩዌንቲስት ዕድል (Frequentist probability)**: ዕድልን የረጅም ጊዜ አንጻራዊ ድግግሞሽ አድርጎ የሚያሳይ ተጨባጭ ትርጓሜ።\n- **ሰባጀቲቭ ዕድል (Subjective probability)**: የባለሙያዎችንቅድመ እውቀት ከመልቀም መረጃ ጋር በማቀናጀት የእምነት ደረጃን የሚሰጥ።\n\n## ዋና ዋና ቃላት (Key terms)\n- **የዕድል ስሌት (Probability)** — አንድ ክስተት የመከሰት ዕድል ከ0 እስከ 1 ያለው የቁጥር መግለጫ።\n- **የናሙና ክፍተት (Sample space)** — የዘፈቀደ ሙከራ ሊሆኑ የሚችሉ ውጤቶች ስብስብ።\n- **ክስተት (Event)** — ከናሙና ክፍተት ውስጥ የተወሰነ ሊሆኑ የሚችሉ ውጤቶች ስብስብ።\n- **ተቃራኒ ክስተት (Complementary event)** — የተሰጠው ክስተት እንዳይከሰት የሚገልጽ ሲሆን ከ 1 በመቀነስ ይሰላል።\n- **ነጻ ክስተቶች (Independent events)** — የአንዱ መከሰት ስለሌላው ዕድል ምንም መረጃ የማይሰጥበት ሁኔታ።\n- **እርስ በርስ የማይገናኙ ክስተቶች (Mutually exclusive events)** — በአንድ ጊዜ ሊከሰቱ የማይችሉ ክስተቶች።\n- **ሁኔታዊ ዕድል (Conditional probability)** — ሌላ የተወሰነ ክስተት ከመከሰቱ በፊት አንዱ ክስተት የመከሰት ዕድል።\n- **ባየሺያን ዕድል (Bayesian probability)** — የቀድሞ እውቀት እና የመረጃ ተገቢነትን ያካተተ ተለዋዋጭ የዕድል ትርጓሜ።\n\n## ምሳሌ (Example)\nፍትሃዊ የሆነ ስድስት ጎን ያለው ሉል (die) መጣልን እናስብ። የናሙና ክፍተቱ ስድስት ሊሆኑ የሚችሉ ውጤቶችን ይዟል፡ {1, 2, 3, 4, 5, 6}። የጎዶሎ ቁጥር ማምጣት ክስተት ከ {1, 3, 5} ንዑስ ስብስብ ጋር ይዛመዳል። እያንዳንዱ ውጤት እኩል ዕድል ስላለው፣ የጎዶሎ ቁጥር የማምጣት ቲዎሬቲካል ዕድል በሚፈለጉት ውጤቶች ብዛት ለጠቅላላው ውጤት ሲካፈል 3 ከ 6፣ ወይም 1/2 (0.5 ወይም 50%) ይሆናል። ስድስት ላለማምጣት የምንጠቀመው ተቃራኒ ክስተት ከ 1 ሲቀነስ ስድስት የማምጣት ዕድል ይሆናል፣ ይህም 1 - (1/6) = 5/6 ይሰጠናል።\n\n## ማስታወስ የሚገቡ (Remember)\n- የማንኛውም ክስተት ዕድል ሁልጊዜ ከ0 እስከ 1 (0 እና 1ን ጨምሮ) ያለው እውነተኛ ቁጥር ነው።\n- በሙሉ የናሙና ክፍተት ውስጥ ያሉ የሁሉም እርስ በርስ የማይገናኙ ውጤቶች ዕድል ድምር 1 ነው።\n- ለነጻ ክስተቶች A እና B፣ የጋራ ዕድል የሚሰላው P(A)ን በ P(B) በማባዛት ነው።\n- የክስተት አለመከሰት ዕድል ከ 1 ሲቀነስ የመከሰቱ ዕድል ጋር እኩል ነው።\n- ሁኔታዊ ዕድል P(A|B) በሂሳብ ስሌት የጋራ ዕድል P(A intersection B) በ P(B) ሲካፈል ይሰላል።"
+  },
+  "cards": {
+    "en": [
+      {
+        "question": "What is the sample space of an experiment?",
+        "answer": "The sample space, sometimes denoted as Omega, is the collection of all possible results of an experiment.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What is an event in probability theory?",
+        "answer": "An event is a collection of possible results from an experiment, formed as an element of the power set of the sample space.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "How is the theoretical probability of an event numerically described in a random experiment?",
+        "answer": "Theoretical probability is described by the number of desired outcomes divided by the total number of all possible outcomes.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What is the complement of an event A?",
+        "answer": "The complement is the event of A not occurring, with its probability given by P(not A) = 1 minus P(A).",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What is the joint probability (or intersection) of two events A and B?",
+        "answer": "Joint probability, denoted as P(A intersect B), is the probability that both events A and B occur on a single performance of an experiment.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "How do we calculate the joint probability of two independent events A and B?",
+        "answer": "For independent events, the joint probability is the product of their individual probabilities: P(A and B) = P(A) multiplied by P(B).",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What defines mutually exclusive events?",
+        "answer": "Mutually exclusive events are events where either A or B can occur, but never both simultaneously, meaning P(A intersect B) equals zero.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What is the formula for the probability of either of two mutually exclusive events occurring?",
+        "answer": "For mutually exclusive events, the probability of either occurring is the sum of their individual probabilities: P(A union B) = P(A) + P(B).",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What is the addition rule for events that are not necessarily mutually exclusive?",
+        "answer": "The probability of either event occurring is P(A union B) = P(A) + P(B) minus the joint probability P(A intersect B).",
+        "difficulty": "hard"
+      },
+      {
+        "question": "How is conditional probability defined?",
+        "answer": "Conditional probability is the probability of some event A given the occurrence of event B, defined as P(A given B) = P(A intersect B) divided by P(B).",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What does frequentist probability claim about the probability of a random event?",
+        "answer": "Frequentist probability claims that the probability of an event denotes the relative frequency of its occurrence when the experiment is repeated indefinitely in the long run.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What is subjective probability?",
+        "answer": "Subjective probability is an interpretation where numbers are assigned as a degree of belief regarding an event.",
+        "difficulty": "easy"
+      }
+    ],
+    "am": [
+      {
+        "question": "የሙከራ (experiment) የናሙና ክፍተት (sample space) ምንድን ነው?",
+        "answer": "የናሙና ክፍተት (sample space)፣ አንዳንድ ጊዜ ኦሜጋ (Omega) ተብሎ የሚታወቀው፣ የሙከራ ሊኖሩ የሚችሉ ሁሉም ውጤቶች ስብስብ ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "የዕድል (probability) ንድፈ ሃሳብ ውስጥ ክስተት (event) ማለት ምን ማለት ነው?",
+        "answer": "ክስተት (event) ከሙከራ ሊገኙ የሚችሉ ውጤቶች ስብስብ ሲሆን፣ የናሙና ክፍተቱ (sample space) የሃይል ስብስብ (power set) አካል ሆኖ የተሰራ ነው።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "በዘፈቀደ ሙከራ (random experiment) ውስጥ የአንድ ክስተት ቲዎሬቲካል ዕድል (theoretical probability) በቁጥር እንዴት ይገለጻል?",
+        "answer": "ቲዎሬቲካል ዕድል (theoretical probability) የሚገለጸው በሚፈለጉት ውጤቶች ብዛት ሲካፈል በሁሉም ሊኖሩ በሚችሉ ውጤቶችጠቅላላ ብዛት ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "የክስተት A ማሟያ (complement) ምንድን ነው?",
+        "answer": "ማሟያ (complement) ማለት የክስተት A አለመከሰት ነው፣ ዕድሉም P(not A) = 1 ሲቀነስ P(A) ተብሎ ይሰጣል።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "የሁለት ክስተቶች A እና B የጋራ ዕድል (joint probability ወይም intersection) ምንድን ነው?",
+        "answer": "የጋራ ዕድል (joint probability)፣ P(A intersect B) ተብሎ የሚታወቀው፣ ሁለቱም ክስተቶች A እና B በአንድ ሙከራ ላይ አብረው የመከሰታቸው ዕድል ነው።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "በእርስ በርስ ነጻ የሆኑ (independent) ሁለት ክስተቶች A እና B የጋራ ዕድልን እንዴት እናሰላለን?",
+        "answer": "ለነጻ ክስተቶች (independent events)፣ የጋራ ዕድል የግል ዕድሎቻቸው ማባዛት ነው፡ P(A and B) = P(A) ተባዝቶ ከ P(B) ጋር።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "እርስ በርስ የሚጣረሱ (mutually exclusive) ክስተቶች ምንን ይገልፃሉ?",
+        "answer": "እርስ በርስ የሚጣረሱ ክስተቶች (mutually exclusive events) A ወይም B ሊከሰቱ የሚችሉባቸው ነገር ግን ሁለቱም በአንድ ጊዜ ሊከሰቱ የማይችሉባቸው ናቸው፣ ትርጉሙም P(A intersect B) ከዜሮ ጋር እኩል ነው።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "ከሁለት እርስ በርስ ከሚጣረሱ (mutually exclusive) ክስተቶች አንዱ የመከሰት ዕድል ቀመር ምንድን ነው?",
+        "answer": "ለሚጣረሱ ክስተቶች (mutually exclusive events)፣ ከሁለቱ አንዱ የመከሰት ዕድል የግል ዕድሎቻቸው ድምር ነው፡ P(A union B) = P(A) + P(B)።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "ለእርስ በርስ የማይጣረሱ ክስተቶች የመደመር ህግ (addition rule) ምንድን ነው?",
+        "answer": "ከሁለቱ ክስተቶች አንዱ የመከሰት ዕድል P(A union B) = P(A) + P(B) ሲቀነስ የጋራ ዕድል P(A intersect B) ነው።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "ሁኔታዊ ዕድል (conditional probability) እንዴት ይገለጻል?",
+        "answer": "ሁኔታዊ ዕድል (conditional probability) የክስተት B መከሰትን ከግምት ውስጥ በማስገባት የክስተት A ዕድል ነው፣ እንደ P(A given B) = P(A intersect B) ሲካፈል በ P(B) ተብሎ ይገለጻል።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "ፍሪኩዌንቲስት ዕድል (frequentist probability) ስለ የዘፈቀደ ክስተት ዕድል ምን ይላል?",
+        "answer": "ፍሪኩዌንቲስት ዕድል (frequentist probability) ሙከራው በረጅም ጊዜ ውስጥ ላልተወሰነ ጊዜ ሲደገም የአንድ ክስተት ዕድል የመከሰቱን አንጻራዊ ድግግሞሽ ያሳያል ይላል።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "ግላዊ ዕድል (subjective probability) ምንድን ነው?",
+        "answer": "ግላዊ ዕድል (subjective probability) ቁጥሮች ከአንድ ክስተት ጋር የተያያዘ የእምነት መጠን ተደርገው የሚሰጡበት ትርጓሜ ነው።",
+        "difficulty": "easy"
+      }
+    ]
+  },
+  "quiz": {
+    "en": [
+      {
+        "question": "What is the numerical range for the probability of an event occurring?",
+        "options": [
+          "Between 0 and 1 inclusive",
+          "Between -1 and 1 inclusive",
+          "Between 0 and 100 exclusively",
+          "Any non-negative real number"
+        ],
+        "correctAnswer": "Between 0 and 1 inclusive",
+        "explanation": "According to the text, the probability of an event is a number between 0 and 1.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "In a purely theoretical setting, how is the probability of a random experiment numerically described?",
+        "options": [
+          "By dividing the total number of all outcomes by the number of desired outcomes",
+          "By the number of desired outcomes divided by the total number of all outcomes",
+          "By multiplying the prior probability by the likelihood function",
+          "By subtracting the relative frequency of the long run from 1"
+        ],
+        "correctAnswer": "By the number of desired outcomes divided by the total number of all outcomes",
+        "explanation": "Theoretical probability can be numerically described by the number of desired outcomes divided by the total number of all outcomes.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What defines the intersection or joint probability of two events A and B occurring on a single performance of an experiment?",
+        "options": [
+          "P(A or B)",
+          "P(A | B)",
+          "P(A ∩ B)",
+          "P(A) + P(B)"
+        ],
+        "correctAnswer": "P(A ∩ B)",
+        "explanation": "The text states that if two events A and B occur on a single performance of an experiment, this is called the intersection or joint probability, denoted as P(A ∩ B).",
+        "difficulty": "easy"
+      },
+      {
+        "question": "If two events A and B are mutually exclusive, what is the probability of both occurring simultaneously, P(A ∩ B)?",
+        "options": [
+          "P(A) * P(B)",
+          "1",
+          "P(A) + P(B)",
+          "0"
+        ],
+        "correctAnswer": "0",
+        "explanation": "If either event A or event B can occur but never both simultaneously, they are mutually exclusive, meaning the probability of both occurring is P(A ∩ B) = 0.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What does Bayesian probability primarily incorporate to produce probability distributions?",
+        "options": [
+          "Expert knowledge represented by a prior probability distribution, along with experimental data",
+          "Only the relative frequency of occurrence when an experiment is repeated indefinitely",
+          "The objective wave function prior to a wave function collapse",
+          "Purely deterministic Newtonian mechanics and initial conditions"
+        ],
+        "correctAnswer": "Expert knowledge represented by a prior probability distribution, along with experimental data",
+        "explanation": "Bayesian probability includes expert knowledge (represented by a subjective prior probability distribution) as well as experimental data to produce probabilities.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "How is conditional probability, written as P(A | B), formally defined?",
+        "options": [
+          "P(A | B) = P(A) * P(B)",
+          "P(A | B) = P(A ∩ B) / P(B)",
+          "P(A | B) = P(A ∪ B) - P(B)",
+          "P(A | B) = P(B) / P(A ∩ B)"
+        ],
+        "correctAnswer": "P(A | B) = P(A ∩ B) / P(B)",
+        "explanation": "Conditional probability is defined by P(A | B) = P(A ∩ B) / P(B).",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What is the complement of an event A (the event of A not occurring) denoted and calculated as?",
+        "options": [
+          "P(not A) = 1 + P(A)",
+          "P(not A) = P(A) - 1",
+          "P(not A) = 1 - P(A)",
+          "P(not A) = 0"
+        ],
+        "correctAnswer": "P(not A) = 1 - P(A)",
+        "explanation": "The opposite or complement of an event A has its probability given by P(not A) = 1 - P(A).",
+        "difficulty": "easy"
+      },
+      {
+        "question": "For two independent events A and B, how is their joint probability P(A and B) calculated?",
+        "options": [
+          "P(A) + P(B)",
+          "P(A) - P(B)",
+          "P(A) / P(B)",
+          "P(A) * P(B)"
+        ],
+        "correctAnswer": "P(A) * P(B)",
+        "explanation": "The text states that if two events A and B are independent, then the joint probability is P(A and B) = P(A ∩ B) = P(A)P(B).",
+        "difficulty": "hard"
+      }
+    ],
+    "am": [
+      {
+        "question": "የአንድ ክስተት (event) መከሰት ዕድል (probability) የቁጥር ክልል ስንት ነው?",
+        "options": [
+          "በ0 እና በ1 መካከል (ሁለቱንም ጨምሮ)",
+          "በ-1 እና በ1 መካከል (ሁለቱንም ጨምሮ)",
+          "በ0 እና በ100 መካከል (ሁለቱንም ሳይጨምር)",
+          "ማንኛውም አሉታዊ ያልሆነ እውነተኛ ቁጥር (real number)"
+        ],
+        "correctAnswer": "በ0 እና በ1 መካከል (ሁለቱንም ጨምሮ)",
+        "explanation": "እንደ ጽሑፉ መግለጫ፣ የአንድ ክስተት ዕድል (probability) ከ0 እስከ 1 ያለው ቁጥር ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "በፍጹም ንድፈ-ሐሳባዊ አቀራረብ (theoretical setting)፣ የዘፈቀደ ሙከራ (random experiment) ዕድል በቁጥር እንዴት ይገለጻል?",
+        "options": [
+          "አጠቃላይ የنتایج ብዛት በሚፈለጉት ውጤቶች ብዛት በማካፈል",
+          "በሚፈለጉት ውጤቶች ብዛት በአጠቃላይ የنتایج ብዛት በማካፈል",
+          "ቀደም ሲል ያለውን ዕድል (prior probability) ከግምት ተግባር (likelihood function) ጋር በማባዛት",
+          "የგრጅ (long run) አንጻራዊ ድግግሞሽ ከ 1 በመቀነስ"
+        ],
+        "correctAnswer": "በሚፈለጉት ውጤቶች ብዛት በአጠቃላይ የنتایج ብዛት በማካፈል",
+        "explanation": "ንድፈ-ሐሳባዊ ዕድል (theoretical probability) በቁጥር ሊገለጽ የሚችለው በሚፈለጉት ውጤቶች ብዛት ለአጠቃላይ የنتایج ብዛት በማካፈል ነው።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "በአንድ የሙከራ ጊዜ ውስጥ ሁለት ክስተቶች A እና B በአንድ ላይ የመከሰት መጋጠሚያ (intersection or joint probability) ምን ተብሎ ይገለጻል?",
+        "options": [
+          "P(A or B)",
+          "P(A | B)",
+          "P(A ∩ B)",
+          "P(A) + P(B)"
+        ],
+        "correctAnswer": "P(A ∩ B)",
+        "explanation": "ጽሑፉ እንደሚያመለክተው ሁለት ክስተቶች A እና B በአንድ የሙከራ ጊዜ ውስጥ ሲከሰቱ፣ ይሄ መጋጠሚያ ወይም የጋራ ዕድል (joint probability) ይባላል፣ ይህም P(A ∩ B) ተብሎ ይጠራል።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "ሁለት ክስተቶች A እና B እርስ በርሳቸው የሚጣሉ (mutually exclusive) ከሆኑ፣ ሁለቱም በአንድ ጊዜ የመከሰት ዕድል P(A ∩ B) ስንት ነው?",
+        "options": [
+          "P(A) * P(B)",
+          "1",
+          "P(A) + P(B)",
+          "0"
+        ],
+        "correctAnswer": "0",
+        "explanation": "ክስተት A ወይም ክስተት B አንዱ ሊከሰት ቢችልም ሁለቱ ግን በአንድ ጊዜ ፈጽሞ ሊከሰቱ ካልቻሉ፣ እነሱ እርስ በርሳቸው የሚጣሉ (mutually exclusive) ናቸው፣ ትርጉሙም ሁለቱም በአንድ ጊዜ የመከሰት ዕድል P(A ∩ B) = 0 ነው።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የቤይዚያን ዕድል (Bayesian probability) የዕድል ስርጭቶችን (probability distributions) ለማመንጨት ከየትኞቹ ጋር በዋናነት ይዋሃዳል?",
+        "options": [
+          "በቅድመ ዕድል ስርጭት (prior probability distribution) የተወከለ የባለሙያ እውቀት፣ ከሙከራ መረጃዎች (experimental data) ጋር",
+          "አንድ ሙከራ ላልተወሰነ ጊዜ ሲደገም የሚከሰተው አንጻራዊ ድግግሞሽ ብቻ",
+          "የሞገድ ፈራረስ (wave function collapse) ከመከሰቱ በፊት ያለው ዓላማዊ የሞገድ ተግባር (wave function)",
+          "ሙሉ በሙሉ ቆራጥ የሆኑ የኒውተን ሜካኒክስ (Deterministic Newtonian mechanics) እና የመነሻ ሁኔታዎች"
+        ],
+        "correctAnswer": "በቅድመ ዕድል ስርጭት (prior probability distribution) የተወከለ የባለሙያ እውቀት፣ ከሙከራ መረጃዎች (experimental data) ጋር",
+        "explanation": "የቤይዚያን ዕድል (Bayesian probability) የባለሙያ እውቀትን (በተገመተው የቅድመ ዕድል ስርጭት የተወከለ) እንዲሁም የሙከራ መረጃዎችን በማካተት ዕድሎችን ያመነጫል።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "ሁኔታዊ ዕድል (conditional probability) P(A | B) ተብሎ የሚጻፈው፣ በይፋ እንዴት ይገለጻል?",
+        "options": [
+          "P(A | B) = P(A) * P(B)",
+          "P(A | B) = P(A ∩ B) / P(B)",
+          "P(A | B) = P(A ∪ B) - P(B)",
+          "P(A | B) = P(B) / P(A ∩ B)"
+        ],
+        "correctAnswer": "P(A | B) = P(A ∩ B) / P(B)",
+        "explanation": "ሁኔታዊ ዕድል (conditional probability) የሚገለጸው P(A | B) = P(A ∩ B) / P(B) በሚለው ቀመር ነው።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የአንድ ክስተት A ማሟያ (complement) (ማለትም A አለመከሰቱ) እንዴት ተብሎ ይጠራል እና ይሰላል?",
+        "options": [
+          "P(not A) = 1 + P(A)",
+          "P(not A) = P(A) - 1",
+          "P(not A) = 1 - P(A)",
+          "P(not A) = 0"
+        ],
+        "correctAnswer": "P(not A) = 1 - P(A)",
+        "explanation": "የአንድ ክስተት A ተቃራኒ ወይም ማሟያ (complement) ዕድል የሚሰላው P(not A) = 1 - P(A) በሚለው ቀመር ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "ለህብረት ላልሆኑ ወይም ለተናጥል (independent) ሁለት ክስተቶች A እና B፣ የጋራ ዕድላቸው P(A and B) እንዴት ይሰላል?",
+        "options": [
+          "P(A) + P(B)",
+          "P(A) - P(B)",
+          "P(A) / P(B)",
+          "P(A) * P(B)"
+        ],
+        "correctAnswer": "P(A) * P(B)",
+        "explanation": "ጽሑፉ እንደሚያመለክተው ሁለት ክስተቶች A እና B ተናጥል (independent) ከሆኑ፣ የጋራ ዕድላቸው P(A and B) = P(A ∩ B) = P(A)P(B) ይሆናል።",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  "estimatedMinutes": 8,
+  "source": {
+    "title": "Probability",
+    "url": "https://en.wikipedia.org/wiki/Probability",
+    "revisionId": 1381440308,
+    "publisher": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "sourceText": "Probability concerns events and numerical descriptions of how likely they are to occur. The probability of an event is a number between 0 and 1; the larger the probability, the more likely an event is to occur. This number is often expressed as a percentage (%), ranging from 0% to 100%. A simple example is the tossing of a fair (unbiased) coin. Since the coin is fair, the two outcomes (\"heads\" and \"tails\") are both equally probable; the probability of \"heads\" equals the probability of \"tails\"; and since no other outcomes are possible, the probability of either \"heads\" or \"tails\" is 1/2 (which could also be written as 0.5 or 50%).\nThese concepts have been given an axiomatic mathematical formalization in probability theory, which is used widely in areas of study such as statistics, mathematics, science, finance, gambling, artificial intelligence, machine learning, computer science, game theory, and philosophy to, for example, draw inferences about the expected frequency of events. Probability theory is also used to describe the underlying mechanics and regularities of complex systems.\n\n## Etymology\n\nThe word probability derives from the Latin probabilitas, which can also mean \"probity\", a measure of the authority of a witness in a legal case in Europe, and often correlated with the witness's nobility. In a sense, this differs much from the modern meaning of probability, which in contrast is a measure of the weight of empirical evidence, and is arrived at from inductive reasoning and statistical inference.\n\n## Interpretations\n\nWhen dealing with random experiments – i.e., experiments that are random and well-defined – in a purely theoretical setting (like tossing a coin), probabilities can be numerically described by the number of desired outcomes, divided by the total number of all outcomes. This is referred to as theoretical probability (in contrast to empirical probability, dealing with probabilities in the context of real experiments). The probability is a number between 0 and 1; the larger the probability, the more likely the desired outcome is to occur. For example, tossing a coin twice will yield \"head-head\", \"head-tail\", \"tail-head\", and \"tail-tail\" outcomes. The probability of getting an outcome of \"head-head\" is 1 out of 4 outcomes, or, in numerical terms, 1/4, 0.25 or 25%. The probability of getting an outcome of at least one head is 3 out of 4, or 0.75, and this event is more likely to occur. However, when it comes to practical application, there are two major competing categories of probability interpretations, whose adherents hold different views about the fundamental nature of probability:\n\nObjectivists assign numbers to describe some objective or physical state of affairs. The most popular version of objective probability is frequentist probability, which claims that the probability of a random event denotes the relative frequency of occurrence of an experiment's outcome when the experiment is repeated indefinitely. This interpretation considers probability to be the relative frequency \"in the long run\" of outcomes. A modification of this is propensity probability, which interprets probability as the tendency of some experiment to yield a certain outcome, even if it is performed only once.\nSubjectivists assign numbers per subjective probability, that is, as a degree of belief. The degree of belief has been interpreted as \"the price at which you would buy or sell a bet that pays 1 unit of utility if E, 0 if not E\", although that interpretation is not universally agreed upon. The most popular version of subjective probability is Bayesian probability, which includes expert knowledge as well as experimental data to produce probabilities. The expert knowledge is represented by some (subjective) prior probability distribution. These data are incorporated in a likelihood function. The product of the prior and the likelihood, when normalized, results in a posterior probability distribution that incorporates all the information known to date. By Aumann's agreement theorem, Bayesian agents whose prior beliefs are similar will end up with similar posterior beliefs. However, sufficiently different priors can lead to different conclusions, regardless of how much information the agents share.\n\n## History\n\nThe scientific study of probability is a modern development of mathematics. Gambling shows that there has been an interest in quantifying the ideas of probability throughout history, but exact mathematical descriptions arose much later. There are reasons for the slow development of the mathematics of probability. Whereas games of chance provided the motivation for the mathematical study of probability, fundamental issues  are still obscured by superstitions.\nAccording to Richard Jeffrey, \"Before the middle of the seventeenth century, the term 'probable' (Latin probabilis) meant approvable, and was applied in that sense, univocally, to opinion and to action. A probable action or opinion was one such as sensible people would undertake or hold, in the circumstances.\" However, in legal contexts especially, 'probable' could also apply to propositions for which there was good evidence.\n\nThe sixteenth-century Italian polymath Gerolamo Cardano demonstrated the efficacy of defining odds as the ratio of favourable to unfavourable outcomes (which implies that the probability of an event is given by the ratio of favourable outcomes to the total number of possible outcomes).\nAside from the elementary work by Cardano, the doctrine of probabilities dates to the correspondence of Pierre de Fermat and Blaise Pascal (1654). Christiaan Huygens (1657) gave the earliest known scientific treatment of the subject. Jakob Bernoulli's Ars Conjectandi (posthumous, 1713) and Abraham de Moivre's Doctrine of Chances (1718) treated the subject as a branch of mathematics. See Ian Hacking's The Emergence of Probability and James Franklin's The Science of Conjecture for histories of the early development of the very concept of mathematical probability.\nThe theory of errors may be traced back to Roger Cotes's Opera Miscellanea (posthumous, 1722), but a memoir prepared by Thomas Simpson in 1755 (printed 1756) first applied the theory to the discussion of errors of observation. The reprint (1757) of this memoir lays down the axioms that positive and negative errors are equally probable, and that certain assignable limits define the range of all errors. Simpson also discusses continuous errors and describes a probability curve.\nThe first two laws of error that were proposed both originated with Pierre-Simon Laplace. The first law was published in 1774, and stated that the frequency of an error could be expressed as an exponential function of the numerical magnitude of the error – disregarding sign. The second law of error was proposed in 1778 by Laplace, and stated that the frequency of the error is an exponential function of the square of the error. The second law of error is called the normal distribution or the Gauss law. \"It is difficult historically to attribute that law to Gauss, who in spite of his well-known precocity had probably not made this discovery before he was two years old.\"\nDaniel Bernoulli (1778) introduced the principle of the maximum product of the probabilities of a system of concurrent errors.\n\nAdrien-Marie Legendre (1805) developed the method of least squares, and introduced it in his Nouvelles méthodes pour la détermination des orbites des comètes (New Methods for Determining the Orbits of Comets). In ignorance of Legendre's contribution, an Irish-American writer, Robert Adrain, editor of \"The Analyst\" (1808), first deduced the law of facility of error,\nϕ(x)=ce−h2x2\nwhere h is a constant depending on precision of observation, and c is a scale factor ensuring that the area under the curve equals 1. He gave two proofs, the second being essentially the same as John Herschel's (1850). Gauss gave the first proof that seems to have been known in Europe (the third after Adrain's) in 1809. Further proofs were given by Laplace (1810, 1812), Gauss (1823), James Ivory (1825, 1826), Hagen (1837), Friedrich Bessel (1838), W.F. Donkin (1844, 1856), and Morgan Crofton (1870). Other contributors were Ellis (1844), De Morgan (1864), Glaisher (1872), and Giovanni Schiaparelli (1875). Peters's (1856) formula for r, the probable error of a single observation, is well known.\nIn the nineteenth century, authors on the general theory included Laplace, Sylvestre Lacroix (1816), Littrow (1833), Adolphe Quetelet (1853), Richard Dedekind (1860), Helmert (1872), Hermann Laurent (1873), Liagre, Didion and Karl Pearson. Augustus De Morgan and George Boole improved the exposition of the theory.\nIn 1906, Andrey Markov introduced the notion of Markov chains, which played an important role in stochastic processes theory and its applications. The modern theory of probability based on measure theory was developed by Andrey Kolmogorov in 1931.\nOn the geometric side, contributors to The Educational Times included Miller, Crofton, McColl, Wolstenholme, Watson, and Artemas Martin. See integral geometry for more information.\n\n## Theory\n\nLike other theories, the theory of probability is a representation of its concepts in formal terms – that is, in terms that can be considered separately from their meaning. These formal terms are manipulated by the rules of mathematics and logic, and any results are interpreted or translated back into the problem domain.\nThere have been at least two successful attempts to formalize probability, namely the Kolmogorov formulation and the Cox formulation. In Kolmogorov's formulation (see also probability space), sets are interpreted as events and probability as a measure on a class of sets. In Cox's theorem, probability is taken as a primitive (i.e., not further analyzed), and the emphasis is on constructing a consistent assignment of probability values to propositions. In both cases, the laws of probability are the same, except for technical details.\nThere are other methods for quantifying uncertainty, such as the Dempster–Shafer theory or possibility theory, but those are essentially different and not compatible with the usually-understood laws of probability.\n\n## Applications\nProbability theory is applied in everyday life in risk assessment and modeling. The insurance industry and markets use actuarial science to determine pricing and make trading decisions. Governments apply probabilistic methods in environmental regulation, entitlement analysis, and financial regulation.\nAn example of the use of probability theory in equity trading is the effect of the perceived probability of any widespread Middle East conflict on oil prices, which have ripple effects in the economy as a whole. An assessment by a commodity trader that a war is more likely can send that commodity's prices up or down, and signals other traders of that opinion. Accordingly, the probabilities are neither assessed independently nor necessarily rationally. The theory of behavioral finance emerged to describe the effect of such groupthink on pricing, on policy, and on peace and conflict.\nIn addition to financial assessment, probability can be used to analyze trends in biology (e.g., disease spread) as well as ecology (e.g., biological Punnett squares). As with finance, risk assessment can be used as a statistical tool to calculate the likelihood of undesirable events occurring, and can assist with implementing protocols to avoid encountering such circumstances. Probability is used to design games of chance so that casinos can make a guaranteed profit, yet provide payouts to players that are frequent enough to encourage continued play.\nAnother significant application of probability theory in everyday life is reliability. Many consumer products, such as automobiles and consumer electronics, use reliability theory in product design to reduce the probability of failure. Failure probability may influence a manufacturer's decisions on a product's warranty.\nThe cache language model and other statistical language models that are used in natural language processing are also examples of applications of probability theory.\n\n## Mathematical treatment\n\nConsider an experiment that can produce a number of results. The collection of all possible results is called the sample space of the experiment, sometimes denoted as Ω. The power set of the sample space is formed by considering all different collections of possible results. For example, rolling a die can produce six possible results. One collection of possible results gives an odd number on the die. Thus, the subset {1,3,5} is an element of the power set of the sample space of dice rolls. These collections are called \"events\". In this case, {1,3,5} is the event that the die falls on some odd number. If the results that actually occur fall in a given event, the event is said to have occurred.\nA probability is a way of assigning every event a value between zero and one, with the requirement that the event made up of all possible results (in our example, the event {1,2,3,4,5,6}) is assigned a value of one. To qualify as a probability, the assignment of values must satisfy the requirement that for any collection of mutually exclusive events (events with no common results, such as the events {1,6}, {3}, and {2,4}), the probability that at least one of the events will occur is given by the sum of the probabilities of all the individual events.\nThe probability of an event A is written as P(A), p(A), or Pr(A). This mathematical definition of probability can extend to infinite sample spaces, and even uncountable sample spaces, using the concept of a measure.\nThe opposite or complement of an event A is the event [not A] (that is, the event of A not occurring), often denoted as A′,Ac, A‾,A∁,¬A, or ∼A; its probability is given by P(not A) = 1 − P(A). As an example, the chance of not rolling a six on a six-sided die is 1 – (chance of rolling a six) = 1 − ⁠1/6⁠ = ⁠5/6⁠. For a more comprehensive treatment, see Complementary event.\nIf two events A and B occur on a single performance of an experiment, this is called the intersection or joint probability of A and B, denoted as P(A∩B).\n\n### Independent events\n\nIf two events, A and B are independent then the joint probability is\n\nP(A and B)=P(A∩B)=P(A)P(B).\n\nFor example, if two coins are flipped, then the chance of both being heads is 12×12=14.\n\n### Mutually exclusive events\n\nIf either event A or event B can occur but never both simultaneously, then they are called mutually exclusive events.\nIf two events are mutually exclusive, then the probability of both occurring is denoted as P(A∩B) andP(A and B)=P(A∩B)=0 If two events are mutually exclusive, then the probability of either occurring is denoted as P(A∪B) andP(A or B)=P(A∪B)=P(A)+P(B)−P(A∩B)=P(A)+P(B)−0=P(A)+P(B)\nFor example, the chance of rolling a 1 or 2 on a six-sided die is P(1 or 2)=P(1)+P(2)=16+16=13.\n\n### Not (necessarily) mutually exclusive events\nIf the events are not (necessarily) mutually exclusive thenP(A or B)=P(A∪B)=P(A)+P(B)−P(A and B). Rewritten,P(A∪B)=P(A)+P(B)−P(A∩B)\nFor example, when drawing a card from a deck of cards, the chance of getting a heart or a face card (J, Q, K) (or both) is 1352+1252−352=1126, since among the 52 cards of a deck, 13 are hearts, 12 are face cards, and 3 are both: here the possibilities included in the \"3 that are both\" are included in each of the \"13 hearts\" and the \"12 face cards\", but should only be counted once.\nThis can be expanded further for multiple not (necessarily) mutually exclusive events. For three events, this proceeds as follows:P(A∪B∪C)=P((A∪B)∪C)=P(A∪B)+P(C)−P((A∪B)∩C)=P(A)+P(B)−P(A∩B)+P(C)−P((A∩C)∪(B∩C))=P(A)+P(B)+P(C)−P(A∩B)−(P(A∩C)+P(B∩C)−P((A∩C)∩(B∩C)))P(A∪B∪C)=P(A)+P(B)+P(C)−P(A∩B)−P(A∩C)−P(B∩C)+P(A∩B∩C)It can be seen, then, that this pattern can be repeated for any number of events.\n\n### Conditional probability\nConditional probability is the probability of some event A, given the occurrence of some other event B. Conditional probability is written P(A∣B), and is read \"the probability of A, given B\". It is defined by\nP(A∣B)=P(A∩B)P(B)\nIf P(B)=0 then P(A∣B) is formally undefined by this expression. In this case A and B are independent, since P(A∩B)=P(A)P(B)=0. However, it is possible to define a conditional probability for some zero-probability events, for example by using a σ-algebra of such events (such as those arising from a continuous random variable).\nFor example, in a bag of 2 red balls and 2 blue balls (4 balls in total), the probability of taking a red ball is 1/2; however, when taking a second ball, the probability of it being either a red ball or a blue ball depends on the ball previously taken. For example, if a red ball was taken, then the probability of picking a red ball again would be 1/3, since only 1 red and 2 blue balls would have been remaining. And if a blue ball was taken previously, the probability of taking a red ball will be 2/3.\n\n### Inverse probability\n\nIn probability theory and applications, Bayes' rule relates the odds of event A1 to event A2, before (prior to) and after (posterior to) conditioning on another event B. The odds on A1 to event A2 is simply the ratio of the probabilities of the two events. When arbitrarily many events A are of interest, not just two, the rule can be rephrased as posterior is proportional to prior times likelihood, P(A|B)∝P(A)P(B|A) where the proportionality symbol means that the left hand side is proportional to (i.e., equals a constant times) the right hand side as A varies, for fixed or given B (Lee, 2012; Bertsch McGrayne, 2012). In this form it goes back to Laplace (1774) and to Cournot (1843); see Fienberg (2005).\n\n### Summary of probabilities\n\n## Relation to randomness and probability in quantum mechanics\n\nIn a deterministic universe, based on Newtonian concepts, there would be no probability if all conditions were known (Laplace's demon) (but there are situations in which sensitivity to initial conditions exceeds our ability to measure them, i.e. know them). In the case of a roulette wheel, if the force of the hand and the period of that force are known, the number on which the ball will stop would be a certainty (though as a practical matter, this would likely be true only of a roulette wheel that had not been exactly levelled – as Thomas A. Bass' Newtonian Casino revealed). This also assumes knowledge of inertia and friction of the wheel, weight, smoothness, and roundness of the ball, variations in hand speed during the turning, and so forth. A probabilistic description can thus be more useful than Newtonian mechanics for analyzing the pattern of outcomes of repeated rolls of a roulette wheel. Physicists face the same situation in the kinetic theory of gases, where the system, while deterministic in principle, is so complex (with the number of molecules typically the order of magnitude of the Avogadro constant 6.02×1023) that only a statistical description of its properties is feasible.\nProbability theory is required to describe quantum phenomena. A revolutionary discovery of early 20th century physics was the random character of all physical processes that occur at sub-atomic scales and are governed by the laws of quantum mechanics. The objective wave function evolves deterministically but, according to the Copenhagen interpretation, it deals with probabilities of observing, the outcome being explained by a wave function collapse when an observation is made. However, the loss of determinism for the sake of instrumentalism did not meet with universal approval. Albert Einstein famously remarked in a letter to Max Born: \"I am convinced that God does not play dice\". Like Einstein, Erwin Schrödinger, who discovered the wave function, believed quantum mechanics is a statistical approximation of an underlying deterministic reality. In some modern interpretations of the statistical mechanics of measurement, quantum decoherence is invoked to account for the appearance of subjectively probabilistic experimental outcomes.",
+  "generated": {
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "at": "2026-12-02T15:23:28.298Z"
+  }
+}

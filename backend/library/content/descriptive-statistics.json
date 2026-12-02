@@ -1,0 +1,360 @@
+{
+  "slug": "descriptive-statistics",
+  "audience": "university",
+  "subject": {
+    "en": "Statistics",
+    "am": "ስታቲስቲክስ (Statistics)"
+  },
+  "title": {
+    "en": "Descriptive statistics",
+    "am": "ገለፃዊ ስታቲስቲክስ (Descriptive statistics)"
+  },
+  "summary": {
+    "en": "After studying these notes, you will understand how descriptive statistics quantitatively or visually summarizes features of a data sample rather than making inferences about a broader population. You will also learn the core methods used in univariate, bivariate, and multivariate analyses.",
+    "am": "እነዚህን ማስታወሻዎች ካጠኑ በኋላ፣ ገለፃዊ ስታቲስቲክስ ከሰፊው ሕዝብ (population) በመነሳት ግምት (inferences) ከማድረግ ይልቅ፣ የውሂብ ናሙና (data sample) ገጽታዎችን በቁጥር ወይም በምስል እንዴት እንደሚጠቃለል ይረዳሉ። እንዲሁም በአንድ ተለዋዋጭ (univariate)፣ በሁለት ተለዋዋጮች (bivariate) እና በብዙ ተለዋዋጮች (multivariate) ትንተናዎች ውስጥ ጥቅም ላይ የሚውሉ ዋና ዋና ዘዴዎችን ይማራሉ።"
+  },
+  "notes": {
+    "en": "## Overview\nDescriptive statistics provides simple quantitative summaries or visual graphs about a sample of observations. It is distinguished from inferential statistics because its aim is strictly to summarize the sample rather than use data to learn about a larger population.\n\n## Key ideas\n### Purpose and Scope\n- Descriptive statistics involves using and analyzing summary statistics to describe features of a collection of information.\n- Unlike inferential statistics, it is typically not developed on the basis of probability theory and is frequently nonparametric.\n- Even when an analysis relies on inferential statistics, descriptive statistics are almost always presented first, such as tables detailing sample sizes and demographic characteristics.\n\n### Univariate Analysis\n- Univariate analysis describes the distribution of a single variable.\n- It includes measures of central tendency (mean, median, mode) and dispersion (standard deviation, variance, minimum and maximum values, range, and quartiles).\n- The shape of the distribution can be described via skewness and kurtosis, and depicted using histograms, box plots, or stem-and-leaf displays.\n\n### Bivariate and Multivariate Analysis\n- When a sample has more than one variable, descriptive statistics describe the relationship between pairs of variables.\n- Techniques include cross-tabulations, contingency tables, graphical scatterplots, quantitative measures of dependence, and descriptions of conditional distributions.\n- Measures of dependence include covariance and correlation, such as Pearson's r for continuous variables and Spearman's rho for other data types.\n- Regression analysis slopes and data transformations via logarithms are also used to make skewed data more symmetrical and intuitively interpretable.\n\n## Key terms\n* **Descriptive statistic** — A summary statistic that quantitatively describes or summarizes features from a collection of information.\n* **Measures of central tendency** — Values like the mean, median, and mode that describe the center of a data set.\n* **Measures of variability** — Metrics including standard deviation, variance, minimum and maximum values, kurtosis, and skewness that describe the dispersion of data.\n* **Univariate analysis** — The description of the distribution of a single variable, including its central tendency and dispersion.\n* **Bivariate analysis** — An analysis describing the relationship between two different variables.\n* **Correlation** — A quantitative measure of dependence, such as Pearson's r or Spearman's rho.\n\n## Example\nIn basketball, the shooting percentage is a descriptive statistic that summarizes the performance of a player or team by taking the number of shots made divided by the number of shots taken. For example, a player shooting 33% makes approximately one shot in every three, effectively summarizing multiple discrete events into a single useful number. Similarly, a grade point average is a single number describing the general performance of a student across multiple courses.\n\n## Remember\n* Descriptive statistics summarize a sample, whereas inferential statistics aim to represent a broader population.\n* Measures of central tendency include the mean, median, and mode.\n* Measures of variability or dispersion include standard deviation, variance, range, minimum and maximum values, skewness, and kurtosis.\n* Bivariate analysis goes beyond simple description to evaluate relationships between two variables using tools like covariance, correlation, and regression slopes.\n* Highly skewed data are frequently transformed using logarithms to make graphs more symmetrical and easier to interpret.",
+    "am": "## አጠቃላይ እይታ (Overview)\nገለፃዊ ስታቲስቲክስ (Descriptive statistics) ስለ ምልከታዎች ናሙና ቀላል የቁጥር ማጠቃለያዎችን ወይም የምስል ግራፎችን ያቀርባል። ዓላማው ውሂብን በመጠቀም ስለ ትልቅ ሕዝብ (population) ከማጥናት ይልቅ ናሙናውን ማጠቃለያ ብቻ ስለሆነ ከገለጻ አጠቃላይ ስታቲስቲክስ (inferential statistics) ይለያል።\n\n## ዋና ዋና ሐሳቦች (Key ideas)\n### ዓላማ እና ወሰን (Purpose and Scope)\n- ገለፃዊ ስታቲስቲክስ የመረጃ ስብስብ ገጽታዎችን ለመግለጽ የማጠቃለያ ስታቲስቲክስን መጠቀም እና መተንተንን ያካትታል።\n- ከገለጻ አጠቃላይ ስታቲስቲክስ (inferential statistics) በተለየ መልኩ፣ አብዛኛውን ጊዜ የሚገነባው በይሆናልታ ንድፈ ሐሳብ (probability theory) ላይ አይደለም እና ብዙ ጊዜ ፓራሜትሪክ ያልሆነ (nonparametric) ነው።\n- ትንተና በገለጻ አጠቃላይ ስታቲስቲክስ ላይ የተመሠረተ ቢሆንም እንኳ፣ እንደ የናሙና መጠኖች እና የሕዝብ ብዛት ገጽታዎች (demographic characteristics) ያሉ ሠንጠረዦች ያሉ ገለፃዊ ስታቲስቲክስ ሁልጊዜ ማለት ይቻላል መጀመሪያ ይቀርባሉ።\n\n### የአንድ ተለዋዋጭ ትንተና (Univariate Analysis)\n- የአንድ ተለዋዋጭ ትንተና (Univariate analysis) የአንድ ነጠላ ተለዋዋጭ ስርጭት ይገልጻል።\n- የማዕከላዊ አዝማሚያ መለኪያዎችን (አማካይ፣ መካከለኛ፣ ሞድ - mean, median, mode) እና የስርጭት መለኪያዎችን (ስታንዳርድ ዲቪኤሽን፣ ልዩነት/variance፣ ዝቅተኛ እና ከፍተኛ እሴቶች፣ ክልል/range፣ እና ኳርታይልስ/quartiles) ያካትታል፡፡\n- የስርጭቱ ቅርጽ በSkewness እና kurtosis ሊገለጽ ይችላል፣ እና በሂስቶግራም (histograms)፣ በቦክስ ፕሎቶች (box plots)፣ ወይም በግንዱ-እና-ቅጠል ማሳያዎች (stem-and-leaf displays) ሊታይ ይችላል።\n\n### የሁለት እና የብዙ ተለዋዋጮች ትንተና (Bivariate and Multivariate Analysis)\n- አንድ ናሙና ከአንድ በላይ ተለዋዋጭ ሲኖረው፣ ገለፃዊ ስታቲስቲክስ በሁለት ተለዋዋጮች መካከል ያለውን ግንኙነት ይገልጻል።\n- ቴክኒኮች መስቀለኛ ሠንጠረዦችን (cross-tabulations)፣ ድንገተኛ ሠንጠረዦችን (contingency tables)፣ ግራፊክ መበተኛ ፕሎቶችን (scatterplots)፣ የጥገኛ መጠናዊ መለኪያዎችን እና የሁኔታዊ ስርጭቶችን መግለጫዎች ያካትታሉ።\n- የጥገኛ መለኪያዎች ኮቫሪያንስ (covariance) እና ኮርሬሌሽን (correlation) ያካትታሉ፣ ለምሳሌ ለቀጣይ ተለዋዋጮች የፒርሰን አር (Pearson's r) እና ለሌሎች የውሂብ ዓይነቶች የስፒርማን ሮ (Spearman's rho)።\n- የተዛቡ ውሂቦችን ይበልጥ ሲሜትሪ እና ሊታወቁ የሚችሉ ለማድረግ የሪግረሽን ትንተና ተዳፋት (regression analysis slopes) እና በሎጋሪዝም (logarithms) አማካኝነት የውሂብ ለውጦችም ጥቅም ላይ ይውላሉ።\n\n## ዋና ዋና ቃላት (Key terms)\n* **ገለፃዊ ስታቲስቲክስ (Descriptive statistic)** — ከመረጃ ስብስብ ውስጥ ያሉ ገጽታዎችን በቁጥር የሚገልጽ ወይም የሚያጠቃልል የማጠቃለያ ስታቲስቲክስ።\n* **የማዕከላዊ አዝማሚያ መለኪያዎች (Measures of central tendency)** — የውሂብ ስብስብ ማዕከልን የሚገልጹ እንደ አማካይ (mean)፣ መካከለኛ (median) እና ሞድ (mode) ያሉ እሴቶች።\n* **የተለዋዋጭነት መለኪያዎች (Measures of variability)** — የውሂብ ስርጭትን የሚገልጹ ስታንዳርድ ዲቪኤሽን፣ ልዩነት (variance)፣ ዝቅተኛ እና ከፍተኛ እሴቶች፣ kurtosis እና skewnessን ጨምሮ መለኪያዎች።\n* **የአንድ ተለዋዋጭ ትንተና (Univariate analysis)** — የማዕከላዊ አዝማሚያውን እና ስርጭቱን ጨምሮ የአንድ ነጠላ ተለዋዋጭ ስርጭት መግለጫ።\n* **የሁለት ተለዋዋጮች ትንተና (Bivariate analysis)** — በሁለት የተለያዩ ተለዋዋጮች መካከል ያለውን ግንኙነት የሚገልጽ ትንተና።\n* **ኮርሬሌሽን (Correlation)** — እንደ ፒርሰን አር (Pearson's r) ወይም ስፒርማን ሮ (Spearman's rho) ያሉ የጥገኛ መጠናዊ መለኪያ።\n\n## ምሳሌ (Example)\nበቅርጫ ኳስ (basketball) ውስጥ፣ የመተኮስ መቶኛ (shooting percentage) የተደረጉትን ውወራዎች ብዛት በተደረጉት አጠቃላይ ውወራዎች ቁጥር በማካፈል የተጫዋቹን ወይም የቡድኑን አፈጻጸም የሚያጠቃልል ገለፃዊ ስታቲስቲክስ ነው። ለምሳሌ፣ 33% የሚተኮስ ተጫዋች በየሶስት ሙከራዎች በግምት አንድ ውወራ ያስገባል፣ ይህም ብዙ የተለዩ ክስተቶችን ወደ አንድ ነጠላ ጠቃሚ ቁጥር ውጤታማ በሆነ መንገድ ያጠቃልላል። እንዲሁም፣ የውጤት አማካይ (grade point average) በአንድ ተማሪ በበርካታ ኮርሶች ውስጥ ያለውን አጠቃላይ አፈጻጸም የሚገልጽ ነጠላ ቁጥር ነው።\n\n## ማስታወሻ (Remember)\n* ገለፃዊ ስታቲስቲክስ ናሙናን ያጠቃልላል፣ የገለጻ አጠቃላይ ስታቲስቲክስ ግን ሰፊ ሕዝብን (population) ለመወከል ያለመ ነው።\n* የማዕከላዊ አዝማሚያ መለኪያዎች አማካይ (mean)፣ መካከለኛ (median) እና ሞድ (mode) ያካትታሉ።\n* የተለዋዋጭነት ወይም የስርጭት መለኪያዎች ስታንዳርድ ዲቪኤሽን፣ ልዩነት (variance)፣ ክልል (range)፣ ዝቅተኛ እና ከፍተኛ እሴቶች፣ skewness እና kurtosis ያካትታሉ።\n* የሁለት ተለዋዋጮች ትንተና እንደ ኮቫሪያንስ (covariance)፣ ኮርሬሌሽን (correlation) እና የሪግረሽን ተዳፋት (regression slopes) ያሉ መሣሪያዎችን በመጠቀም በሁለት ተለዋዋጮች መካከል ያሉትን ግንኙነቶች ለመገምገምከቀላል መግለጫ አልፎ ይሄዳል።\n* በጣም የተዛቡ ውሂቦች ግራፎችን ይበልጥ ሲሜትሪ እና ለመረዳት ቀላል ለማድረግብዙ ጊዜ በሎጋሪዝም (logarithms) ይለወጣሉ።"
+  },
+  "cards": {
+    "en": [
+      {
+        "question": "What is a descriptive statistic in the count noun sense?",
+        "answer": "It is a summary statistic that quantitatively describes or summarizes features from a collection of information.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What is the primary aim that distinguishes descriptive statistics from inferential statistics?",
+        "answer": "Descriptive statistics aims to summarize a sample, rather than use the data to learn about the underlying population.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "Why is descriptive statistics generally not developed on the basis of probability theory?",
+        "answer": "Because its aim is strictly to summarize a sample rather than use data to learn about the population.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What are the three common measures of central tendency mentioned in the text?",
+        "answer": "They include the mean, median, and mode.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What are examples of measures of variability or dispersion?",
+        "answer": "They include the standard deviation or variance, minimum and maximum values, kurtosis, and skewness.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What does univariate analysis involve?",
+        "answer": "It involves describing the distribution of a single variable, including its central tendency and dispersion.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What graphical or tabular formats can depict the characteristics of a variable's distribution in univariate analysis?",
+        "answer": "They include histograms and stem-and-leaf displays.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What descriptive statistics are used when a sample consists of more than one variable to describe relationships?",
+        "answer": "They include cross-tabulations, contingency tables, graphical representation via scatterplots, quantitative measures of dependence, and descriptions of conditional distributions.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What quantitative measures of dependence are used in bivariate and multivariate analysis?",
+        "answer": "They include correlation, such as Pearson's r and Spearman's rho, as well as covariance.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What does the unstandardised slope indicate in regression analysis?",
+        "answer": "It indicates the unit change in the criterion variable for a one unit change in the predictor.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "Why are highly skewed data often transformed by taking logarithms?",
+        "answer": "It makes graphs more symmetrical and look more similar to the normal distribution, making them easier to interpret intuitively.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What is exploratory data analysis?",
+        "answer": "It is a collection of summarisation techniques formulated under that heading, with an example being the box plot.",
+        "difficulty": "easy"
+      }
+    ],
+    "am": [
+      {
+        "question": "በቁጥር ስም (count noun sense) ገላጭ ስታቲስቲክስ (descriptive statistic) ማለት ምን ማለት ነው?",
+        "answer": "ከተሰበሰበ መረጃ ላይ ባህሪያትን በቁጥር የሚገልጽ ወይም የሚያጠቃልል ማጠቃለያ ስታቲስቲክስ ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "ገላጭ ስታቲስቲክስን (descriptive statistics) ከግምት ላይ ከሚመሰረት ስታቲስቲክስ (inferential statistics) የሚለየው ዋናው ዓላማ ምንድን ነው?",
+        "answer": "ገላጭ ስታቲስቲክስ መረጃውን ተጠቅሞ ስለ አጠቃላይ ሕዝብ (population) ከማጥናት ይልቅ ናሙናን (sample) ማጠቃለልን ዓላማ ያደርጋል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "ገላጭ ስታቲስቲክስ (descriptive statistics) በአጠቃላይ በዕድል ንድፈ ሃሳብ (probability theory) ላይ ተመስርቶ የማይዘጋጀው ለምንድን ነው?",
+        "answer": "ምክንያቱም ዓላማው መረጃውን ተጠቅሞ ስለ ሕዝብ (population) ከማጥናት ይልቅ ናሙናን (sample) ማጠቃለል ብቻ ስለሆነ ነው።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "በጽሁፉ ውስጥ የተጠቀሱት ሦስቱ የተለመዱ የመሃል አዝማሚያ (central tendency) መለኪያዎች የትኞቹ ናቸው?",
+        "answer": "እነሱም አማካይ (mean)፣ መካከለኛ (median) እና ሁነኛ (mode) ያካትታሉ።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "የልዩነት (variability) ወይም የበተን (dispersion) መለኪያዎች ምሳሌዎች ምን ምን ናቸው?",
+        "answer": "እነሱም የመደበኛ መዛነብ (standard deviation) ወይም ልዩነት (variance)፣ ዝቅተኛና ከፍተኛ ዋጋዎች፣ ኩርሶሲስ (kurtosis) እና ስክዌነስ (skewness) ያካትታሉ።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የአንድ ተለዋዋጭ ትንተና (univariate analysis) ምንን ያካትታል?",
+        "answer": "የአንድን ተለዋዋጭ ስርጭት መግለጽን፣ የመሃል አዝማሚያውን (central tendency) እና የበተኑን (dispersion) ጨምሮ ያካትታል።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "በአንድ ተለዋዋጭ ትንተና (univariate analysis) ውስጥ የተለዋዋጭ ስርጭት ባህሪያትን ማሳየት የሚችሉት የትኞቹ ሰንጠረዏች ወይም ግራፊክ ቅርጸቶች ናቸው?",
+        "answer": "ሂስቶግራም (histograms) እና የስቲም-አንድ-ሊፍ ማሳያዎች (stem-and-leaf displays) ያካትታሉ።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "ናሙና ከአንድ በላይ ተለዋዋጮችን ሲይዝ ዝምድናዎችን ለመግለጽ ምን ዓይነት ገላጭ ስታቲስቲክስ ጥቅም ላይ ይውላሉ?",
+        "answer": "መስቀላዊ ሰንጠረዦች (cross-tabulations)፣ ድንገተኛ ሰንጠረዦች (contingency tables)፣ በስኬተር ፕሎትስ (scatterplots) ግራፊክ ውክልና፣ የጥገኛ መጠናዊ መለኪያዎች እና የሁኔታዊ ስርጭቶች መግለጫዎችን ያካትታሉ።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "በሁለት እና በብዙ ተለዋዋጮች ትንተና (bivariate and multivariate analysis) ውስጥ ምን ዓይነት የጥገኛ መጠናዊ መለኪያዎች ጥቅም ላይ ይውላሉ?",
+        "answer": "እንደ ፒርሰን አር (Pearson's r) እና ስፔርማን ሮ (Spearman's rho) ያሉ ቁርኝት (correlation)፣ እንዲሁም ኮቫሪያንስ (covariance) ያካትታሉ።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "በሪግሬሽን ትንተና (regression analysis) ውስጥ ያልተስተካከለ ቁልቁለት (unstandardised slope) ምን ያሳያል?",
+        "answer": "በመተንበዮ (predictor) ላይ ለአንድ ክፍል ለውጥ በመመዘኛ ተለዋዋጭ (criterion variable) ላይ የሚመጣውን የክፍል ለውጥ ያሳያል።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "በጣም የተዛቡ መረጃዎች (skewed data) ሎጋሪዝም በመውሰድ ብዙ ጊዜ የሚለወጡት ለምንድን ነው?",
+        "answer": "ግራፎችን የበለጠ የተመጣጠኑ እና ከመደበኛ ስርጭት (normal distribution) ጋር ተመሳሳይ እንዲሆኑ ያደርጋቸዋል፣ ይህም በግንዛቤ ለመተንተን ቀላል ያደርጋቸዋል።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "አስረጂ የመረጃ ትንተና (exploratory data analysis) ማለት ምን ማለት ነው?",
+        "answer": "በዚያ ርዕስ ስር የተዘጋጁ የማጠቃለያ ቴክኒኮች ስብስብ ነው፣ ቦክስ ፕሎት (box plot) እንደ ምሳሌ ሊጠቀስ ይችላል።",
+        "difficulty": "easy"
+      }
+    ]
+  },
+  "quiz": {
+    "en": [
+      {
+        "question": "What is the primary aim that distinguishes descriptive statistics from inferential statistics?",
+        "options": [
+          "To summarize a sample rather than learn about the population",
+          "To prove hypotheses using probability theory",
+          "To analyze multiple variables exclusively",
+          "To forecast future business outcomes"
+        ],
+        "correctAnswer": "To summarize a sample rather than learn about the population",
+        "explanation": "Descriptive statistics aims to summarize a sample rather than use data to learn about the population that the sample represents.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Which of the following describes how descriptive statistics generally differs from inferential statistics regarding its theoretical basis?",
+        "options": [
+          "It is frequently nonparametric and not developed on the basis of probability theory",
+          "It relies entirely on probability theory",
+          "It is always based on parametric assumptions",
+          "It requires complete population data"
+        ],
+        "correctAnswer": "It is frequently nonparametric and not developed on the basis of probability theory",
+        "explanation": "Descriptive statistics is not developed on the basis of probability theory and is frequently nonparametric statistics.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "Which of the following is explicitly classified as a measure of variability or dispersion?",
+        "options": [
+          "Kurtosis",
+          "Median",
+          "Mode",
+          "Mean"
+        ],
+        "correctAnswer": "Kurtosis",
+        "explanation": "Measures of variability include the standard deviation, variance, minimum and maximum values, kurtosis, and skewness.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What type of analysis involves describing the distribution of a single variable, including its central tendency and dispersion?",
+        "options": [
+          "Univariate analysis",
+          "Bivariate analysis",
+          "Multivariate analysis",
+          "Inferential analysis"
+        ],
+        "correctAnswer": "Univariate analysis",
+        "explanation": "Univariate analysis involves describing the distribution of a single variable, including central tendency and dispersion.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "When a sample consists of more than one variable, descriptive statistics may be used to describe the relationship between pairs of variables. Which technique is used for this?",
+        "options": [
+          "Cross-tabulations and contingency tables",
+          "Stem-and-leaf display",
+          "Histograms",
+          "Box plots"
+        ],
+        "correctAnswer": "Cross-tabulations and contingency tables",
+        "explanation": "For bivariate and multivariate analysis, descriptive statistics include cross-tabulations and contingency tables, graphical representation via scatterplots, and quantitative measures of dependence.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What is the specific purpose of transforming highly skewed data by taking logarithms?",
+        "options": [
+          "To make graphs more symmetrical and similar to the normal distribution",
+          "To convert ordinal data into nominal data",
+          "To eliminate the need for measures of central tendency",
+          "To calculate the exact population parameters"
+        ],
+        "correctAnswer": "To make graphs more symmetrical and similar to the normal distribution",
+        "explanation": "Highly skewed data are often transformed by taking logarithms to make graphs more symmetrical and look more similar to the normal distribution.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What does an unstandardised slope indicate in regression analysis?",
+        "options": [
+          "The unit change in the criterion variable for a one unit change in the predictor",
+          "The change in standardised units",
+          "The correlation coefficient between two continuous variables",
+          "The proportion of subjects of each sex"
+        ],
+        "correctAnswer": "The unit change in the criterion variable for a one unit change in the predictor",
+        "explanation": "The unstandardised slope indicates the unit change in the criterion variable for a one unit change in the predictor.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "Which of the following measures of dependence is specifically recommended when one or both variables are not continuous?",
+        "options": [
+          "Spearman's rho",
+          "Pearson's r",
+          "Variance",
+          "Standard deviation"
+        ],
+        "correctAnswer": "Spearman's rho",
+        "explanation": "Quantitative measures of dependence include correlation such as Pearson's r when both variables are continuous, or Spearman's rho if one or both are not.",
+        "difficulty": "medium"
+      }
+    ],
+    "am": [
+      {
+        "question": "Descriptive statistics ( ገላጭ ስታቲስቲክስ) ከ inferential statistics (ተቀንጆ ስታቲስቲክስ) የሚለየው ዋናው ዓላማ ምንድን ነው?",
+        "options": [
+          "ስለ ህዝብ ብዛት (population) ከመማር ይልቅ ናሙናን (sample) ማጠቃለል",
+          "በፕሮባብሊቲ ንድፈ ሃሳብ በመጠቀም ግምቶችን ማረጋገጥ",
+          "በርካታ ተለዋዋጮችን (variables) ብቻ መተንተን",
+          "የወደፊት የንግድ ውጤቶችን መተንበይ"
+        ],
+        "correctAnswer": "ስለ ህዝብ ብዛት (population) ከመማር ይልቅ ናሙናን (sample) ማጠቃለል",
+        "explanation": "Descriptive statistics (ገላጭ ስታቲስቲክስ) ዓላማው ናሙናው የሚወክለውን ህዝብ (population) ለማጥናት ከመጠቀም ይልቅ ናሙናውን ማጠቃለል ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "ከሚከተሉት ውስጥ ገላጭ ስታቲስቲክስ (Descriptive statistics) ከንድፈ ሃሳባዊ መሰረቱ አንፃር ከታች ከሚገኙት ጋር እንዴት እንደሚለያይ የሚገልጸው የቱ ነው?",
+        "options": [
+          "ብዙውን ጊዜ ፓራሜትሪክ ያልሆነ (nonparametric) እና በፕሮባብሊቲ ንድፈ ሃሳብ ላይ ያልተገነባ ነው",
+          "ሙሉ በሙሉ በፕሮባብሊቲ ንድፈ ሃሳብ ላይ የተመሰረተ ነው",
+          "ሁልጊዜ በፓራሜትሪክ ግምቶች ላይ የተመሰረተ ነው",
+          "የተሟላ የህዝብ (population) መረጃ ይፈልጋል"
+        ],
+        "correctAnswer": "ብዙውን ጊዜ ፓራሜትሪክ ያልሆነ (nonparametric) እና በፕሮባብሊቲ ንድፈ ሃሳብ ላይ ያልተገነባ ነው",
+        "explanation": "Descriptive statistics በፕሮባብሊቲ ንድፈ ሃሳብ ላይ የተገነባ አይደለም እና ብዙ ጊዜ nonparametric statistics ነው።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "ከሚከተሉት ውስጥ በግልጽ እንደ መበተን መለኪያ (measure of variability or dispersion) የተመደበው የቱ ነው?",
+        "options": [
+          "Kurtosis",
+          "Median",
+          "Mode",
+          "Mean"
+        ],
+        "correctAnswer": "Kurtosis",
+        "explanation": "የመበተን መለኪያዎች ስታንዳርድ ዲቪየሽን፣ ቫርያንስ፣ ዝቅተኛ እና ከፍተኛ እሴቶች፣ kurtosis እና skewness ያካትታሉ።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "የአንድ ነጠላ ተለዋዋጭ (variable) ስርጭትን፣ ማዕከላዊ አዝማሚያውን (central tendency) እና መበተኑን (dispersion) መግለጽ ምን ዓይነት ትንተናን ያካትታል?",
+        "options": [
+          "Univariate analysis",
+          "Bivariate analysis",
+          "Multivariate analysis",
+          "Inferential analysis"
+        ],
+        "correctAnswer": "Univariate analysis",
+        "explanation": "Univariate analysis የአንድ ነጠላ ተለዋዋጭ ስርጭትን መግለጽን ያካትታል።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "አንድ ናሙና ከአንድ በላይ ተለዋዋጭ (variable) ሲኖረው፣ ገላጭ ስታቲስቲክስ (Descriptive statistics) በጥንድ ተለዋዋጮች መካከል ያለውን ግንኙነት ለመግለጽ ሊያገለግል ይችላል። ለዚህ ምን ዓይነት ዘዴ ጥቅም ላይ ይውላል?",
+        "options": [
+          "Cross-tabulations እና contingency tables",
+          "Stem-and-leaf display",
+          "Histograms",
+          "Box plots"
+        ],
+        "correctAnswer": "Stem-and-leaf display",
+        "explanation": "ለ bivariate እና multivariate analysis፣ ገላጭ ስታቲስቲክስ cross-tabulations እና contingency tables፣ ግራፊክ ውክልናዎችን እና መጠናዊ የመተማመኛ መለኪያዎችን ያካትታል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "በከፍተኛ ሁኔታ የተዛቡ መረጃዎችን (skewed data) ሎጋሪዝም (logarithms) በመውሰድ የመለወጥ የተወሰነ ዓላማ ምንድን ነው?",
+        "options": [
+          "ግራፎችን የበለጠ የተመጣጠነ እና ከធម្មአዊ ስርጭት (normal distribution) ጋር ተመሳሳይ ማድረግ",
+          "የኦርዲናል መረጃን ወደ ኖሚናል መረጃ መቀየር",
+          "የማዕከላዊ አዝማሚያ መለኪያዎችን አስፈላጊነት ማስወገድ",
+          "ትክክለኛውን የህዝብ መለኪያዎች (population parameters) ማስላት"
+        ],
+        "correctAnswer": "ግራፎችን የበለጠ የተመጣጠነ እና ከធម្មአዊ ስርጭት (normal distribution) ጋር ተመሳሳይ ማድረግ",
+        "explanation": "በጣም የተዛቡ መረጃዎች ግራፎች የበለጠ የተመጣጠነ እና ከ normal distribution ጋር እንዲመሳሰሉ ለማድረግ ብዙ ጊዜ ሎጋሪዝም ይወሰዳል።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "በድግግሞሽ ትንተና (regression analysis) ውስጥ ያልተስተካከለ ቁልቁለት (unstandardised slope) ምን ያመለክታል?",
+        "options": [
+          "በተንበዩ (predictor) ላይ ለአንድ ክፍል ለውጥ በመመዘኛ ተለዋዋጭ (criterion variable) ላይ የሚመጣው ክፍል ለውጥ",
+          "በደረጃ የተሰጡ ክፍሎች (standardised units) ላይ የሚመጣው ለውጥ",
+          "በሁለት ቀጣይ ተለዋዋጮች መካከል ያለው የዝምድና ተፅዕኖ (correlation coefficient)",
+          "የእያንዳንዱ ጾታ ተሳታፊዎች ምጣኔ"
+        ],
+        "correctAnswer": "በተንበዩ (predictor) ላይ ለአንድ ክፍል ለውጥ በመመዘኛ ተለዋዋጭ (criterion variable) ላይ የሚመጣው ክፍል ለውጥ",
+        "explanation": "የተስተካከለ ያልሆነው ቁልቁለት በ predictor ላይ ለአንድ ክፍል ለውጥ በ criterion variable ላይ የሚመጣውን ክፍል ለውጥ ያመለክታል።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "አንዱ ወይም ሁለቱም ተለዋዋጮች ቀጣይ (continuous) በማይሆኑበት ጊዜ ከሚከተሉት የመተማመኛ መለኪያዎች (measures of dependence) ውስጥ በተለይ የሚመከረው የቱ ነው?",
+        "options": [
+          "Spearman's rho",
+          "Pearson's r",
+          "Variance",
+          "Standard deviation"
+        ],
+        "correctAnswer": "Spearman's rho",
+        "explanation": "ሁለቱም ተለዋዋጮች ቀጣይ ሲሆኑ እንደ Pearson's r ያሉ correlation፣ አንዱ ወይም ሁለቱም ካልሆኑ ደግሞ Spearman's rho የመሳሰሉ መጠናዊ የመተማመኛ መለኪያዎች ይመከራሉ።",
+        "difficulty": "medium"
+      }
+    ]
+  },
+  "estimatedMinutes": 8,
+  "source": {
+    "title": "Descriptive statistics",
+    "url": "https://en.wikipedia.org/wiki/Descriptive_statistics",
+    "revisionId": 1372165595,
+    "publisher": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "sourceText": "A descriptive statistic (in the count noun sense) is a summary statistic that quantitatively describes or summarizes features from a collection of information, while descriptive statistics (in the mass noun sense) is the process of using and analysing those statistics. Descriptive statistics is distinguished from inferential statistics (or inductive statistics) by its aim to summarize a sample, rather than use the data to learn about the population that the sample of data is thought to represent. This generally means that descriptive statistics, unlike inferential statistics, is not developed on the basis of probability theory, and are frequently nonparametric statistics. Even when a data analysis draws its main conclusions using inferential statistics, descriptive statistics are generally also presented. For example, in papers reporting on human subjects, typically a table is included giving the overall sample size, sample sizes in important subgroups (e.g., for each treatment or exposure group), and demographic or clinical characteristics such as the average age, the proportion of subjects of each sex, the proportion of subjects with related co-morbidities, etc.\nSome measures that are commonly used to describe a data set are measures of central tendency and measures of variability or dispersion. Measures of central tendency include the mean, median and mode, while measures of variability include the standard deviation (or variance), the minimum and maximum values of the variables, kurtosis and skewness.\n\n## Use in statistical analysis\nDescriptive statistics provide simple summaries about the sample and about the observations that have been made. Such summaries may be either quantitative, i.e. summary statistics, or visual, i.e. simple-to-understand graphs. These summaries may either form the basis of the initial description of the data as part of a more extensive statistical analysis, or they may be sufficient in and of themselves for a particular investigation.\nFor example, the shooting percentage in basketball is a descriptive statistic that summarizes the performance of a player or a team. This number is the number of shots made divided by the number of shots taken. For example, a player who shoots 33% is making approximately one shot in every three. The percentage summarizes or describes multiple discrete events. Consider also the grade point average. This single number describes the general performance of a student across the range of their course experiences.\nThe use of descriptive and summary statistics has an extensive history and, indeed, the simple tabulation of populations and of economic data was the first way the topic of statistics appeared. More recently, a collection of summarisation techniques has been formulated under the heading of exploratory data analysis: an example of such a technique is the box plot.\nIn the business world, descriptive statistics provides a useful summary of many types of data. For example, investors and brokers may use a historical account of return behaviour by performing empirical and analytical analyses on their investments in order to make better investing decisions in the future.\n\n### Univariate analysis\nUnivariate analysis involves describing the distribution of a single variable, including its central tendency (including the mean, median, and mode) and dispersion (including the range and quartiles of the data-set, and measures of spread such as the variance and standard deviation). The shape of the distribution may also be described via indices such as skewness and kurtosis. Characteristics of a variable's distribution may also be depicted in graphical or tabular format, including histograms and stem-and-leaf display.\n\n### Bivariate and multivariate analysis\nWhen a sample consists of more than one variable, descriptive statistics may be used to describe the relationship between pairs of variables. In this case, descriptive statistics include:\n\nCross-tabulations and contingency tables\nGraphical representation via scatterplots\nQuantitative measures of dependence\nDescriptions of conditional distributions\nThe main reason for differentiating univariate and bivariate analysis is that bivariate analysis is not only a simple descriptive analysis, but also it describes the relationship between two different variables. Quantitative measures of dependence include correlation (such as Pearson's r when both variables are continuous, or Spearman's rho if one or both are not) and covariance (which reflects the scale variables are measured on). The slope, in regression analysis, also reflects the relationship between variables. The unstandardised slope indicates the unit change in the criterion variable for a one unit change in the predictor. The standardised slope indicates this change in standardised (z-score) units. Highly skewed data are often transformed by taking logarithms. The use of logarithms makes graphs more symmetrical and look more similar to the normal distribution, making them easier to interpret intuitively.",
+  "generated": {
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "at": "2026-12-02T15:22:34.120Z"
+  }
+}

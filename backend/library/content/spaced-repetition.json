@@ -1,0 +1,360 @@
+{
+  "slug": "spaced-repetition",
+  "audience": "general",
+  "subject": {
+    "en": "Study skills",
+    "am": "የጥናት ክህሎቶች (Study skills)"
+  },
+  "title": {
+    "en": "Spaced repetition",
+    "am": "የቦታ ልዩነት ያለው ድግግሞሽ (Spaced repetition)"
+  },
+  "summary": {
+    "en": "Spaced repetition is an evidence-based learning technique that involves reviewing information at gradually increasing time intervals to improve long-term memory. It is commonly used for vocabulary acquisition, mathematics, and procedural skills through either software programs or physical tools like the Leitner system.",
+    "am": "የቦታ ልዩነት ያለው ድግግሞሽ (Spaced repetition) የረጅም ጊዜ ማስታወስ ችሎታን ለማሻሻል መረጃዎችን በሂደት እየጨመረ በሚሄድ የጊዜ ክፍተት ውስጥ ሆነን በመገምገም ላይ የተመሰረተ በምርምር የተረጋገጠ የመማሪያ ዘዴ ነው። ይህ ዘዴ የቃላት ቃናዎችን ለመያዝ፣ ለሂሳብ እና ለክህሎት ስልጠናዎች በሶፍትዌር ፕሮግራሞች ወይም እንደ ላይትነር ሲስተም (Leitner system) ባሉ አካላዊ መሳሪያዎች በብዛት ጥቅም ላይ ይውላል።"
+  },
+  "notes": {
+    "en": "## Overview\nSpaced repetition is an evidence-based learning technique that helps build long-term memory by reviewing information at increasing time intervals. Newly introduced and difficult items are shown more frequently, while older and easier items are shown less frequently.\n\n## Key ideas\n### Core mechanics\n- The method asks learners to recall a fact, with time intervals increasing each time the fact is presented correctly.\n- If a learner remembers the information, the time interval is expanded to keep it fresh in long-term memory.\n- If they cannot remember it, they return to a previous step to practice further.\n\n### Applications\n- Originally used for simple facts and vocabulary acquisition in second-language learning.\n- Can also be applied to problem-solving tasks like mathematics and procedural skill acquisition, such as surgical training.\n- Proven useful for memory support in patients with memory disorders, dementia, and Alzheimer's disease.\n\n### Implementations\n- **Physical flashcards:** Can be organized using the Leitner system, where successful cards move to groups with longer review intervals and failed cards return to the first group.\n- **Spaced repetition software (SRS):** Digital programs automate scheduling, track statistics, and adjust intervals based on user feedback regarding item difficulty or confidence.\n- **Audio instruction:** Utilizes graduated-interval recall with very short initial intervals measured in seconds or minutes.\n\n## Key terms\n- **Spaced repetition** — An evidence-based learning technique where study intervals increase progressively over time to exploit the spacing effect and improve long-term retention.\n- **Leitner system** — A physical flashcard method created by Sebastian Leitner that sorts cards into groups with increasing review intervals based on whether the learner answers correctly.\n- **Spaced repetition software (SRS)** — Digital programs that use algorithms to automate the scheduling of flashcard reviews based on user performance and difficulty ratings.\n- **Forgetting curve** — A graph created by Hermann Ebbinghaus portraying the loss of learned information over time.\n- **Graduated-interval recall** — A form of spaced repetition using very short initial intervals, commonly used in audio instruction like Pimsleur courses.\n\n## Example\nIn a study on face-name association, psychology students were shown pictures of individuals followed by their names. Through repeated exposure with expanding time intervals, the students successfully learned to associate the names with the faces. Similar methods have been used by caregivers to help Alzheimer's patients remember a grandchild's name by associating a phone call with a picture placed on a refrigerator.\n\n## Remember\n- Spaced repetition increases the rate of learning and moves information into long-term memory by expanding study intervals.\n- Difficult items appear more frequently, while easy items appear less frequently.\n- The Leitner system uses physical flashcards sorted into partitions with increasing review times.\n- Software algorithms can automate scheduling and adjust intervals according to user feedback.\n- The technique is effective across multiple domains, including factual memory, mathematics, and procedural skills.",
+    "am": "## አጠቃላይ እይታ (Overview)\nየቦታ ልዩነት ያለው ድግግሞሽ (Spaced repetition) መረጃዎችን እየጨመረ በሚሄድ የጊዜ ክፍተት ውስጥ በመገምገም የረጅም ጊዜ ማህደረ ትውስታን (long-term memory) ለመገንባት የሚረዳ በምርምር የተረጋገጠ የመማሪያ ዘዴ ነው። አዲስ የገቡ እና አስቸጋሪ የሆኑ ጉዳዮች በበለጠ ድግግሞሽ ይታያሉ፣ የቆዩ እና ቀላል ጉዳዮች ግን በትንሽ ድግግሞሽ ይታያሉ።\n\n## ዋና ዋና ሃሳቦች (Key ideas)\n### ዋና ዋና መካኒኮች (Core mechanics)\n- ዘዴው ተማሪዎች ሀቅን እንዲያስታውሱ ይጠይቃል፣ ሀቁ በትክክል በቀረበ ቁጥር የጊዜ ክፍተቱ ይጨምራል።\n- ተማሪው መረጃውን ካስታወሰ፣ በረጅም ጊዜ ማህደረ ትውስታ ውስጥ አዲስ ሆኖ እንዲቆይ የጊዜ ክፍተቱ ይሰፋል።\n- ማስታወስ ካልቻሉ፣ ተጨማሪ ልምምድ ለማድረግ ወደ ቀድሞው ደረጃ ይመለሳሉ።\n\n### አፕሊኬሽኖች (Applications)\n- መጀመሪያ ላይ ለቀላል ሀቆች እና በሁለተኛ ቋንቋ ትምህርት ውስጥ የቃላት ዝግጅት ጥቅም ላይ ውሏል።\n- እንደ ሂሳብ እና የክህሎት ስልጠና (እንደ የቀዶ ጥገና ስልጠና ያሉ) ችግር ፈቺ ስራዎች ላይም ሊተገበር ይችላል።\n- የማስታወስ እክል ላለባቸው ታካሚዎች፣ ዴሜንሺያ (dementia) እና አልዛይመር (Alzheimer's disease) በሽታ ላለባቸው ሰዎች የማህደረ ትውስታ ድጋፍ ለመስጠት ጠቃሚ ሆኖ ተገኝቷል።\n\n### አተገባበሮች (Implementations)\n- **አካላዊ ፍላሽ ካርዶች (Physical flashcards):** የተሳካላቸው ካርዶች ወደረዥም የግምገማ ክፍተት ያላቸው ቡድኖች የሚሄዱበት እና ያልተሳካላቸው ወደ መጀመሪያው ቡድን የሚመለሱበትን የላይትነር ሲስተም (Leitner system) በመጠቀም ሊደራጁ ይችላሉ።\n- **የቦታ ልዩነት ያለው ድግግሞሽ ሶፍትዌር (Spaced repetition software - SRS):** ዲጂታል ፕሮግራሞች መርሃ ግብርን በራስ-ሰር ያዘጋጃሉ፣ ስቲስታቲክስ ይከታተላሉ፣ እና በተጠቃሚው አስተያየት መሰረት ክፍተቶችን ያስተካክላሉ።\n- **የድምጽ ትምህርት (Audio instruction):** በሰከንዶች ወይም በደቂቃዎች ውስጥ በሚለኩ በጣም አጫጭር የመጀመሪያ ክፍተቶች የተመረቁ ክፍተቶችን (graduated-interval recall) ይጠቀማል።\n\n## ዋና ዋና ቃላት (Key terms)\n- **የቦታ ልዩነት ያለው ድግግሞሽ (Spaced repetition)** — የቦታ ክፍተት ውጤትን (spacing effect) ለመጠቀም እና የረጅም ጊዜ ማቆየትን ለማሻሻል የጥናት ክፍተቶች በጊዜ ሂደት እየጨመረ የሚሄድበት በምርምር የተረጋገጠ የመማሪያ ዘዴ።\n- **የላይትነር ሲስተም (Leitner system)** — ተማሪው በትክክል መመለሱ ላይ በመመስረት ካርዶችን እየጨመረ በሚሄድ የግምገማ ክፍተቶች ወደ ቡድኖች የሚከፍል በሴባስቲያን ላይትነር (Sebastian Leitner) የተፈጠረ አካላዊ የፍላሽ ካርድ ዘዴ።\n- **የቦታ ልዩነት ያለው ድግግሞሽ ሶፍትዌር (Spaced repetition software - SRS)** — በተጠቃሚው አፈጻጸም እና አስቸጋሪነት ደረጃዎች ላይ በመመስረት የፍላሽ ካርድ ግምገማዎችን መርሃ ግብር በራስ-ሰር ለማቀናጀት ስልተ ቀመሮችን (algorithms) የሚጠቀሙ ዲጂታል ፕሮግራሞች።\n- **የመዘንጋት ኩርባ (Forgetting curve)** — በሃርማን ኤቢንጋውስ (Hermann Ebbinghaus) የተፈጠረ የተማረ መረጃ በጊዜ ሂደት መጥፋቱን የሚያሳይ ግራፍ።\n- **የተመረቀ ክፍተት ማስታወስ (Graduated-interval recall)** — እንደ ፒምስለር ኮርሶች ባሉ የድምጽ ትምህርቶች ውስጥ በብዛት ጥቅም ላይ የሚውል፣ በጣም አጫጭር የመጀመሪያ ክፍተቶችን የሚጠቀም የቦታ ድግግሞሽ አይነት።\n\n## ምሳሌ (Example)\nፊት እና ስም ማዛመድ ላይ በተደረገ ጥናት፣ የስነ-ልቦና ተማሪዎች የግለሰቦችን ፎቶዎች ከስሞቻቸው ጋር ታይተዋል። እየሰፉ በመጡ የጊዜ ክፍተቶች ተደጋጋሚ መጋለጥ አማካኝነት ተማሪዎቹ ስሞቹን ከፊቶቹ ጋር ማያያዝ በተሳካ ሁኔታ ተምረዋል። የአልዛይመር ታካሚዎች የልጅ ልጃቸውን ስም እንዲያስታውሱ ለመርዳት ተንከባካቢዎች የስልክ ጥሪን በማቀዝቀዣ ላይ ከተለጠፈ ፎቶ ጋር በማያያዝ ተመሳሳይ ዘዴዎችን ተጠቅመዋል።\n\n## ማስታወስ ያለብዎት (Remember)\n- የቦታ ልዩነት ያለው ድግግሞሽ የመማር ፍጥነትን ይጨምራል እና የጥናት ክፍተቶችን በማስፋት መረጃን ወደ ረጅም ጊዜ ማህደረ ትውስታ ይወስዳል።\n- አስቸጋሪ እቃዎች በበለጠ ድግግሞሽ ይታያሉ፣ ቀላል እቃዎች ግን በትንሽ ድግግሞሽ ይታያሉ።\n- የላይትነር ሲስተም እየጨመረ በሚሄድ የግምገማ ጊዜዎች የተከፋፈሉ አካላዊ ፍላሽ ካርዶችን ይጠቀማል።\n- የሶፍትዌር ስልተ ቀመሮች (Algorithms) መርሃ ግብርን በራስ-ሰር ማዘጋጀት እና በተጠቃሚ አስተያየት መሰረት ክፍተቶችን ማስተካከል ይችላሉ።\n- ይህ ዘዴ ሀቅን ማስታወስን፣ ሂሳብን እና የክህሎት ስልጠናዎችን ጨምሮ በተለያዩ ዘርፎች ውጤታማ ነው።"
+  },
+  "cards": {
+    "en": [
+      {
+        "question": "What is spaced repetition?",
+        "answer": "Spaced repetition is an evidence-based learning technique that is usually performed with flashcards to increase the rate of learning.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "How are difficult flashcards treated compared to easy ones in spaced repetition?",
+        "answer": "Newly introduced and more difficult flashcards are shown more frequently, while older and less difficult ones are shown less frequently.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Who first conceived of the method of spaced repetition in the 1880s?",
+        "answer": "German scientist Hermann Ebbinghaus first conceived of the method of spaced repetition in the 1880s.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What is the 'forgetting curve'?",
+        "answer": "The forgetting curve is a graph portraying the loss of learned information over time, which Ebbinghaus postulated could be curbed by reviewing information at intervals.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What physical flashcard method was devised by Sebastian Leitner in 1973?",
+        "answer": "Sebastian Leitner devised the Leitner system, an all-purpose spaced repetition learning system based on physical flashcards sorted into groups or partitions.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What happens in the Leitner system when a learner successfully recalls a flashcard?",
+        "answer": "If the learner succeeds in recalling the solution, they send the card to the next group, which has a longer period of time before review.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What happens in the Leitner system when a learner fails to recall a flashcard?",
+        "answer": "If the learner fails to recall the solution, they send the card back to the first group for more frequent practice.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What did C. J. Camp determine about using spaced repetition with Alzheimer's patients?",
+        "answer": "Camp determined that using this technique with Alzheimer's patients may increase their duration of remembering particular things.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "Besides simple facts, what other types of tasks has spaced repetition been shown to benefit?",
+        "answer": "Spaced repetition has been shown to benefit tasks such as solving math problems and acquiring procedural skills in complex domains.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "How do modern spaced repetition software programs schedule digital flashcards?",
+        "answer": "Software programs schedule pairs based on spaced repetition algorithms, with users manually rating how difficult answering was after revealing the answer.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What is graduated-interval recall?",
+        "answer": "Graduated-interval recall is a type of spaced repetition published by Paul Pimsleur that is particularly suited to programmed audio instruction.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "What is the primary purpose of expanding the time interval between repetitions?",
+        "answer": "The time interval is expanded to ensure a high success level of recalling information and to make the information long-lasting and accessible in the mind.",
+        "difficulty": "easy"
+      }
+    ],
+    "am": [
+      {
+        "question": "የተራራቀ ድግግሞሽ (spaced repetition) ምንድን ነው?",
+        "answer": "የተራራቀ ድግግሞሽ (spaced repetition) የመማር ፍጥነትን ለመጨረሻ በብዛት ከፍላሽካርዶች (flashcards) ጋር የሚከናወን በማስረጃ ላይ የተመሰረተ የመማሪያ ዘዴ ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "በተራራቀ ድግግሞሽ (spaced repetition) ውስጥ አስቸጋሪ ፍላሽካርዶች ከቀሎቹ ጋር ሲነፃፀሩ እንዴት ይታከማሉ?",
+        "answer": "አዲስ የገቡ እና ይበልጥ አስቸጋሪ የሆኑ ፍላሽካርዶች በየጊዜው በብዛት ይታያሉ፤ የቆዩ እና ቀላል የሆኑት ግን እምብዛም አይታዩም።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "በ1880ዎቹ የተራራቀ ድግግሞሽ (spaced repetition) ዘዴን መጀመሪያ የጠነሰሰው ማን ነው?",
+        "answer": "ጀርመናዊው ሳይንቲስት ሄርማን ኤቢንግሃውስ (Hermann Ebbinghaus) በ1880ዎቹ ውስጥ የተራራቀ ድግግሞሽ ዘዴን መጀመሪያ ጠነሰሰ።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የ'መዘንጋት ከርቭ' (forgetting curve) ምንድን ነው?",
+        "answer": "የመዘንጋት ከርቭ (forgetting curve) የተማረ መረጃ በጊዜ ሂደት መጥፋቱን የሚያሳይ ግራፍ ሲሆን፣ መረጃዎችን በጊዜ ክፍተት በመገምገም ይህንን ማስቆም እንደሚቻል ኤቢንግሃውስ ገምቷል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "በ1973 በሴባስቲያን ላይትነር (Sebastian Leitner) የተፈጠረው አካላዊ የፍላሽካርድ ዘዴ ምንድን ነው?",
+        "answer": "ሴባስቲያን ላይትነር (Sebastian Leitner) የላይትነር ሲስተም (Leitner system) ፈጠረ፤ ይህም በቡድኖች ወይም በክፍሎች የተደረደሩ አካላዊ ፍላሽካርዶችን መሰረት ያደረገ ሁለገብ የተራራቀ ድግግሞሽ የመማሪያ ስርዓት ነው።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "በላይትነር ሲስተም (Leitner system) ውስጥ ተማሪው ፍላሽካርዱን ሲያስታውስ ምን ይከሰታል?",
+        "answer": "ተማሪው መፍትሄውን በማስታወስ ከተሳካ፣ ካርዱን ከግምገማ በፊት ረዘም ያለ ጊዜ ወደሚወስደው ቀጣይ ቡድን ይልሰዋል።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "በላይትነር ሲስተም (Leitner system) ውስጥ ተማሪው ፍላሽካርዱን ማስታወስ ካልቻለ ምን ይከሰታል?",
+        "answer": "ተማሪው መፍትሄውን ማስታወስ ካልቻለ፣ ለተደጋጋሚ ልምምድ ካርዱን ወደ መጀመሪያው ቡድን ይመልሰዋል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "ሲ. ጄ. ካምፕ (C. J. Camp) ከአልዛይመር (Alzheimer's) ታካሚዎች ጋር የተራራቀ ድግግሞሽን ስለመጠቀም ምን ወሰነ?",
+        "answer": "ካምፕ ይህንን ዘዴ ከአልዛይመር (Alzheimer's) ታካሚዎች ጋር መጠቀም የተወሰኑ ነገሮችን የማስታወስ ጊዜያቸውን ሊጨምር እንደሚችል ወሰነ።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "ከቀላል እውነታዎች በተጨማሪ፣ የተራራቀ ድግግሞሽ (spaced repetition) ሌሎች ምን ዓይነት ስራዎችን እንደሚጠቅም ታይቷል?",
+        "answer": "የተራራቀ ድግግሞሽ (spaced repetition) የሂሳብ ችግሮችን መፍታት እና ውስብስብ ጎራዎች ውስጥ የሂደት ክህሎቶችን ማግኘት የመሳሰሉ ስራዎችን እንደሚጠቅም ታይቷል።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "ዘመናዊ የተራራቀ ድግግሞሽ ሶፍትዌር ፕሮግራሞች ዲጂታል ፍላሽካርዶችን እንዴት ያዘጋጃሉ?",
+        "answer": "የሶፍትዌር ፕሮግራሞች ጥንዶቹን በተራራቀ ድግግሞሽ አልጎሪዝም (algorithms) መሰረት ያዘጋጃሉ፤ ተጠቃሚዎች መልሱን ከገለጡ በኋላ መልስ መስጠት ምን ያህል ከባድ እንደነበር በእጅ ይገመግማሉ።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የተመረቀ-የጊዜ ክፍተት ማስታወስ (graduated-interval recall) ምንድን ነው?",
+        "answer": "የተመረቀ-የጊዜ ክፍተት ማስታወስ (graduated-interval recall) በፖል ፒምስለር (Paul Pimsleur) የታተመ እና በተለይ በፕሮግራም ከተዘጋጀ የድምጽ ትምህርት ጋር የሚስማማ የተራራቀ ድግግሞሽ ዓይነት ነው።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "በድግግሞሾች መካከል ያለው የጊዜ ክፍተት ማስፋት ዋናው ዓላማ ምንድን ነው?",
+        "answer": "የጊዜ ክፍተቱ የሚሰፋው መረጃውን የማስታወስ ከፍተኛ ስኬት ደረጃን ለማረጋገጥ እና መረጃው በሀሳብ ውስጥ ለረጅም ጊዜ የሚቆይ እና ተደራሽ እንዲሆን ለማድረግ ነው።",
+        "difficulty": "easy"
+      }
+    ]
+  },
+  "quiz": {
+    "en": [
+      {
+        "question": "What is the primary purpose of showing difficult or newly introduced flashcards more frequently than older ones?",
+        "options": [
+          "To exploit the psychological spacing effect",
+          "To finish studying as quickly as possible",
+          "To decrease the total number of flashcards used",
+          "To ensure the user gets bored of easy cards"
+        ],
+        "correctAnswer": "To exploit the psychological spacing effect",
+        "explanation": "Newly introduced and more difficult flashcards are shown more frequently while older, less difficult ones are shown less frequently in order to exploit the psychological spacing effect.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "Who first conceived the method of spaced repetition in the 1880s?",
+        "options": [
+          "Sebastian Leitner",
+          "Hermann Ebbinghaus",
+          "Paul Pimsleur",
+          "C. A. Mace"
+        ],
+        "correctAnswer": "Hermann Ebbinghaus",
+        "explanation": "The text states that the method of spaced repetition was first conceived in the 1880s by German scientist Hermann Ebbinghaus.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "In the Leitner system using physical flashcards, what happens to a card if the learner fails to recall the solution?",
+        "options": [
+          "It is thrown away permanently",
+          "It is moved to the final group",
+          "It is sent back to the first group",
+          "It is reviewed only once a year"
+        ],
+        "correctAnswer": "It is sent back to the first group",
+        "explanation": "According to the description of the Leitner system, if learners fail to recall the solution, they send the card back to the first group.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "How does spaced repetition software typically determine when a flashcard should be reviewed next?",
+        "options": [
+          "By using algorithms based on subjective difficulty ratings provided by the user",
+          "By automatically timing how long the user stares at the screen",
+          "By randomizing all reviews regardless of user input",
+          "By locking the program until a full set of cards is memorized in one sitting"
+        ],
+        "correctAnswer": "By using algorithms based on subjective difficulty ratings provided by the user",
+        "explanation": "In software, the user manually reveals the answer and tells the program how difficult answering was, and the program schedules pairs based on spaced repetition algorithms.",
+        "difficulty": "medium"
+      },
+      {
+        "question": "What did research by Pashler, Rohrer, Cepeda, and Carpenter demonstrate about spaced repetition beyond simple fact memorization?",
+        "options": [
+          "It can be used to help individuals learn simple math principles and solve math problems",
+          "It is completely ineffective for anything other than foreign languages",
+          "It can only be applied to physical tasks like riding a bicycle",
+          "It prevents people from ever forgetting a mathematical formula"
+        ],
+        "correctAnswer": "It can be used to help individuals learn simple math principles and solve math problems",
+        "explanation": "The study showed that spaced repetition can benefit tasks such as solving math problems, proving it is useful in fields where manipulation of principles or formulas is necessary.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "According to the text, why is the expanding interval repetition model believed to create a deeper level of processing in long-term memory?",
+        "options": [
+          "Because the time elapsed between test periods makes retrieving the information progressively more difficult",
+          "Because it completely eliminates the need to ever test the information more than twice",
+          "Because it ensures the learner never makes a single mistake during practice",
+          "Because shorter intervals always cause immediate forgetting"
+        ],
+        "correctAnswer": "Because the time elapsed between test periods makes retrieving the information progressively more difficult",
+        "explanation": "With each expanded interval, it becomes more difficult to retrieve the information because of the elapsed time, which creates a deeper level of processing in long-term memory.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "Which of the following is an example of an application of spaced repetition mentioned in the text?",
+        "options": [
+          "Vocabulary acquisition in second-language learning",
+          "Learning how to play musical instruments professionally",
+          "Improving physical endurance and cardiovascular health",
+          "Writing fiction novels and poetry"
+        ],
+        "correctAnswer": "Vocabulary acquisition in second-language learning",
+        "explanation": "The text explicitly states that spaced repetition is well suited for the problem of vocabulary acquisition in the course of second-language learning.",
+        "difficulty": "easy"
+      },
+      {
+        "question": "What did C. J. Camp's 1989 study conclude about using spaced repetition with Alzheimer's patients?",
+        "options": [
+          "It may increase their duration of remembering particular things",
+          "It completely cures the disease within a few weeks",
+          "It causes them to feel overly stressed and unable to remember anything",
+          "It only works if combined with physical exercise"
+        ],
+        "correctAnswer": "It may increase their duration of remembering particular things",
+        "explanation": "C. J. Camp decided that using this technique with Alzheimer's patients may increase their duration of remembering particular things.",
+        "difficulty": "medium"
+      }
+    ],
+    "am": [
+      {
+        "question": "አስቸጋሪ ወይም አዲስ የገቡ ፍላሽ ካርዶችን (flashcards) ከጥንቶቹ በበለጠ ድግግሞሽ የማሳየት ዋና ዓላማ ምንድን ነው?",
+        "options": [
+          "የስነ-ልቦና ክፍተት ተፅዕኖን (psychological spacing effect) ለመጠቀም",
+          "ጥናትን በተቻለ ፍጥነት ለመጨረስ",
+          "ጥቅም ላይ የሚውሉትን ፍላሽ ካርዶች ጠቅላላ ቁጥር ለመቀነስ",
+          "ተጠቃሚው በቀላሉ ከሚገኙ ካርዶች እንዲሰለቹ ለማድረግ"
+        ],
+        "correctAnswer": "የስነ-ልቦና ክፍተት ተፅዕኖን (psychological spacing effect) ለመጠቀም",
+        "explanation": "አዲስ የገቡ እና ይበልጥ አስቸጋሪ የሆኑ ፍላሽ ካርዶች በበለጠ ድግግሞሽ ይታያሉ፤ የቆዩት እና አስቸጋሪ ያልሆኑት ደግሞ የስነ-ልቦና ክፍተት ተፅዕኖን (psychological spacing effect) ለመጠቀም ሲባል በትንሽ ድግግሞሽ ይታያሉ።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "በ1880ዎቹ ውስጥ የተራራቀ ድግግሞሽ (spaced repetition) ዘዴን መጀመሪያ የጠነሰሰው ማን ነው?",
+        "options": [
+          "ሴባስቲያን ሌይትነር (Sebastian Leitner)",
+          "ኸርማን ኤቢንጋውስ (Hermann Ebbinghaus)",
+          "ፖል ፒምስለር (Paul Pimsleur)",
+          "ሲ. ኤ. ሜስ (C. A. Mace)"
+        ],
+        "correctAnswer": "ኸርማን ኤቢንጋውስ (Hermann Ebbinghaus)",
+        "explanation": "ጽሑፉ እንደሚያመለክተው የተራራቀ ድግግሞሽ (spaced repetition) ዘዴ በ1880ዎቹ በጀርመናዊው ሳይንቲስት ኸርማን ኤቢንጋውስ (Hermann Ebbinghaus) ተፀነሰ።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "አካላዊ ፍላሽ ካርዶችን (flashcards) የሚጠቀመውን የሌይትነር ሲስተም (Leitner system) በመጠቀም፣ ተማሪው መፍትሄውን ማስታወስ ካልቻለ በካርዱ ላይ ምን ይደርሳል?",
+        "options": [
+          "ለዘላለም ይጣላል",
+          "ወደ መጨረሻው ቡድን ይዛወራል",
+          "ወደ የመጀመሪያው ቡድን ተመልሶ ይላካል",
+          "በዓመት አንድ ጊዜ ብቻ ይገመገማል"
+        ],
+        "correctAnswer": "ወደ የመጀመሪያው ቡድን ተመልሶ ይላካል",
+        "explanation": "እንደ ሌይትነር ሲስተም (Leitner system) ማብራሪያ፣ ተማሪዎች መፍትሄውን ማስታወስ ካልቻሉ ካርዱን ወደ የመጀመሪያው ቡድን ይመልሱታል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "የተራራቀ ድግግሞሽ ሶፍትዌር (spaced repetition software) ፍላሽ ካርድ (flashcard) ቀጥሎ መቼ መገምገም እንዳለበት በተለምዶ እንዴት ይወስናል?",
+        "options": [
+          "በተጠቃሚው በቀረቡት ተገዢ አስቸጋሪ ደረጃ አሰጣጦች ላይ የተመሰረቱ ስልተ ቀመሮችን (algorithms) በመጠቀም",
+          "ተጠቃሚው ስክሪኑን ምን ያህል ጊዜ እንደሚመለከት በራስ-ሰር በሰዓት በመለካት",
+          "ከተጠቃሚው ግብዓት ውጪ ሁሉንም ግምገማዎች በዘፈቀደ በማድረግ",
+          "አንድ ሙሉ የካርድ ስብስብ በአንድ ጊዜ እስኪmemorized (እስኪታወስ) ድረስ ፕሮግራሙን በመቆለፍ"
+        ],
+        "correctAnswer": "በተጠቃሚው በቀረቡት ተገዢ አስቸጋሪ ደረጃ አሰጣጦች ላይ የተመሰረቱ ስልተ ቀመሮችን (algorithms) በመጠቀም",
+        "explanation": "በሶፍትዌር ውስጥ ተጠቃሚው መልሱን በእጅ ያሳያል እና መልስ መስጠት ምን ያህል አስቸጋሪ እንደነበረ ለፕሮግራሙ ይነግረዋል፣ ፕሮግራሙም በተራራቀ ድግግሞሽ ስልተ ቀመሮች (algorithms) ላይ በመመስረት ጥንዶቹን ቀጠሮ ያስይዛል።",
+        "difficulty": "medium"
+      },
+      {
+        "question": "በፓሽለር፣ ሮህረር፣ ሴፔዳ እና ካርፔንተር (Pashler, Rohrer, Cepeda, and Carpenter) የተደረገው ጥናት ከቀላል እውነት ማስታወስ ባለፈ ስለተራራቀ ድግግሞሽ (spaced repetition) ምን አሳየ?",
+        "options": [
+          "ግለሰቦች ቀላል የሂሳብ መርሆዎችን እንዲማሩ እና የሂሳብ ችግሮችን እንዲፈቱ ለመርዳት ሊያገለግል ይችላል",
+          "ከባዕድ ቋንቋዎች ውጪ ለሌላ ነገር ፈጽሞ ውጤታማ አይደለም",
+          "እንደ ብስክሌት መንዳት ባሉ አካላዊ ተግባራት ላይ ብቻ ሊተገበር ይችላል",
+          "ሰዎች የሂሳብ ቀመር እንዳይረሱ ሙሉ በሙሉ ይከላከላል"
+        ],
+        "correctAnswer": "ግለሰቦች ቀላል የሂሳብ መርሆዎችን እንዲማሩ እና የሂሳብ ችግሮችን እንዲፈቱ ለመርዳት ሊያገለግል ይችላል",
+        "explanation": "ጥናቱ እንደሚያሳየው የተራራቀ ድግግሞሽ (spaced repetition) የሂሳብ ችግሮችን የመፍታት የመሳሰሉ ስራዎችን ሊጠቅም እንደሚችል እና መርሆዎችን ወይም ቀመሮችን መጠቀም አስፈላጊ በሆነባቸው መስኮች ጠቃሚ መሆኑን አረጋግጧል።",
+        "difficulty": "hard"
+      },
+      {
+        "question": "እንደ ጽሑፉ ገለፃ፣ እየሰፋ የሚሄደው የክፍተት ድግግሞሽ ሞዴል (expanding interval repetition model) የረጅም ጊዜ ማህደረ ትውስታ ውስጥ ጥልቅ የሆነ የማቀነባበር ደረጃ ይፈጥራል ተብሎ የሚታመነው ለምንድን ነው?",
+        "options": [
+          "በፈተና ወቅቶች መካከል ያለው ጊዜ ማለፍ መረጃውን ማምጣት (retrieving) ከጊዜ ወደ ጊዜ አስቸጋሪ ስለሚያደርገው",
+          "መረጃውን ከሁለት ጊዜ በላይ የመፈተሽ ፍላጎትን ሙሉ በሙሉ ስለሚያስወግድ",
+          "ተማሪው በሚለማመድበት ጊዜ አንድም ስህተት እንዳይሰራ ስለሚያረጋግጥ",
+          "አጭር ክፍተቶች ሁል ጊዜ ወዲያውኑ እንዲረሱ ስለሚያደርጉ"
+        ],
+        "correctAnswer": "በፈተና ወቅቶች መካከል ያለው ጊዜ ማለፍ መረጃውን ማምጣት (retrieving) ከጊዜ ወደ ጊዜ አስቸጋሪ ስለሚያደርገው",
+        "explanation": "በእያንዳንዱ የተስፋፋ ክፍተት, ባለፈው ጊዜ ምክንያት መረጃውን ማምጣት (retrieve) የበለጠ አስቸጋሪ ይሆናል, ይህም በረጅም ጊዜ ማህደረ ትውስታ ውስጥ ጥልቅ የሆነ የማቀነባበር ደረጃ ይፈጥራል.",
+        "difficulty": "hard"
+      },
+      {
+        "question": "ከሚከተሉት ውስጥ በጽሑፉ ውስጥ የተጠቀሰው የተራራቀ ድግግሞሽ (spaced repetition) ትግበራ ምሳሌ የቱ ነው?",
+        "options": [
+          "በሁለተኛ ቋንቋ ትምህርት ውስጥ የቃላት መፍታት (vocabulary acquisition)",
+          "የሙዚቃ መሳሪያዎችን በሙያዊ ደረጃ መጫወት መማር",
+          "አካላዊ ጽናትን እና የልብና የደም ሥር ጤንነትን ማሻሻል",
+          "ልብ ወለድ መጽሐፍትን እና ግጥሞችን መጻፍ"
+        ],
+        "correctAnswer": "በሁለተኛ ቋንቋ ትምህርት ውስጥ የቃላት መፍታት (vocabulary acquisition)",
+        "explanation": "ጽሑፉ በግልጽ እንደሚያሳየው የተራራቀ ድግግሞሽ (spaced repetition) በሁለተኛ ቋንቋ ትምህርት ሂደት ውስጥ ለቃላት ማግኛ (vocabulary acquisition) ችግር እጅግ ተስማሚ ነው።",
+        "difficulty": "easy"
+      },
+      {
+        "question": "የሲ. ጄ. ካምፕ (C. J. Camp) የ1989 ጥናት ከአልዛይመር (Alzheimer's) ታካሚዎች ጋር የተራራቀ ድግግሞሽን (spaced repetition) ስለመጠቀም ምን ደምደመ?",
+        "options": [
+          "ልዩ ነገሮችን የማስታወስ ጊዜያቸውን ሊጨምር ይችላል",
+          "በጥቂት ሳምንታት ውስጥ በሽታውን ሙሉ በሙሉ ይፈውሰዋል",
+          "ከመጠን በላይ ጭንቀት እንዲሰማቸው እና ምንም ነገር ማስታወስ እንዳይችሉ ያደርጋቸዋል",
+          "ከአካላዊ እንቅስቃሴ ጋር ከተጣመረ ብቻ ነው የሚሰራው"
+        ],
+        "correctAnswer": "ልዩ ነገሮችን የማስታወስ ጊዜያቸውን ሊጨምር ይችላል",
+        "explanation": "ሲ. ጄ. ካምፕ (C. J. Camp) ይህንን ዘዴ ከአልዛይመር (Alzheimer's) ታካሚዎች ጋር መጠቀም የተወሰኑ ነገሮችን የማስታወስ ጊዜያቸውን ሊጨምር እንደሚችል ወሰነ።",
+        "difficulty": "medium"
+      }
+    ]
+  },
+  "estimatedMinutes": 8,
+  "source": {
+    "title": "Spaced repetition",
+    "url": "https://en.wikipedia.org/wiki/Spaced_repetition",
+    "revisionId": 1383252775,
+    "publisher": "Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "sourceText": "Spaced repetition is an evidence-based learning technique that is usually performed with flashcards. Newly introduced and more difficult flashcards are shown more frequently, while older and less difficult flashcards are shown less frequently in order to exploit the psychological spacing effect. The use of spaced repetition has been proven to increase the rate of learning.\n\nAlthough the principle is useful in many contexts, spaced repetition is commonly applied in contexts in which a learner must acquire many items and retain them indefinitely in memory. It is, therefore, well suited for the problem of vocabulary acquisition in the course of second-language learning. A number of spaced repetition software programs have been developed to aid the learning process. It is also possible to perform spaced repetition with physical flashcards using the Leitner system. The testing effect and spaced repetition can be combined to improve long-term memory. Therefore, memorization can be easier to do.\n\n## History\nThe method of spaced repetition was first conceived of in the 1880s by German scientist Hermann Ebbinghaus. Ebbinghaus created the 'forgetting curve'—a graph portraying the loss of learned information over time—and postulated that it can be curbed by reviewing such information at several intervals over a period of time.\nIt was also tested by Thomas Landauer and Robert A. Bjork in 1978; they gathered a group of psychology students, showing the students pictures of a certain individual followed by that individual's name. This is also known as a face-name association. With the repetition of seeing the person's name and face they were able to associate the name and face of that individual shown with the expansion of time due to the spaced repetition.\nSchacter, Rich, and Stampp in 1985 expanded the research to include people who have amnesia and other memory disorders. The findings showed that using spaced repetition can not only help students with name face association but patients dealing with memory impairments.\nIn 1989, C. J. Camp decided that using this technique with Alzheimer's patients may increase their duration of remembering particular things. These results show that the expansion of the time interval shows the strongest benefits for memory.\nSpaced repetition is a method where the subject is asked to remember a certain fact with the time intervals increasing each time the fact is presented or said. If the subject is able to recall the information correctly the time is doubled to further help them keep the information fresh in their mind to recall in the future. With this method, the patient is able to place the information in their long-term memory. If they are unable to remember the information they go back to the previous step and continue to practice to help make the technique lasting (Vance & Farr, 2007).\nThe expansion is done to ensure a high success level of recalling the information on the first time and increasing the time interval to make the information long-lasting to help keep the information always accessible in their mind.\nThroughout the development of spaced repetition, they have found that patients using this technique with dementia are able to recall the information weeks—even months—later. The technique has been successful in helping dementia patients remember particular objects' names, daily tasks, name face association, information about themselves, and many other facts and behaviors (Small, 2012). Sufficient test evidence shows that spaced repetition is valuable in learning new information and recalling information from the past.\nSmall combines the works and findings of quite a few scientists to come up with five reasons why spaced repetition works: it helps show the relationship of routine memories, it shows the benefits of learning things with an expansion of time, it helps the patient with Alzheimer's dementia keep their brain active, it has a high success level with little to no errors, and the technique is meaningful for the patient to do and remember more things) Joltin et al. (2003), had a caregiver train a woman with Alzheimer's by giving her the name of her grandchild over the phone while asking her to associate with the picture of the grandchild posted on the refrigerator. After training, the woman was able to recall the name of her grandchild five days later.\n\n## Research and application\n\nThe notion that spaced repetition could be used for improving learning was first proposed in the book Psychology of Study by C. A. Mace in 1932: \"Perhaps the most important discoveries are those which relate to the appropriate distribution of the periods of study... Acts of revision should be spaced in gradually increasing intervals, roughly intervals of one day, two days, four days, eight days, and so on.\"\nIn 1939, H. F. Spitzer tested the effects of a type of spaced repetition on sixth-grade students in Iowa who were learning science facts. Spitzer tested over 3600 students in Iowa and showed that spaced repetition was effective. This early work went unnoticed, and the field was relatively quiet until the late 1960s when cognitive psychologists, including Melton and Landauer and Bjork, explored manipulation of repetition timing as a means to improve recall. Around the same time, Pimsleur language courses pioneered the practical application of spaced repetition theory to language learning, and in 1973 Sebastian Leitner devised his \"Leitner system\", an all-purpose spaced repetition learning system based on flashcards.\nWith the increase in access to personal computers in the 1980s, spaced repetition began to be implemented with computer-assisted language learning software-based solutions (see § Software), enabling automated scheduling and statistic gathering, scaling to thousands of cards scheduled individually. To enable the user to reach a target level of achievement (e.g. 90% of all material correctly recalled at any given time point), the software adjusts the repetition spacing interval. Material that is hard appears more often and material that is easy less often, with difficulty defined according to the ease with which the user is able to produce a correct response.\nThe data behind this initial research indicated that an increasing space between rehearsals (expanding) would yield a greater percentage of accuracy at test points. Spaced repetition with expanding intervals is believed to be so effective because with each expanded interval of repetition it becomes more difficult to retrieve the information because of the time elapsed between test periods; this creates a deeper level of processing of the learned information in long-term memory at each point. Another reason that the expanding repetition model is believed to work so effectively is that the first test happens early on in the rehearsal process. The purpose of this is to increase repetition success. By having a first test that followed initial learning with a successful repetition, people are more likely to remember this successful repetition on the following tests. Although expanding retrieval is commonly associated with spaced repetition, a uniform retrieval schedule is also a form of spaced repetition procedure.\nA study conducted by Bui et al. (2013) examined how the advantages of spaced repetition can be influenced by the difference in working memory and the complexity of tasks that occurs between the repetitions. The researchers found participants with a higher working memory benefited from spaced repetition and showed better performance on challenging tasks.\nSpaced repetition is typically studied through the use of memorizing facts. Traditionally speaking, it has not been applied to fields that required some manipulation or thought beyond simple factual/semantic information. A more recent study has shown that spaced repetition can benefit tasks such as solving math problems. In a study conducted by Pashler, Rohrer, Cepeda, and Carpenter, participants had to learn a simple math principle in either a spaced or massed retrieval schedule. The participants given the spaced repetition learning tasks showed higher scores on a final test distributed after their final practice session.\nThis is unique in the sense that it shows spaced repetition can be used to not only remember simple facts or contextual data but it can also be used in fields, such as math, where manipulation and the use of particular principles or formulas (e.g. y = mx + b) is necessary. These researchers also found that it is beneficial for feedback to be applied when administering the tests. When a participant gave a wrong response, they were likely to get it correct on the following tests if the researcher gave them the correct answer after a delayed period.\nBuilding on this, more recent studies have applied spaced repetition to procedural skill acquisition in complex domains. For example, a pilot study in neurosurgery training found that incorporating spaced repetition into a six-week simulation module improved residents’ proficiency in performing complex surgical procedures. Participants who engaged in structured, repeated practice showed significant improvements in objective performance metrics compared to those who trained using traditional methods alone. This suggests that spaced repetition can effectively facilitate the acquisition of procedural knowledge in surgical contexts, including its demonstrated applications in other areas of medical training.\nSpaced repetition is a useful tool for learning that is relevant to many domains such as fact learning, mathematics, and procedural skills, and many different tasks (expanding or uniform retrieval). Many studies over the years have contributed to the use and implementation of spaced repetition, and it still remains a subject of interest for many researchers.\nOver the years, techniques and tests have been formed to better patients with memory difficulties. Spaced repetition is one of these solutions to help better the patients' minds. Spaced repetition is used in many different areas of memory from remembering facts to remembering how to ride a bike to remembering past events from childhood. Recovery practice is used to see if an individual is able to recall something immediately after they have seen or studied it. Increasing recovery practice is frequently used as a technique in improving long-term memory, essentially for young children trying to learn and older individuals with memory diseases.\n\n## Algorithms\nThere are several families of spaced repetition algorithms:\n\nLeitner system—a simple scheme that uses five levels and an arbitrary number of study stages\nNeural-network-based\nThe SM family of algorithms (SuperMemo#Algorithms), ranging from SM-0 (a paper-and-pencil prototype) to SM-18, which is built into SuperMemo 18 and 19.\nThe DASH (Difficulty, Ability and Study History) family\nSSP-MMC (Stochastic Shortest Path Minimize Memorization Cost) and the closely related FSRS (Free Spaced Repetition Scheduler), which is available in Anki starting with release 23.10 and in RemNote starting with release 1.16\n\n## Evidence and criticism\nSpaced repetition is widely accepted as a performant learning strategy in a number of domains, with many researchers suggesting implementing this method in formal education. There is evidence that the popular method of \"expanding intervals\" (when the interval between the repetitions increases with each repetition) performs as well as or better than uniformly spaced repetitions. Some papers find expanding intervals to be beneficial for recall. Other meta-analyses tend to conclude that both methods yield similar results, therefore concluding that \"strong recommendations to teachers and students in favor of spaced retrieval practice are warranted\".\nSeveral mechanisms were suggested for expanding intervals providing an additional benefit; the most notable one is that one of the core tenets of spaced repetition is that spacing increases the effort for retrieval, and that expanding intervals allow to gradually increase that difficulty. However, little evidence has been found to back this claim. It has been argued that the benefit observed for expanding intervals in some studies is due to other factors, such as the timing of the first retrieval, the number of repetitions or the overall spacing between the tests. It has also been proposed that the best schedule is learner-dependent, making general recommendations irrelevant.\n\n## Implementations\n\n### Software\n\nMost spaced repetition software (SRS) is modeled after the manual style of learning with physical flashcards: items to memorize are entered into the program as question-answer pairs. When a pair is due to be reviewed, the question is displayed on a screen, and the user must attempt to answer. After answering, the user manually reveals the answer and then tells the program (subjectively) how difficult answering was. The program schedules pairs based on spaced repetition algorithms. Without a computer program, the user has to schedule physical flashcards; this is time-intensive and limits users to simple algorithms like the Leitner system.\nTo optimize review schedules, developments in spaced repetition algorithms focus on predictive modeling. These algorithms use randomly determined equations to determine the most effective timing for review sessions.\nFurther refinements with regard to software:\n\nConfidence-based repetition: A user rates their confidence in each digital flashcard, e.g. on a scale of 1–5; a lower-confidence card is repeated more frequently until the user upgrades their confidence rating in it.\nQuestions and/or answers can be a sound file to train recognition of spoken words.\nAutomatic generation of pairs (e.g. for vocabulary, it is useful to generate three question-pairs: written foreign word, its pronunciation and its meaning, but data only has to be entered once.)\nAdditional information retrieved automatically is available, such as example sentences containing a word.\nOpportunities to combine spaced repetition with online community functions, e.g. sharing courses.\n\n### Paper flash cards\n\nThe Leitner system is a widely used method of efficiently using flashcards that was proposed by the German science journalist Sebastian Leitner in the 1970s. It is a simple implementation of the principle of spaced repetition, where cards are reviewed at increasing intervals.\nIn this method, flashcards are sorted into groups according to how well the learner knows each one in Leitner's learning box. The learners try to recall the solution written on a flashcard. If they succeed, they send the card to the next group. If they fail, they send it back to the first group. Each succeeding group has a longer period of time before the learner is required to revisit the cards. In Leitner's original method, published in his book So lernt man Lernen (How To Learn To Learn), the schedule of repetition was governed by the size of the partitions in the learning box. These were 1, 2, 5, 8 and 14 cm. Only when a partition became full was the learner to review some of the cards it contained, moving them forward or back, depending on whether they remembered them.\n\n### Audio instruction\nGraduated-interval recall is a type of spaced repetition published by Paul Pimsleur in 1967.  It is used in the Pimsleur language learning system and is particularly suited to programmed audio instruction due to the very short times (measured in seconds or minutes) between the first few repetitions, as compared to other forms of spaced repetition which may not require such precise timings. The intervals published in Pimsleur's paper were: 5 seconds, 25 seconds, 2 minutes, 10 minutes, 1 hour, 5 hours, 1 day, 5 days, 25 days, 4 months, and 2 years.",
+  "generated": {
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "at": "2026-12-02T15:26:23.547Z"
+  }
+}
