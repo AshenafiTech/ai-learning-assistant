@@ -1,0 +1,49 @@
+{
+  "label": "Chat about this document",
+  "title": "Ask Gobez",
+  "subtitle": "Answers come from your document and show the page they're from.",
+  "clear": "Clear chat",
+  "clearTitle": "Clear this chat?",
+  "clearDescription": "All questions and answers about this document will be deleted.",
+  "cleared": "Chat cleared.",
+  "empty": {
+    "title": "Ask anything about this document",
+    "description": "Gobez answers from your document and links each answer to the page it comes from."
+  },
+  "suggestions": {
+    "label": "Try asking",
+    "summary": "Summarize the main ideas",
+    "terms": "What are the key terms I should know?",
+    "quiz": "Quiz me with 3 questions",
+    "simple": "Explain the hardest part simply"
+  },
+  "input": {
+    "label": "Ask a question about this document",
+    "placeholder": "Ask a question…",
+    "hint": "Enter to send · Shift+Enter for a new line"
+  },
+  "send": "Send",
+  "stop": "Stop answering",
+  "retry": "Try again",
+  "regenerate": "Write a new answer",
+  "copy": "Copy answer",
+  "copied": "Copied",
+  "you": "You said:",
+  "gobez": "Gobez answered:",
+  "thinking": "Gobez is reading your document…",
+  "loading": "Loading chat history",
+  "loadError": "Couldn't load this chat",
+  "error": "Something went wrong. Please try again.",
+  "sources": {
+    "title": "Sources",
+    "page": "p. {{page}}",
+    "openPage": "Show the source on page {{page}}",
+    "openSource": "Show source {{n}}",
+    "fromPage": "From page {{page}}",
+    "fromSource": "Source {{n}}",
+    "showPage": "Open page {{page}}",
+    "close": "Close source",
+    "cardLabel": "Source quote",
+    "noQuote": "Gobez used this part of your document."
+  }
+}

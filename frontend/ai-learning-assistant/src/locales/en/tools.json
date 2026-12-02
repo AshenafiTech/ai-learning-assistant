@@ -1,0 +1,24 @@
+{
+  "dismiss": "Dismiss {{title}}",
+  "summary": {
+    "title": "Summary",
+    "description": "A concise summary of the whole document with its key ideas. It's saved here for next time.",
+    "action": "Summarize",
+    "again": "Summarize again",
+    "generating": "Summarizing…",
+    "done": "Summary ready.",
+    "failed": "Couldn't summarize this document.",
+    "resultTitle": "Summary",
+    "saved": "Saved {{time}}"
+  },
+  "explain": {
+    "title": "Explain a concept",
+    "description": "Name a topic from the document to get a clear explanation with an example.",
+    "label": "Concept to explain",
+    "placeholder": "e.g. context switching",
+    "action": "Explain",
+    "generating": "Explaining…",
+    "failed": "Couldn't explain that concept.",
+    "resultTitle": "Explanation: {{concept}}"
+  }
+}

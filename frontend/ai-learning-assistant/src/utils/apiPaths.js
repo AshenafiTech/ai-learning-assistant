@@ -32,7 +32,10 @@ export const API_PATHS = {
     GENERATE_SUMMARY: "/api/ai/generate-summary",
     CHAT: "/api/ai/chat",
     EXPLAIN_CONCEPT: "/api/ai/explain-concept",
+    CHAT_STREAM: "/api/ai/chat/stream",
     GET_CHAT_HISTORY: (documentId) => `/api/ai/chat-history/${documentId}`,
+    CLEAR_CHAT_HISTORY: (documentId) => `/api/ai/chat-history/${documentId}`,
+    GET_SUMMARY: (documentId) => `/api/ai/summary/${documentId}`,
   },
 
   FLASHCARDS: {

@@ -37,6 +37,50 @@ Reviewed by Claude (2026-12-02): terminology, polite/gender-neutral forms, scrip
 | `register.welcome` | Welcome to Gobez! | እንኳን ወደ Gobez በደህና መጡ! |
 | `backHome` | Back to home | ወደ መነሻ ተመለስ |
 
+## chat
+
+| Key | English | Amharic |
+|---|---|---|
+| `label` | Chat about this document | ስለዚህ ሰነድ ውይይት |
+| `title` | Ask Gobez | Gobezን ይጠይቁ |
+| `subtitle` | Answers come from your document and show the page they're from. | መልሶቹ ከሰነድዎ የተወሰዱ ናቸው፤ የመጡበትንም ገጽ ያሳያሉ። |
+| `clear` | Clear chat | ውይይቱን አጽዳ |
+| `clearTitle` | Clear this chat? | ይህን ውይይት ማጽዳት ይፈልጋሉ? |
+| `clearDescription` | All questions and answers about this document will be deleted. | ስለዚህ ሰነድ የቀረቡ ጥያቄዎችና መልሶች በሙሉ ይሰረዛሉ። |
+| `cleared` | Chat cleared. | ውይይቱ ጸድቷል። |
+| `empty.title` | Ask anything about this document | ስለዚህ ሰነድ ማንኛውንም ነገር ይጠይቁ |
+| `empty.description` | Gobez answers from your document and links each answer to the page it comes from. | Gobez ከሰነድዎ ይመልሳል፤ እያንዳንዱን መልስ ከመጣበት ገጽ ጋር ያገናኛል። |
+| `suggestions.label` | Try asking | እነዚህን ይሞክሩ |
+| `suggestions.summary` | Summarize the main ideas | ዋና ዋና ሐሳቦቹን አጠቃልሉልኝ |
+| `suggestions.terms` | What are the key terms I should know? | ማወቅ ያለብኝ ቁልፍ ቃላት የትኞቹ ናቸው? |
+| `suggestions.quiz` | Quiz me with 3 questions | በ3 ጥያቄዎች ፈትኑኝ |
+| `suggestions.simple` | Explain the hardest part simply | በጣም ከባዱን ክፍል በቀላሉ አስረዱኝ |
+| `input.label` | Ask a question about this document | ስለዚህ ሰነድ ጥያቄ ይጠይቁ |
+| `input.placeholder` | Ask a question… | ጥያቄዎን ይጻፉ… |
+| `input.hint` | Enter to send · Shift+Enter for a new line | ለመላክ Enter · ለአዲስ መስመር Shift+Enter |
+| `send` | Send | ላክ |
+| `stop` | Stop answering | መመለሱን አቁም |
+| `retry` | Try again | እንደገና ይሞክሩ |
+| `regenerate` | Write a new answer | አዲስ መልስ ጻፍ |
+| `copy` | Copy answer | መልሱን ቅዳ |
+| `copied` | Copied | ተቀድቷል |
+| `you` | You said: | እርስዎ፦ |
+| `gobez` | Gobez answered: | የGobez መልስ፦ |
+| `thinking` | Gobez is reading your document… | Gobez ሰነድዎን በማንበብ ላይ ነው… |
+| `loading` | Loading chat history | የውይይት ታሪክ በመጫን ላይ |
+| `loadError` | Couldn't load this chat | ይህን ውይይት መጫን አልተቻለም |
+| `error` | Something went wrong. Please try again. | የሆነ ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ። |
+| `sources.title` | Sources | ምንጮች |
+| `sources.page` | p. {{page}} | ገጽ {{page}} |
+| `sources.openPage` | Show the source on page {{page}} | በገጽ {{page}} ያለውን ምንጭ አሳይ |
+| `sources.openSource` | Show source {{n}} | ምንጭ {{n}}ን አሳይ |
+| `sources.fromPage` | From page {{page}} | ከገጽ {{page}} |
+| `sources.fromSource` | Source {{n}} | ምንጭ {{n}} |
+| `sources.showPage` | Open page {{page}} | ገጽ {{page}}ን ክፈት |
+| `sources.close` | Close source | ምንጩን ዝጋ |
+| `sources.cardLabel` | Source quote | ከምንጩ የተወሰደ ጥቅስ |
+| `sources.noQuote` | Gobez used this part of your document. | Gobez ይህን የሰነድዎን ክፍል ተጠቅሟል። |
+
 ## common
 
 | Key | English | Amharic |
@@ -154,6 +198,52 @@ Reviewed by Claude (2026-12-02): terminology, polite/gender-neutral forms, scrip
 | `review.retention` | {{percent}}% remembered (30 days) | {{percent}}% ያስታወሱት (30 ቀናት) |
 | `review.forecast` | Next 7 days | የሚቀጥሉት 7 ቀናት |
 | `review.forecastDay` | {{day}}: {{count}} cards | {{day}}: {{count}} ካርዶች |
+
+## document
+
+| Key | English | Amharic |
+|---|---|---|
+| `back` | Back to Documents | ወደ ሰነዶች ተመለስ |
+| `loading` | Loading document | ሰነዱ በመጫን ላይ |
+| `tabs.content` | Document Content | የሰነድ ይዘት |
+| `tabs.notes` | Study Notes | የጥናት ማስታወሻዎች |
+| `tabs.chat` | AI Chat | AI ውይይት |
+| `tabs.ai` | AI Tools | AI መሣሪያዎች |
+| `tabs.flashcards` | Study Flashcards | የጥናት ፍላሽ ካርዶች |
+| `tabs.quizzes` | Practice Quizzes | የልምምድ ፈተናዎች |
+| `meta.fromLibrary` | From the Gobez library | ከGobez ቤተ መጻሕፍት |
+| `meta.uploaded` | Uploaded {{date}} | የተጫነበት ቀን፦ {{date}} |
+| `notices.fileUnavailable` | The original file is no longer available, but you can still use AI tools on its text. | ዋናው ፋይል ከአሁን በኋላ አይገኝም፤ ነገር ግን በጽሑፉ ላይ AI መሣሪያዎችን አሁንም መጠቀም ይችላሉ። |
+| `notices.noText` | We couldn't extract any text from this PDF (it may be a scanned image). You can still view it, but chat, summaries, flashcards and quizzes need a PDF with selectable text. | ከዚህ PDF ምንም ጽሑፍ ማውጣት አልተቻለም (የተቃኘ ምስል ሊሆን ይችላል)። ሰነዱን ማየት ይችላሉ፤ ነገር ግን ውይይት፣ ማጠቃለያ፣ ፍላሽ ካርዶች እና ፈተናዎች ሊመረጥ የሚችል ጽሑፍ ያለው PDF ያስፈልጋቸዋል። |
+| `library.attribution` | Based on <sourceLink>“{{title}}” ({{publisher}})</sourceLink>, {{license}}. Written with AI from this source — double-check facts that matter for your exam. | በ<sourceLink>“{{title}}” ({{publisher}})</sourceLink> ላይ የተመሠረተ፣ {{license}}። ከዚህ ምንጭ በAI የተጻፈ ነው — ለፈተናዎ ወሳኝ የሆኑ እውነታዎችን ደግመው ያረጋግጡ። |
+| `errors.notFoundTitle` | Document not found | ሰነዱ አልተገኘም |
+| `errors.notFoundMessage` | It may have been deleted, or the link is wrong. | ምናልባት ተሰርዞ ሊሆን ይችላል ወይም ሊንኩ የተሳሳተ ነው። |
+| `errors.loadTitle` | Couldn't load this document | ይህን ሰነድ መጫን አልተቻለም |
+| `viewer.region` | PDF: {{title}} | PDF: {{title}} |
+| `viewer.controls` | PDF controls | የPDF መቆጣጠሪያዎች |
+| `viewer.pages` | Pages | ገጾች |
+| `viewer.page` | Page | ገጽ |
+| `viewer.pageInput` | Go to page | ወደ ገጽ ሂድ |
+| `viewer.pageOf` | of {{total}} | ከ{{total}} |
+| `viewer.previous` | Previous page | ቀዳሚ ገጽ |
+| `viewer.next` | Next page | ቀጣይ ገጽ |
+| `viewer.zoomOut` | Zoom out | አሳንስ |
+| `viewer.zoomIn` | Zoom in | አሳድግ |
+| `viewer.fit` | Fit to width (now {{percent}}%) | ከስፋቱ ጋር አስማማ (አሁን {{percent}}%) |
+| `viewer.open` | Open PDF in new tab | PDFን በአዲስ ትር ክፈት |
+| `viewer.openShort` | Open PDF | PDF ክፈት |
+| `viewer.loading` | Loading PDF… | PDF በመጫን ላይ… |
+| `viewer.loadingProgress` | Loading PDF… {{percent}}% | PDF በመጫን ላይ… {{percent}}% |
+| `viewer.errorTitle` | Couldn't show this PDF here | ይህን PDF እዚህ ማሳየት አልተቻለም |
+| `viewer.errorMessage` | Your browser couldn't display it in the page. You can still open the file directly. | አሳሽዎ በገጹ ውስጥ ሊያሳየው አልቻለም። ፋይሉን በቀጥታ መክፈት ይችላሉ። |
+| `viewer.pageError` | This page couldn't be displayed. | ይህ ገጽ ሊታይ አልቻለም። |
+| `selection.toolbar` | Actions for the selected text | ለተመረጠው ጽሑፍ የሚደረጉ ድርጊቶች |
+| `selection.ask` | Ask Gobez | Gobezን ይጠይቁ |
+| `selection.askLabel` | Ask Gobez about the selected text | ስለተመረጠው ጽሑፍ Gobezን ይጠይቁ |
+| `selection.explain` | Explain | አብራራ |
+| `selection.explainLabel` | Explain the selected text | የተመረጠውን ጽሑፍ አብራራ |
+| `prompts.ask` | About this passage from the document:  “{{passage}}”  My question:  | ከሰነዱ ስለዚህ ክፍል፦  “{{passage}}”  ጥያቄዬ፦  |
+| `prompts.explain` | Explain this passage from the document in simple terms, with an example if it helps:  “{{passage}}” | ከሰነዱ የተወሰደውን ይህን ክፍል በቀላል አገላለጽ፣ ካስፈለገም በምሳሌ አስረዱኝ፦  “{{passage}}” |
 
 ## documents
 
@@ -558,3 +648,26 @@ Reviewed by Claude (2026-12-02): terminology, polite/gender-neutral forms, scrip
 | `summary.dashboard` | Back to dashboard | ወደ ዳሽቦርድ ይመለሱ |
 | `summary.flashcards` | Flashcards | ፍላሽ ካርዶች |
 | `error` | Couldn't load your review | ክለሳዎን መጫን አልተቻለም |
+
+## tools
+
+| Key | English | Amharic |
+|---|---|---|
+| `dismiss` | Dismiss {{title}} | {{title}} ዝጋ |
+| `summary.title` | Summary | ማጠቃለያ |
+| `summary.description` | A concise summary of the whole document with its key ideas. It's saved here for next time. | የሰነዱ አጭር ማጠቃለያ ከዋና ዋና ሐሳቦቹ ጋር። ለሚቀጥለው ጊዜ እዚህ ይቀመጣል። |
+| `summary.action` | Summarize | አጠቃልል |
+| `summary.again` | Summarize again | እንደገና አጠቃልል |
+| `summary.generating` | Summarizing… | በማጠቃለል ላይ… |
+| `summary.done` | Summary ready. | ማጠቃለያው ዝግጁ ነው። |
+| `summary.failed` | Couldn't summarize this document. | ይህን ሰነድ ማጠቃለል አልተቻለም። |
+| `summary.resultTitle` | Summary | ማጠቃለያ |
+| `summary.saved` | Saved {{time}} | {{time}} ተቀምጧል |
+| `explain.title` | Explain a concept | የጽንሰ-ሐሳብ ማብራሪያ |
+| `explain.description` | Name a topic from the document to get a clear explanation with an example. | ከሰነዱ አንድ ርዕስ ይጥቀሱ፤ ከምሳሌ ጋር ግልጽ ማብራሪያ ያገኛሉ። |
+| `explain.label` | Concept to explain | የሚብራራው ጽንሰ-ሐሳብ |
+| `explain.placeholder` | e.g. context switching | ለምሳሌ፦ context switching |
+| `explain.action` | Explain | አብራራ |
+| `explain.generating` | Explaining… | በማብራራት ላይ… |
+| `explain.failed` | Couldn't explain that concept. | ያንን ጽንሰ-ሐሳብ ማብራራት አልተቻለም። |
+| `explain.resultTitle` | Explanation: {{concept}} | ማብራሪያ፦ {{concept}} |

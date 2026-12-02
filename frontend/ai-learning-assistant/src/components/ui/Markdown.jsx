@@ -119,8 +119,11 @@ const COMPONENTS = {
   ),
 };
 
-/** Render Markdown (from AI answers, summaries, explanations) with design-token typography. */
-const Markdown = ({ children, className }) => (
+/**
+ * Render Markdown (from AI answers, summaries, explanations) with design-token typography.
+ * `components` overrides individual elements (e.g. links used as citation chips).
+ */
+const Markdown = ({ children, className, components }) => (
   <div
     className={cn(
       "prose prose-sm dark:prose-invert max-w-none break-words",
@@ -129,7 +132,7 @@ const Markdown = ({ children, className }) => (
       className
     )}
   >
-    <ReactMarkdown remarkPlugins={[remarkGfm]} components={COMPONENTS}>
+    <ReactMarkdown remarkPlugins={[remarkGfm]} components={components ? { ...COMPONENTS, ...components } : COMPONENTS}>
       {children || ""}
     </ReactMarkdown>
   </div>

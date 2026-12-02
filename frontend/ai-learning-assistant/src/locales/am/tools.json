@@ -1,0 +1,24 @@
+{
+  "dismiss": "{{title}} ዝጋ",
+  "summary": {
+    "title": "ማጠቃለያ",
+    "description": "የሰነዱ አጭር ማጠቃለያ ከዋና ዋና ሐሳቦቹ ጋር። ለሚቀጥለው ጊዜ እዚህ ይቀመጣል።",
+    "action": "አጠቃልል",
+    "again": "እንደገና አጠቃልል",
+    "generating": "በማጠቃለል ላይ…",
+    "done": "ማጠቃለያው ዝግጁ ነው።",
+    "failed": "ይህን ሰነድ ማጠቃለል አልተቻለም።",
+    "resultTitle": "ማጠቃለያ",
+    "saved": "{{time}} ተቀምጧል"
+  },
+  "explain": {
+    "title": "የጽንሰ-ሐሳብ ማብራሪያ",
+    "description": "ከሰነዱ አንድ ርዕስ ይጥቀሱ፤ ከምሳሌ ጋር ግልጽ ማብራሪያ ያገኛሉ።",
+    "label": "የሚብራራው ጽንሰ-ሐሳብ",
+    "placeholder": "ለምሳሌ፦ context switching",
+    "action": "አብራራ",
+    "generating": "በማብራራት ላይ…",
+    "failed": "ያንን ጽንሰ-ሐሳብ ማብራራት አልተቻለም።",
+    "resultTitle": "ማብራሪያ፦ {{concept}}"
+  }
+}

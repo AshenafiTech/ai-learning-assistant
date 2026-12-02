@@ -19,9 +19,15 @@ const chat = (documentId, message) =>
 // { success, data: { explanation } }
 const explainConcept = (documentId, concept) => api.post(API_PATHS.AI.EXPLAIN_CONCEPT, { documentId, concept });
 
-// messages[]
+// [{ id, role, content, timestamp, sources: [{ id, page, chunkIndex, quote }] }]
 const getChatHistory = (documentId) =>
     api.get(API_PATHS.AI.GET_CHAT_HISTORY(documentId)).then((body) => body?.data || body);
+
+const clearChatHistory = (documentId) => api.delete(API_PATHS.AI.CLEAR_CHAT_HISTORY(documentId));
+
+// { summary, language, updatedAt } | null
+const getSavedSummary = (documentId) =>
+    api.get(API_PATHS.AI.GET_SUMMARY(documentId)).then((body) => body?.data ?? null);
 
 const aiService = {
     generateFlashcards,
@@ -31,6 +37,8 @@ const aiService = {
     sendMessage: chat, // alias used by the chat UI
     explainConcept,
     getChatHistory,
+    clearChatHistory,
+    getSavedSummary,
 };
 
 export default aiService;

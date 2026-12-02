@@ -1,0 +1,59 @@
+{
+  "back": "ወደ ሰነዶች ተመለስ",
+  "loading": "ሰነዱ በመጫን ላይ",
+  "tabs": {
+    "content": "የሰነድ ይዘት",
+    "notes": "የጥናት ማስታወሻዎች",
+    "chat": "AI ውይይት",
+    "ai": "AI መሣሪያዎች",
+    "flashcards": "የጥናት ፍላሽ ካርዶች",
+    "quizzes": "የልምምድ ፈተናዎች"
+  },
+  "meta": {
+    "fromLibrary": "ከGobez ቤተ መጻሕፍት",
+    "uploaded": "የተጫነበት ቀን፦ {{date}}"
+  },
+  "notices": {
+    "fileUnavailable": "ዋናው ፋይል ከአሁን በኋላ አይገኝም፤ ነገር ግን በጽሑፉ ላይ AI መሣሪያዎችን አሁንም መጠቀም ይችላሉ።",
+    "noText": "ከዚህ PDF ምንም ጽሑፍ ማውጣት አልተቻለም (የተቃኘ ምስል ሊሆን ይችላል)። ሰነዱን ማየት ይችላሉ፤ ነገር ግን ውይይት፣ ማጠቃለያ፣ ፍላሽ ካርዶች እና ፈተናዎች ሊመረጥ የሚችል ጽሑፍ ያለው PDF ያስፈልጋቸዋል።"
+  },
+  "library": {
+    "attribution": "በ<sourceLink>“{{title}}” ({{publisher}})</sourceLink> ላይ የተመሠረተ፣ {{license}}። ከዚህ ምንጭ በAI የተጻፈ ነው — ለፈተናዎ ወሳኝ የሆኑ እውነታዎችን ደግመው ያረጋግጡ።"
+  },
+  "errors": {
+    "notFoundTitle": "ሰነዱ አልተገኘም",
+    "notFoundMessage": "ምናልባት ተሰርዞ ሊሆን ይችላል ወይም ሊንኩ የተሳሳተ ነው።",
+    "loadTitle": "ይህን ሰነድ መጫን አልተቻለም"
+  },
+  "viewer": {
+    "region": "PDF: {{title}}",
+    "controls": "የPDF መቆጣጠሪያዎች",
+    "pages": "ገጾች",
+    "page": "ገጽ",
+    "pageInput": "ወደ ገጽ ሂድ",
+    "pageOf": "ከ{{total}}",
+    "previous": "ቀዳሚ ገጽ",
+    "next": "ቀጣይ ገጽ",
+    "zoomOut": "አሳንስ",
+    "zoomIn": "አሳድግ",
+    "fit": "ከስፋቱ ጋር አስማማ (አሁን {{percent}}%)",
+    "open": "PDFን በአዲስ ትር ክፈት",
+    "openShort": "PDF ክፈት",
+    "loading": "PDF በመጫን ላይ…",
+    "loadingProgress": "PDF በመጫን ላይ… {{percent}}%",
+    "errorTitle": "ይህን PDF እዚህ ማሳየት አልተቻለም",
+    "errorMessage": "አሳሽዎ በገጹ ውስጥ ሊያሳየው አልቻለም። ፋይሉን በቀጥታ መክፈት ይችላሉ።",
+    "pageError": "ይህ ገጽ ሊታይ አልቻለም።"
+  },
+  "selection": {
+    "toolbar": "ለተመረጠው ጽሑፍ የሚደረጉ ድርጊቶች",
+    "ask": "Gobezን ይጠይቁ",
+    "askLabel": "ስለተመረጠው ጽሑፍ Gobezን ይጠይቁ",
+    "explain": "አብራራ",
+    "explainLabel": "የተመረጠውን ጽሑፍ አብራራ"
+  },
+  "prompts": {
+    "ask": "ከሰነዱ ስለዚህ ክፍል፦\n\n“{{passage}}”\n\nጥያቄዬ፦ ",
+    "explain": "ከሰነዱ የተወሰደውን ይህን ክፍል በቀላል አገላለጽ፣ ካስፈለገም በምሳሌ አስረዱኝ፦\n\n“{{passage}}”"
+  }
+}

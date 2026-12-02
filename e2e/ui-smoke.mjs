@@ -65,18 +65,17 @@ await run('document in list', async () => {
   await page.getByText('Processes and Threads').first().click();
   await page.waitForURL(/documents\/[a-f0-9]{24}/, { timeout: 30000 });
   await page.waitForLoadState('networkidle');
-  await page.locator('iframe').first().waitFor({ timeout: 15000 });
+  await page.locator('.react-pdf__Page canvas').first().waitFor({ timeout: 30000 });
 });
 
 const docUrl = page.url();
 
 await run('chat', async () => {
   await page.getByText('AI Chat').first().click();
-  const input = page.locator('input[placeholder], textarea[placeholder]').last();
+  const input = page.locator('#chat-input');
   await input.fill('What is the difference between a process and a thread?');
   await input.press('Enter');
-  await page.waitForResponse(r => r.url().includes('/api/ai/chat') && r.request().method() === 'POST', { timeout: 90000 });
-  await page.waitForTimeout(1500);
+  await page.getByRole('button', { name: /copy answer/i }).first().waitFor({ timeout: 90000 });
 });
 
 await run('summary', async () => {

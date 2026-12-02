@@ -26,6 +26,7 @@ export const queryKeys = {
   quiz: (id) => ["quizzes", id],
   quizResults: (id) => ["quizzes", id, "results"],
   chatHistory: (id) => ["chat", id],
+  summary: (id) => ["summary", id],
   library: (params) => ["library", params],
   reviewStats: ["review", "stats"],
   reviewQueue: (deckId) => ["review", "queue", deckId || "all"],

@@ -200,6 +200,99 @@ FIXES_M3 = {
 for _ns, _fixes in FIXES_M3.items():
     FIXES.setdefault(_ns, {}).update(_fixes)
 
+# Written and reviewed for M4 (cited chat, saved summaries)
+FIXES_M4 = {
+  "chat": {
+    "label": "ስለዚህ ሰነድ ውይይት",
+    "title": "Gobezን ይጠይቁ",
+    "subtitle": "መልሶቹ ከሰነድዎ የተወሰዱ ናቸው፤ የመጡበትንም ገጽ ያሳያሉ።",
+    "clear": "ውይይቱን አጽዳ",
+    "clearTitle": "ይህን ውይይት ማጽዳት ይፈልጋሉ?",
+    "clearDescription": "ስለዚህ ሰነድ የቀረቡ ጥያቄዎችና መልሶች በሙሉ ይሰረዛሉ።",
+    "cleared": "ውይይቱ ጸድቷል።",
+    "empty.title": "ስለዚህ ሰነድ ማንኛውንም ነገር ይጠይቁ",
+    "empty.description": "Gobez ከሰነድዎ ይመልሳል፤ እያንዳንዱን መልስ ከመጣበት ገጽ ጋር ያገናኛል።",
+    "suggestions.label": "እነዚህን ይሞክሩ",
+    "suggestions.summary": "ዋና ዋና ሐሳቦቹን አጠቃልሉልኝ",
+    "suggestions.terms": "ማወቅ ያለብኝ ቁልፍ ቃላት የትኞቹ ናቸው?",
+    "suggestions.quiz": "በ3 ጥያቄዎች ፈትኑኝ",
+    "suggestions.simple": "በጣም ከባዱን ክፍል በቀላሉ አስረዱኝ",
+    "input.label": "ስለዚህ ሰነድ ጥያቄ ይጠይቁ",
+    "input.placeholder": "ጥያቄዎን ይጻፉ…",
+    "input.hint": "ለመላክ Enter · ለአዲስ መስመር Shift+Enter",
+    "send": "ላክ",
+    "stop": "መመለሱን አቁም",
+    "retry": "እንደገና ይሞክሩ",
+    "regenerate": "አዲስ መልስ ጻፍ",
+    "copy": "መልሱን ቅዳ",
+    "copied": "ተቀድቷል",
+    "you": "እርስዎ፦",
+    "gobez": "የGobez መልስ፦",
+    "thinking": "Gobez ሰነድዎን በማንበብ ላይ ነው…",
+    "loading": "የውይይት ታሪክ በመጫን ላይ",
+    "loadError": "ይህን ውይይት መጫን አልተቻለም",
+    "error": "የሆነ ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",
+    "sources.title": "ምንጮች",
+    "sources.page": "ገጽ {{page}}",
+    "sources.openPage": "በገጽ {{page}} ያለውን ምንጭ አሳይ",
+    "sources.openSource": "ምንጭ {{n}}ን አሳይ",
+    "sources.fromPage": "ከገጽ {{page}}",
+    "sources.fromSource": "ምንጭ {{n}}",
+    "sources.showPage": "ገጽ {{page}}ን ክፈት",
+    "sources.close": "ምንጩን ዝጋ",
+    "sources.cardLabel": "ከምንጩ የተወሰደ ጥቅስ",
+    "sources.noQuote": "Gobez ይህን የሰነድዎን ክፍል ተጠቅሟል።",
+  },
+  "tools": {
+    "dismiss": "{{title}} ዝጋ",
+    "summary.title": "ማጠቃለያ",
+    "summary.description": "የሰነዱ አጭር ማጠቃለያ ከዋና ዋና ሐሳቦቹ ጋር። ለሚቀጥለው ጊዜ እዚህ ይቀመጣል።",
+    "summary.action": "አጠቃልል",
+    "summary.again": "እንደገና አጠቃልል",
+    "summary.generating": "በማጠቃለል ላይ…",
+    "summary.done": "ማጠቃለያው ዝግጁ ነው።",
+    "summary.failed": "ይህን ሰነድ ማጠቃለል አልተቻለም።",
+    "summary.resultTitle": "ማጠቃለያ",
+    "summary.saved": "{{time}} ተቀምጧል",
+    "explain.title": "የጽንሰ-ሐሳብ ማብራሪያ",
+    "explain.description": "ከሰነዱ አንድ ርዕስ ይጥቀሱ፤ ከምሳሌ ጋር ግልጽ ማብራሪያ ያገኛሉ።",
+    "explain.label": "የሚብራራው ጽንሰ-ሐሳብ",
+    "explain.placeholder": "ለምሳሌ፦ context switching",
+    "explain.action": "አብራራ",
+    "explain.generating": "በማብራራት ላይ…",
+    "explain.failed": "ያንን ጽንሰ-ሐሳብ ማብራራት አልተቻለም።",
+    "explain.resultTitle": "ማብራሪያ፦ {{concept}}",
+  },
+}
+FIXES_M4["document"] = {
+    "loading": "ሰነዱ በመጫን ላይ",
+    "tabs.chat": "AI ውይይት",
+    "tabs.quizzes": "የልምምድ ፈተናዎች",
+    "meta.uploaded": "የተጫነበት ቀን፦ {{date}}",
+    "notices.fileUnavailable": "ዋናው ፋይል ከአሁን በኋላ አይገኝም፤ ነገር ግን በጽሑፉ ላይ AI መሣሪያዎችን አሁንም መጠቀም ይችላሉ።",
+    "notices.noText": "ከዚህ PDF ምንም ጽሑፍ ማውጣት አልተቻለም (የተቃኘ ምስል ሊሆን ይችላል)። ሰነዱን ማየት ይችላሉ፤ ነገር ግን ውይይት፣ ማጠቃለያ፣ ፍላሽ ካርዶች እና ፈተናዎች ሊመረጥ የሚችል ጽሑፍ ያለው PDF ያስፈልጋቸዋል።",
+    "library.attribution": "በ<sourceLink>“{{title}}” ({{publisher}})</sourceLink> ላይ የተመሠረተ፣ {{license}}። ከዚህ ምንጭ በAI የተጻፈ ነው — ለፈተናዎ ወሳኝ የሆኑ እውነታዎችን ደግመው ያረጋግጡ።",
+    "errors.loadTitle": "ይህን ሰነድ መጫን አልተቻለም",
+    "viewer.pageInput": "ወደ ገጽ ሂድ",
+    "viewer.pageOf": "ከ{{total}}",
+    "viewer.fit": "ከስፋቱ ጋር አስማማ (አሁን {{percent}}%)",
+    "viewer.open": "PDFን በአዲስ ትር ክፈት",
+    "viewer.openShort": "PDF ክፈት",
+    "viewer.loading": "PDF በመጫን ላይ…",
+    "viewer.loadingProgress": "PDF በመጫን ላይ… {{percent}}%",
+    "viewer.errorTitle": "ይህን PDF እዚህ ማሳየት አልተቻለም",
+    "viewer.errorMessage": "አሳሽዎ በገጹ ውስጥ ሊያሳየው አልቻለም። ፋይሉን በቀጥታ መክፈት ይችላሉ።",
+    "selection.toolbar": "ለተመረጠው ጽሑፍ የሚደረጉ ድርጊቶች",
+    "selection.askLabel": "ስለተመረጠው ጽሑፍ Gobezን ይጠይቁ",
+    "selection.explain": "አብራራ",
+    "selection.explainLabel": "የተመረጠውን ጽሑፍ አብራራ",
+    "prompts.ask": "ከሰነዱ ስለዚህ ክፍል፦\n\n“{{passage}}”\n\nጥያቄዬ፦ ",
+    "prompts.explain": "ከሰነዱ የተወሰደውን ይህን ክፍል በቀላል አገላለጽ፣ ካስፈለገም በምሳሌ አስረዱኝ፦\n\n“{{passage}}”",
+}
+
+for _ns, _fixes in FIXES_M4.items():
+    FIXES.setdefault(_ns, {}).update(_fixes)
+
 # Glossary normalisation applied to every Amharic string
 GLOSSARY = [
   (r"ፍላሽካርድ", "ፍላሽ ካርድ"),
@@ -253,7 +346,7 @@ for path in sorted(glob.glob("src/locales/am/*.json")):
         snapshot[key] = en[k]
         am[k] = v
     for k, v in am.items():
-        v = v.strip()
+        v = v.strip() + (' ' if en.get(k, '').endswith(' ') else '')  # keep a trailing space the English has
         for pat, rep in GLOSSARY: v = re.sub(pat, rep, v)
         am[k] = v
         bad = [c for c in v if not ALLOWED.match(c) and c not in en.get(k, "")]  # symbols from the English (⌘, ←) are fine

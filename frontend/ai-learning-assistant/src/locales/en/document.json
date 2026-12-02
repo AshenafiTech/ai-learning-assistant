@@ -1,0 +1,59 @@
+{
+  "back": "Back to Documents",
+  "loading": "Loading document",
+  "tabs": {
+    "content": "Document Content",
+    "notes": "Study Notes",
+    "chat": "AI Chat",
+    "ai": "AI Tools",
+    "flashcards": "Study Flashcards",
+    "quizzes": "Practice Quizzes"
+  },
+  "meta": {
+    "fromLibrary": "From the Gobez library",
+    "uploaded": "Uploaded {{date}}"
+  },
+  "notices": {
+    "fileUnavailable": "The original file is no longer available, but you can still use AI tools on its text.",
+    "noText": "We couldn't extract any text from this PDF (it may be a scanned image). You can still view it, but chat, summaries, flashcards and quizzes need a PDF with selectable text."
+  },
+  "library": {
+    "attribution": "Based on <sourceLink>“{{title}}” ({{publisher}})</sourceLink>, {{license}}. Written with AI from this source — double-check facts that matter for your exam."
+  },
+  "errors": {
+    "notFoundTitle": "Document not found",
+    "notFoundMessage": "It may have been deleted, or the link is wrong.",
+    "loadTitle": "Couldn't load this document"
+  },
+  "viewer": {
+    "region": "PDF: {{title}}",
+    "controls": "PDF controls",
+    "pages": "Pages",
+    "page": "Page",
+    "pageInput": "Go to page",
+    "pageOf": "of {{total}}",
+    "previous": "Previous page",
+    "next": "Next page",
+    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom in",
+    "fit": "Fit to width (now {{percent}}%)",
+    "open": "Open PDF in new tab",
+    "openShort": "Open PDF",
+    "loading": "Loading PDF…",
+    "loadingProgress": "Loading PDF… {{percent}}%",
+    "errorTitle": "Couldn't show this PDF here",
+    "errorMessage": "Your browser couldn't display it in the page. You can still open the file directly.",
+    "pageError": "This page couldn't be displayed."
+  },
+  "selection": {
+    "toolbar": "Actions for the selected text",
+    "ask": "Ask Gobez",
+    "askLabel": "Ask Gobez about the selected text",
+    "explain": "Explain",
+    "explainLabel": "Explain the selected text"
+  },
+  "prompts": {
+    "ask": "About this passage from the document:\n\n“{{passage}}”\n\nMy question: ",
+    "explain": "Explain this passage from the document in simple terms, with an example if it helps:\n\n“{{passage}}”"
+  }
+}
