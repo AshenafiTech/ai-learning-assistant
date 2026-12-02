@@ -51,6 +51,8 @@ const errorHandler = (err, req, res, next) => {
         error: message,
         message,
         statusCode,
+        // A machine-readable reason, when the handler gave one (e.g. 'deadline_passed')
+        ...(err.code && typeof err.code === 'string' && err.expose ? { code: err.code } : {}),
     });
 };
 

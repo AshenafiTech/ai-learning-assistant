@@ -69,6 +69,8 @@ describe('practice attempts', () => {
         expect(started.status).toBe(201);
         const attemptId = started.body.data._id;
         expect(started.body.data.questions[0].correctAnswer).toBeUndefined();
+        expect(started.body.data.document).toMatchObject({ title: 'Processes and Threads', sourceType: 'pdf' });
+        expect(new Date(started.body.data.serverNow).getTime()).toBeGreaterThan(0);
 
         const right = await answer(attemptId, 0, 'Alpha');
         expect(right.body.data).toMatchObject({ grade: 'correct', correctAnswer: 'Alpha', explanation: 'Because of reason 1.', page: 1 });
@@ -131,7 +133,9 @@ describe('exam attempts', () => {
         expect(started.body.data.deadline).toBeTruthy();
         await answer(attemptId, 0, 'Alpha');
         await QuizAttempt.updateOne({ _id: attemptId }, { $set: { startedAt: new Date(Date.now() - 5 * 60 * 1000) } });
-        expect((await answer(attemptId, 1, 'True')).status).toBe(409);
+        const late = await answer(attemptId, 1, 'True');
+        expect(late.status).toBe(409);
+        expect(late.body.code).toBe('deadline_passed');
         const done = await submit(attemptId);
         expect(done.body.data.score).toBe(33);
     });

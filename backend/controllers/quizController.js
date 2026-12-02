@@ -93,6 +93,8 @@ const attemptView = (attempt, quiz) => {
         mode: attempt.mode,
         status: attempt.status,
         timeLimitSec: attempt.timeLimitSec,
+        // Lets the client correct its timer for a wrong device clock
+        serverNow: new Date(),
         deadline: attempt.timeLimitSec ? new Date(attempt.startedAt.getTime() + attempt.timeLimitSec * 1000) : null,
         startedAt: attempt.startedAt,
         completedAt: attempt.completedAt,
@@ -237,6 +239,7 @@ export const getQuizzes = async (req, res, next) => {
 export const getQuizById = async (req, res, next) => {
     try {
         const quiz = await findQuiz(req.params.id, req.user._id);
+        await quiz.populate('documentId', 'title sourceType');
         const [data] = await withAttemptInfo(req.user._id, [quiz.toObject()]);
         res.status(200).json({ success: true, data });
     } catch (error) {
@@ -280,7 +283,11 @@ export const startAttempt = async (req, res, next) => {
             }
         }
 
-        res.status(resumed ? 200 : 201).json({ success: true, data: { ...attemptView(attempt, quiz), title: quiz.title, resumed } });
+        const document = await Document.findOne({ _id: quiz.documentId, userId: req.user._id }).select('title sourceType').lean();
+        res.status(resumed ? 200 : 201).json({
+            success: true,
+            data: { ...attemptView(attempt, quiz), title: quiz.title, document, resumed },
+        });
     } catch (error) {
         next(error);
     }
@@ -309,9 +316,11 @@ export const getAttempt = async (req, res, next) => {
 export const answerQuestion = async (req, res, next) => {
     try {
         const attempt = await findAttempt(req.params.attemptId, req.user._id);
-        if (attempt.status !== 'in_progress') throw httpError(409, 'This attempt is already finished');
+        if (attempt.status !== 'in_progress') {
+            throw Object.assign(httpError(409, 'This attempt is already finished'), { code: 'attempt_finished' });
+        }
         if (attempt.timeLimitSec && Date.now() > attempt.startedAt.getTime() + attempt.timeLimitSec * 1000 + DEADLINE_GRACE_MS) {
-            throw httpError(409, "Time's up: submit the quiz to see your results");
+            throw Object.assign(httpError(409, "Time's up: submit the quiz to see your results"), { code: 'deadline_passed' });
         }
 
         const quiz = await Quiz.findOne({ _id: attempt.quizId, userId: req.user._id });
@@ -325,7 +334,7 @@ export const answerQuestion = async (req, res, next) => {
         }
 
         let answer = attempt.answers.find((a) => a.questionIndex === index);
-        if (answer?.grade) throw httpError(409, 'This question was already answered');
+        if (answer?.grade) throw Object.assign(httpError(409, 'This question was already answered'), { code: 'already_answered' });
         if (!answer) {
             attempt.answers.push({ questionIndex: index, response });
             answer = attempt.answers.at(-1);
