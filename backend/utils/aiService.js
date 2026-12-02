@@ -1,4 +1,4 @@
-import { generateText, Output } from 'ai';
+import { gateway, generateText, streamText, Output } from 'ai';
 import { createGoogle } from '@ai-sdk/google';
 import { z } from 'zod';
 import { httpError } from './httpError.js';
@@ -29,36 +29,50 @@ const candidateModels = () => {
     }
     const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY;
     const google = apiKey ? createGoogle({ apiKey }) : null;
-    return modelIds().map((id) => ({ id, model: google ? google(id) : `google/${id}` }));
+    return modelIds().map((id) => ({ id, model: google ? google(id) : gateway(`google/${id}`) }));
 };
 
 const statusOf = (error) => error?.statusCode ?? error?.status ?? error?.lastError?.statusCode;
 
 /**
- * Run `call(model)` with the first available model, falling back on quota/overload errors.
- * A model that ran out of daily quota is skipped for 15 minutes; an overloaded one for 1 minute.
+ * A language model that tries each candidate in turn. A model that ran out of daily quota (429) or
+ * doesn't exist (404) is skipped for 15 minutes; an overloaded one (503) for 1 minute. Because the
+ * switch happens inside the model call, it works for streaming too (before any text is sent).
  */
-const withModelFallback = async (call) => {
+const fallbackModel = () => {
     const candidates = candidateModels();
-    const now = Date.now();
-    const available = candidates.filter(({ id }) => (cooldownUntil.get(id) || 0) <= now);
-    let lastError;
-    for (const { id, model } of available.length ? available : candidates) {
-        try {
-            return await call(model);
-        } catch (error) {
-            lastError = error;
-            const status = statusOf(error);
-            if (status === 429 || status === 503 || status === 404) {
-                cooldownUntil.set(id, Date.now() + (status === 503 ? 60 : 15 * 60) * 1000);
-                console.warn(`AI model ${id} unavailable (${status}); trying the next model`);
-                continue;
+    const run = async (method, options) => {
+        const now = Date.now();
+        const available = candidates.filter(({ id }) => (cooldownUntil.get(id) || 0) <= now);
+        let lastError;
+        for (const { id, model } of available.length ? available : candidates) {
+            try {
+                return await model[method](options);
+            } catch (error) {
+                lastError = error;
+                const status = statusOf(error);
+                if (status === 429 || status === 503 || status === 404) {
+                    cooldownUntil.set(id, Date.now() + (status === 503 ? 60 : 15 * 60) * 1000);
+                    console.warn(`AI model ${id} unavailable (${status}); trying the next model`);
+                    continue;
+                }
+                throw error;
             }
-            throw error;
         }
-    }
-    throw lastError;
+        throw lastError;
+    };
+    return {
+        specificationVersion: 'v4',
+        provider: 'gobez.fallback',
+        modelId: candidates.map(({ id }) => id).join(','),
+        supportedUrls: {},
+        doGenerate: (options) => run('doGenerate', options),
+        doStream: (options) => run('doStream', options),
+    };
 };
+
+/** Run `call(model)` with the fallback model. */
+const withModelFallback = (call) => call(fallbackModel());
 
 const LANGUAGE_NAMES = { en: 'English', am: 'Amharic (አማርኛ, Ge\'ez script)' };
 
@@ -72,7 +86,7 @@ const clip = (text = '', max) => (text.length > max ? text.slice(0, max) : text)
 
 const toFriendlyError = (error, action) => {
     console.error(`AI error while ${action}:`, error);
-    const status = error?.statusCode ?? error?.status ?? error?.lastError?.statusCode;
+    const status = statusOf(error);
     if (status === 429) {
         return httpError(429, 'The AI service is busy (rate limit reached). Please wait a minute and try again.');
     }
@@ -81,6 +95,9 @@ const toFriendlyError = (error, action) => {
     }
     return httpError(502, `Failed to ${action}. Please try again.`);
 };
+
+/** A user-facing message for an AI error (used inside streams, where status codes can't change). */
+export const friendlyAiMessage = (error, action = 'answer your question') => toFriendlyError(error, action).message;
 
 const difficultySchema = z.enum(['easy', 'medium', 'hard']).catch('medium');
 
@@ -202,32 +219,66 @@ ${clip(text, 80000)}`,
     }
 };
 
+const MAX_CHAT_HISTORY = 6;
+
+const GENERAL_KNOWLEDGE = { en: '(general knowledge)', am: '(አጠቃላይ እውቀት)' };
+
+/** System prompt for document chat: numbered sources the answer must cite. */
+const chatSystemPrompt = ({ title, sources, language }) => {
+    const sourceBlocks = sources
+        .map((s) => `<source id="${s.id}"${s.page ? ` page="${s.page}"` : ''}>\n${s.content}\n</source>`)
+        .join('\n');
+    return `You are Gobez, a friendly study assistant. A student is studying "${title}". Answer their questions using these numbered sources from their material:
+
+<sources>
+${sourceBlocks || '(the document has no readable text)'}
+</sources>
+
+How to answer:
+1. Use the sources above. End every sentence that uses them with the id of the source it came from in square brackets, e.g. [S2], or [S1][S3] for more than one. Use only the ids above.
+2. Answer from the sources whenever they cover the question, even partly or indirectly. Only if they don't cover it at all, say so in one sentence, then give a brief general answer that ends with "${GENERAL_KNOWLEDGE[language] || GENERAL_KNOWLEDGE.en}" and has no source ids.
+3. Be clear and concise: usually 2-8 sentences, or a short list. Use Markdown (bold key terms, lists, a table for comparisons). No headings for short answers.
+4. ${languageRule(language)} Keep the ids exactly as written (S1, S2, ...).
+
+Example of the citation style:
+"Plants make glucose during the **light-independent reactions** [S3]. These reactions use the ATP made in the light reactions [S2][S3]."`;
+};
+
+const chatMessages = (question, history) => [
+    ...history.slice(-MAX_CHAT_HISTORY).map((m) => ({ role: m.role, content: m.content })),
+    { role: 'user', content: question },
+];
+
 /**
- * Answer a question using relevant document chunks and recent conversation.
- * @param {string} question
- * @param {Array<{content: string}>} chunks
- * @param {Array<{role: 'user'|'assistant', content: string}>} history
+ * Stream an answer to a question about a document, citing numbered sources.
+ * @param {{question: string, sources: Array<{id: string, page: number|null, content: string}>,
+ *   history?: Array<{role: 'user'|'assistant', content: string}>, title: string, language?: string,
+ *   abortSignal?: AbortSignal}} options
+ */
+export const streamChat = ({ question, sources, history = [], title, language = 'en', abortSignal }) =>
+    streamText({
+        model: fallbackModel(),
+        temperature: TEMPERATURE,
+        maxOutputTokens: 1500,
+        maxRetries: 1,
+        system: chatSystemPrompt({ title, sources, language }),
+        messages: chatMessages(question, history),
+        abortSignal,
+    });
+
+/**
+ * Answer a question about a document (non-streaming), citing numbered sources.
  * @returns {Promise<string>}
  */
-export const chatWithContext = async (question, chunks, history = [], { language = 'en' } = {}) => {
-    const context = chunks.map((c, i) => `[Excerpt ${i + 1}]\n${c.content}`).join('\n\n');
-
+export const chatWithContext = async ({ question, sources, history = [], title, language = 'en' }) => {
     try {
         const { text } = await withModelFallback((model) => generateText({
             model,
             temperature: TEMPERATURE,
             maxOutputTokens: 1500,
-            system: `You are a helpful study assistant answering questions about the user's document.
-Base your answers on the document excerpts below. If the answer is not in the excerpts, say so clearly, then give a brief general answer if you can.
-Answer in 3-8 sentences using Markdown where it helps.
-${languageRule(language)}
-
-Document excerpts:
-${context || '(no relevant excerpts found)'}`,
-            messages: [
-                ...history.slice(-6).map(m => ({ role: m.role, content: m.content })),
-                { role: 'user', content: question },
-            ],
+            maxRetries: 1,
+            system: chatSystemPrompt({ title, sources, language }),
+            messages: chatMessages(question, history),
         }));
         return text;
     } catch (error) {

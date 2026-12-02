@@ -27,14 +27,21 @@ export const tryConsume = async (key, day, field, amount, limit) => {
     if (amount > limit) return false;
     const path = `counts.${field}`;
 
-    for (let attempt = 0; attempt < 3; attempt++) {
+    let sawExisting = false;
+    for (let attempt = 0; attempt < 4; attempt++) {
         const updated = await Usage.updateOne(
             { key, day, $or: [{ [path]: { $exists: false } }, { [path]: { $lte: limit - amount } }] },
             { $inc: { [path]: amount } }
         );
         if (updated.modifiedCount === 1) return true;
 
-        if (await Usage.exists({ key, day })) return false; // exists, so the limit was reached
+        if (await Usage.exists({ key, day })) {
+            // It exists now, but a parallel request may have created it just after our update:
+            // try the update once more before concluding that the limit was reached
+            if (sawExisting) return false;
+            sawExisting = true;
+            continue;
+        }
 
         try {
             await Usage.create({
@@ -86,11 +93,17 @@ export const requireQuota = (kind) => async (req, res, next) => {
             return quotaError(res, 503, 'Gobez has reached its AI capacity for today. Please try again tomorrow.');
         }
 
+        let refunded = false;
+        // Give the unit back (once). Streaming handlers call this when the answer fails after the
+        // 200 status was already sent; other handlers are refunded automatically on errors.
+        req.refundQuota = () => {
+            if (refunded) return;
+            refunded = true;
+            release(userKey, userDay, kind, 1);
+            release('global', globalDay, 'units', weight);
+        };
         res.on('finish', () => {
-            if (res.statusCode >= 400) {
-                release(userKey, userDay, kind, 1);
-                release('global', globalDay, 'units', weight);
-            }
+            if (res.statusCode >= 400) req.refundQuota();
         });
 
         next();

@@ -1,9 +1,12 @@
 import Document from '../models/Document.js';
 import Flashcard from '../models/Flashcard.js';
 import Quiz from '../models/Quiz.js';
+import { createUIMessageStream, generateId, pipeUIMessageStreamToResponse, toUIMessageStream } from 'ai';
 import ChatHistory from '../models/ChatHistory.js';
+import StudyAsset from '../models/StudyAsset.js';
 import * as aiService from '../utils/aiService.js';
-import { chunkText, findRelevantChunks } from '../utils/textChunker.js';
+import { chunkText, findRelevantChunks, selectContext } from '../utils/textChunker.js';
+import { citedSources, publicSource, stripCitations, toSources } from '../utils/citations.js';
 import { httpError } from '../utils/httpError.js';
 
 const clampInt = (value, fallback, min, max) => {
@@ -109,7 +112,14 @@ export const generateQuiz = async (req, res, next) => {
 export const generateSummary = async (req, res, next) => {
     try {
         const document = await loadReadyDocument(req.body.documentId, req.user._id);
-        const summary = await aiService.generateSummary(document.extractedText, { language: req.user.language });
+        const language = req.user.language || 'en';
+        const summary = await aiService.generateSummary(document.extractedText, { language });
+
+        const asset = await StudyAsset.findOneAndUpdate(
+            { documentId: document._id, type: 'summary', language },
+            { $set: { userId: req.user._id, content: summary } },
+            { upsert: true, new: true }
+        );
 
         res.status(200).json({
             success: true,
@@ -117,6 +127,8 @@ export const generateSummary = async (req, res, next) => {
                 documentId: document._id,
                 title: document.title,
                 summary,
+                language,
+                updatedAt: asset.updatedAt,
             },
             message: 'Summary generated successfully',
         });
@@ -125,59 +137,184 @@ export const generateSummary = async (req, res, next) => {
     }
 };
 
-// @desc Chat about a document
+const MAX_MESSAGE_CHARS = 4000;
+
+/** The question text from `{ text }` or a UI message `{ message: { parts: [{ type: 'text', text }] } }`. */
+const questionFrom = (body) => {
+    if (typeof body.question === 'string') return body.question.trim();
+    if (typeof body.text === 'string') return body.text.trim();
+    const parts = Array.isArray(body.message?.parts) ? body.message.parts : [];
+    return parts.filter((p) => p?.type === 'text' && typeof p.text === 'string').map((p) => p.text).join('\n').trim();
+};
+
+/**
+ * Load the conversation and prepare the question: retrieve sources and add the user's message.
+ * A message id that is already in the history (a retry, or "regenerate") replaces that attempt.
+ */
+const prepareChat = async (req) => {
+    const { documentId } = req.body;
+    const question = questionFrom(req.body);
+    if (!documentId || !question) throw httpError(400, 'Please provide documentId and a question');
+    if (question.length > MAX_MESSAGE_CHARS) throw httpError(400, `Questions can be up to ${MAX_MESSAGE_CHARS} characters`);
+
+    const rawId = req.body.message?.id ?? req.body.messageId;
+    const messageId = typeof rawId === 'string' && rawId.length > 0 && rawId.length <= 100 ? rawId : generateId();
+
+    const document = await loadReadyDocument(documentId, req.user._id);
+    const owner = { userId: req.user._id, documentId: document._id };
+    let chatHistory = await ChatHistory.findOne(owner).lean();
+    if (!chatHistory) {
+        try {
+            chatHistory = (await ChatHistory.create({ ...owner, messages: [] })).toObject();
+        } catch (error) {
+            if (error?.code !== 11000) throw error;
+            chatHistory = await ChatHistory.findOne(owner).lean(); // a parallel request created it
+        }
+    }
+
+    let messages = chatHistory.messages;
+    const existing = messages.findIndex((m) => m.messageId === messageId);
+    if (existing !== -1) {
+        messages = messages.slice(0, existing);
+        await ChatHistory.updateOne({ _id: chatHistory._id }, { $set: { messages } });
+    }
+
+    const history = messages.map((m) => ({ role: m.role, content: stripCitations(m.content) }));
+    const previousQuestion = [...history].reverse().find((m) => m.role === 'user')?.content || '';
+    // Follow-ups ("explain that more") reuse the previous question's terms for retrieval
+    const sources = toSources(selectContext(getChunks(document), `${question}\n${previousQuestion}`));
+
+    await ChatHistory.updateOne(
+        { _id: chatHistory._id },
+        { $push: { messages: { role: 'user', content: question, messageId, timestamp: new Date() } } }
+    );
+
+    return { document, chatId: chatHistory._id, messageId, history, question, sources };
+};
+
+const saveAnswer = (chatId, { answer, messageId, sources }) =>
+    ChatHistory.updateOne({ _id: chatId }, {
+        $push: {
+            messages: {
+                role: 'assistant',
+                content: answer,
+                messageId,
+                timestamp: new Date(),
+                relevantChunks: sources.map((s) => s.chunkIndex),
+                sources,
+            },
+        },
+    });
+
+/** Remove the unanswered question so the student can simply ask again. */
+const dropQuestion = (chatId, messageId) =>
+    ChatHistory.updateOne({ _id: chatId }, { $pull: { messages: { messageId } } })
+        .catch((err) => console.error('Failed to update chat history:', err.message));
+
+// @desc Chat about a document, streaming a cited answer (AI SDK UI message stream)
+// @route POST /api/ai/chat/stream
+// @access Private
+export const chatStream = async (req, res, next) => {
+    let prepared;
+    try {
+        prepared = await prepareChat(req);
+    } catch (error) {
+        return next(error);
+    }
+    const { document, chatId, messageId, history, question, sources } = prepared;
+
+    // Stop generating (and spending quota) when the student closes the page or presses Stop
+    const abort = new AbortController();
+    res.on('close', () => {
+        if (!res.writableFinished) abort.abort();
+    });
+
+    const assistantId = generateId();
+    const onError = (error) => aiService.friendlyAiMessage(error);
+
+    const stream = createUIMessageStream({
+        onError,
+        execute: async ({ writer }) => {
+            writer.write({ type: 'start', messageId: assistantId });
+            writer.write({ type: 'data-sources', id: 'sources', data: { sources: sources.map(publicSource) } });
+
+            let answer = '';
+            let failed = false;
+            try {
+                const result = aiService.streamChat({
+                    question, sources, history, title: document.title, language: req.user.language, abortSignal: abort.signal,
+                });
+                for await (const chunk of toUIMessageStream({ stream: result.stream, sendStart: false, sendFinish: false, onError })) {
+                    if (chunk.type === 'text-delta') answer += chunk.delta;
+                    if (chunk.type === 'error') failed = true;
+                    writer.write(chunk);
+                }
+            } catch (error) {
+                if (!answer.trim()) {
+                    req.refundQuota?.();
+                    await dropQuestion(chatId, messageId);
+                }
+                throw error; // reported to the client by onError
+            }
+
+            answer = answer.trim();
+            if (!answer) {
+                req.refundQuota?.();
+                await dropQuestion(chatId, messageId);
+                writer.setOutcome({ status: failed ? 'failed' : 'aborted' });
+                return;
+            }
+
+            const cited = citedSources(answer, sources);
+            await saveAnswer(chatId, { answer, messageId: assistantId, sources: cited });
+            if (abort.signal.aborted) {
+                // The student stopped or left: keep the partial answer, nobody is listening anymore
+                writer.setOutcome({ status: 'aborted' });
+                return;
+            }
+            writer.write({ type: 'data-sources', id: 'sources', data: { sources: cited } });
+            writer.write({ type: 'finish' });
+            writer.setOutcome({ status: 'completed' });
+        },
+    });
+
+    try {
+        await pipeUIMessageStreamToResponse({ response: res, stream, keepAliveMs: 15000 });
+    } catch (error) {
+        console.error('Chat stream failed:', error);
+    }
+};
+
+// @desc Chat about a document (single JSON response)
 // @route POST /api/ai/chat
 // @access Private
 export const chat = async (req, res, next) => {
+    let prepared;
     try {
-        const { documentId } = req.body;
-        const question = typeof req.body.question === 'string' ? req.body.question.trim() : '';
-        if (!documentId || !question) {
-            throw httpError(400, 'Please provide documentId and question');
-        }
+        prepared = await prepareChat(req);
+        const { document, chatId, history, question, sources } = prepared;
 
-        const document = await loadReadyDocument(documentId, req.user._id);
-
-        const relevantChunks = findRelevantChunks(getChunks(document), question, 4);
-        const chunkIndices = relevantChunks.map(c => c.chunkIndex);
-
-        let chatHistory = await ChatHistory.findOne({
-            userId: req.user._id,
-            documentId: document._id,
-        });
-
-        const answer = await aiService.chatWithContext(
-            question,
-            relevantChunks,
-            chatHistory?.messages || [],
-            { language: req.user.language }
-        );
-
-        if (!chatHistory) {
-            chatHistory = new ChatHistory({
-                userId: req.user._id,
-                documentId: document._id,
-                messages: [],
-            });
-        }
-
-        chatHistory.messages.push(
-            { role: 'user', content: question, timestamp: new Date(), relevantChunks: [] },
-            { role: 'assistant', content: answer || '(no answer)', timestamp: new Date(), relevantChunks: chunkIndices }
-        );
-        await chatHistory.save();
+        const answer = (await aiService.chatWithContext({
+            question, sources, history, title: document.title, language: req.user.language,
+        }))?.trim() || '(no answer)';
+        const cited = citedSources(answer, sources);
+        const messageId = generateId();
+        await saveAnswer(chatId, { answer, messageId, sources: cited });
 
         res.status(200).json({
             success: true,
             data: {
                 question,
                 answer,
-                relevantChunks: chunkIndices,
-                chatHistoryId: chatHistory._id,
+                messageId,
+                sources: cited,
+                relevantChunks: cited.map((s) => s.chunkIndex),
+                chatHistoryId: chatId,
             },
             message: 'Chat response generated successfully',
         });
     } catch (error) {
+        if (prepared) await dropQuestion(prepared.chatId, prepared.messageId);
         next(error);
     }
 };
@@ -222,12 +359,49 @@ export const getChatHistory = async (req, res, next) => {
         const chatHistory = await ChatHistory.findOne({
             userId: req.user._id,
             documentId: req.params.documentId,
-        }).select('messages');
+        }).select('messages').lean();
 
         res.status(200).json({
             success: true,
-            data: chatHistory?.messages || [],
+            data: (chatHistory?.messages || []).map((m) => ({
+                id: m.messageId || String(m._id),
+                role: m.role,
+                content: m.content,
+                timestamp: m.timestamp,
+                sources: m.sources || [],
+            })),
             message: chatHistory ? 'Chat history retrieved successfully' : 'No chat history found for this document',
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
+// @desc Clear the conversation about a document
+// @route DELETE /api/ai/chat-history/:documentId
+// @access Private
+export const clearChatHistory = async (req, res, next) => {
+    try {
+        if (!/^[0-9a-fA-F]{24}$/.test(req.params.documentId)) throw httpError(400, 'Invalid document id');
+        await ChatHistory.deleteOne({ userId: req.user._id, documentId: req.params.documentId });
+        res.status(200).json({ success: true, message: 'Chat cleared' });
+    } catch (error) {
+        next(error);
+    }
+};
+
+// @desc The saved summary of a document (in the user's language when available)
+// @route GET /api/ai/summary/:documentId
+// @access Private
+export const getSavedSummary = async (req, res, next) => {
+    try {
+        if (!/^[0-9a-fA-F]{24}$/.test(req.params.documentId)) throw httpError(400, 'Invalid document id');
+        const assets = await StudyAsset.find({ userId: req.user._id, documentId: req.params.documentId, type: 'summary' })
+            .sort({ updatedAt: -1 }).lean();
+        const asset = assets.find((a) => a.language === (req.user.language || 'en')) || assets[0];
+        res.status(200).json({
+            success: true,
+            data: asset ? { summary: asset.content, language: asset.language, updatedAt: asset.updatedAt } : null,
         });
     } catch (error) {
         next(error);

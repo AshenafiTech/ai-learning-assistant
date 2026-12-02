@@ -107,102 +107,162 @@ export const chunkText = (text, chunkSize = 500, overlap = 50) => {
 };
 
 
-/** 
- * Find relevant chunks based on a simple keyword matching approach.
- * @param {Array<Object>} chunks - Array of chunk objects with `content` property
- * @param {string} query - User query string
- * @param {number} maxChunks - Maximum number of chunks to return
- * @returns {Array<Object>}
+/**
+ * Chunk a PDF page by page, so every chunk belongs to exactly one page (for page citations).
+ * @param {string[]} pages - Text of each page, in order
+ * @returns {Array<{content: string, chunkIndex: number, pageNumber: number}>}
  */
-export const findRelevantChunks = (chunks, query, maxChunks = 3) => {
-    if (!chunks || chunks.length === 0 || !query) {
-        return [];
+export const chunkPages = (pages, chunkSize = 400, overlap = 40) => {
+    const chunks = [];
+    pages.forEach((pageText, i) => {
+        for (const chunk of chunkText(pageText, chunkSize, overlap)) {
+            chunks.push({ content: chunk.content, chunkIndex: chunks.length, pageNumber: i + 1 });
+        }
+    });
+    return chunks;
+};
+
+// ---------------------------------------------------------------------------------------------
+// Retrieval: BM25 over Unicode word tokens. Amharic (Ge'ez script) attaches prefixes and suffixes
+// to words (በሴል, ሴሎች), so Ethiopic words also contribute character bigrams for partial matches.
+
+const STOP_WORDS = new Set([
+    'a', 'an', 'the', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 'with', 'by', 'from', 'up',
+    'about', 'into', 'over', 'after', 'is', 'are', 'was', 'were', 'be', 'been', 'being', 'have', 'has', 'had',
+    'do', 'does', 'did', 'will', 'would', 'shall', 'should', 'can', 'could', 'may', 'might', 'must', 'i', 'you',
+    'he', 'she', 'it', 'we', 'they', 'them', 'their', 'this', 'that', 'these', 'those', 'what', 'which', 'who',
+    'how', 'why', 'when', 'where', 'me', 'my', 'your', 'its', 'as', 'if', 'than', 'then', 'so', 'not', 'no',
+    'explain', 'tell', 'please', 'describe', 'give', 'show',
+]);
+
+const ETHIOPIC = /[\u1200-\u139F\u2D80-\u2DDF\uAB00-\uAB2F]/;
+
+// Amharic function words (question words, pronouns, prepositions, "is/are", "explain/tell me")
+const AMHARIC_STOP_WORDS = new Set([
+    'ውስጥ', 'ምን', 'ምንድን', 'ምንድነው', 'ነው', 'ናቸው', 'ነበር', 'ነበሩ', 'እና', 'ላይ', 'ጋር', 'ስለ', 'ይህ', 'ይህን', 'ያ', 'ያን',
+    'እነዚህ', 'እነዚያ', 'እንዴት', 'ለምን', 'የት', 'ማን', 'መቼ', 'አለ', 'አሉ', 'ወደ', 'ግን', 'ወይም', 'ደግሞ', 'እንደ', 'ሁሉ', 'ሁሉም',
+    'በጣም', 'አንድ', 'እኔ', 'አንተ', 'አንቺ', 'እሱ', 'እሷ', 'እኛ', 'እነሱ', 'እርስዎ', 'ንገረኝ', 'አስረዳ', 'አስረዳኝ', 'አብራራ', 'ግለጽ',
+    'የሚለው', 'ማለት', 'ምንም', 'ብቻ', 'ደግሞም', 'እንጂ', 'ሲሆን',
+]);
+// Single-letter prepositional prefixes: በ (in/by), ለ (for), ከ (from), የ (of)
+const AMHARIC_PREFIXES = ['በ', 'ለ', 'ከ', 'የ'];
+
+const stem = (word) => {
+    if (word.length > 4 && word.endsWith('ies')) return word.slice(0, -3) + 'y';
+    if (word.length > 5 && word.endsWith('ing')) return word.slice(0, -3);
+    if (word.length > 4 && word.endsWith('ed')) return word.slice(0, -2);
+    if (word.length > 4 && /(ches|shes|sses|xes)$/.test(word)) return word.slice(0, -2);
+    if (word.length > 3 && word.endsWith('s') && !word.endsWith('ss')) return word.slice(0, -1);
+    return word;
+};
+
+/** Search terms for a text: stemmed words, plus character bigrams of Ethiopic words. */
+export const tokenize = (text = '') => {
+    const terms = [];
+    for (const raw of text.normalize('NFKC').toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) || []) {
+        if (ETHIOPIC.test(raw)) {
+            if (AMHARIC_STOP_WORDS.has(raw)) continue;
+            terms.push(raw);
+            // "በሴል" (in a cell) also counts as the word "ሴል"
+            if (raw.length > 2 && AMHARIC_PREFIXES.includes(raw[0]) && !AMHARIC_STOP_WORDS.has(raw.slice(1))) {
+                terms.push(raw.slice(1));
+            }
+            for (let i = 0; i + 1 < raw.length; i++) terms.push(`#${raw.slice(i, i + 2)}`);
+        } else if (raw.length > 1 && !STOP_WORDS.has(raw)) {
+            terms.push(stem(raw));
+        }
     }
+    return terms;
+};
 
-    // Common stop words to exclude 
-    const stopWords = new Set([
-        'a', 'an', 'the', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 
-        'with', 'by', 'from', 'up', 'about', 'into', 'over', 'after', 'is', 'are', 
-        'was', 'were', 'be', 'been', 'being', 'have', 'has', 'had', 'do', 'does', 
-        'did', 'will', 'would', 'shall', 'should', 'can', 'could', 'may', 'might', 
-        'must', 'ought', 'i', 'you', 'he', 'she', 'it', 'we', 'they', 'them', 'their', 
-        'this', 'that', 'these', 'those'
-    ]);
+const plainChunk = (chunk) => ({
+    content: chunk.content,
+    chunkIndex: chunk.chunkIndex,
+    pageNumber: chunk.pageNumber || 0,
+});
 
-    // Return clean chunk objects without Mongoose metadata
-    const firstChunks = () => chunks.slice(0, maxChunks).map(chunk => ({
-        content: chunk.content,
-        chunkIndex: chunk.chunkIndex,
-        pageNumber: chunk.pageNumber,
-        _id: chunk._id,
+/**
+ * Rank chunks against a query with BM25.
+ * @returns {Array<{chunk: object, score: number}>} best first; only chunks that match
+ */
+export const rankChunks = (chunks, query, { k1 = 1.2, b = 0.75 } = {}) => {
+    const queryTerms = [...new Set(tokenize(query))];
+    if (!chunks?.length || !queryTerms.length) return [];
+
+    const docs = chunks.map((chunk) => {
+        const counts = new Map();
+        const terms = tokenize(chunk.content);
+        for (const term of terms) counts.set(term, (counts.get(term) || 0) + 1);
+        return { chunk, counts, length: terms.length || 1 };
+    });
+    const avgLength = docs.reduce((sum, d) => sum + d.length, 0) / docs.length;
+    const idf = new Map(queryTerms.map((term) => {
+        const df = docs.filter((d) => d.counts.has(term)).length;
+        return [term, Math.log(1 + (docs.length - df + 0.5) / (df + 0.5))];
     }));
 
-    // Extract keywords from query words (strip punctuation so "python?" matches "python")
-    const queryWords = [...new Set(query
-        .toLowerCase()
-        .split(/\s+/)
-        .map(w => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''))
-        .filter(w => w.length > 2 && !stopWords.has(w)))];
+    return docs
+        .map(({ chunk, counts, length }) => {
+            let score = 0;
+            for (const term of queryTerms) {
+                const tf = counts.get(term) || 0;
+                if (!tf) continue;
+                // Bigrams only help partial Amharic matches, so they count for less than whole words
+                const weight = term.startsWith('#') ? 0.35 : 1;
+                score += weight * idf.get(term) * (tf * (k1 + 1)) / (tf + k1 * (1 - b + b * length / avgLength));
+            }
+            return { chunk, score };
+        })
+        .filter((r) => r.score > 0)
+        .sort((x, y) => y.score - x.score || x.chunk.chunkIndex - y.chunk.chunkIndex);
+};
 
-    if (queryWords.length === 0) {
-        return firstChunks();
+/**
+ * Find the chunks most relevant to a query (falls back to the start of the document).
+ * @returns {Array<{content: string, chunkIndex: number, pageNumber: number}>}
+ */
+export const findRelevantChunks = (chunks, query, maxChunks = 3) => {
+    if (!chunks?.length || !query) return [];
+    const ranked = rankChunks(chunks, query).slice(0, maxChunks).map((r) => plainChunk(r.chunk));
+    return ranked.length ? ranked : chunks.slice(0, maxChunks).map(plainChunk);
+};
+
+/**
+ * Choose the document text to send to the model for a question. Short documents are sent whole
+ * (best answers); longer ones send the best-matching chunks up to a character budget, in reading order.
+ * @returns {Array<{content: string, chunkIndex: number, pageNumber: number}>}
+ */
+/**
+ * Choose the document text to send to the model for a question, in reading order:
+ * - short documents are sent whole (best answers, still fast);
+ * - otherwise the best keyword matches, up to a character budget (keeps answers fast: a 45k-character
+ *   context takes ~10s to answer on Flash Lite versus ~1.5s for 15k);
+ * - when nothing matches (typically a question in another language than the document, e.g. Amharic
+ *   about English notes), as much of the document as fits `wholeDocumentChars`.
+ * @returns {Array<{content: string, chunkIndex: number, pageNumber: number}>}
+ */
+export const selectContext = (chunks, query, {
+    shortDocumentChars = 16000,
+    budgetChars = 16000,
+    wholeDocumentChars = 48000,
+    maxChunks = 16,
+} = {}) => {
+    if (!chunks?.length) return [];
+    const total = chunks.reduce((sum, c) => sum + c.content.length, 0);
+    if (total <= shortDocumentChars) return chunks.map(plainChunk);
+
+    const ranked = rankChunks(chunks, query);
+    const [pool, budget, limit] = ranked.length
+        ? [ranked.map((r) => r.chunk), budgetChars, maxChunks]
+        : [chunks, wholeDocumentChars, Infinity];
+
+    const picked = [];
+    let used = 0;
+    for (const chunk of pool) {
+        if (picked.length >= limit) break;
+        if (used + chunk.content.length > budget && picked.length) continue;
+        picked.push(chunk);
+        used += chunk.content.length;
     }
-
-    const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-    const scoredChunks = chunks.map((chunk, index) => {
-        const content = chunk.content.toLowerCase();
-        const contentWords = content.split(/\s+/).length || 1;
-        let score = 0;
-
-        // Score each query word
-        for (const word of queryWords) {
-            const escaped = escapeRegExp(word);
-            // Exact word match (higher score)
-            const exactMatches = (content.match(new RegExp(`\\b${escaped}\\b`, 'g')) || []).length;
-            score += exactMatches * 3;
-
-            // Partial word match (lower score)
-            const partialMatches = (content.match(new RegExp(escaped, 'g')) || []).length;
-            score += Math.max(0, partialMatches - exactMatches) * 1.5;
-        }
-
-        // Bonus Multiple query words found
-        const uniqueWordsFound = queryWords.filter(word => 
-            content.includes(word)
-        ).length;
-        if (uniqueWordsFound > 1) {
-            score += uniqueWordsFound * 2;
-        }
-
-        // Normalize score by content length
-        const normalizedScore = score / Math.sqrt(contentWords);
-
-        // Small bonus for earlier chunks
-        const positionBonus = 1 - (index / chunks.length) * 0.1;
-
-        // Return clean object without Mongoose metadata
-        return {
-            content: chunk.content,
-            chunkIndex: chunk.chunkIndex,
-            pageNumber: chunk.pageNumber,
-            _id: chunk._id,
-            score: normalizedScore * positionBonus,
-            rawScore: score,
-            matchWords: uniqueWordsFound,
-        };
-    });
-
-
-    const ranked = scoredChunks
-        .filter(chunk => chunk.score > 0)
-        .sort((a, b) =>
-            (b.score - a.score) ||
-            (b.matchWords - a.matchWords) ||
-            (a.chunkIndex - b.chunkIndex)
-        )
-        .slice(0, maxChunks);
-
-    // No keyword matched: fall back to the start of the document rather than no context at all
-    return ranked.length > 0 ? ranked : firstChunks();
+    return picked.sort((x, y) => x.chunkIndex - y.chunkIndex).map(plainChunk);
 };

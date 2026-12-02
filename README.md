@@ -56,6 +56,15 @@ Flashcards are scheduled with FSRS-7 (`ts-fsrs`, 90% target retention). `/review
 `NEW_CARDS_PER_DAY` (default 20) new cards; ratings are Again/Hard/Good/Easy (keys 1–4), with undo. Each card stores its
 scheduling state (`cards[].srs`); every review is logged in `ReviewLog` (streaks, retention, forecast, undo, idempotent retries).
 
+## Document chat with citations
+`POST /api/ai/chat/stream` streams answers as an AI SDK UI message stream (`useChat` on the client). PDFs are chunked
+page by page; each question gets the best-matching excerpts (BM25, Unicode-aware with Amharic prefix and character-pair
+matching; short documents are sent whole, and questions that share no words with the document, such as Amharic questions
+about English notes, get as much of the document as fits). Excerpts are labelled `[S1]…` with their page; the answer cites
+them, and the server sends the cited sources with a verbatim supporting quote (`data-sources` part). The chat shows them as
+chips that open the quote and jump to the page in the in-app PDF viewer. `POST /api/ai/chat` is the same without streaming.
+Summaries are saved per document and language (`StudyAsset`), so reopening one costs no AI quota.
+
 ## AI models and quota
 The app uses `AI_MODEL` (default `gemini-2.5-flash-lite`) and falls back through `AI_MODEL_FALLBACKS`
 (default `gemini-3.1-flash-lite,gemini-3.5-flash-lite`) when a model is out of quota (429) or overloaded (503).

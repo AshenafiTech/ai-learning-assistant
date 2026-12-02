@@ -44,6 +44,11 @@ const documentSchema = new mongoose.Schema({
             required: true
         }
     }],
+    // Number of pages in the PDF (citations link to pages)
+    pageCount: {
+        type: Number,
+        default: 0,
+    },
     uploadDate: {
         type: Date,
         default: Date.now,

@@ -1,6 +1,7 @@
 import request from 'supertest';
 import { randomUUID } from 'node:crypto';
 import { MockLanguageModelV4 } from 'ai/test';
+import { simulateReadableStream } from 'ai';
 import app from '../server.js';
 import { setModelForTesting } from '../utils/aiService.js';
 
@@ -128,8 +129,23 @@ const respond = (text) => {
             })),
         });
     }
+    if (/<source id="S2"/.test(text)) {
+        return 'Threads of the same process **share memory and open files** [S2]. Each process has its own address space [S1].';
+    }
     return 'A process is a program in execution; threads share its memory.';
 };
+
+/** Split a reply into a few stream deltas, like a real model. */
+const streamOf = (text) => simulateReadableStream({
+    initialDelayInMs: null,
+    chunkDelayInMs: null,
+    chunks: [
+        { type: 'text-start', id: 't1' },
+        ...text.match(/.{1,24}/gs).map((delta) => ({ type: 'text-delta', id: 't1', delta })),
+        { type: 'text-end', id: 't1' },
+        { type: 'finish', finishReason: { unified: 'stop', raw: undefined }, usage },
+    ],
+});
 
 export const mockModel = new MockLanguageModelV4({
     doGenerate: async (options) => {
@@ -142,6 +158,12 @@ export const mockModel = new MockLanguageModelV4({
             usage,
             warnings: [],
         };
+    },
+    doStream: async (options) => {
+        const text = promptText(options.prompt);
+        aiMock.prompts.push(text);
+        if (aiMock.fail) throw aiMock.fail;
+        return { stream: streamOf(respond(text)) };
     },
 });
 

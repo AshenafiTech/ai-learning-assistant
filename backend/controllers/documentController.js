@@ -5,9 +5,10 @@ import Document from '../models/Document.js';
 import Flashcard from '../models/Flashcard.js';
 import Quiz from '../models/Quiz.js';
 import ChatHistory from '../models/ChatHistory.js';
+import StudyAsset from '../models/StudyAsset.js';
 import ReviewLog from '../models/ReviewLog.js';
 import { extractTextFromPdf } from '../utils/pdfParser.js';
-import { chunkText } from '../utils/textChunker.js';
+import { chunkPages } from '../utils/textChunker.js';
 import { httpError } from '../utils/httpError.js';
 import { libraryNotesFor } from './libraryController.js';
 
@@ -73,8 +74,10 @@ export const createDocument = async (req, res, next) => {
         }
 
         let text = '';
+        let pages = [];
+        let numPages = 0;
         try {
-            ({ text } = await extractTextFromPdf(bytes));
+            ({ text, pages, numPages } = await extractTextFromPdf(bytes));
         } catch (error) {
             console.error('PDF extraction failed:', error);
             await deleteBlobQuietly(fileUrl);
@@ -93,7 +96,8 @@ export const createDocument = async (req, res, next) => {
             filePath: fileUrl,
             fileSize: bytes.byteLength,
             extractedText: text,
-            chunks: chunkText(text, 500, 50),
+            chunks: chunkPages(pages),
+            pageCount: numPages,
             status: 'ready',
         });
 
@@ -223,6 +227,7 @@ export const deleteDocument = async (req, res, next) => {
             Quiz.deleteMany(filter),
             ChatHistory.deleteMany(filter),
             ReviewLog.deleteMany(filter),
+            StudyAsset.deleteMany(filter),
             deleteBlobQuietly(document.filePath),
         ]);
 
