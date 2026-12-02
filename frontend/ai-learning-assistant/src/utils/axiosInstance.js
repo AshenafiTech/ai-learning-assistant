@@ -47,20 +47,10 @@ axiosInstance.interceptors.response.use(
             const requestUrl = error.config?.url || '';
             const isAuthAttempt = AUTH_ATTEMPT_PATHS.some((p) => requestUrl.includes(p));
 
-            // Expired/invalid session: clear it and send the user to log in again
-            if (error.response.status === 401 && !isAuthAttempt) {
-                localStorage.removeItem('token');
-                localStorage.removeItem('user');
-                if (window.location.pathname !== '/login') {
-                    window.location.href = '/login';
-                }
+            // Expired/invalid session: AuthContext clears it and sends the user to log in
+            if (error.response.status === 401 && !isAuthAttempt && localStorage.getItem('token')) {
+                window.dispatchEvent(new Event('auth:unauthorized'));
             }
-
-            if (error.response.status === 500) {
-                console.log('Server error occurred. Please try again later.');
-            }
-        } else if (error.code === 'ECONNABORTED') {
-            console.log('Request timeout. Please try again.');
         }
         return Promise.reject(error);
     }

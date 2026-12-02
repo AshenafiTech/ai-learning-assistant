@@ -1,0 +1,64 @@
+{
+  "appName": "Gobez",
+  "skipToContent": "Skip to main content",
+  "nav": {
+    "main": "Main navigation",
+    "dashboard": "Dashboard",
+    "documents": "Documents",
+    "flashcards": "Flashcards",
+    "quizzes": "Quizzes",
+    "profile": "Profile",
+    "privacy": "Privacy",
+    "openMenu": "Open navigation",
+    "closeMenu": "Close navigation",
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar"
+  },
+  "userMenu": {
+    "label": "Account menu",
+    "profile": "Profile & settings",
+    "logout": "Log out"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "actions": {
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "close": "Close",
+    "save": "Save",
+    "saving": "Saving…",
+    "delete": "Delete",
+    "deleting": "Deleting…",
+    "retry": "Try again",
+    "back": "Back",
+    "view": "View",
+    "open": "Open",
+    "continue": "Continue",
+    "more": "More actions"
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "generic": "Something went wrong. Please try again.",
+    "network": "Can't reach Gobez. Check your connection and try again.",
+    "timeout": "This is taking longer than expected. Please try again.",
+    "notFound": "We couldn't find that."
+  },
+  "auth": {
+    "sessionExpired": "Your session has expired. Please log in again."
+  },
+  "time": {
+    "justNow": "just now"
+  },
+  "loading": "Loading…",
+  "pwa": {
+    "updateReady": "A new version of Gobez is ready.",
+    "reload": "Update"
+  }
+}

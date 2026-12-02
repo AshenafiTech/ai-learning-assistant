@@ -1,101 +1,192 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/noto-sans-ethiopic";
+@import "@fontsource-variable/nunito";
 @import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+/* Dark mode is class-based: <html class="dark"> (set by ThemeProvider) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens. Components use the semantic names (bg-surface, text-fg, border-border,
+ * bg-primary, text-primary-text, ...) and never raw palette colors, so light and dark
+ * themes stay consistent. Values switch on the .dark class below.
+ */
+:root {
+  --bg: #f6f6f9;
+  --surface: #ffffff;
+  --surface-2: #f2f2f6;
+  --surface-3: #e9e9f0;
+  --border: #e3e3ea;
+  --border-strong: #cfcfda;
+  --fg: #111322;
+  --muted: #4a4f63;
+  --subtle: #6b7084;
+
+  --primary: #6d3df0;
+  --primary-hover: #5b2bd9;
+  --primary-fg: #ffffff;
+  --primary-soft: #f0ebff;
+  --primary-text: #5b2bd9;
+  --ring: #7c4dff;
+
+  /* Sunrise orange: the "Gobez!" moment, highlights and illustrations (not for body text) */
+  --accent: #ff7a1a;
+  --accent-soft: #fff0e3;
+  --accent-text: #b84d06;
+
+  --success: #0f8a5f;
+  --success-soft: #e6f6ef;
+  --warning: #a35a00;
+  --warning-soft: #fdf3e2;
+  --danger: #c62a2a;
+  --danger-soft: #fdecec;
+  --info: #1f63c9;
+  --info-soft: #e8f0fc;
+
+  --shadow-color: 230 20% 20%;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0c0d12;
+  --surface: #14151c;
+  --surface-2: #1b1d26;
+  --surface-3: #252834;
+  --border: #2a2d3a;
+  --border-strong: #3a3e4f;
+  --fg: #ecedf3;
+  --muted: #b1b5c6;
+  --subtle: #8e93a6;
+
+  --primary: #7c4dff;
+  --primary-hover: #8f68ff;
+  --primary-fg: #ffffff;
+  --primary-soft: rgb(124 77 255 / 0.16);
+  --primary-text: #b9a3ff;
+  --ring: #9d7bff;
+
+  --accent: #ff8a3d;
+  --accent-soft: rgb(255 138 61 / 0.15);
+  --accent-text: #ffb27a;
+
+  --success: #4fd1a1;
+  --success-soft: rgb(79 209 161 / 0.14);
+  --warning: #f2b75b;
+  --warning-soft: rgb(242 183 91 / 0.14);
+  --danger: #ff7b7b;
+  --danger-soft: rgb(255 123 123 / 0.14);
+  --info: #79a8ff;
+  --info-soft: rgb(121 168 255 / 0.14);
+
+  --shadow-color: 230 40% 2%;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-text: var(--primary-text);
+  --color-ring: var(--ring);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --shadow-xs: 0 1px 2px hsl(var(--shadow-color) / 0.06);
+  --shadow-sm: 0 1px 3px hsl(var(--shadow-color) / 0.08), 0 1px 2px hsl(var(--shadow-color) / 0.04);
+  --shadow-md: 0 4px 12px hsl(var(--shadow-color) / 0.08), 0 2px 4px hsl(var(--shadow-color) / 0.04);
+  --shadow-lg: 0 12px 32px hsl(var(--shadow-color) / 0.12), 0 4px 8px hsl(var(--shadow-color) / 0.05);
+}
 
 @theme {
-  --font-display: "Manrope", sans-serif;
-  --font-body: "DM Sans", sans-serif;
+  --font-sans: "Inter Variable", "Noto Sans Ethiopic Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Rounded, friendly display face for the Gobez wordmark and big headings */
+  --font-display: "Nunito Variable", "Noto Sans Ethiopic Variable", ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-sans);
   --breakpoint-3xl: 1920px;
-
-  /* Core palette - Modern Vibrant Theme */
-  --color-primary: #6366F1; /* vibrant indigo */
-  --color-primary-hover: #4F46E5;
-  --color-accent: #06B6D4; /* bright cyan */
-  --color-accent-soft: #CFFAFE;
-  --color-secondary: #EC4899; /* vibrant pink */
-  --color-surface: #FFFFFF;
-  --color-surface-muted: #FAFBFC;
-  --color-border: #E0E7FF;
-  --color-text: #0F172A;
-  --color-text-muted: #475569;
-  --color-text-subtle: #64748B;
-  --color-success: #10B981;
-  --color-warning: #F59E0B;
-  --color-error: #EF4444;
 }
 
 @layer base {
   html {
-    font-family: var(--font-body);
-    color: var(--color-text);
-    background: var(--color-surface-muted);
+    font-family: var(--font-sans);
+    background: var(--color-bg);
+    color: var(--color-fg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  /* Ge'ez script reads better with more line height */
+  html:lang(am) body {
+    line-height: 1.7;
   }
 
   body {
     min-height: 100vh;
-    background: radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.12), transparent 40%),
-                radial-gradient(circle at 80% 0%, rgba(6, 182, 212, 0.12), transparent 35%),
-                radial-gradient(circle at 50% 100%, rgba(236, 72, 153, 0.08), transparent 40%),
-                var(--color-surface-muted);
-    color: var(--color-text);
-    -webkit-font-smoothing: antialiased;
+    background: var(--color-bg);
+    color: var(--color-fg);
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
-    color: var(--color-text);
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 25%, transparent);
   }
 
-  a {
-    color: var(--color-primary);
+  /* Visible keyboard focus everywhere; no outline for mouse clicks */
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
   }
 
-  a:hover {
-    color: var(--color-primary-hover);
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
 @layer utilities {
-  /* Animated Gradient Background */
-  @keyframes gradientMove {
-    0% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-    100% {
-      background-position: 0% 50%;
-    }
-  }
-  .animate-gradient {
-    background: linear-gradient(120deg, #6366F1, #A78BFA, #EC4899, #06B6D4);
-    background-size: 300% 300%;
-    animation: gradientMove 16s ease-in-out infinite;
-  }
-  /* Custom Scrollbar Styles */
   .custom-scrollbar {
     scrollbar-width: thin;
-    scrollbar-color: rgba(99, 102, 241, 0.3) transparent;
+    scrollbar-color: var(--color-border-strong) transparent;
   }
 
-  .custom-scrollbar::-webkit-scrollbar {
-    width: 8px;
+  .preserve-3d {
+    transform-style: preserve-3d;
   }
 
-  .custom-scrollbar::-webkit-scrollbar-track {
-    background: transparent;
-    border-radius: 10px;
-  }
-
-  .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: linear-gradient(to bottom, rgba(99, 102, 241, 0.4), rgba(139, 92, 246, 0.4));
-    border-radius: 10px;
-    border: 2px solid transparent;
-    background-clip: padding-box;
-  }
-
-  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(to bottom, rgba(99, 102, 241, 0.6), rgba(139, 92, 246, 0.6));
-    background-clip: padding-box;
+  .backface-hidden {
+    backface-visibility: hidden;
   }
 }

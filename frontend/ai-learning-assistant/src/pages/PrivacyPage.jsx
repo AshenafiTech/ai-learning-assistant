@@ -1,69 +1,59 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
+import { useAuth } from "../context/AuthContext";
+import { LanguageMenu, ThemeMenu } from "../components/layout/PreferenceMenus";
 
-const Section = ({ title, children }) => (
-  <section className="space-y-2">
-    <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
-    <div className="text-slate-700 leading-relaxed space-y-2">{children}</div>
-  </section>
-);
+const SECTIONS = ["store", "where", "ai", "deleting", "cookies"];
 
-const PrivacyPage = () => (
-  <main className="min-h-screen bg-slate-50 px-4 py-12">
-    <article className="max-w-2xl mx-auto bg-white border border-slate-200 rounded-2xl p-8 md:p-10 space-y-8">
-      <Link to="/" className="inline-flex items-center gap-2 text-sm font-medium text-indigo-700 hover:text-indigo-800">
-        <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Back to Q Study
-      </Link>
+const PrivacyPage = () => {
+  const { t } = useTranslation("legal");
+  const { isAuthenticated } = useAuth();
 
-      <header className="space-y-2">
-        <h1 className="flex items-center gap-3 text-3xl font-semibold text-slate-900">
-          <ShieldCheck className="w-7 h-7 text-indigo-600" aria-hidden="true" />
-          Privacy
-        </h1>
-        <p className="text-slate-600">How Q Study handles your account, your files and your study data.</p>
+  return (
+    <div className="min-h-dvh bg-bg">
+      <header className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3 sm:px-6">
+        <Link
+          to={isAuthenticated ? "/dashboard" : "/"}
+          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm text-muted hover:text-fg"
+        >
+          <ArrowLeft className="size-4" aria-hidden="true" />
+          {t("privacy.back")}
+        </Link>
+        <div className="flex items-center gap-1">
+          <LanguageMenu />
+          <ThemeMenu />
+        </div>
       </header>
 
-      <Section title="What we store">
-        <p>
-          Your username, email address and a securely hashed password; the documents you upload and the text extracted
-          from them; and the flashcards, quizzes, summaries, chat messages and progress you create.
-        </p>
-      </Section>
+      <main className="mx-auto max-w-3xl px-4 pb-20 pt-6 sm:px-6">
+        <article className="rounded-2xl border border-border bg-surface p-6 shadow-xs sm:p-10">
+          <header className="border-b border-border pb-6">
+            <div className="mb-4 flex size-11 items-center justify-center rounded-xl bg-primary-soft text-primary-text">
+              <ShieldCheck className="size-6" aria-hidden="true" />
+            </div>
+            <h1 className="text-3xl font-semibold tracking-tight text-fg">{t("privacy.title")}</h1>
+            <p className="mt-2 text-muted">{t("privacy.intro")}</p>
+          </header>
 
-      <Section title="Where it is stored">
-        <p>
-          Account and study data are stored in a MongoDB Atlas database. Uploaded files are stored in Vercel Blob storage
-          at long, unguessable addresses that are not listed anywhere; anyone who has a file's exact address can open it,
-          so don't share those links if a document is private.
-        </p>
-      </Section>
-
-      <Section title="How AI features work">
-        <p>
-          To create flashcards, quizzes, summaries and chat answers, the relevant text from your document is sent to
-          Google's Gemini API. Q Study currently uses Gemini's free tier, under which Google may use submitted content to
-          improve its products. Please don't upload documents containing sensitive personal information.
-        </p>
-        <p>To keep the service available for everyone, each account has daily AI limits.</p>
-      </Section>
-
-      <Section title="Deleting your data">
-        <p>
-          You can delete any document at any time; this also deletes its file and everything generated from it. You can
-          delete your whole account from your Profile page, which permanently removes your account, all of your study
-          data and all of your uploaded files.
-        </p>
-      </Section>
-
-      <Section title="Cookies and tracking">
-        <p>
-          Q Study keeps your sign-in token in your browser's local storage. We don't use advertising or third-party
-          tracking cookies.
-        </p>
-      </Section>
-    </article>
-  </main>
-);
+          <div className="mt-8 space-y-8">
+            {SECTIONS.map((key) => (
+              <section key={key} aria-labelledby={`privacy-${key}`} className="space-y-2">
+                <h2 id={`privacy-${key}`} className="text-lg font-semibold text-fg">
+                  {t(`privacy.sections.${key}.title`)}
+                </h2>
+                <p className="leading-relaxed text-muted">{t(`privacy.sections.${key}.body`)}</p>
+                {key === "ai" && (
+                  <p className="leading-relaxed text-muted">{t("privacy.sections.ai.limits")}</p>
+                )}
+              </section>
+            ))}
+          </div>
+        </article>
+      </main>
+    </div>
+  );
+};
 
 export default PrivacyPage;

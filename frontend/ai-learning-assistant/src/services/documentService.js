@@ -1,5 +1,4 @@
-import { upload } from "@vercel/blob/client";
-import axiosInstance from "../utils/axiosInstance";
+import { api, toApiError } from "../lib/api";
 import { API_PATHS, BASE_URL } from "../utils/apiPaths";
 
 export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024; // 10 MB (enforced server-side too)
@@ -20,14 +19,8 @@ const sanitizeFileName = (name = "document.pdf") => {
     return `${base || "document"}.pdf`;
 };
 
-const getDocuments = async () => {
-    try {
-        const response = await axiosInstance.get(API_PATHS.DOCUMENTS.GET_DOCUMENTS);
-        return response.data;
-    } catch (error) {
-        throw error.response?.data || { message: "Failed to fetch documents" };
-    }
-};
+// { success, count, data: documents[] }
+const getDocuments = () => api.get(API_PATHS.DOCUMENTS.GET_DOCUMENTS);
 
 /**
  * Upload a PDF straight from the browser to Vercel Blob, then register it with the API
@@ -39,6 +32,7 @@ const getDocuments = async () => {
 const uploadDocument = async (file, title, onProgress) => {
     let blob;
     try {
+        const { upload } = await import("@vercel/blob/client"); // only loaded when uploading
         const token = localStorage.getItem("token");
         blob = await upload(`documents/${sanitizeFileName(file.name)}`, file, {
             access: "public",
@@ -51,50 +45,22 @@ const uploadDocument = async (file, title, onProgress) => {
                 : undefined,
         });
     } catch (error) {
-        throw { message: error?.message || "Failed to upload file" };
+        throw toApiError(error, error?.message || "Failed to upload file");
     }
 
-    try {
-        const response = await axiosInstance.post(
-            API_PATHS.DOCUMENTS.CREATE,
-            {
-                title,
-                fileUrl: blob.url,
-                fileName: file.name,
-                fileSize: file.size,
-            },
-            { timeout: 120000 }
-        );
-        return response.data;
-    } catch (error) {
-        throw error.response?.data || { message: "Failed to process document" };
-    }
+    return api.post(
+        API_PATHS.DOCUMENTS.CREATE,
+        { title, fileUrl: blob.url, fileName: file.name, fileSize: file.size },
+        { timeout: 120000 }
+    );
 };
 
-const deleteDocument = async (documentId) => {
-    try {
-        const response = await axiosInstance.delete(API_PATHS.DOCUMENTS.DELETE_DOCUMENT(documentId));
-        return response.data;
-    } catch (error) {
-        throw error.response?.data || { message: "Failed to delete document" };
-    }
-};
+const deleteDocument = (documentId) => api.delete(API_PATHS.DOCUMENTS.DELETE_DOCUMENT(documentId));
 
-const getDocumentById = async (documentId) => {
-    try {
-        const response = await axiosInstance.get(API_PATHS.DOCUMENTS.GET_DOCUMENT_BY_ID(documentId));
-        // return the actual document object (backend wraps it in { success, data })
-        return response.data?.data || response.data;
-    } catch (error) {
-        throw error.response?.data || { message: "Failed to fetch document" };
-    }
-};
+// Returns the document object itself
+const getDocumentById = (documentId) =>
+    api.get(API_PATHS.DOCUMENTS.GET_DOCUMENT_BY_ID(documentId)).then((body) => body?.data || body);
 
-const documentService = {
-    getDocuments,
-    uploadDocument,
-    deleteDocument,
-    getDocumentById,
-};
+const documentService = { getDocuments, uploadDocument, deleteDocument, getDocumentById };
 
 export default documentService;

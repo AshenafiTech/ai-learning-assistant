@@ -1,0 +1,37 @@
+{
+  "title": "Flashcards",
+  "description": "All your flashcard sets, across documents.",
+  "summary": {
+    "sets_one": "{{count}} set",
+    "sets_other": "{{count}} sets",
+    "cards_one": "{{count}} card",
+    "cards_other": "{{count}} cards",
+    "reviewed": "{{count}} reviewed"
+  },
+  "set": {
+    "created": "Created {{time}}",
+    "cards_one": "{{count}} card",
+    "cards_other": "{{count}} cards",
+    "reviewed": "{{count}} reviewed",
+    "starred": "{{count}} starred",
+    "progress": "Reviewed",
+    "progressLabel": "{{percent}}% of cards reviewed",
+    "study": "Study set",
+    "deletedDocument": "Deleted document",
+    "documentGone": "The source document was deleted.",
+    "menuLabel": "Actions for {{title}}"
+  },
+  "empty": {
+    "title": "No flashcard sets yet",
+    "description": "Open one of your documents and generate flashcards from its Study Flashcards tab.",
+    "action": "Go to documents"
+  },
+  "error": "We couldn't load your flashcard sets.",
+  "delete": {
+    "title": "Delete this flashcard set?",
+    "description_one": "This permanently deletes {{count}} card from “{{title}}”.",
+    "description_other": "This permanently deletes {{count}} cards from “{{title}}”.",
+    "confirm": "Delete set",
+    "success": "Flashcard set deleted."
+  }
+}

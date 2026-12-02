@@ -1,0 +1,56 @@
+{
+  "title": "Profile & settings",
+  "description": "Manage your account, preferences and data.",
+  "memberSince": "Member since {{date}}",
+  "loadFailed": "We couldn't load your profile.",
+  "details": {
+    "title": "Account details",
+    "description": "Update your username and email address.",
+    "username": "Username",
+    "email": "Email",
+    "save": "Save changes",
+    "saved": "Profile updated.",
+    "failed": "Failed to update profile."
+  },
+  "preferences": {
+    "title": "Preferences",
+    "description": "Choose how Gobez looks and which language it uses.",
+    "theme": "Theme",
+    "language": "Language",
+    "languageHint": "AI-generated study material (flashcards, quizzes, summaries and chat answers) is also written in this language.",
+    "languageSaved": "Language updated."
+  },
+  "password": {
+    "title": "Change password",
+    "description": "Use at least 6 characters. Other devices will be signed out.",
+    "current": "Current password",
+    "new": "New password",
+    "confirm": "Confirm new password",
+    "submit": "Change password",
+    "mismatch": "New passwords do not match.",
+    "same": "New password must be different from the current one.",
+    "tooShort": "New password must be at least 6 characters.",
+    "changed": "Password changed. Other devices have been signed out.",
+    "failed": "Failed to change password."
+  },
+  "usage": {
+    "title": "AI usage today",
+    "description": "Daily allowances reset at midnight in your time zone ({{timezone}}).",
+    "generate": "Generations (flashcards, quizzes, summaries)",
+    "chat": "Chat messages and explanations",
+    "remaining": "{{remaining}} of {{limit}} left",
+    "unavailable": "Usage information isn't available right now."
+  },
+  "delete": {
+    "title": "Delete account",
+    "description": "Permanently deletes your account, documents, flashcards, quizzes and chat history. This can't be undone.",
+    "privacyLink": "How we handle your data",
+    "trigger": "Delete my account",
+    "dialogTitle": "Delete your account?",
+    "dialogBody": "Everything you've created in Gobez will be deleted, including your uploaded PDFs. Enter your password to confirm.",
+    "password": "Password",
+    "confirm": "Delete everything",
+    "deleted": "Your account has been deleted.",
+    "failed": "Failed to delete account."
+  }
+}

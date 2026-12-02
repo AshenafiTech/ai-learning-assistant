@@ -1,79 +1,34 @@
-import axiosInstance from "../utils/axiosInstance";
+import { api } from "../lib/api";
 import { API_PATHS } from "../utils/apiPaths";
 
-const generateFlashcards = async (documentId, options) => {
-    try {
-        const response = await axiosInstance.post(API_PATHS.AI.GENEREATE_FLASHCARDS, {
-            documentId, ...options
-        });
-        return response.data;
-    } catch (error) {
-        throw error.response?.data || { message: "Failed to generate flashcards" };
-    }
-};
+// { success, data: flashcardSet }
+const generateFlashcards = (documentId, options) =>
+    api.post(API_PATHS.AI.GENEREATE_FLASHCARDS, { documentId, ...options });
 
-const generateQuiz = async (documentId, options) => {
-    try {
-        const response = await axiosInstance.post(API_PATHS.AI.GENERATE_QUIZ, {
-            documentId, ...options
-        });
-        return response.data;
-    } catch (error) {
-        throw error.response?.data || { message: "Failed to generate quiz" };
-    }
-};
+// { success, data: quiz }
+const generateQuiz = (documentId, options) =>
+    api.post(API_PATHS.AI.GENERATE_QUIZ, { documentId, ...options });
 
-const generateSummary = async (documentId) => {
-    try {
-        const response = await axiosInstance.post(API_PATHS.AI.GENERATE_SUMMARY, {
-            documentId
-        });
-        return response.data;
-    } catch (error) {
-        throw error.response?.data || { message: "Failed to generate summary" };
-    }
-};
+// { success, data: { summary } }
+const generateSummary = (documentId) => api.post(API_PATHS.AI.GENERATE_SUMMARY, { documentId });
 
-const chat = async (documentId, message) => {
-    try {
-        const response = await axiosInstance.post(API_PATHS.AI.CHAT, {
-            documentId, question:message
-        });
-        // backend returns { success: true, data: { question, answer, ... } }
-        return response.data?.data || response.data;
-    } catch (error) {
-        throw error.response?.data || { message: "Chat request failed" };
-    }
-};
+// { question, answer, relevantChunks, chatHistoryId }
+const chat = (documentId, message) =>
+    api.post(API_PATHS.AI.CHAT, { documentId, question: message }).then((body) => body?.data || body);
 
-const explainConcept = async (documentId, concept) => {
-    try {
-        const response = await axiosInstance.post(API_PATHS.AI.EXPLAIN_CONCEPT, {
-            documentId, concept
-        });
-        return response.data;
-    } catch (error) {
-        throw error.response?.data || { message: "Failed to explain concept" };
-    }
-};
+// { success, data: { explanation } }
+const explainConcept = (documentId, concept) => api.post(API_PATHS.AI.EXPLAIN_CONCEPT, { documentId, concept });
 
-const getChatHistory = async (documentId) => {
-    try {
-        const response = await axiosInstance.get(API_PATHS.AI.GET_CHAT_HISTORY(documentId));
-        // backend returns { success: true, data: [...] }
-        return response.data?.data || response.data;
-    } catch (error) {
-        throw error.response?.data || { message: "Failed to fetch chat history" };
-    }
-};
+// messages[]
+const getChatHistory = (documentId) =>
+    api.get(API_PATHS.AI.GET_CHAT_HISTORY(documentId)).then((body) => body?.data || body);
 
 const aiService = {
     generateFlashcards,
     generateQuiz,
     generateSummary,
     chat,
-    // alias for chat to match frontend naming
-    sendMessage: chat,
+    sendMessage: chat, // alias used by the chat UI
     explainConcept,
     getChatHistory,
 };

@@ -1,0 +1,60 @@
+{
+  "greeting": {
+    "morning": "Good morning, {{name}}",
+    "afternoon": "Good afternoon, {{name}}",
+    "evening": "Good evening, {{name}}"
+  },
+  "subtitle": "Here's what to study today.",
+  "uploadPdf": "Upload PDF",
+  "continue": {
+    "eyebrow": "Continue studying",
+    "lastOpened": "Last opened {{time}}",
+    "action": "Continue",
+    "browse": "All documents"
+  },
+  "stats": {
+    "documents": "Documents",
+    "documentsHint": "PDFs in your library",
+    "flashcards": "Flashcards",
+    "flashcardsHint": "{{reviewed}} of {{total}} reviewed",
+    "flashcardsHintEmpty": "Generate cards from a document",
+    "quizzes": "Quizzes completed",
+    "quizzesValue": "{{completed}} / {{total}}",
+    "quizzesHint": "Average score {{score}}%",
+    "quizzesHintEmpty": "Test yourself on a document",
+    "streak": "Study streak",
+    "streakValue_one": "{{count}} day",
+    "streakValue_other": "{{count}} days",
+    "streakHintActive": "Keep it going today",
+    "streakHintNone": "Study today to start a streak"
+  },
+  "recentDocuments": {
+    "title": "Recent documents",
+    "empty": "Documents you open will show up here.",
+    "opened": "Opened {{time}}",
+    "failed": "Couldn't be read"
+  },
+  "recentQuizzes": {
+    "title": "Recent quizzes",
+    "empty": "Generate a quiz from any document to test yourself.",
+    "score": "{{score}}%",
+    "notStarted": "Not started",
+    "questions_one": "{{count}} question",
+    "questions_other": "{{count}} questions",
+    "completedOn": "Completed {{time}}",
+    "createdOn": "Created {{time}}"
+  },
+  "viewAll": "View all",
+  "onboarding": {
+    "title": "Welcome to Gobez, {{name}}",
+    "description": "Turn your course PDFs into a study plan in three steps.",
+    "step1Title": "Upload a PDF",
+    "step1Body": "Lecture notes, slides exported to PDF or a textbook chapter (up to 10 MB).",
+    "step2Title": "Ask and summarize",
+    "step2Body": "Chat with your document and get a summary of the key ideas.",
+    "step3Title": "Practice",
+    "step3Body": "Generate flashcards and quizzes, then track your progress here.",
+    "cta": "Upload your first PDF"
+  },
+  "error": "We couldn't load your dashboard."
+}

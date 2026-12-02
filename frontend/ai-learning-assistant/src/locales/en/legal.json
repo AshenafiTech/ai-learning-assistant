@@ -1,0 +1,38 @@
+{
+  "privacy": {
+    "back": "Back to Gobez",
+    "title": "Privacy",
+    "intro": "How Gobez handles your account, your files and your study data.",
+    "sections": {
+      "store": {
+        "title": "What we store",
+        "body": "Your username, email address and a securely hashed password; the documents you upload and the text extracted from them; and the flashcards, quizzes, summaries, chat messages and progress you create."
+      },
+      "where": {
+        "title": "Where it is stored",
+        "body": "Account and study data are stored in a MongoDB Atlas database. Uploaded files are stored in Vercel Blob storage at long, unguessable addresses that are not listed anywhere; anyone who has a file's exact address can open it, so don't share those links if a document is private."
+      },
+      "ai": {
+        "title": "How AI features work",
+        "body": "To create flashcards, quizzes, summaries and chat answers, the relevant text from your document is sent to Google's Gemini API. Gobez currently uses Gemini's free tier, under which Google may use submitted content to improve its products. Please don't upload documents containing sensitive personal information.",
+        "limits": "To keep the service available for everyone, each account has daily AI limits."
+      },
+      "deleting": {
+        "title": "Deleting your data",
+        "body": "You can delete any document at any time; this also deletes its file and everything generated from it. You can delete your whole account from your Profile page, which permanently removes your account, all of your study data and all of your uploaded files."
+      },
+      "cookies": {
+        "title": "Cookies and tracking",
+        "body": "Gobez keeps your sign-in token and your theme and language choices in your browser's local storage. We don't use advertising or third-party tracking cookies."
+      }
+    }
+  },
+  "notFound": {
+    "code": "Error 404",
+    "title": "Page not found",
+    "body": "The page you're looking for doesn't exist or has been moved.",
+    "goBack": "Go back",
+    "goDashboard": "Go to dashboard",
+    "goHome": "Go home"
+  }
+}

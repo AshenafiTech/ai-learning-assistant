@@ -1,0 +1,64 @@
+{
+  "appName": "Gobez",
+  "skipToContent": "ወደ ዋናው ይዘት እለፍ",
+  "nav": {
+    "main": "ዋና ማውጫ",
+    "dashboard": "ዳሽቦርድ",
+    "documents": "ሰነዶች",
+    "flashcards": "ፍላሽ ካርዶች",
+    "quizzes": "ጥያቄዎች",
+    "profile": "መገለጫ",
+    "privacy": "ግላዊነት",
+    "openMenu": "ማውጫ ክፈት",
+    "closeMenu": "ማውጫ ዝጋ",
+    "collapse": "ጎንዮሽ ማውጫ ሰብስብ",
+    "expand": "ጎንዮሽ ማውጫ ዘርጋ"
+  },
+  "userMenu": {
+    "label": "የመለያ ማውጫ",
+    "profile": "መገለጫ እና ቅንብሮች",
+    "logout": "ውጣ"
+  },
+  "theme": {
+    "label": "ገጽታ",
+    "light": "ብርሃናማ",
+    "dark": "ጨለማ",
+    "system": "የስርዓቱ"
+  },
+  "language": {
+    "label": "ቋንቋ"
+  },
+  "actions": {
+    "cancel": "ተው",
+    "confirm": "አረጋግጥ",
+    "close": "ዝጋ",
+    "save": "አስቀምጥ",
+    "saving": "በማስቀመጥ ላይ…",
+    "delete": "አጥፋ",
+    "deleting": "በማጥፋት ላይ…",
+    "retry": "ድጋሚ ሞክር",
+    "back": "ተመለስ",
+    "view": "ተመልከት",
+    "open": "ክፈት",
+    "continue": "ቀጥል",
+    "more": "ተጨማሪ ተግባራት"
+  },
+  "errors": {
+    "title": "ችግር ተፈጥሯል",
+    "generic": "ችግር ተፈጥሯል። እባክዎ ድጋሚ ይሞክሩ።",
+    "network": "Gobez ጋር መገናኘት አልተቻለም። የኢንተርኔት ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።",
+    "timeout": "ይህ ከተጠበቀው በላይ ጊዜ እየወሰደ ነው። እባክዎ ድጋሚ ይሞክሩ።",
+    "notFound": "ሊገኝ አልቻለም።"
+  },
+  "auth": {
+    "sessionExpired": "የቆይታ ጊዜዎ አብቅቷል። እባክዎ ድጋሚ ይግቡ።"
+  },
+  "time": {
+    "justNow": "አሁን"
+  },
+  "loading": "በመጫን ላይ…",
+  "pwa": {
+    "updateReady": "አዲስ የGobez እትም ዝግጁ ነው።",
+    "reload": "አዘምን"
+  }
+}

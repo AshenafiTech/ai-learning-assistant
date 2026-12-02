@@ -1,135 +1,82 @@
 import React from "react";
+import { Link, NavLink } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { LayoutDashboard, FileText, Layers, ListChecks, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { cn } from "../../lib/cn";
+import Logo from "./Logo";
 
-import { NavLink, useNavigate } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext";
-import {
-  LayoutDashboard,
-  FileText,
-  BookOpen,
-  User,
-  LogOut,
-  GraduationCap,
-  X,
-} from "lucide-react";
+const NAV_ITEMS = [
+  { to: "/dashboard", icon: LayoutDashboard, key: "dashboard" },
+  { to: "/documents", icon: FileText, key: "documents" },
+  { to: "/flashcards", icon: Layers, key: "flashcards" },
+  { to: "/quizzes", icon: ListChecks, key: "quizzes" },
+];
 
-const Sidebar = ({ isSidebarOpen, toggleSidebar }) => {
-  const { logout } = useAuth();
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-    logout();
-  };
-
-  // Only close the drawer when it is actually open (mobile); toggling on desktop
-  // would leave it "open" and flash the overlay when resizing down.
-  const closeSidebar = () => {
-    if (isSidebarOpen && toggleSidebar) toggleSidebar();
-  };
-
-  const navLinks = [
-    { to: "/dashboard", icon: LayoutDashboard, text: "Dashboard" },
-    { to: "/documents", icon: FileText, text: "Documents" },
-    { to: "/flashcards", icon: BookOpen, text: "Flashcards" },
-    { to: "/profile", icon: User, text: "Profile" },
-  ];
+/** Navigation links; used by both the desktop sidebar and the mobile drawer. */
+export const NavList = ({ collapsed = false, onNavigate }) => {
+  const { t } = useTranslation("common");
   return (
-    <>
-      <div
-        className={`fixed inset-0 bg-black/30 z-40 md:hidden transition-opacity duration-300 
-        ${isSidebarOpen ? "opacity-100" : "opacity-0 pointer-events-none"}`}
-        onClick={toggleSidebar}
-        aria-hidden="true"
-      ></div>
-
-      <aside
-        className={`fixed top-0 left-0 h-full w-64 bg-white/90 border-indigo-100/60
-            z-50 md:relative md:w-64 md:shrink-0 md:flex md:flex-col md:translate-x-0
-            transition-transform  duration-300 ease-in-out shadow-lg 
-            ${isSidebarOpen ? "translate-x-0" : "-translate-x-full"}`}
-      >
-        {/* Logo and Close Button for mobile */}
-        <div className="flex items-center justify-between h-16 px-5 border-b border-indigo-100/60">
-          <button
-            type="button"
-            onClick={() => {
-              navigate("/dashboard");
-              closeSidebar();
-            }}
-            className="flex items-center gap-3"
+    <ul className="space-y-1">
+      {NAV_ITEMS.map(({ to, icon: Icon, key }) => (
+        <li key={to}>
+          <NavLink
+            to={to}
+            onClick={onNavigate}
+            title={collapsed ? t(`nav.${key}`) : undefined}
+            className={({ isActive }) =>
+              cn(
+                "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                collapsed && "justify-center px-0",
+                isActive ? "bg-primary-soft text-primary-text" : "text-muted hover:bg-surface-2 hover:text-fg"
+              )
+            }
           >
-            <div
-              className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 
-                    flex items-center justify-center text-white shadow-md shadow-indigo-500/30"
-            >
-              <GraduationCap
-                className="text-white"
-                size={20}
-                strokeWidth={2.5}
-              />
-            </div>
-            <h1 className="text-sm md:text-base font-bold text-slate-900  tracking-tight">
-              Q Study
-            </h1>
-          </button>
-          <button
-            onClick={toggleSidebar}
-            className="md:hidden text-indigo-600 
-                    hover:text-indigo-800"
-            aria-label="Close Sidebar"
-          >
-            <X size={24} />
-          </button>
-        </div>
+            <Icon className="size-[18px] shrink-0" aria-hidden="true" />
+            <span className={cn(collapsed && "sr-only")}>{t(`nav.${key}`)}</span>
+          </NavLink>
+        </li>
+      ))}
+    </ul>
+  );
+};
 
-        {/* Navigation Links */}
-        <nav className="flex-1 px-3 py-6 space-y-1.5">
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              onClick={closeSidebar}
-              className={({ isActive }) =>
-                `flex items-center gap-3 px-4 py-2.5 text-sm rounded-xl text-sm font-semi-medium 
-                            transition-all duration-200 ${
-                              isActive
-                                ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg shadow-indigo-500/30"
-                                : "text-indigo-700 hover:bg-indigo-50 hover:text-indigo-900"
-                            }`
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  <link.icon
-                    size={18}
-                    strokeWidth={2.5}
-                    className={`transition-transform duration-200 ${
-                      isActive ? "" : "group-hover:translate-x-110"
-                    }`}
-                  />
-                  {link.text}
-                </>
-              )}
-            </NavLink>
-          ))}
-
-        </nav>
-
-        {/* Logout Button */}
-        <div className="px-3 py-4 border-t border-indigo-100/60">
-          <button
-            onClick={handleLogout}
-            className="group flex items-center gap-3 w-full px-4 py-2.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-50 hover:text-pink-600 rounded-xl transition-all duration-200"
-          >
-            <LogOut
-              size={18}
-              strokeWidth={2.5}
-              className="transition-transform duration-200 group-hover:scale-110"
-            />
-            Logout
-          </button>
-        </div>
-      </aside>
-    </>
+/** Desktop sidebar (lg and up), collapsible to icons. */
+const Sidebar = ({ collapsed, onToggleCollapsed }) => {
+  const { t } = useTranslation("common");
+  return (
+    <aside
+      className={cn(
+        "hidden lg:flex fixed inset-y-0 left-0 z-30 flex-col border-r border-border bg-surface transition-[width] duration-200",
+        collapsed ? "w-[72px]" : "w-60"
+      )}
+    >
+      <div className={cn("flex h-14 items-center border-b border-border", collapsed ? "justify-center" : "px-5")}>
+        <Link to="/dashboard" aria-label={t("appName")} className="rounded-lg">
+          <Logo collapsed={collapsed} />
+        </Link>
+      </div>
+      <nav aria-label={t("nav.main")} className={cn("flex-1 overflow-y-auto py-4", collapsed ? "px-3" : "px-3")}>
+        <NavList collapsed={collapsed} />
+      </nav>
+      <div className={cn("border-t border-border p-3", collapsed && "flex justify-center")}>
+        <button
+          type="button"
+          onClick={onToggleCollapsed}
+          aria-label={collapsed ? t("nav.expand") : t("nav.collapse")}
+          title={collapsed ? t("nav.expand") : t("nav.collapse")}
+          className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted hover:bg-surface-2 hover:text-fg"
+        >
+          {collapsed ? (
+            <PanelLeftOpen className="size-[18px]" aria-hidden="true" />
+          ) : (
+            <>
+              <PanelLeftClose className="size-[18px]" aria-hidden="true" />
+              <span>{t("nav.collapse")}</span>
+            </>
+          )}
+        </button>
+      </div>
+    </aside>
   );
 };
 

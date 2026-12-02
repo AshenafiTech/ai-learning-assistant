@@ -1,3 +1,9 @@
-import progressServices from './progressServices';
+import { api } from "../lib/api";
+import { API_PATHS } from "../utils/apiPaths";
 
-export default progressServices;
+// { overview, recentActivities }
+const getDashboardData = () => api.get(API_PATHS.PROGRESS.GET_DASHBOARD).then((body) => body?.data || body);
+
+const progressService = { getDashboardData };
+
+export default progressService;

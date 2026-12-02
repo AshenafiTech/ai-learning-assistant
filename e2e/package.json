@@ -2,7 +2,7 @@
   "name": "q-study-e2e",
   "private": true,
   "type": "module",
-  "description": "End-to-end checks against a deployed Q Study (preview or production)",
+  "description": "End-to-end checks against a deployed Gobez (preview or production)",
   "scripts": {
     "api": "node api.mjs",
     "ui": "node ui-smoke.mjs"

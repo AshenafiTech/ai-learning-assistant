@@ -1,30 +1,26 @@
-import React from 'react'
-import { Navigate, Outlet } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
-import AppLayout from '../layout/AppLayout';
-import Spinner from '../common/Spinner';
+import React, { Suspense } from "react";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
+import AppLayout from "../layout/AppLayout";
+import { PageSpinner } from "../ui";
 
+/** Pages for signed-in users, rendered inside the app shell. */
 const ProtectedRoute = () => {
-    const {isAuthenticated, loading} = useAuth()  
+  const { isAuthenticated } = useAuth();
+  const location = useLocation();
 
-    if (loading) {
-        return (
-          <div className='flex items-center justify-center h-screen bg-gradient-to-br from-indigo-50/50 via-white to-purple-50/50'>
-            <div className='text-center'>
-              <Spinner />
-              <p className='text-indigo-600/80 mt-4 text-sm font-medium'>Loading...</p>
-            </div>
-          </div>
-        );
-      }
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+  }
 
-  return isAuthenticated ? (
+  return (
     <AppLayout>
+      {/* Keep the shell visible while a page's code loads */}
+      <Suspense fallback={<PageSpinner />}>
         <Outlet />
+      </Suspense>
     </AppLayout>
-  ) : (
-    <Navigate to="/login" replace />
-    );
-}
+  );
+};
 
-export default ProtectedRoute
+export default ProtectedRoute;

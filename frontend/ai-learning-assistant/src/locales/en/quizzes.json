@@ -1,0 +1,39 @@
+{
+  "title": "Quizzes",
+  "description": "Every quiz you've generated, across all your documents.",
+  "filters": {
+    "label": "Filter quizzes",
+    "all": "All",
+    "todo": "To do",
+    "completed": "Completed"
+  },
+  "row": {
+    "questions_one": "{{count}} question",
+    "questions_other": "{{count}} questions",
+    "created": "Created {{date}}",
+    "completed": "Completed {{date}}",
+    "notStarted": "Not started",
+    "score": "Score {{score}}%",
+    "start": "Start",
+    "viewResults": "View results",
+    "deletedDocument": "Deleted document",
+    "menuLabel": "Actions for {{title}}",
+    "openDocument": "Open document"
+  },
+  "empty": {
+    "title": "No quizzes yet",
+    "description": "Open a document and generate a quiz from its Practice Quizzes tab to test what you've learned.",
+    "action": "Go to documents"
+  },
+  "emptyFilter": {
+    "todo": "You've completed every quiz. Nice work!",
+    "completed": "You haven't completed a quiz yet."
+  },
+  "error": "We couldn't load your quizzes.",
+  "delete": {
+    "title": "Delete this quiz?",
+    "description": "“{{title}}” and its results will be permanently deleted.",
+    "confirm": "Delete quiz",
+    "success": "Quiz deleted."
+  }
+}

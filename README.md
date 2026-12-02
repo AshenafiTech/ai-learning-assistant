@@ -1,4 +1,4 @@
-# AI Learning Assistant
+# Gobez (ጎበዝ) — study smart, hear “Gobez!”
 
 A study copilot that turns PDFs into actionable study materials so you stop rereading and start retaining. It solves:
 - Scattered study workflows: upload once, get flashcards, quizzes, summaries, and chat in one place.
@@ -14,13 +14,17 @@ A study copilot that turns PDFs into actionable study materials so you stop rere
 - Document viewer with direct PDF access
 - Flashcard study mode, quizzes with results, profile page, and a progress dashboard
 
+## Translations
+UI strings live in `frontend/ai-learning-assistant/src/locales/<lang>/<namespace>.json`. English is the source; Amharic drafts are generated with Gemini and reviewed by a human:
+`cd frontend/ai-learning-assistant && GEMINI_API_KEY=... node scripts/translate-locales.mjs` translates only new or changed strings and writes the list to review in `scripts/translation-review-am.md`.
+
 ## Live
-- App: https://ai-learning-assistant-iota.vercel.app
-- API: https://ai-learning-assistant-api-rho.vercel.app (health: `/health`)
+- App: https://gobez-study.vercel.app (also https://ai-learning-assistant-iota.vercel.app) — installable as an app (PWA) on phones
+- API: https://gobez-api.vercel.app (health: `/health`)
 
 ## Tech
 - Backend: Express 5 on Vercel Functions, MongoDB Atlas + Mongoose, JWT auth, Vercel Blob (PDF storage), unpdf (text extraction), AI SDK + Gemini (structured output)
-- Frontend: React 19 + Vite, React Router, Tailwind, axios, `@vercel/blob/client` for direct uploads
+- Frontend: React 19 + Vite, React Router, Tailwind v4 design tokens (light/dark), TanStack Query, react-i18next (English + Amharic), PWA (vite-plugin-pwa), `@vercel/blob/client` for direct uploads
 
 ## Local setup
 1) Backend

@@ -1,0 +1,37 @@
+{
+  "title": "ፍላሽካርዶች",
+  "description": "ሁሉም የፍላሽካርድ ስብስቦችዎ፣ በሰነዶች ውስጥ።",
+  "summary": {
+    "sets_one": "{{count}} ስብስብ",
+    "sets_other": "{{count}} ስብስቦች",
+    "cards_one": "{{count}} ካርድ",
+    "cards_other": "{{count}} ካርዶች",
+    "reviewed": "{{count}} ተገምግሟል"
+  },
+  "set": {
+    "created": "ተፈጥሯል {{time}}",
+    "cards_one": "{{count}} ካርድ",
+    "cards_other": "{{count}} ካርዶች",
+    "reviewed": "{{count}} ተገምግሟል",
+    "starred": "{{count}} ተወክሏል",
+    "progress": "ተገምግሟል",
+    "progressLabel": "የካርዶች {{percent}}% ተገምግመዋል",
+    "study": "ስብስቡን አጥና",
+    "deletedDocument": "የጠፋ ሰነድ",
+    "documentGone": "ምንጩ ሰነድ ተሰርዟል።",
+    "menuLabel": "ለ {{title}} የሚደረጉ ድርጊቶች"
+  },
+  "empty": {
+    "title": "እስካሁን ምንም የፍላሽካርድ ስብስቦች የሉም",
+    "description": "ከእርስዎ ሰነዶች አንዱን ይክፈቱ እና ከ«Study Flashcards» ትር ፍላሽካርዶችን ይፍጠሩ።",
+    "action": "ወደ ሰነዶች ሂድ"
+  },
+  "error": "የፍላሽካርድ ስብስቦችዎን መጫን አልቻልንም።",
+  "delete": {
+    "title": "ይህን የፍላሽካርድ ስብስብ መሰረዝ ይፈልጋሉ?",
+    "description_one": "ይህ ከ“{{title}}” ውስጥ {{count}} ካርድ ለዘላለም ይሰርዛል።",
+    "description_other": "ይህ ከ“{{title}}” ውስጥ {{count}} ካርዶች ለዘላለም ይሰርዛል።",
+    "confirm": "ስብስቡን ሰርዝ",
+    "success": "የፍላሽካርድ ስብስብ ተሰርዟል።"
+  }
+}

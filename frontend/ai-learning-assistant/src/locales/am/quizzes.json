@@ -1,0 +1,39 @@
+{
+  "title": "ጥያቄዎች",
+  "description": "ከሁሉም ሰነዶችዎ ላይ ያመነጘጘዋቸው ጥያቄዎች ሁሉ ሁሉ።",
+  "filters": {
+    "label": "ጥያቄዎችን አጣራ",
+    "all": "ሁሉም",
+    "todo": "የሚሠሩ",
+    "completed": "የተጠናቀቁ"
+  },
+  "row": {
+    "questions_one": "{{count}} ጥያቄ",
+    "questions_other": "{{count}} ጥያቄዎች",
+    "created": "ተፈጥሯል {{date}}",
+    "completed": "ተጠናቋል {{date}}",
+    "notStarted": "አልተጀመረም",
+    "score": "ውጤት {{score}}%",
+    "start": "ጀምር",
+    "viewResults": "ውጤት አሳይ",
+    "deletedDocument": "የተሰረዘ ሰነድ",
+    "menuLabel": "ለ {{title}} የሚደረጉ",
+    "openDocument": "ሰነድ ክፈት"
+  },
+  "empty": {
+    "title": "እስካሁን ምንም ጥያቄዎች የሉም",
+    "description": "የተማሩትን ለመፈተሽ አንድ ሰነድ ከፍተው ከ ልምምድ ጥያቄዎች (Practice Quizzes) ትር ላይ ጥያቄ ያመንጩ።",
+    "action": "ወደ ሰነዶች ሂድ"
+  },
+  "emptyFilter": {
+    "todo": "ሁሉንም ጥያቄዎች ጨርሰዋል። ጎበዝ!",
+    "completed": "እስካሁን ያጠናቀቁት ጥያቄ የለም።"
+  },
+  "error": "ጥያቄዎችዎን መጫን አልቻልንም።",
+  "delete": {
+    "title": "ይህንን ጥያቄ ይሰረዝ?",
+    "description": "“{{title}}” እና ውጤቶቹ ለዘላለም ይሰረዛሉ።",
+    "confirm": "ጥያቄ ሰርዝ",
+    "success": "ጥያቄው ተሰርዟል።"
+  }
+}

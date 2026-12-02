@@ -1,0 +1,69 @@
+{
+  "title": "ሰነዶች",
+  "description": "የማጥኛ ጽሁፎችዎ። ለማውራት፣ ማጠቃለያ ለማግኘት እና ለመለማመድ አንዱን ይክፈቱ።",
+  "uploadPdf": "PDF ጫን",
+  "search": {
+    "label": "ሰነዶችን ፈልግ",
+    "placeholder": "በርዕስ ፈልግ"
+  },
+  "sort": {
+    "label": "ሰነዶችን ደርድር",
+    "newest": "አዳዲሶቹ ቀድመው",
+    "recent": "በቅርብ የተከፈቱ",
+    "title": "ርዕስ (ሀ–ፐ)"
+  },
+  "count_one": "{{count}} ሰነድ",
+  "count_other": "{{count}} ሰነዶች",
+  "empty": {
+    "title": "እስካሁን ምንም ሰነዶች የሉም",
+    "description": "ከእሱ ጋር ለመወያየት፣ ማጠቃለያ ለማግኘት እና በflashcards እና ጥያቄዎች ለመለማመድ PDF ጫን።"
+  },
+  "noResults": {
+    "title": "ምንም የሚዛመድ ሰነድ የለም",
+    "description": "“{{query}}” የሚለውን የሚመስል የለም። ሌላ ፍለጋ ይሞክሩ።",
+    "clear": "ፍለጋውን አጽዳ"
+  },
+  "error": "ሰነዶችዎን መጫን አልቻልንም።",
+  "card": {
+    "uploaded": "{{time}} ተጭኗል",
+    "flashcardSets_one": "{{count}} የflashcard ስብስብ",
+    "flashcardSets_other": "{{count}} የflashcard ስብስቦች",
+    "quizzes_one": "{{count}} ፈተና",
+    "quizzes_other": "{{count}} ፈተናዎች",
+    "statusFailed": "ማንበብ አልተቻለም",
+    "statusProcessing": "በሂደት ላይ",
+    "menuLabel": "ለ {{title}} የሚደረጉ ድርጊቶች"
+  },
+  "delete": {
+    "title": "ይህን ሰነድ ማጥፋት ይፈልጋሉ?",
+    "description": "“{{title}}” እና ፋይሉ፣ flashcards፣ ፈተናዎች እና የውይይት ታሪክ ለዘለዓለም ይጠፋሉ።",
+    "confirm": "ሰነዱን አጥፊ",
+    "success": "ሰነዱ ጠፍቷል።"
+  },
+  "upload": {
+    "title": "PDF ጫን",
+    "description": "እንዲወያዩበት እና የጥናት ቁሳቁሶችን እንዲያመነጩ ጽሁፉን እናነባለን።",
+    "dropTitle": "PDF እዚህ ጎትተው ይጥሉ",
+    "dropHint": "PDF ብቻ፣ እስከ {{size}}",
+    "dropActive": "ለመጨመር PDF-ውን ይልቀቁ",
+    "browse": "ፋይሎችን ፈልግ",
+    "fileLabel": "PDF ፋይል",
+    "removeFile": "ፋይሉን አስወግድ",
+    "titleLabel": "ርዕስ",
+    "titlePlaceholder": "የሰነዱን ርዕስ ያስገቡ",
+    "titleHint": "በቤተ-መጽሐፍትዎ ውስጥ ይታያል። አሁን መቀየር ይችላሉ።",
+    "submit": "ጫን",
+    "uploading": "እየጫነ ነው… {{percent}}%",
+    "processing": "PDF-ዎን በማንበብ ላይ…",
+    "processingHint": "ጽሁፉን በማውጣት ላይ። ትልልቅ ፋይሎች እስከ አንድ ደቂቃ ሊወስዱ ይችላሉ።",
+    "errors": {
+      "notPdf": "የሚደገፉት የPDF ፋይሎች ብቻ ናቸው።",
+      "tooLarge": "“{{name}}” መጠን {{size}} ነው። ከፍተኛው ገደብ {{max}} ነው።",
+      "noFile": "የሚጫኑትን PDF ይምረጡ።",
+      "noTitle": "ለዚህ ሰነድ ርዕስ ያስገቡ።",
+      "failed": "መጫን አልተሳካም። እባክዎ እንደገና ይሞክሩ።"
+    },
+    "success": "“{{title}}” ለማጥናት ዝግጁ ነው።",
+    "warningFailed": "ፋይሉ ተጭኗል፣ ነገር ግን ጽሁፉን ማንበብ አልተቻለም።"
+  }
+}

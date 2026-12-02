@@ -1,0 +1,69 @@
+{
+  "title": "Documents",
+  "description": "Your study materials. Open one to chat, summarize, and practice.",
+  "uploadPdf": "Upload PDF",
+  "search": {
+    "label": "Search documents",
+    "placeholder": "Search by title"
+  },
+  "sort": {
+    "label": "Sort documents",
+    "newest": "Newest first",
+    "recent": "Recently opened",
+    "title": "Title (A–Z)"
+  },
+  "count_one": "{{count}} document",
+  "count_other": "{{count}} documents",
+  "empty": {
+    "title": "No documents yet",
+    "description": "Upload a PDF to start chatting with it, summarizing it and practicing with flashcards and quizzes."
+  },
+  "noResults": {
+    "title": "No matching documents",
+    "description": "Nothing matches “{{query}}”. Try a different search.",
+    "clear": "Clear search"
+  },
+  "error": "We couldn't load your documents.",
+  "card": {
+    "uploaded": "Uploaded {{time}}",
+    "flashcardSets_one": "{{count}} flashcard set",
+    "flashcardSets_other": "{{count}} flashcard sets",
+    "quizzes_one": "{{count}} quiz",
+    "quizzes_other": "{{count}} quizzes",
+    "statusFailed": "Couldn't read",
+    "statusProcessing": "Processing",
+    "menuLabel": "Actions for {{title}}"
+  },
+  "delete": {
+    "title": "Delete this document?",
+    "description": "“{{title}}” and its file, flashcards, quizzes and chat history will be permanently deleted.",
+    "confirm": "Delete document",
+    "success": "Document deleted."
+  },
+  "upload": {
+    "title": "Upload a PDF",
+    "description": "We'll read the text so you can chat with it and generate study materials.",
+    "dropTitle": "Drag and drop a PDF here",
+    "dropHint": "PDF only, up to {{size}}",
+    "dropActive": "Drop the PDF to add it",
+    "browse": "Browse files",
+    "fileLabel": "PDF file",
+    "removeFile": "Remove file",
+    "titleLabel": "Title",
+    "titlePlaceholder": "Enter document title",
+    "titleHint": "Shown in your library. You can change it now.",
+    "submit": "Upload",
+    "uploading": "Uploading… {{percent}}%",
+    "processing": "Reading your PDF…",
+    "processingHint": "Extracting text. Large files can take up to a minute.",
+    "errors": {
+      "notPdf": "Only PDF files are supported.",
+      "tooLarge": "“{{name}}” is {{size}}. The maximum is {{max}}.",
+      "noFile": "Choose a PDF to upload.",
+      "noTitle": "Enter a title for this document.",
+      "failed": "Upload failed. Please try again."
+    },
+    "success": "“{{title}}” is ready to study.",
+    "warningFailed": "The file was uploaded, but its text couldn't be read."
+  }
+}

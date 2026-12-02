@@ -23,6 +23,11 @@ export default defineConfig([
       },
     },
     rules: {
+      // Context modules export their provider and hook together (useAuth, useTheme)
+      'react-refresh/only-export-components': ['error', {
+        allowConstantExport: true,
+        allowExportNames: ['useAuth', 'useTheme'],
+      }],
       // No eslint-plugin-react here, so components used only in JSX (<Icon />, <motion.div>)
       // look unused; ignore PascalCase names, `motion`, and props dropped via rest-destructuring.
       'no-unused-vars': ['error', {

@@ -1,414 +1,283 @@
-import React, { useState, useEffect } from "react";
-import {
-  Plus,
-  ChevronLeft,
-  ChevronRight,
-  Trash2,
-  ArrowLeft,
-  Sparkles,
-  Brain,
-  CheckCircle2,
-  Zap,
-  BookOpen,
-} from "lucide-react";
-import toast from "react-hot-toast";
-import moment from "moment";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
-
-import Modal from "../common/Modal";
-import Spinner from "../common/Spinner";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import toast from "react-hot-toast";
+import { ArrowLeft, BookOpen, Brain, CheckCircle2, ChevronLeft, ChevronRight, GraduationCap, Plus, Sparkles, Trash2 } from "lucide-react";
 import Flashcard from "./Flashcard";
 import flashcardService from "../../services/flashcardService";
 import aiService from "../../services/aiService";
-import { getErrorMessage } from "../../utils/errorMessage";
+import { queryKeys } from "../../lib/queryClient";
+import { timeAgo } from "../../lib/format";
+import { Badge, Button, Card, ConfirmDialog, EmptyState, ErrorState, Menu, Skeleton } from "../ui";
 
 const FlashcardManager = ({ documentId }) => {
-  const [flashcards, setFlashcards] = useState([]);
-  const [selectedSet, setSelectedSet] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [generating, setGenerating] = useState(false);
-  const [currentCardIndex, setCurrentCardIndex] = useState(0);
-  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
-  const [deleting, setDeliting] = useState(false);
-  const [setToDelete, setSetToDelete] = useState(null);
-  const [isSuccess, setIsSuccess] = useState(false);
+  const queryClient = useQueryClient();
+  const setsKey = queryKeys.flashcardsForDocument(documentId);
 
-  const fetchFlashcardSets = async () => {
-    setLoading(true);
-    try {
-      const response = await flashcardService.getFlashcardsForDocument(
-        documentId
-      );
-      setFlashcards(Array.isArray(response?.data) ? response.data : []);
-    } catch (error) {
-      toast.error(getErrorMessage(error, "Failed to load flashcards."));
-      console.error(error);
-    } finally {
-      setLoading(false);
-    }
+  const [selectedSetId, setSelectedSetId] = useState(null);
+  const [currentCardIndex, setCurrentCardIndex] = useState(0);
+  const [generating, setGenerating] = useState(false);
+  const [setToDelete, setSetToDelete] = useState(null);
+  const [deleting, setDeleting] = useState(false);
+  const [reviewing, setReviewing] = useState(false);
+
+  const {
+    data: sets = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
+    queryKey: setsKey,
+    queryFn: () => flashcardService.getFlashcardsForDocument(documentId).then((res) => (Array.isArray(res?.data) ? res.data : [])),
+    enabled: Boolean(documentId),
+  });
+
+  const selectedSet = sets.find((s) => s._id === selectedSetId) || null;
+
+  // Other screens show counts derived from flashcard sets
+  const invalidateRelated = () => {
+    queryClient.invalidateQueries({ queryKey: queryKeys.flashcardSets });
+    queryClient.invalidateQueries({ queryKey: queryKeys.dashboard });
+    queryClient.invalidateQueries({ queryKey: queryKeys.documents });
   };
 
-  useEffect(() => {
-    if (documentId) {
-      fetchFlashcardSets();
-    }
-  }, [documentId]);
+  const updateCard = (cardId, patch) =>
+    queryClient.setQueryData(setsKey, (old = []) =>
+      old.map((set) => ({
+        ...set,
+        cards: set.cards.map((card) => (card._id === cardId ? { ...card, ...patch(card) } : card)),
+      }))
+    );
 
   const handleGenerateFlashcards = async () => {
     setGenerating(true);
-    setIsSuccess(false);
     try {
       await aiService.generateFlashcards(documentId);
-      setIsSuccess(true);
-      toast.success("Flashcards generated successfully!");
-      fetchFlashcardSets();
+      toast.success("Flashcards generated.");
+      await refetch();
+      invalidateRelated();
     } catch (error) {
-      toast.error(getErrorMessage(error, "Failed to generate flashcards."));
-      console.error(error);
+      toast.error(error?.message || "Failed to generate flashcards.");
     } finally {
       setGenerating(false);
-    }
-  };
-
-  const handleNextCard = () => {
-    if (selectedSet) {
-      handleReview(currentCardIndex);
-      setCurrentCardIndex(
-        (prevIndex) => (prevIndex + 1) % selectedSet.cards.length
-      );
-    }
-  };
-
-  const handlePrevCard = () => {
-    if (selectedSet) {
-      handleReview(currentCardIndex);
-      setCurrentCardIndex(
-        (prevIndex) =>
-          (prevIndex - 1 + selectedSet.cards.length) % selectedSet.cards.length
-      );
-    }
-  };
-
-  const handleReview = async (index) => {
-    const currentCard = selectedSet?.cards[currentCardIndex];
-    if (!currentCard) return;
-
-    try {
-      await flashcardService.reviewFlashcard(currentCard._id, index);
-    } catch (error) {
-      console.error("Failed to mark flashcard as reviewed:", error);
+      queryClient.invalidateQueries({ queryKey: queryKeys.usage });
     }
   };
 
   const handleToggleStar = async (cardId) => {
+    updateCard(cardId, (card) => ({ isStarred: !card.isStarred })); // optimistic
     try {
       await flashcardService.toggleStar(cardId);
-      const updatedSets = flashcards.map((set) => {
-        if (set._id === selectedSet._id) {
-          const updatedCards = set.cards.map((card) =>
-            card._id === cardId ? { ...card, isStarred: !card.isStarred } : card
-          );
-          return { ...set, cards: updatedCards };
-        }
-        return set;
-      });
-      setFlashcards(updatedSets);
-      setSelectedSet(updatedSets.find((set) => set._id === selectedSet._id));
+      invalidateRelated();
     } catch (error) {
-      toast.error(getErrorMessage(error, "Failed to toggle star on flashcard."));
+      updateCard(cardId, (card) => ({ isStarred: !card.isStarred }));
+      toast.error(error?.message || "Failed to update the star.");
     }
   };
 
-  const handleDeleteRequest = (e, set) => {
-    e.stopPropagation();
-    setSetToDelete(set);
-    setIsDeleteModalOpen(true);
+  // Only an explicit "mark reviewed" counts as a review (browsing with Previous/Next doesn't)
+  const handleMarkReviewed = async () => {
+    const card = selectedSet?.cards[currentCardIndex];
+    if (!card) return;
+    setReviewing(true);
+    try {
+      await flashcardService.reviewFlashcard(card._id, currentCardIndex);
+      updateCard(card._id, (c) => ({ reviewCount: (c.reviewCount || 0) + 1, lastReviewed: new Date().toISOString() }));
+      invalidateRelated();
+      if (currentCardIndex < selectedSet.cards.length - 1) setCurrentCardIndex((i) => i + 1);
+      else toast.success("You've reviewed the whole set.");
+    } catch (error) {
+      toast.error(error?.message || "Failed to mark the card as reviewed.");
+    } finally {
+      setReviewing(false);
+    }
   };
 
   const handleConfirmDelete = async () => {
     if (!setToDelete) return;
-    setDeliting(true);
+    setDeleting(true);
     try {
       await flashcardService.deleteFlashcardSet(setToDelete._id);
       toast.success("Flashcard set deleted.");
-      setIsDeleteModalOpen(false);
+      queryClient.setQueryData(setsKey, (old = []) => old.filter((s) => s._id !== setToDelete._id));
+      invalidateRelated();
       setSetToDelete(null);
-      fetchFlashcardSets();
     } catch (error) {
-      toast.error(getErrorMessage(error, "Failed to delete flashcard set."));
+      toast.error(error?.message || "Failed to delete flashcard set.");
     } finally {
-      setDeliting(false);
+      setDeleting(false);
     }
   };
 
-  const handleSelectSet = (set) => {
-    setSelectedSet(set);
+  const openSet = (set) => {
+    setSelectedSetId(set._id);
     setCurrentCardIndex(0);
   };
 
-  const renderFlashcardViewer = () => {
-    if (!selectedSet) return null;
-
-    const currentCard = selectedSet.cards[currentCardIndex];
+  const renderViewer = () => {
     const total = selectedSet.cards.length;
-    if (!currentCard) return <div>No cards in this set.</div>;
+    const currentCard = selectedSet.cards[currentCardIndex];
+    const reviewed = selectedSet.cards.filter((c) => c.reviewCount > 0).length;
 
     return (
-      <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-        {/* Header: Back to Sets */}
-        <div className="flex items-center justify-between gap-3 flex-wrap">
-          <button
-            type="button"
-            onClick={() => setSelectedSet(null)}
-            className="group inline-flex items-center gap-2 text-sm font-medium text-indigo-600 hover:text-indigo-700 transition-all duration-200 hover:gap-3"
-          >
-            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+      <div className="space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Button variant="ghost" size="sm" leftIcon={ArrowLeft} onClick={() => setSelectedSetId(null)}>
             Back to Sets
-          </button>
-          <Link
-            to={`/documents/${documentId}/flashcards?set=${selectedSet._id}`}
-            className="text-sm font-medium text-cyan-700 hover:text-cyan-800 transition-colors"
-          >
-            Open study mode →
-          </Link>
+          </Button>
+          <div className="flex items-center gap-2">
+            <Badge tone="success" icon={CheckCircle2}>
+              {reviewed}/{total} reviewed
+            </Badge>
+            <Button
+              as={Link}
+              to={`/documents/${documentId}/flashcards?set=${selectedSet._id}`}
+              variant="soft"
+              size="sm"
+              leftIcon={GraduationCap}
+            >
+              Open study mode
+            </Button>
+          </div>
         </div>
 
-        <div className="w-full max-w-4xl mx-auto px-2 sm:px-0">
-          <div className="animate-in fade-in zoom-in-95 duration-300">
+        {currentCard ? (
+          <div className="mx-auto w-full max-w-2xl">
             <Flashcard key={currentCard._id} flashcard={currentCard} onToggleStar={handleToggleStar} />
-          </div>
-          
-          <div className="mt-8 flex items-center gap-4 justify-center">
-            <button
-              type="button"
-              onClick={handlePrevCard}
-              disabled={currentCardIndex === 0}
-              className="group inline-flex items-center gap-2 px-6 h-12 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 hover:text-indigo-800 transition-all duration-200 shadow-md shadow-indigo-200/30 hover:shadow-lg hover:shadow-indigo-200/40 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-md"
-            >
-              <ChevronLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-              Previous
-            </button>
 
-            <div className="px-6 h-12 inline-flex items-center rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-semibold shadow-lg shadow-indigo-500/30">
-              <span className="text-sm">{currentCardIndex + 1} / {total}</span>
+            <div className="mt-6 flex items-center justify-center gap-3">
+              <Button
+                variant="secondary"
+                leftIcon={ChevronLeft}
+                onClick={() => setCurrentCardIndex((i) => i - 1)}
+                disabled={currentCardIndex === 0}
+              >
+                Previous
+              </Button>
+              <span className="min-w-16 text-center text-sm font-medium tabular-nums text-muted" aria-live="polite">
+                {currentCardIndex + 1} / {total}
+              </span>
+              <Button
+                variant="secondary"
+                rightIcon={ChevronRight}
+                onClick={() => setCurrentCardIndex((i) => i + 1)}
+                disabled={currentCardIndex === total - 1}
+              >
+                Next
+              </Button>
             </div>
-
-            <button
-              type="button"
-              onClick={handleNextCard}
-              disabled={currentCardIndex === total - 1}
-              className="group inline-flex items-center gap-2 px-6 h-12 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 hover:text-indigo-800 transition-all duration-200 shadow-md shadow-indigo-200/30 hover:shadow-lg hover:shadow-indigo-200/40 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-md"
-            >
-              Next
-              <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </button>
+            <div className="mt-4 flex justify-center">
+              <Button variant="soft" leftIcon={CheckCircle2} loading={reviewing} onClick={handleMarkReviewed}>
+                Got it — mark reviewed
+              </Button>
+            </div>
           </div>
-        </div>
+        ) : (
+          <EmptyState icon={BookOpen} title="This set has no cards" />
+        )}
       </div>
     );
   };
 
   const renderSetList = () => {
-    if (loading) {
+    if (isLoading) {
       return (
-        <div className="flex items-center justify-center py-20">
-          <Spinner />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Loading flashcard sets">
+          {[0, 1, 2].map((i) => (
+            <Skeleton key={i} className="h-36" />
+          ))}
         </div>
       );
     }
 
-    if (flashcards.length === 0) {
+    if (isError) {
+      return <ErrorState title="Couldn't load flashcards" onRetry={refetch} />;
+    }
+
+    if (sets.length === 0) {
       return (
-        <div className="flex flex-col items-center justify-center px-16 py-20 animate-in fade-in zoom-in-95 duration-500">
-          <div className={`relative inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-cyan-100 to-cyan-200 mb-6 transition-all duration-300 ${
-            generating ? "animate-pulse scale-110" : ""
-          }`}>
-            <Brain className="w-10 h-10 text-cyan-600" strokeWidth={2} />
-            {generating && (
-              <div className="absolute inset-0 rounded-2xl bg-cyan-400 animate-ping opacity-20" />
-            )}
-            {isSuccess && (
-              <div className="absolute -top-1 -right-1">
-                <CheckCircle2 className="w-6 h-6 text-green-500 animate-in zoom-in duration-300" />
-              </div>
-            )}
-          </div>
-          <h3 className="text-2xl font-bold mb-3 text-slate-900">
-            No Flashcards Yet
-          </h3>
-          <p className="text-sm text-indigo-600/70 mb-10 text-center max-w-sm leading-relaxed">
-            Generate flashcards from your document to start learning and
-            reinforce your knowledge with AI-powered study cards.
-          </p>
-          <button
-            onClick={handleGenerateFlashcards}
-            disabled={generating}
-            className={`group relative inline-flex items-center gap-2 px-8 h-14 bg-gradient-to-r from-cyan-400 to-cyan-600 text-white text-sm font-semibold rounded-xl shadow-lg shadow-cyan-500/30 overflow-hidden transition-all duration-300 ${
-              generating
-                ? "cursor-wait"
-                : "hover:from-cyan-500 hover:to-cyan-700 hover:shadow-xl hover:shadow-cyan-500/40 hover:scale-105 active:scale-100"
-            } disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100`}
-          >
-            <span className="relative z-10 flex items-center gap-2">
-              {generating ? (
-                <>
-                  <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  <span>Generating...</span>
-                </>
-              ) : (
-                <>
-                  <Sparkles className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" strokeWidth={2.5} />
-                  <span>Generate Flashcards</span>
-                </>
-              )}
-            </span>
-            {!generating && (
-              <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-            )}
-          </button>
-        </div>
+        <EmptyState
+          icon={Brain}
+          title="No flashcards yet"
+          description="Generate a set of flashcards from this document to start practising active recall."
+          action={
+            <Button leftIcon={Sparkles} loading={generating} onClick={handleGenerateFlashcards}>
+              {generating ? "Generating…" : "Generate Flashcards"}
+            </Button>
+          }
+        />
       );
     }
 
     return (
-      <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-        {/* Header with Generate Button */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="space-y-5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h3 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-              Your Flashcard Sets
-              {isSuccess && (
-                <CheckCircle2 className="w-6 h-6 text-green-500 animate-in zoom-in duration-300" />
-              )}
-            </h3>
-            <p className="text-sm text-indigo-600/70 mt-1.5">
-              {flashcards.length}
-              {flashcards.length === 1 ? " set" : " sets"} available
+            <h3 className="text-lg font-semibold text-fg">Your flashcard sets</h3>
+            <p className="mt-0.5 text-sm text-muted">
+              {sets.length} {sets.length === 1 ? "set" : "sets"} for this document
             </p>
           </div>
-          <button
-            onClick={handleGenerateFlashcards}
-            disabled={generating}
-            className={`group relative inline-flex items-center gap-2 px-6 h-12 bg-gradient-to-r from-cyan-400 to-cyan-600 text-white text-sm font-semibold rounded-xl shadow-lg shadow-cyan-500/30 overflow-hidden transition-all duration-300 ${
-              generating
-                ? "cursor-wait"
-                : "hover:from-cyan-500 hover:to-cyan-700 hover:shadow-xl hover:shadow-cyan-500/40 hover:scale-105 active:scale-100"
-            } disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100`}
-          >
-            <span className="relative z-10 flex items-center gap-2">
-              {generating ? (
-                <>
-                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  <span>Generating...</span>
-                </>
-              ) : (
-                <>
-                  <Plus className="w-5 h-5 group-hover:rotate-90 transition-transform duration-300" strokeWidth={2.5} />
-                  <span>Generate New Set</span>
-                </>
-              )}
-            </span>
-            {!generating && (
-              <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-            )}
-          </button>
+          <Button leftIcon={Plus} loading={generating} onClick={handleGenerateFlashcards}>
+            {generating ? "Generating…" : "Generate New Set"}
+          </Button>
         </div>
 
-        {/* Flashcard Sets Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {flashcards.map((set, index) => (
-            <div
-              key={set._id}
-              onClick={() => handleSelectSet(set)}
-              className="group relative bg-gradient-to-br from-white to-cyan-50/20 backdrop-blur-xl border-2 border-cyan-100/70 rounded-2xl shadow-md shadow-cyan-200/20 p-6 hover:border-cyan-200 hover:shadow-xl hover:shadow-cyan-200/30 hover:-translate-y-1 transition-all duration-300 cursor-pointer animate-in fade-in slide-in-from-bottom-4"
-              style={{ animationDelay: `${index * 50}ms` }}
-            >
-              {/* Animated background gradient */}
-              <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/0 to-cyan-600/0 group-hover:from-cyan-500/5 group-hover:to-cyan-600/5 rounded-2xl transition-all duration-300 pointer-events-none" />
-              
-              {/* Delete Button */}
-              <button
-                onClick={(e) => handleDeleteRequest(e, set)}
-                className="absolute top-4 right-4 p-2 text-indigo-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition-all duration-200 opacity-0 group-hover:opacity-100 z-10"
-              >
-                <Trash2 className="w-4 h-4" strokeWidth={2.5} />
-              </button>
-
-              {/* Set Content */}
-              <div className="relative space-y-4">
-                <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-400 to-cyan-600 shadow-lg shadow-cyan-500/30 group-hover:scale-110 transition-transform duration-300">
-                  <BookOpen className="w-7 h-7 text-white" strokeWidth={2.5} />
-                </div>
-
-                <div>
-                  <h4 className="text-lg font-bold text-slate-900 mb-1.5">
-                    Flashcard Set
-                  </h4>
-                  <p className="text-xs font-medium text-indigo-600/70 uppercase tracking-wide">
-                    Created {moment(set.createdAt).fromNow()}
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-2 pt-3 border-t border-cyan-100">
-                  <div className="px-4 py-2 bg-cyan-50 border border-cyan-200 rounded-lg">
-                    <span className="text-sm font-semibold text-cyan-700">
-                      {set.cards.length}{" "}
-                      {set.cards.length === 1 ? "card" : "cards"}
-                    </span>
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {sets.map((set, index) => {
+            const reviewed = set.cards.filter((c) => c.reviewCount > 0).length;
+            const name = `Set ${sets.length - index}`;
+            return (
+              <li key={set._id}>
+                <Card interactive className="relative h-full p-5">
+                  {/* Whole card opens the set; the menu sits above this button */}
+                  <button
+                    type="button"
+                    onClick={() => openSet(set)}
+                    aria-label={`Open ${name}, ${set.cards.length} cards`}
+                    className="absolute inset-0 rounded-xl"
+                  />
+                  <div className="pointer-events-none flex items-start justify-between gap-3">
+                    <div className="flex size-10 items-center justify-center rounded-lg bg-primary-soft text-primary-text">
+                      <BookOpen className="size-5" aria-hidden="true" />
+                    </div>
+                    <div className="pointer-events-auto relative z-10">
+                      <Menu
+                        label={`Actions for ${name}`}
+                        items={[{ label: "Delete set", icon: Trash2, tone: "danger", onClick: () => setSetToDelete(set) }]}
+                      />
+                    </div>
                   </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+                  <div className="pointer-events-none mt-4">
+                    <h4 className="font-semibold text-fg">{name}</h4>
+                    <p className="mt-0.5 text-xs text-subtle">Created {timeAgo(set.createdAt)}</p>
+                  </div>
+                  <div className="pointer-events-none mt-4 flex flex-wrap gap-2">
+                    <Badge>{set.cards.length} {set.cards.length === 1 ? "card" : "cards"}</Badge>
+                    {reviewed > 0 && <Badge tone="success">{reviewed} reviewed</Badge>}
+                  </div>
+                </Card>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     );
   };
+
   return (
     <>
-      <div className="bg-white/90 backdrop-blur-xl border border-indigo-100/60 rounded-2xl shadow-xl shadow-indigo-200/30 p-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
-        {selectedSet ? renderFlashcardViewer() : renderSetList()}
-      </div>
+      {selectedSet ? renderViewer() : renderSetList()}
 
-      {/* Delete Confirmation Modal */}
-      <Modal
-        isOpen={isDeleteModalOpen}
-        onClose={() => setIsDeleteModalOpen(false)}
-        title="Delete Flashcard Set?"
-        centered
-        size="md"
-      >
-        <div className="space-y-6">
-          <p className="text-sm text-indigo-600/80 leading-relaxed">
-            Are you sure you want to delete this flashcard set? This action
-            cannot be undone and all cards will be permanently removed.
-          </p>
-          <div className="flex items-center justify-end gap-3">
-            <button
-              type="button"
-              onClick={() => setIsDeleteModalOpen(false)}
-              disabled={deleting}
-              className="px-6 h-11 border-2 border-indigo-200 bg-white hover:bg-indigo-50 text-indigo-700 text-sm font-semibold rounded-xl transition-all duration-200 disabled:opacity-50"
-            >
-              Cancel
-            </button>
-            <button
-              onClick={handleConfirmDelete}
-              disabled={deleting}
-              className="px-6 h-11 bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white text-sm font-semibold rounded-xl transition-all duration-200 shadow-lg shadow-pink-500/30 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {deleting ? (
-                <span className="flex items-center gap-2">
-                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  Deleting...
-                </span>
-              ) : (
-                "Delete Set"
-              )}
-            </button>
-          </div>
-        </div>
-      </Modal>
+      <ConfirmDialog
+        open={Boolean(setToDelete)}
+        onClose={() => setSetToDelete(null)}
+        onConfirm={handleConfirmDelete}
+        loading={deleting}
+        title="Delete flashcard set?"
+        description="All cards in this set will be permanently removed. This can't be undone."
+        confirmLabel="Delete set"
+      />
     </>
   );
 };

@@ -1,0 +1,83 @@
+{
+  "nav": {
+    "sections": "Page sections",
+    "features": "Features",
+    "howItWorks": "How it works",
+    "signIn": "Sign in",
+    "getStarted": "Get started"
+  },
+  "hero": {
+    "eyebrow": "Free to use · English & Amharic",
+    "title": "Study smart.",
+    "subtitle": "Upload your lecture notes or a textbook chapter. Gobez answers your questions about it and turns it into summaries, flashcards and quizzes, so you spend less time rereading and more time remembering.",
+    "primaryCta": "Get started free",
+    "secondaryCta": "I already have an account",
+    "imageAlt": "Gobez showing a document with AI chat, flashcards and quizzes",
+    "titleHighlight": "Hear “Gobez!”",
+    "brandNote": "“Gobez” (ጎበዝ) is what every Ethiopian student hopes to hear: clever, well done. That's the feeling we build for."
+  },
+  "features": {
+    "title": "Everything you need to learn from a document",
+    "subtitle": "One place for the study tools that actually help you retain what you read.",
+    "items": {
+      "chat": {
+        "title": "Chat with your document",
+        "body": "Ask questions in plain language and get answers based on the PDF you uploaded."
+      },
+      "summary": {
+        "title": "Summaries and explanations",
+        "body": "Get a clear summary of the key ideas, or ask for any concept to be explained simply with an example."
+      },
+      "flashcards": {
+        "title": "Flashcards",
+        "body": "Generate a deck of question-and-answer cards in seconds, then flip, star and review them."
+      },
+      "quizzes": {
+        "title": "Quizzes with feedback",
+        "body": "Test yourself with multiple-choice questions and see the right answer and an explanation for every mistake."
+      },
+      "progress": {
+        "title": "Track your progress",
+        "body": "Your dashboard shows your documents, cards reviewed, quiz scores and your study streak."
+      },
+      "language": {
+        "title": "English and Amharic",
+        "body": "Use Gobez in English or Amharic, and get flashcards, quizzes and answers in the language you choose. Light and dark themes included."
+      }
+    }
+  },
+  "steps": {
+    "title": "How it works",
+    "items": {
+      "upload": {
+        "title": "Upload a PDF",
+        "body": "Any text-based PDF up to 10 MB: lecture slides, notes or a book chapter."
+      },
+      "generate": {
+        "title": "Generate study material",
+        "body": "Create a summary, flashcards or a quiz with one click, or start asking questions."
+      },
+      "practice": {
+        "title": "Practice and improve",
+        "body": "Review your cards, take quizzes and watch your progress grow on the dashboard."
+      }
+    }
+  },
+  "roadmap": {
+    "title": "Coming soon",
+    "items": {
+      "review": "Daily spaced-repetition reviews",
+      "citations": "Answers that cite the exact page",
+      "guides": "Study guides, mind maps and audio overviews"
+    }
+  },
+  "cta": {
+    "title": "Ready to hear “Gobez!”?",
+    "body": "Create a free account and upload your first document.",
+    "button": "Create your free account"
+  },
+  "footer": {
+    "rights": "© {{year}} Gobez",
+    "privacy": "Privacy"
+  }
+}

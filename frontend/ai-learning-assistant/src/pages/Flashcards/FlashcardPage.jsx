@@ -1,68 +1,44 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import {
-  ArrowLeft,
-  ChevronLeft,
-  ChevronRight,
-  CheckCircle2,
-  Star,
-  Sparkles,
-  BookOpen,
-  Shuffle,
-} from "lucide-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
-import moment from "moment";
-
+import { ArrowLeft, BookOpen, CheckCircle2, ChevronLeft, ChevronRight, Shuffle, Sparkles, Star } from "lucide-react";
 import Flashcard from "../../components/flashcards/Flashcard";
-import Spinner from "../../components/common/Spinner";
 import flashcardService from "../../services/flashcardService";
 import documentService from "../../services/documentService";
 import aiService from "../../services/aiService";
-import { getErrorMessage } from "../../utils/errorMessage";
+import { queryKeys } from "../../lib/queryClient";
+import { formatDateTime, timeAgo } from "../../lib/format";
+import { cn } from "../../lib/cn";
+import { Badge, Button, EmptyState, ErrorState, PageHeader, Skeleton } from "../../components/ui";
 
 const FlashcardPage = () => {
   const { id: documentId } = useParams();
+  const queryClient = useQueryClient();
   const [searchParams, setSearchParams] = useSearchParams();
   const requestedSetId = searchParams.get("set");
+  const setsKey = queryKeys.flashcardsForDocument(documentId);
 
-  const [documentTitle, setDocumentTitle] = useState("");
-  const [sets, setSets] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [generating, setGenerating] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [starredOnly, setStarredOnly] = useState(false);
   const [order, setOrder] = useState(null); // shuffled card order (array of card ids) or null
   const [reviewing, setReviewing] = useState(false);
 
-  const loadSets = useCallback(async () => {
-    const res = await flashcardService.getFlashcardsForDocument(documentId);
-    const list = Array.isArray(res?.data) ? res.data : [];
-    setSets(list);
-    const title = list[0]?.documentId?.title;
-    if (title) setDocumentTitle(title);
-    return list;
-  }, [documentId]);
-
-  useEffect(() => {
-    let cancelled = false;
-    const load = async () => {
-      try {
-        const [, doc] = await Promise.all([
-          loadSets(),
-          documentService.getDocumentById(documentId).catch(() => null),
-        ]);
-        if (!cancelled && doc?.title) setDocumentTitle(doc.title);
-      } catch (error) {
-        if (!cancelled) toast.error(getErrorMessage(error, "Failed to load flashcards."));
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    };
-    load();
-    return () => {
-      cancelled = true;
-    };
-  }, [documentId, loadSets]);
+  const {
+    data: sets = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
+    queryKey: setsKey,
+    queryFn: () => flashcardService.getFlashcardsForDocument(documentId).then((res) => (Array.isArray(res?.data) ? res.data : [])),
+  });
+  const { data: document } = useQuery({
+    queryKey: queryKeys.document(documentId),
+    queryFn: () => documentService.getDocumentById(documentId),
+  });
+  const documentTitle = document?.title || sets[0]?.documentId?.title || "Flashcards";
 
   const selectedSet = useMemo(
     () => sets.find((s) => s._id === requestedSetId) || sets[0] || null,
@@ -80,9 +56,9 @@ const FlashcardPage = () => {
     return cards;
   }, [selectedSet, starredOnly, order]);
 
-  const safeIndex = Math.min(currentIndex, Math.max(visibleCards.length - 1, 0));
-  const currentCard = visibleCards[safeIndex];
   const total = visibleCards.length;
+  const safeIndex = Math.min(currentIndex, Math.max(total - 1, 0));
+  const currentCard = visibleCards[safeIndex];
 
   const selectSet = (setId) => {
     setSearchParams(setId ? { set: setId } : {}, { replace: true });
@@ -91,18 +67,13 @@ const FlashcardPage = () => {
     setStarredOnly(false);
   };
 
-  const goNext = useCallback(() => {
-    setCurrentIndex((i) => Math.min(i + 1, Math.max(total - 1, 0)));
-  }, [total]);
+  const goNext = useCallback(() => setCurrentIndex((i) => Math.min(i + 1, Math.max(total - 1, 0))), [total]);
+  const goPrev = useCallback(() => setCurrentIndex((i) => Math.max(i - 1, 0)), []);
 
-  const goPrev = useCallback(() => {
-    setCurrentIndex((i) => Math.max(i - 1, 0));
-  }, []);
-
-  // Keyboard navigation
+  // ← → move between cards (not while typing)
   useEffect(() => {
     const onKey = (e) => {
-      if (e.target instanceof HTMLElement && ["INPUT", "TEXTAREA"].includes(e.target.tagName)) return;
+      if (e.target instanceof HTMLElement && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
       if (e.key === "ArrowRight") goNext();
       if (e.key === "ArrowLeft") goPrev();
     };
@@ -110,22 +81,24 @@ const FlashcardPage = () => {
     return () => window.removeEventListener("keydown", onKey);
   }, [goNext, goPrev]);
 
-  const updateCard = (cardId, patch) => {
-    setSets((prev) =>
-      prev.map((s) =>
-        s._id !== selectedSet?._id
-          ? s
-          : { ...s, cards: s.cards.map((c) => (c._id === cardId ? { ...c, ...patch(c) } : c)) }
-      )
+  const updateCard = (cardId, patch) =>
+    queryClient.setQueryData(setsKey, (old = []) =>
+      old.map((s) => ({ ...s, cards: s.cards.map((c) => (c._id === cardId ? { ...c, ...patch(c) } : c)) }))
     );
+
+  const invalidateRelated = () => {
+    queryClient.invalidateQueries({ queryKey: queryKeys.flashcardSets });
+    queryClient.invalidateQueries({ queryKey: queryKeys.dashboard });
   };
 
   const handleToggleStar = async (cardId) => {
+    updateCard(cardId, (c) => ({ isStarred: !c.isStarred }));
     try {
       await flashcardService.toggleStar(cardId);
-      updateCard(cardId, (c) => ({ isStarred: !c.isStarred }));
+      invalidateRelated();
     } catch (error) {
-      toast.error(getErrorMessage(error, "Failed to update star."));
+      updateCard(cardId, (c) => ({ isStarred: !c.isStarred }));
+      toast.error(error?.message || "Failed to update star.");
     }
   };
 
@@ -134,17 +107,12 @@ const FlashcardPage = () => {
     setReviewing(true);
     try {
       await flashcardService.reviewFlashcard(currentCard._id);
-      updateCard(currentCard._id, (c) => ({
-        reviewCount: (c.reviewCount || 0) + 1,
-        lastReviewed: new Date().toISOString(),
-      }));
-      if (safeIndex < total - 1) {
-        goNext();
-      } else {
-        toast.success("Nice! You've reached the end of this set.");
-      }
+      updateCard(currentCard._id, (c) => ({ reviewCount: (c.reviewCount || 0) + 1, lastReviewed: new Date().toISOString() }));
+      invalidateRelated();
+      if (safeIndex < total - 1) goNext();
+      else toast.success("Nice! You've reached the end of this set.");
     } catch (error) {
-      toast.error(getErrorMessage(error, "Failed to mark as reviewed."));
+      toast.error(error?.message || "Failed to mark as reviewed.");
     } finally {
       setReviewing(false);
     }
@@ -164,20 +132,49 @@ const FlashcardPage = () => {
     setGenerating(true);
     try {
       const res = await aiService.generateFlashcards(documentId);
-      toast.success("Flashcards generated!");
-      await loadSets();
+      toast.success("Flashcards generated.");
+      await refetch();
+      invalidateRelated();
+      queryClient.invalidateQueries({ queryKey: queryKeys.documents });
       if (res?.data?._id) selectSet(res.data._id);
     } catch (error) {
-      toast.error(getErrorMessage(error, "Failed to generate flashcards."));
+      toast.error(error?.message || "Failed to generate flashcards.");
     } finally {
       setGenerating(false);
+      queryClient.invalidateQueries({ queryKey: queryKeys.usage });
     }
   };
 
-  if (loading) {
+  const back = (
+    <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+      <Link
+        to={`/documents/${documentId}?tab=flashcards`}
+        className="inline-flex items-center gap-1.5 rounded text-sm font-medium text-muted hover:text-fg"
+      >
+        <ArrowLeft className="size-4" aria-hidden="true" />
+        Back to Document
+      </Link>
+      <Link to="/flashcards" className="rounded text-sm font-medium text-primary-text hover:underline">
+        All flashcard sets
+      </Link>
+    </div>
+  );
+
+  if (isLoading) {
     return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <Spinner />
+      <div className="mx-auto max-w-3xl" aria-label="Loading flashcards">
+        <Skeleton className="mb-3 h-4 w-40" />
+        <Skeleton className="mb-6 h-8 w-2/3" />
+        <Skeleton className="h-72 w-full" />
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="mx-auto max-w-3xl">
+        {back}
+        <ErrorState title="Couldn't load flashcards" onRetry={refetch} />
       </div>
     );
   }
@@ -187,172 +184,105 @@ const FlashcardPage = () => {
   const starredCount = setCards.filter((c) => c.isStarred).length;
 
   return (
-    <div className="max-w-4xl mx-auto">
-      <div className="mb-4 flex items-center justify-between gap-3 flex-wrap">
-        <Link
-          to={`/documents/${documentId}`}
-          className="group inline-flex items-center gap-2 text-sm font-medium text-indigo-600 hover:text-indigo-700 transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-          Back to Document
-        </Link>
-        <Link
-          to="/flashcards"
-          className="text-sm font-medium text-indigo-600/80 hover:text-indigo-700 transition-colors"
-        >
-          All flashcard sets
-        </Link>
-      </div>
-
-      <div className="mb-6">
-        <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">
-          {documentTitle || "Flashcards"}
-        </h1>
-        <p className="text-sm text-indigo-600/70 mt-1">Study mode · use ← → to navigate</p>
-      </div>
+    <div className="mx-auto max-w-3xl">
+      <PageHeader back={back} title={documentTitle} description="Study mode · use ← → to navigate" />
 
       {sets.length === 0 ? (
-        <div className="bg-white/90 backdrop-blur-xl border border-indigo-100/60 rounded-2xl shadow-xl shadow-indigo-200/30 px-8 py-16 text-center">
-          <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-cyan-100 to-cyan-200 mb-6">
-            <BookOpen className="w-10 h-10 text-cyan-600" strokeWidth={2} />
-          </div>
-          <h3 className="text-xl font-bold text-slate-900 mb-2">No flashcards yet</h3>
-          <p className="text-sm text-indigo-600/70 mb-8 max-w-sm mx-auto">
-            Generate a set of AI flashcards from this document to start studying.
-          </p>
-          <button
-            type="button"
-            onClick={handleGenerate}
-            disabled={generating}
-            className="inline-flex items-center gap-2 px-8 h-12 bg-gradient-to-r from-cyan-400 to-cyan-600 hover:from-cyan-500 hover:to-cyan-700 text-white text-sm font-semibold rounded-xl shadow-lg shadow-cyan-500/30 transition-all duration-200 disabled:opacity-60 disabled:cursor-wait"
-          >
-            {generating ? (
-              <>
-                <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                Generating...
-              </>
-            ) : (
-              <>
-                <Sparkles className="w-4 h-4" /> Generate Flashcards
-              </>
-            )}
-          </button>
-        </div>
+        <EmptyState
+          icon={BookOpen}
+          title="No flashcards yet"
+          description="Generate a set of AI flashcards from this document to start studying."
+          action={
+            <Button leftIcon={Sparkles} loading={generating} onClick={handleGenerate}>
+              {generating ? "Generating…" : "Generate Flashcards"}
+            </Button>
+          }
+        />
       ) : (
         <div className="space-y-6">
-          {/* Set picker */}
           {sets.length > 1 && (
-            <div className="flex flex-wrap gap-2">
-              {sets.map((s, i) => (
-                <button
-                  key={s._id}
-                  type="button"
-                  onClick={() => selectSet(s._id)}
-                  className={`px-4 py-2 rounded-xl text-sm font-semibold border transition-all duration-200 ${
-                    s._id === selectedSet?._id
-                      ? "bg-gradient-to-r from-cyan-400 to-cyan-600 text-white border-transparent shadow-lg shadow-cyan-500/30"
-                      : "bg-white text-cyan-700 border-cyan-200 hover:bg-cyan-50"
-                  }`}
-                  title={`Created ${moment(s.createdAt).format("MMM D, YYYY h:mm A")}`}
-                >
-                  Set {sets.length - i} · {s.cards?.length || 0} cards
-                </button>
-              ))}
+            <div role="group" aria-label="Flashcard sets" className="flex flex-wrap gap-2">
+              {sets.map((s, i) => {
+                const active = s._id === selectedSet?._id;
+                return (
+                  <button
+                    key={s._id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => selectSet(s._id)}
+                    title={`Created ${formatDateTime(s.createdAt)}`}
+                    className={cn(
+                      "rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors",
+                      active
+                        ? "border-transparent bg-primary text-primary-fg"
+                        : "border-border bg-surface text-muted hover:border-border-strong hover:text-fg"
+                    )}
+                  >
+                    Set {sets.length - i} · {s.cards?.length || 0} cards
+                  </button>
+                );
+              })}
             </div>
           )}
 
-          {/* Toolbar */}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-xs">
-              <span className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-green-50 border border-green-200 rounded-lg font-semibold text-green-700">
-                <CheckCircle2 className="w-3.5 h-3.5" /> {reviewedCount}/{setCards.length} reviewed
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-amber-50 border border-amber-200 rounded-lg font-semibold text-amber-700">
-                <Star className="w-3.5 h-3.5" /> {starredCount} starred
-              </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge tone="success" icon={CheckCircle2}>
+                {reviewedCount}/{setCards.length} reviewed
+              </Badge>
+              <Badge tone="warning" icon={Star}>
+                {starredCount} starred
+              </Badge>
             </div>
             <div className="flex items-center gap-2">
-              <button
-                type="button"
+              <Button
+                variant={starredOnly ? "soft" : "secondary"}
+                size="sm"
+                leftIcon={Star}
+                aria-pressed={starredOnly}
                 onClick={() => {
                   setStarredOnly((v) => !v);
                   setCurrentIndex(0);
                 }}
                 disabled={starredCount === 0 && !starredOnly}
-                className={`inline-flex items-center gap-1.5 px-3 h-9 rounded-xl text-xs font-semibold border transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed ${
-                  starredOnly
-                    ? "bg-amber-500 text-white border-transparent"
-                    : "bg-white text-amber-700 border-amber-200 hover:bg-amber-50"
-                }`}
               >
-                <Star className="w-3.5 h-3.5" /> Starred only
-              </button>
-              <button
-                type="button"
-                onClick={handleShuffle}
-                className="inline-flex items-center gap-1.5 px-3 h-9 rounded-xl text-xs font-semibold border bg-white text-indigo-700 border-indigo-200 hover:bg-indigo-50 transition-all duration-200"
-              >
-                <Shuffle className="w-3.5 h-3.5" /> Shuffle
-              </button>
+                Starred only
+              </Button>
+              <Button variant="secondary" size="sm" leftIcon={Shuffle} onClick={handleShuffle}>
+                Shuffle
+              </Button>
             </div>
           </div>
 
-          {/* Card */}
           {currentCard ? (
             <>
-              <Flashcard
-                key={currentCard._id}
-                flashcard={currentCard}
-                onToggleStar={handleToggleStar}
-              />
-
+              <Flashcard key={currentCard._id} flashcard={currentCard} onToggleStar={handleToggleStar} />
               <div className="flex flex-wrap items-center justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={goPrev}
-                  disabled={safeIndex === 0}
-                  className="group inline-flex items-center gap-2 px-5 h-12 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition-all duration-200 shadow-md shadow-indigo-200/30 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  <ChevronLeft className="w-5 h-5" />
+                <Button variant="secondary" leftIcon={ChevronLeft} onClick={goPrev} disabled={safeIndex === 0}>
                   Previous
-                </button>
-
-                <div className="px-5 h-12 inline-flex items-center rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-semibold shadow-lg shadow-indigo-500/30 text-sm">
+                </Button>
+                <span className="min-w-16 text-center text-sm font-medium tabular-nums text-muted" aria-live="polite">
                   {safeIndex + 1} / {total}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={goNext}
-                  disabled={safeIndex >= total - 1}
-                  className="group inline-flex items-center gap-2 px-5 h-12 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition-all duration-200 shadow-md shadow-indigo-200/30 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
+                </span>
+                <Button variant="secondary" rightIcon={ChevronRight} onClick={goNext} disabled={safeIndex >= total - 1}>
                   Next
-                  <ChevronRight className="w-5 h-5" />
-                </button>
+                </Button>
               </div>
-
               <div className="flex flex-col items-center gap-2">
-                <button
-                  type="button"
-                  onClick={handleMarkReviewed}
-                  disabled={reviewing}
-                  className="inline-flex items-center gap-2 px-6 h-11 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white text-sm font-semibold rounded-xl shadow-lg shadow-green-500/30 transition-all duration-200 disabled:opacity-60"
-                >
-                  <CheckCircle2 className="w-4 h-4" />
-                  {reviewing ? "Saving..." : "Got it — mark reviewed"}
-                </button>
-                <p className="text-xs text-indigo-600/70">
+                <Button leftIcon={CheckCircle2} loading={reviewing} onClick={handleMarkReviewed}>
+                  {reviewing ? "Saving…" : "Got it — mark reviewed"}
+                </Button>
+                <p className="text-xs text-subtle">
                   {currentCard.reviewCount > 0
-                    ? `Reviewed ${currentCard.reviewCount}× · last ${moment(currentCard.lastReviewed).fromNow()}`
+                    ? `Reviewed ${currentCard.reviewCount}× · last ${timeAgo(currentCard.lastReviewed)}`
                     : "Not reviewed yet"}
                 </p>
               </div>
             </>
           ) : (
-            <div className="bg-white/90 border border-indigo-100/60 rounded-2xl p-10 text-center text-sm text-indigo-600/80">
+            <p className="rounded-xl border border-dashed border-border-strong bg-surface px-6 py-10 text-center text-sm text-muted">
               {starredOnly ? "No starred cards in this set." : "This set has no cards."}
-            </div>
+            </p>
           )}
         </div>
       )}

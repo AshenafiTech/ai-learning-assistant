@@ -1,360 +1,439 @@
-import React, { useEffect, useState } from "react";
-import { User, Mail, Lock, CalendarDays, Save, KeyRound, Trash2, Sparkles, MessageSquare, ShieldCheck } from "lucide-react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
-import moment from "moment";
+import {
+  User,
+  Mail,
+  Lock,
+  KeyRound,
+  CalendarDays,
+  Sparkles,
+  MessageSquare,
+  ShieldCheck,
+  Trash2,
+  Sun,
+  Moon,
+  Monitor,
+} from "lucide-react";
 
 import authService from "../../services/authService";
 import { useAuth } from "../../context/AuthContext";
-import Spinner from "../../components/common/Spinner";
-import Modal from "../../components/common/Modal";
-import { getErrorMessage } from "../../utils/errorMessage";
+import { useTheme } from "../../context/ThemeContext";
+import { LANGUAGES } from "../../i18n";
+import { queryKeys } from "../../lib/queryClient";
+import { formatDate } from "../../lib/format";
+import { cn } from "../../lib/cn";
+import {
+  Avatar,
+  Button,
+  Card,
+  CardHeader,
+  ConfirmDialog,
+  ErrorState,
+  Field,
+  PageHeader,
+  Progress,
+  Skeleton,
+} from "../../components/ui";
 
-const inputClass =
-  "w-full h-12 pl-11 pr-4 border-2 border-indigo-100 rounded-xl bg-indigo-50/30 text-slate-900 placeholder-indigo-400 text-sm font-medium transition-all duration-200 focus:outline-none focus:border-indigo-500 focus:bg-white focus:shadow-lg focus:shadow-indigo-500/10 disabled:opacity-60";
-const labelClass = "block text-xs font-semibold text-indigo-700 uppercase tracking-wide mb-2";
-const cardClass =
-  "bg-white/90 backdrop-blur-xl border border-indigo-100/60 rounded-2xl shadow-xl shadow-indigo-200/30 p-8";
-const primaryBtn =
-  "inline-flex items-center justify-center gap-2 h-11 px-6 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white text-sm font-semibold rounded-xl shadow-lg shadow-indigo-500/30 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed";
+/** Segmented control built from a native radio group (keyboard + screen reader friendly). */
+const Segmented = ({ legend, name, options, value, onChange, hint }) => (
+  <fieldset className="space-y-2">
+    <legend className="text-sm font-medium text-fg">{legend}</legend>
+    <div className="inline-flex flex-wrap gap-1 rounded-xl border border-border bg-surface-2 p-1">
+      {options.map((option) => {
+        const Icon = option.icon;
+        const checked = value === option.value;
+        return (
+          <label
+            key={option.value}
+            className={cn(
+              "relative inline-flex cursor-pointer items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
+              "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring has-[:focus-visible]:outline-offset-2",
+              checked ? "bg-surface text-fg shadow-xs" : "text-muted hover:text-fg"
+            )}
+          >
+            <input
+              type="radio"
+              name={name}
+              value={option.value}
+              checked={checked}
+              onChange={() => onChange(option.value)}
+              className="sr-only"
+            />
+            {Icon && <Icon className="size-4" aria-hidden="true" />}
+            {option.label}
+          </label>
+        );
+      })}
+    </div>
+    {hint && <p className="text-xs text-subtle">{hint}</p>}
+  </fieldset>
+);
 
-const Field = ({ label, icon: Icon, id, ...props }) => {
-  const inputId = id || `field-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+const UsageRow = ({ icon: Icon, label, usage, t }) => {
+  if (!usage) return null;
+  const pct = usage.limit ? (usage.used / usage.limit) * 100 : 0;
   return (
-    <div>
-      <label htmlFor={inputId} className={labelClass}>{label}</label>
-      <div className="relative">
-        <Icon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-indigo-400" strokeWidth={2} aria-hidden="true" />
-        <input id={inputId} className={inputClass} {...props} />
+    <div className="space-y-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+        <span className="inline-flex items-center gap-2 font-medium text-fg">
+          <Icon className="size-4 text-primary-text" aria-hidden="true" />
+          {label}
+        </span>
+        <span className="text-muted">{t("usage.remaining", { remaining: usage.remaining, limit: usage.limit })}</span>
       </div>
+      <Progress value={usage.used} max={usage.limit} label={label} tone={pct >= 90 ? "danger" : "primary"} />
     </div>
   );
 };
 
-const UsageBar = ({ icon: Icon, label, usage }) => {
-  if (!usage) return null;
-  const pct = usage.limit ? Math.min(100, Math.round((usage.used / usage.limit) * 100)) : 0;
+const ProfileSkeleton = () => (
+  <div className="mx-auto max-w-3xl space-y-6" aria-busy="true">
+    <Skeleton className="h-8 w-56" />
+    <Skeleton className="h-28 w-full" />
+    <Skeleton className="h-64 w-full" />
+    <Skeleton className="h-48 w-full" />
+  </div>
+);
+
+/** Username/email form. Initial values come from props; the parent re-keys it after saves. */
+const AccountDetailsCard = ({ currentUsername, currentEmail }) => {
+  const { t } = useTranslation("profile");
+  const queryClient = useQueryClient();
+  const { updateUser } = useAuth();
+  const [username, setUsername] = useState(currentUsername);
+  const [email, setEmail] = useState(currentEmail);
+
+  const dirty =
+    username.trim() !== currentUsername || email.trim().toLowerCase() !== currentEmail.toLowerCase();
+
+  const updateProfile = useMutation({
+    mutationFn: (payload) => authService.updateProfile(payload),
+    onSuccess: (res) => {
+      const data = res?.data;
+      if (data) {
+        updateUser({ username: data.username, email: data.email });
+        queryClient.setQueryData(queryKeys.profile, res);
+      }
+      toast.success(t("details.saved"));
+    },
+    onError: (error) => toast.error(error?.message || t("details.failed")),
+  });
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!dirty) return;
+    const payload = {};
+    if (username.trim() !== currentUsername) payload.username = username.trim();
+    if (email.trim().toLowerCase() !== currentEmail.toLowerCase()) payload.email = email.trim();
+    updateProfile.mutate(payload);
+  };
+
   return (
-    <div>
-      <div className="flex items-center justify-between text-sm mb-1.5">
-        <span className="inline-flex items-center gap-2 font-medium text-slate-800">
-          <Icon className="w-4 h-4 text-indigo-500" aria-hidden="true" />
-          {label}
-        </span>
-        <span className="text-slate-600">{usage.remaining} of {usage.limit} left</span>
-      </div>
-      <div className="h-2 rounded-full bg-indigo-100 overflow-hidden" role="progressbar" aria-label={label} aria-valuenow={usage.used} aria-valuemin={0} aria-valuemax={usage.limit}>
-        <div className={`h-full rounded-full ${pct >= 90 ? "bg-rose-500" : "bg-indigo-500"}`} style={{ width: `${pct}%` }} />
-      </div>
-    </div>
+    <Card as="section" aria-labelledby="details-heading" className="p-6">
+      <CardHeader id="details-heading" title={t("details.title")} description={t("details.description")} />
+      <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field
+            label={t("details.username")}
+            icon={User}
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            minLength={3}
+            maxLength={30}
+            required
+            autoComplete="username"
+            disabled={updateProfile.isPending}
+          />
+          <Field
+            label={t("details.email")}
+            icon={Mail}
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+            autoComplete="email"
+            disabled={updateProfile.isPending}
+          />
+        </div>
+        <div className="flex justify-end">
+          <Button type="submit" loading={updateProfile.isPending} disabled={!dirty}>
+            {t("details.save")}
+          </Button>
+        </div>
+      </form>
+    </Card>
   );
 };
 
 const ProfilePage = () => {
-  const { user, updateUser, logout } = useAuth();
+  const { t, i18n } = useTranslation("profile");
+  const { t: tc } = useTranslation("common");
+  const queryClient = useQueryClient();
+  const { user, logout, changeLanguage } = useAuth();
+  const { theme, setTheme } = useTheme();
 
-  const [usage, setUsage] = useState(null);
-  const [deleteOpen, setDeleteOpen] = useState(false);
-  const [deletePassword, setDeletePassword] = useState("");
-  const [deleting, setDeleting] = useState(false);
-
-  const [profile, setProfile] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  const [username, setUsername] = useState(user?.username || "");
-  const [email, setEmail] = useState(user?.email || "");
-  const [saving, setSaving] = useState(false);
-
-  const [currentPassword, setCurrentPassword] = useState("");
-  const [newPassword, setNewPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [changingPassword, setChangingPassword] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-    const load = async () => {
-      try {
-        const res = await authService.getProfile();
-        const data = res?.data;
-        if (cancelled || !data) return;
-        setProfile(data);
-        setUsername(data.username || "");
-        setEmail(data.email || "");
-      } catch (error) {
-        if (!cancelled) toast.error(getErrorMessage(error, "Failed to load profile."));
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    };
-    load();
-    authService.getUsage()
-      .then((data) => { if (!cancelled) setUsage(data); })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const profileQuery = useQuery({ queryKey: queryKeys.profile, queryFn: authService.getProfile });
+  const usageQuery = useQuery({ queryKey: queryKeys.usage, queryFn: authService.getUsage });
+  const profile = profileQuery.data?.data;
 
   const currentUsername = profile?.username ?? user?.username ?? "";
   const currentEmail = profile?.email ?? user?.email ?? "";
-  const isDirty =
-    username.trim() !== currentUsername || email.trim().toLowerCase() !== currentEmail.toLowerCase();
 
-  const handleSaveProfile = async (e) => {
-    e.preventDefault();
-    const trimmedUsername = username.trim();
-    const trimmedEmail = email.trim();
-    if (trimmedUsername.length < 3) {
-      toast.error("Username must be at least 3 characters long.");
-      return;
-    }
-    if (!/^\S+@\S+\.\S+$/.test(trimmedEmail)) {
-      toast.error("Please enter a valid email address.");
-      return;
-    }
+  // Change password form
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [passwordError, setPasswordError] = useState("");
 
-    setSaving(true);
-    try {
-      const res = await authService.updateProfile({ username: trimmedUsername, email: trimmedEmail });
-      const updated = res?.data || { username: trimmedUsername, email: trimmedEmail };
-      setProfile((prev) => ({ ...(prev || {}), ...updated }));
-      updateUser({ username: updated.username, email: updated.email });
-      toast.success("Profile updated.");
-    } catch (error) {
-      toast.error(getErrorMessage(error, "Failed to update profile."));
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  const handleChangePassword = async (e) => {
-    e.preventDefault();
-    if (newPassword.length < 6) {
-      toast.error("New password must be at least 6 characters long.");
-      return;
-    }
-    if (newPassword !== confirmPassword) {
-      toast.error("New passwords do not match.");
-      return;
-    }
-    if (newPassword === currentPassword) {
-      toast.error("New password must be different from the current one.");
-      return;
-    }
-
-    setChangingPassword(true);
-    try {
-      const res = await authService.changePassword({ currentPassword, newPassword });
+  const changePassword = useMutation({
+    mutationFn: (payload) => authService.changePassword(payload),
+    onSuccess: (res) => {
       // Other sessions are signed out; keep this one signed in with the fresh token
       if (res?.data?.token) localStorage.setItem("token", res.data.token);
-      toast.success("Password changed. Other devices have been signed out.");
       setCurrentPassword("");
       setNewPassword("");
       setConfirmPassword("");
-    } catch (error) {
-      toast.error(getErrorMessage(error, "Failed to change password."));
-    } finally {
-      setChangingPassword(false);
-    }
-  };
+      toast.success(t("password.changed"));
+    },
+    onError: (error) => setPasswordError(error?.message || t("password.failed")),
+  });
 
-  const handleDeleteAccount = async (e) => {
+  const handleChangePassword = (e) => {
     e.preventDefault();
-    if (!deletePassword) return;
-    setDeleting(true);
-    try {
-      await authService.deleteAccount(deletePassword);
-      toast.success("Your account has been deleted.");
+    setPasswordError("");
+    if (newPassword.length < 6) return setPasswordError(t("password.tooShort"));
+    if (newPassword !== confirmPassword) return setPasswordError(t("password.mismatch"));
+    if (newPassword === currentPassword) return setPasswordError(t("password.same"));
+    changePassword.mutate({ currentPassword, newPassword });
+  };
+
+  // Delete account
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deletePassword, setDeletePassword] = useState("");
+  const [deleteError, setDeleteError] = useState("");
+
+  const deleteAccount = useMutation({
+    mutationFn: (password) => authService.deleteAccount(password),
+    onSuccess: () => {
+      toast.success(t("delete.deleted"));
       logout();
-    } catch (error) {
-      toast.error(getErrorMessage(error, "Failed to delete account."));
-      setDeleting(false);
+    },
+    onError: (error) => setDeleteError(error?.message || t("delete.failed")),
+  });
+
+  const confirmDelete = (e) => {
+    e?.preventDefault();
+    if (!deletePassword || deleteAccount.isPending) return;
+    setDeleteError("");
+    deleteAccount.mutate(deletePassword);
+  };
+
+  // Show the chosen language immediately while its translations load
+  const [pendingLanguage, setPendingLanguage] = useState(null);
+  const handleLanguage = async (code) => {
+    setPendingLanguage(code);
+    try {
+      await changeLanguage(code);
+      queryClient.invalidateQueries({ queryKey: queryKeys.profile });
+      toast.success(i18n.t("profile:preferences.languageSaved"));
+    } finally {
+      setPendingLanguage(null);
     }
   };
 
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <Spinner />
-      </div>
-    );
+  if (profileQuery.isPending && !user) return <ProfileSkeleton />;
+  if (profileQuery.isError && !user) {
+    return <ErrorState message={t("loadFailed")} onRetry={() => profileQuery.refetch()} />;
   }
 
-  const initial = (currentUsername || "U").charAt(0).toUpperCase();
+  const usage = usageQuery.data;
 
   return (
-    <div className="max-w-3xl mx-auto space-y-8">
-      <div>
-        <h1 className="text-2xl font-medium text-slate-900 tracking-tight mb-2">Profile</h1>
-        <p className="text-indigo-600/80 text-sm">Manage your account details and password.</p>
-      </div>
+    <div className="mx-auto max-w-3xl space-y-6">
+      <PageHeader title={t("title")} description={t("description")} className="mb-2" />
 
       {/* Account summary */}
-      <div className={`${cardClass} flex flex-col sm:flex-row sm:items-center gap-6`}>
-        <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 shadow-lg shadow-indigo-500/30 flex items-center justify-center text-white text-3xl font-bold shrink-0">
-          {initial}
-        </div>
+      <Card className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center">
+        <Avatar name={currentUsername} size="lg" />
         <div className="min-w-0">
-          <h2 className="text-xl font-semibold text-slate-900 truncate">{currentUsername}</h2>
-          <p className="text-sm text-indigo-600/80 truncate">{currentEmail}</p>
+          <h2 className="truncate text-lg font-semibold text-fg">{currentUsername}</h2>
+          <p className="truncate text-sm text-muted">{currentEmail}</p>
           {profile?.createdAt && (
-            <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-indigo-600/70">
-              <CalendarDays className="w-3.5 h-3.5" />
-              Member since {moment(profile.createdAt).format("MMMM D, YYYY")}
+            <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-subtle">
+              <CalendarDays className="size-3.5" aria-hidden="true" />
+              {t("memberSince", { date: formatDate(profile.createdAt, "long") })}
             </p>
           )}
         </div>
-      </div>
+      </Card>
 
-      {/* Edit profile */}
-      <form onSubmit={handleSaveProfile} className={`${cardClass} space-y-5`}>
-        <div>
-          <h3 className="text-lg font-semibold text-slate-900">Account details</h3>
-          <p className="text-sm text-indigo-600/70 mt-1">Update your username and email address.</p>
+      {/* Account details (re-keyed so the form resets when the saved values change) */}
+      <AccountDetailsCard
+        key={`${currentUsername}|${currentEmail}`}
+        currentUsername={currentUsername}
+        currentEmail={currentEmail}
+      />
+
+      {/* Preferences */}
+      <Card as="section" aria-labelledby="prefs-heading" className="p-6">
+        <CardHeader id="prefs-heading" title={t("preferences.title")} description={t("preferences.description")} />
+        <div className="mt-5 space-y-5">
+          <Segmented
+            legend={t("preferences.theme")}
+            name="theme"
+            value={theme}
+            onChange={setTheme}
+            options={[
+              { value: "light", label: tc("theme.light"), icon: Sun },
+              { value: "dark", label: tc("theme.dark"), icon: Moon },
+              { value: "system", label: tc("theme.system"), icon: Monitor },
+            ]}
+          />
+          <Segmented
+            legend={t("preferences.language")}
+            name="language"
+            value={pendingLanguage ?? i18n.language}
+            onChange={handleLanguage}
+            hint={t("preferences.languageHint")}
+            options={LANGUAGES.map((lang) => ({ value: lang.code, label: lang.label }))}
+          />
         </div>
-        <Field
-          label="Username"
-          icon={User}
-          type="text"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-          minLength={3}
-          required
-          disabled={saving}
-          autoComplete="username"
-        />
-        <Field
-          label="Email"
-          icon={Mail}
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-          disabled={saving}
-          autoComplete="email"
-        />
-        <div className="flex justify-end">
-          <button type="submit" disabled={saving || !isDirty} className={primaryBtn}>
-            <Save className="w-4 h-4" />
-            {saving ? "Saving..." : "Save changes"}
-          </button>
-        </div>
-      </form>
+      </Card>
 
       {/* Change password */}
-      <form onSubmit={handleChangePassword} className={`${cardClass} space-y-5`}>
-        <div>
-          <h3 className="text-lg font-semibold text-slate-900">Change password</h3>
-          <p className="text-sm text-indigo-600/70 mt-1">Use at least 6 characters.</p>
-        </div>
-        <Field
-          label="Current password"
-          icon={Lock}
-          type="password"
-          value={currentPassword}
-          onChange={(e) => setCurrentPassword(e.target.value)}
-          required
-          disabled={changingPassword}
-          autoComplete="current-password"
-        />
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <Card as="section" aria-labelledby="password-heading" className="p-6">
+        <CardHeader id="password-heading" title={t("password.title")} description={t("password.description")} />
+        <form onSubmit={handleChangePassword} className="mt-5 space-y-4">
           <Field
-            label="New password"
-            icon={KeyRound}
+            label={t("password.current")}
+            icon={Lock}
             type="password"
-            value={newPassword}
-            onChange={(e) => setNewPassword(e.target.value)}
-            minLength={6}
+            value={currentPassword}
+            onChange={(e) => setCurrentPassword(e.target.value)}
             required
-            disabled={changingPassword}
-            autoComplete="new-password"
+            autoComplete="current-password"
+            disabled={changePassword.isPending}
           />
-          <Field
-            label="Confirm new password"
-            icon={KeyRound}
-            type="password"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            minLength={6}
-            required
-            disabled={changingPassword}
-            autoComplete="new-password"
-          />
-        </div>
-        <div className="flex justify-end">
-          <button
-            type="submit"
-            disabled={changingPassword || !currentPassword || !newPassword || !confirmPassword}
-            className={primaryBtn}
-          >
-            <Lock className="w-4 h-4" />
-            {changingPassword ? "Updating..." : "Change password"}
-          </button>
-        </div>
-      </form>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field
+              label={t("password.new")}
+              icon={KeyRound}
+              type="password"
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              minLength={6}
+              required
+              autoComplete="new-password"
+              disabled={changePassword.isPending}
+            />
+            <Field
+              label={t("password.confirm")}
+              icon={KeyRound}
+              type="password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              minLength={6}
+              required
+              autoComplete="new-password"
+              disabled={changePassword.isPending}
+            />
+          </div>
+          {passwordError && (
+            <p role="alert" className="rounded-lg bg-danger-soft px-3 py-2.5 text-sm text-danger">
+              {passwordError}
+            </p>
+          )}
+          <div className="flex justify-end">
+            <Button
+              type="submit"
+              loading={changePassword.isPending}
+              disabled={!currentPassword || !newPassword || !confirmPassword}
+            >
+              {t("password.submit")}
+            </Button>
+          </div>
+        </form>
+      </Card>
 
       {/* AI usage */}
-      {usage?.kinds && (
-        <section className={`${cardClass} space-y-5`} aria-labelledby="usage-heading">
-          <div>
-            <h3 id="usage-heading" className="text-lg font-semibold text-slate-900">AI usage today</h3>
-            <p className="text-sm text-slate-600 mt-1">Daily allowances reset at midnight in your time zone ({usage.timezone}).</p>
-          </div>
-          <UsageBar icon={Sparkles} label="Generations (flashcards, quizzes, summaries)" usage={usage.kinds.generate} />
-          <UsageBar icon={MessageSquare} label="Chat messages and explanations" usage={usage.kinds.chat} />
-        </section>
-      )}
+      <Card as="section" aria-labelledby="usage-heading" className="p-6">
+        <CardHeader
+          id="usage-heading"
+          title={t("usage.title")}
+          description={usage ? t("usage.description", { timezone: usage.timezone }) : undefined}
+        />
+        <div className="mt-5 space-y-5">
+          {usageQuery.isPending ? (
+            <>
+              <Skeleton className="h-8 w-full" />
+              <Skeleton className="h-8 w-full" />
+            </>
+          ) : usage?.kinds ? (
+            <>
+              <UsageRow icon={Sparkles} label={t("usage.generate")} usage={usage.kinds.generate} t={t} />
+              <UsageRow icon={MessageSquare} label={t("usage.chat")} usage={usage.kinds.chat} t={t} />
+            </>
+          ) : (
+            <p className="text-sm text-muted">{t("usage.unavailable")}</p>
+          )}
+        </div>
+      </Card>
 
       {/* Danger zone */}
-      <section className={`${cardClass} border-rose-200 space-y-4`} aria-labelledby="danger-heading">
-        <div>
-          <h3 id="danger-heading" className="text-lg font-semibold text-slate-900">Delete account</h3>
-          <p className="text-sm text-slate-600 mt-1">
-            Permanently deletes your account, documents, flashcards, quizzes and chat history. This can't be undone.{" "}
-            <Link to="/privacy" className="inline-flex items-center gap-1 text-indigo-700 underline underline-offset-2">
-              <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />How we handle your data
-            </Link>
-          </p>
-        </div>
-        <div className="flex justify-end">
-          <button
-            type="button"
-            onClick={() => { setDeletePassword(""); setDeleteOpen(true); }}
-            className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl border-2 border-rose-200 text-rose-700 text-sm font-semibold hover:bg-rose-50 focus-visible:outline-2 focus-visible:outline-rose-500"
+      <Card as="section" aria-labelledby="delete-heading" className="border-danger/30 p-6">
+        <CardHeader id="delete-heading" title={t("delete.title")} description={t("delete.description")} />
+        <div className="mt-5 flex flex-col-reverse items-start justify-between gap-4 sm:flex-row sm:items-center">
+          <Link
+            to="/privacy"
+            className="inline-flex items-center gap-1.5 text-sm text-primary-text underline-offset-4 hover:underline"
           >
-            <Trash2 className="w-4 h-4" aria-hidden="true" />
-            Delete my account
-          </button>
+            <ShieldCheck className="size-4" aria-hidden="true" />
+            {t("delete.privacyLink")}
+          </Link>
+          <Button
+            variant="danger-soft"
+            leftIcon={Trash2}
+            onClick={() => {
+              setDeletePassword("");
+              setDeleteError("");
+              setDeleteOpen(true);
+            }}
+          >
+            {t("delete.trigger")}
+          </Button>
         </div>
-      </section>
+      </Card>
 
-      <Modal isOpen={deleteOpen} onClose={() => !deleting && setDeleteOpen(false)} title="Delete your account?" size="md" centered>
-        <form onSubmit={handleDeleteAccount} className="space-y-5">
-          <p className="text-sm text-slate-700">
-            Everything you've created in Q Study will be deleted, including your uploaded PDFs. Enter your password to confirm.
-          </p>
+      <ConfirmDialog
+        open={deleteOpen}
+        onClose={() => setDeleteOpen(false)}
+        onConfirm={confirmDelete}
+        title={t("delete.dialogTitle")}
+        description={t("delete.dialogBody")}
+        confirmLabel={t("delete.confirm")}
+        loading={deleteAccount.isPending}
+        confirmDisabled={!deletePassword}
+      >
+        <form onSubmit={confirmDelete}>
           <Field
-            label="Password"
             id="delete-password"
+            data-autofocus
+            label={t("delete.password")}
             icon={Lock}
             type="password"
             value={deletePassword}
             onChange={(e) => setDeletePassword(e.target.value)}
-            required
-            disabled={deleting}
             autoComplete="current-password"
+            required
+            disabled={deleteAccount.isPending}
+            error={deleteError || undefined}
           />
-          <div className="flex justify-end gap-3">
-            <button type="button" onClick={() => setDeleteOpen(false)} disabled={deleting} className="h-11 px-5 rounded-xl border-2 border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50">
-              Cancel
-            </button>
-            <button type="submit" disabled={deleting || !deletePassword} className="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold disabled:opacity-50">
-              <Trash2 className="w-4 h-4" aria-hidden="true" />
-              {deleting ? "Deleting..." : "Delete everything"}
-            </button>
-          </div>
         </form>
-      </Modal>
+      </ConfirmDialog>
     </div>
   );
 };

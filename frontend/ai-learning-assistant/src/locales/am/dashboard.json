@@ -1,0 +1,60 @@
+{
+  "greeting": {
+    "morning": "እንደምን አደርክ፣ {{name}}",
+    "afternoon": "እንደምን ዋልክ፣ {{name}}",
+    "evening": "እንደምን አመሻሽ፣ {{name}}"
+  },
+  "subtitle": "ዛሬ የምታጠናቸው ነገሮች እዚህ አሉ።",
+  "uploadPdf": "PDF ጫን",
+  "continue": {
+    "eyebrow": "ማጥናቱን ቀጥል",
+    "lastOpened": "መጨረሻ የተከፈተው {{time}}",
+    "action": "ቀጥል",
+    "browse": "ሁሉም ሰነዶች"
+  },
+  "stats": {
+    "documents": "ሰነዶች",
+    "documentsHint": "በላይብረሪዎ ውስጥ ያሉ PDFዎች",
+    "flashcards": "ፍላሽ ካርዶች",
+    "flashcardsHint": "ከ{{total}} {{reviewed}} ታይተዋል",
+    "flashcardsHintEmpty": "ከሰነድ ካርዶችን አመንጭ",
+    "quizzes": "የተጠናቀቁ ፈተናዎች",
+    "quizzesValue": "{{completed}} / {{total}}",
+    "quizzesHint": "አማካኝ ውጤት {{score}}%",
+    "quizzesHintEmpty": "በሰነድ ራስዎን ይፈትሹ",
+    "streak": "ተከታታይ ጥናት",
+    "streakValue_one": "{{count}} ቀን",
+    "streakValue_other": "{{count}} ቀናት",
+    "streakHintActive": "ዛሬም ቀጥሉበት",
+    "streakHintNone": "ተከታታይ ጥናት ለመጀመር ዛሬ አጥኑ"
+  },
+  "recentDocuments": {
+    "title": " የቅርብ ጊዜ ሰነዶች",
+    "empty": "የከፈቷቸው ሰነዶች እዚህ ይታያሉ።",
+    "opened": "የተከፈተው {{time}}",
+    "failed": "ማንበብ አልተቻለም"
+  },
+  "recentQuizzes": {
+    "title": "የቅርብ ጊዜ ፈተናዎች",
+    "empty": "ራስዎን ለመፈተሽ ከማንኛውም ሰነድ ፈተና ያመንጩ።",
+    "score": "{{score}}%",
+    "notStarted": "አልተጀመረም",
+    "questions_one": "{{count}} ጥያቄ",
+    "questions_other": "{{count}} ጥያቄዎች",
+    "completedOn": "የተጠናቀቀው {{time}}",
+    "createdOn": "የተፈጠረው {{time}}"
+  },
+  "viewAll": "ሁሉንም አሳይ",
+  "onboarding": {
+    "title": "እንኳን ወደ Gobez በደህና መጡ፣ {{name}}",
+    "description": "የኮርስ PDFዎችዎን በሶስት ደረጃዎች ወደ የጥናት እቅድ ይለውጡ።",
+    "step1Title": "PDF ጫን",
+    "step1Body": "የትምህርት ማስታወሻዎች፣ ወደ PDF የተቀየሩ ስላይዶች ወይም የመማሪያ መጽሐፍ ምዕራፍ (እስከ 10 ሜባ)።",
+    "step2Title": "ጠይቅ እና ማጠቃለያ አግኝ",
+    "step2Body": "ከሰነድዎ ጋር ይወያዩ እና የዋና ዋና ሃሳቦችን ማጠቃለያ ያግኙ።",
+    "step3Title": "ተለማመድ",
+    "step3Body": "ፍላሽ ካርዶችን እና ፈተናዎችን አመንጭ፣ ከዚያ እድገትዎን እዚህ ይከታተሉ።",
+    "cta": "የመጀመሪያውን PDF ይጫኑ"
+  },
+  "error": "ዳሽቦርድዎን መጫን አልቻልንም።"
+}

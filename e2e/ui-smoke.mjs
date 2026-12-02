@@ -55,11 +55,13 @@ await run('upload pdf', async () => {
   await page.getByPlaceholder('Enter document title').fill('Processes and Threads');
   await page.locator('input[type=file]').setInputFiles(pdf);
   await page.locator('form button[type=submit]').click();
-  await page.getByText('Processes and Threads').first().waitFor({ timeout: 120000 });
+  // After processing, the app opens the new document
+  await page.waitForURL(/documents\/[a-f0-9]{24}/, { timeout: 120000 });
   await page.waitForLoadState('networkidle');
 });
 
-await run('open document', async () => {
+await run('document in list', async () => {
+  await page.goto(site + '/documents', { waitUntil: 'networkidle' });
   await page.getByText('Processes and Threads').first().click();
   await page.waitForURL(/documents\/[a-f0-9]{24}/, { timeout: 30000 });
   await page.waitForLoadState('networkidle');
@@ -115,10 +117,23 @@ await run('quiz generate', async () => {
 });
 
 await run('take quiz', async () => {
-  await page.getByRole('button', { name: /start quiz/i }).first().click()
-    .catch(async () => page.getByRole('link', { name: /start quiz/i }).first().click());
+  await page.getByRole('link', { name: /start quiz/i }).first().click();
   await page.waitForURL(/quizzes\/[a-f0-9]{24}/, { timeout: 20000 });
   await page.waitForLoadState('networkidle');
+});
+
+await run('quizzes page', async () => {
+  await page.goto(site + '/quizzes', { waitUntil: 'networkidle' });
+  await page.getByText('Processes and Threads').first().waitFor({ timeout: 15000 });
+});
+
+await run('dark mode', async () => {
+  await page.getByRole('button', { name: /theme/i }).first().click();
+  await page.getByRole('menuitem', { name: 'Dark' }).click();
+  const dark = await page.evaluate(() => document.documentElement.classList.contains('dark'));
+  if (!dark) throw new Error('dark class not applied');
+  await page.getByRole('button', { name: /theme/i }).first().click();
+  await page.getByRole('menuitem', { name: 'Light' }).click();
 });
 
 await run('dashboard', async () => {
