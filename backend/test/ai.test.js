@@ -112,6 +112,25 @@ describe('AI study tools', () => {
         }
     });
 
+    it('moves on from a model that hangs', async () => {
+        process.env.AI_GENERATE_TIMEOUT_MS = '200';
+        const hanging = new MockLanguageModelV4({
+            doGenerate: (options) => new Promise((_, reject) => {
+                options.abortSignal?.addEventListener('abort', () => reject(options.abortSignal.reason));
+            }),
+        });
+        setModelForTesting([hanging, mockModel]);
+        try {
+            const started = Date.now();
+            const res = await api.post('/api/ai/generate-summary').set(auth).send({ documentId });
+            expect(res.status).toBe(200);
+            expect(Date.now() - started).toBeLessThan(5000);
+        } finally {
+            delete process.env.AI_GENERATE_TIMEOUT_MS;
+            setModelForTesting(mockModel);
+        }
+    });
+
     it('returns a friendly error when the AI fails', async () => {
         aiMock.fail = Object.assign(new Error('upstream exploded'), { statusCode: 500 });
         const res = await api.post('/api/ai/generate-summary').set(auth).send({ documentId });

@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { attachDatabasePool } from "@vercel/functions";
 
 // Reuse one connection across requests (serverless instances stay warm between calls).
 const cached = globalThis.__mongoose || (globalThis.__mongoose = { promise: null });
@@ -15,8 +16,13 @@ const connectDB = async () => {
             .connect(process.env.MONGODB_URI, {
                 serverSelectionTimeoutMS: 10000,
                 maxPoolSize: 10,
+                // Close idle connections quickly: a connection left open while a serverless instance is
+                // suspended gets reset, and the next query fails (PoolClearedError / ECONNRESET)
+                maxIdleTimeMS: 5000,
             })
             .then((m) => {
+                // On Vercel, let idle connections close before the instance is suspended
+                if (process.env.VERCEL) attachDatabasePool(m.connection.getClient());
                 console.log(`MongoDB connected: ${m.connection.host}`);
                 return m.connection;
             })

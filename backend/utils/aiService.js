@@ -36,10 +36,52 @@ const candidateModels = () => {
 const statusOf = (error) => error?.statusCode ?? error?.status ?? error?.lastError?.statusCode;
 
 /**
- * A language model that tries each candidate in turn. A model that ran out of daily quota (429) or
- * doesn't exist (404) is skipped for 15 minutes; an overloaded one (503) for 1 minute. Because the
- * switch happens inside the model call, it works for streaming too (before any text is sent).
+ * A language model that tries each candidate in turn. A model that ran out of its daily quota is
+ * skipped for 30 minutes, one that hangs for 5, and one that is rate limited per minute, overloaded
+ * (503) or missing (404) for 1. Because the switch happens inside the model call, it works for
+ * streaming too (before any text is sent).
  */
+// How long a model may take to start answering before we try the next one. Streams start within a few
+// seconds when a model is healthy; full (structured) generations can legitimately take longer.
+const attemptTimeoutMs = (method) => (method === 'doStream'
+    ? Number(process.env.AI_STREAM_START_TIMEOUT_MS) || 20000
+    : Number(process.env.AI_GENERATE_TIMEOUT_MS) || 60000);
+
+// A 429 is either the per-minute limit (passes quickly) or the daily quota (lasts until it resets)
+const isDailyQuota = (error) =>
+    /PerDay/i.test(String(error?.responseBody ?? error?.lastError?.responseBody ?? error?.message ?? ''));
+
+class ModelTimeoutError extends Error {
+    constructor(id, ms) {
+        super(`AI model ${id} did not respond within ${ms / 1000}s`);
+        this.name = 'ModelTimeoutError';
+    }
+}
+
+/** Call one model, abandoning it if it doesn't respond in time (the caller's abort still applies). */
+const attempt = async (id, model, method, options) => {
+    const controller = new AbortController();
+    const outer = options.abortSignal;
+    if (outer?.aborted) controller.abort(outer.reason);
+    // Stays attached: for streams the signal keeps governing the body after the call returns
+    outer?.addEventListener('abort', () => controller.abort(outer.reason), { once: true });
+
+    const ms = attemptTimeoutMs(method);
+    let timer;
+    const timeout = new Promise((_, reject) => {
+        timer = setTimeout(() => {
+            const error = new ModelTimeoutError(id, ms);
+            controller.abort(error);
+            reject(error);
+        }, ms);
+    });
+    try {
+        return await Promise.race([model[method]({ ...options, abortSignal: controller.signal }), timeout]);
+    } finally {
+        clearTimeout(timer);
+    }
+};
+
 const fallbackModel = () => {
     const candidates = candidateModels();
     const run = async (method, options) => {
@@ -48,13 +90,16 @@ const fallbackModel = () => {
         let lastError;
         for (const { id, model } of available.length ? available : candidates) {
             try {
-                return await model[method](options);
+                return await attempt(id, model, method, options);
             } catch (error) {
                 lastError = error;
+                if (options.abortSignal?.aborted) throw error; // the student stopped: don't try others
                 const status = statusOf(error);
-                if (status === 429 || status === 503 || status === 404) {
-                    cooldownUntil.set(id, Date.now() + (status === 503 ? 60 : 15 * 60) * 1000);
-                    console.warn(`AI model ${id} unavailable (${status}); trying the next model`);
+                const timedOut = error instanceof ModelTimeoutError;
+                if (timedOut || status === 429 || status === 503 || status === 404) {
+                    const minutes = timedOut ? 5 : status === 429 && isDailyQuota(error) ? 30 : 1;
+                    cooldownUntil.set(id, Date.now() + minutes * 60 * 1000);
+                    console.warn(`AI model ${id} unavailable (${timedOut ? 'timeout' : status}); trying the next model`);
                     continue;
                 }
                 throw error;
