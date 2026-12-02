@@ -1,0 +1,14 @@
+{
+  "name": "q-study-e2e",
+  "private": true,
+  "type": "module",
+  "description": "End-to-end checks against a deployed Q Study (preview or production)",
+  "scripts": {
+    "api": "node api.mjs",
+    "ui": "node ui-smoke.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0",
+    "playwright": "^1.57.0"
+  }
+}

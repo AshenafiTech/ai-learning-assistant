@@ -1,59 +1,63 @@
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
+import Document from "../models/Document.js";
+import Flashcard from "../models/Flashcard.js";
+import Quiz from "../models/Quiz.js";
+import ChatHistory from "../models/ChatHistory.js";
+import Usage from "../models/Usage.js";
+import { deleteBlobsQuietly } from "../utils/blob.js";
+import { isValidTimezone } from "../utils/day.js";
 
-// Generate JWT Token
-const generateToken = (id) => {
-    return jwt.sign({ id }, process.env.JWT_SECRET, {
+// Tokens carry the user's tokenVersion so they can be revoked by bumping it
+const generateToken = (user) =>
+    jwt.sign({ id: user._id, v: user.tokenVersion || 0 }, process.env.JWT_SECRET, {
         expiresIn: process.env.JWT_EXPIRE || '7d',
     });
-};
+
+const publicUser = (user) => ({
+    id: user._id,
+    username: user.username,
+    email: user.email,
+    profileImage: user.profileImage,
+    language: user.language || 'en',
+    timezone: user.timezone || 'UTC',
+    createdAt: user.createdAt,
+    updatedAt: user.updatedAt,
+});
+
+const fail = (res, statusCode, message) =>
+    res.status(statusCode).json({ success: false, error: message, message, statusCode });
 
 // @desc Register a new user
 // @route POST /api/auth/register
 // @access Public
 export const register = async (req, res, next) => {
     try {
-        const { username, email, password } = req.body;
+        const { username, email, password, language } = req.body;
+        const timezone = req.body.timezone || req.headers['x-timezone'];
 
-        // Check if user exists (by email or username)
-        const userExists = await User.findOne({ $or: [{ email }, { username }] });
-
+        const userExists = await User.findOne({ $or: [{ email }, { username }] }).lean();
         if (userExists) {
-            return res.status(400).json({
-                success: false,
-                error: userExists.email === email ? 'Email already registered' : 'Username already taken',
-                statusCode: 400,
-            });
+            return fail(res, 400, userExists.email === email ? 'Email already registered' : 'Username already taken');
         }
 
-        // Create user
         const user = await User.create({
             username,
             email,
             password,
+            language: language === 'am' ? 'am' : 'en',
+            timezone: isValidTimezone(timezone) ? timezone : 'UTC',
         });
-
-        // Generate token
-        const token = generateToken(user._id);
 
         res.status(201).json({
             success: true,
-            data: {
-                user: {
-                    id: user._id,
-                    username: user.username,
-                    email: user.email,
-                    profileImage: user.profileImage,
-                    createdAt: user.createdAt,
-                },
-                token,
-            },
+            data: { user: publicUser(user), token: generateToken(user) },
             message: 'User registered successfully',
         });
     } catch (error) {
         next(error);
     }
-};  
+};
 
 // @desc Login user
 // @route POST /api/auth/login
@@ -62,52 +66,24 @@ export const login = async (req, res, next) => {
     try {
         const { email, password } = req.body;
 
-        // Validate input
-        if (!email || !password) {
-            return res.status(400).json({
-                success: false,
-                error: "Please provide both email and password",
-                statusCode: 400,
-            });
-        }
-
-        // Check for user (include password for comparison)
         const user = await User.findOne({ email }).select("+password");
-
-        if (!user) {
-            return res.status(401).json({
-                success: false,
-                error: "Invalid credentials",
-                statusCode: 401,
-            });
+        if (!user || !(await user.matchPassword(password))) {
+            return fail(res, 401, "Invalid email or password");
         }
 
-        // Check if password matches
-        const isMatch = await user.matchPassword(password);
-
-        if (!isMatch) {
-            return res.status(401).json({
-                success: false,
-                error: "Invalid email or password",
-                statusCode: 401,
-            });
+        const timezone = req.headers['x-timezone'];
+        if (timezone && timezone !== user.timezone && isValidTimezone(timezone)) {
+            user.timezone = timezone;
+            await User.updateOne({ _id: user._id }, { timezone });
         }
 
-        // Generate token
-        const token = generateToken(user._id);
-
+        const payload = { user: publicUser(user), token: generateToken(user) };
         res.status(200).json({
             success: true,
-            user: {
-                id: user._id,
-                username: user.username,
-                email: user.email,
-                profileImage: user.profileImage,
-            },
-            token,      
+            ...payload,       // legacy top-level shape used by the current frontend
+            data: payload,
             message: 'User logged in successfully',
         });
-
     } catch (error) {
         next(error);
     }
@@ -116,21 +92,8 @@ export const login = async (req, res, next) => {
 // @desc Get user profile
 // @route GET /api/auth/profile
 // @access Private
-export const getProfile = async (req, res, next) => {
-    const user = req.user;
-
-    res.status(200).json({
-        success: true,
-        data: {
-            id: user._id,
-            username: user.username,
-            email: user.email,
-            profileImage: user.profileImage,
-            createdAt: user.createdAt,
-            updatedAt: user.updatedAt,
-        },
-    });
-
+export const getProfile = async (req, res) => {
+    res.status(200).json({ success: true, data: publicUser(req.user) });
 };
 
 // @desc Update user profile
@@ -138,9 +101,8 @@ export const getProfile = async (req, res, next) => {
 // @access Private
 export const updateProfile = async (req, res, next) => {
     try {
-        const { username, email, profileImage } = req.body;
-
-        const user = await User.findById(req.user.id);
+        const { username, email, profileImage, language, timezone } = req.body;
+        const user = await User.findById(req.user._id);
 
         if ((username && username !== user.username) || (email && email !== user.email)) {
             const conflict = await User.findOne({
@@ -149,27 +111,23 @@ export const updateProfile = async (req, res, next) => {
                     ...(username ? [{ username }] : []),
                     ...(email ? [{ email }] : []),
                 ],
-            });
+            }).lean();
             if (conflict) {
-                const message = conflict.email === email ? 'Email already registered' : 'Username already taken';
-                return res.status(400).json({ success: false, error: message, message, statusCode: 400 });
+                return fail(res, 400, conflict.email === email ? 'Email already registered' : 'Username already taken');
             }
         }
 
         if (username) user.username = username;
         if (email) user.email = email;
         if (profileImage) user.profileImage = profileImage;
+        if (language === 'en' || language === 'am') user.language = language;
+        if (timezone && isValidTimezone(timezone)) user.timezone = timezone;
 
         await user.save();
 
         res.status(200).json({
             success: true,
-            data: {
-                id: user._id,
-                username: user.username,
-                email: user.email,
-                profileImage: user.profileImage,
-            },
+            data: publicUser(user),
             message: 'Profile updated successfully',
         });
     } catch (error) {
@@ -177,43 +135,57 @@ export const updateProfile = async (req, res, next) => {
     }
 };
 
-// @desc Change user password
+// @desc Change user password (signs out other sessions)
 // @route POST /api/auth/change-password
 // @access Private
 export const changePassword = async (req, res, next) => {
     try {
         const { currentPassword, newPassword } = req.body;
+        const user = await User.findById(req.user._id).select("+password");
 
-        if (!currentPassword || !newPassword) {
-            return res.status(400).json({
-                success: false,
-                error: "Please provide both current and new passwords",
-                statusCode: 400,
-            });
+        if (!(await user.matchPassword(currentPassword))) {
+            return fail(res, 400, "Current password is incorrect");
         }
 
-        const user = await User.findById(req.user.id).select("+password");
-
-        // Check if current password matches
-        const isMatch = await user.matchPassword(currentPassword);
-
-        if (!isMatch) {
-            return res.status(400).json({
-                success: false,
-                error: "Current password is incorrect",
-                message: "Current password is incorrect",
-                statusCode: 400,
-            });
-        }
-
-        // Update to new password
         user.password = newPassword;
+        user.tokenVersion = (user.tokenVersion || 0) + 1; // invalidates every existing token
         await user.save();
 
+        // Give this session a fresh token so it stays signed in
         res.status(200).json({
             success: true,
+            data: { token: generateToken(user) },
             message: 'Password changed successfully',
         });
+    } catch (error) {
+        next(error);
+    }
+};
+
+// @desc Permanently delete the account and all of its data and files
+// @route DELETE /api/auth/account
+// @access Private
+export const deleteAccount = async (req, res, next) => {
+    try {
+        const user = await User.findById(req.user._id).select("+password");
+        if (!(await user.matchPassword(req.body?.password || ''))) {
+            return fail(res, 400, "Password is incorrect");
+        }
+
+        const userId = user._id;
+        const documents = await Document.find({ userId }).select('filePath').lean();
+
+        await deleteBlobsQuietly(documents.map(d => d.filePath));
+        await Promise.all([
+            Document.deleteMany({ userId }),
+            Flashcard.deleteMany({ userId }),
+            Quiz.deleteMany({ userId }),
+            ChatHistory.deleteMany({ userId }),
+            Usage.deleteMany({ key: `u:${userId}` }),
+        ]);
+        await User.deleteOne({ _id: userId });
+
+        res.status(200).json({ success: true, message: 'Your account and all of its data have been deleted' });
     } catch (error) {
         next(error);
     }

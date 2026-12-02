@@ -1,0 +1,148 @@
+import request from 'supertest';
+import { randomUUID } from 'node:crypto';
+import { MockLanguageModelV4 } from 'ai/test';
+import app from '../server.js';
+import { setModelForTesting } from '../utils/aiService.js';
+
+export const api = request(app);
+export { app };
+
+const escapePdfText = (text) => text.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+
+/**
+ * Build a small valid PDF. Each entry in `pages` is an array of text lines.
+ * @param {string[][]} pages
+ * @returns {Uint8Array}
+ */
+export const makePdf = (pages) => {
+    const objects = [];
+    const pageIds = pages.map((_, i) => 4 + i * 2);
+    objects[1] = '<< /Type /Catalog /Pages 2 0 R >>';
+    objects[2] = `<< /Type /Pages /Kids [${pageIds.map(id => `${id} 0 R`).join(' ')}] /Count ${pages.length} >>`;
+    objects[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>';
+    pages.forEach((lines, i) => {
+        const pageId = pageIds[i];
+        const content = ['BT', '/F1 12 Tf', '14 TL', '72 720 Td',
+            ...lines.map(line => `(${escapePdfText(line)}) Tj T*`), 'ET'].join('\n');
+        objects[pageId] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents ${pageId + 1} 0 R /Resources << /Font << /F1 3 0 R >> >> >>`;
+        objects[pageId + 1] = `<< /Length ${Buffer.byteLength(content)} >>\nstream\n${content}\nendstream`;
+    });
+
+    let pdf = '%PDF-1.4\n';
+    const offsets = [];
+    for (let id = 1; id < objects.length; id++) {
+        offsets[id] = Buffer.byteLength(pdf);
+        pdf += `${id} 0 obj\n${objects[id]}\nendobj\n`;
+    }
+    const xrefOffset = Buffer.byteLength(pdf);
+    pdf += `xref\n0 ${objects.length}\n0000000000 65535 f \n`;
+    for (let id = 1; id < objects.length; id++) {
+        pdf += `${String(offsets[id]).padStart(10, '0')} 00000 n \n`;
+    }
+    pdf += `trailer\n<< /Size ${objects.length} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`;
+    return new Uint8Array(Buffer.from(pdf, 'latin1'));
+};
+
+export const SAMPLE_PAGES = [
+    [
+        'Processes and Threads',
+        'A process is a program in execution with its own address space.',
+        'The operating system schedules processes on the CPU.',
+    ],
+    [
+        'A thread is the unit of execution inside a process.',
+        'Threads of the same process share memory and open files.',
+        'Context switching between threads is cheaper than between processes.',
+    ],
+];
+
+/** Put bytes in the fake Blob store and return its public URL. */
+export const putFakeBlob = (name, bytes) => {
+    const url = `https://teststore.public.blob.vercel-storage.com/documents/${name.replace(/\.pdf$/, '')}-${randomUUID().slice(0, 8)}.pdf`;
+    globalThis.__blob.files.set(url, bytes);
+    return url;
+};
+
+/** Register a fresh user and return { token, user, email, password, auth }. */
+export const registerUser = async (overrides = {}) => {
+    const id = randomUUID().slice(0, 8);
+    const body = {
+        username: `user${id}`,
+        email: `user${id}@example.com`,
+        password: 'secret123',
+        ...overrides,
+    };
+    const res = await api.post('/api/auth/register').send(body);
+    if (res.status !== 201) throw new Error(`register failed: ${res.status} ${JSON.stringify(res.body)}`);
+    const token = res.body.data.token;
+    return {
+        token,
+        user: res.body.data.user,
+        email: body.email,
+        password: body.password,
+        auth: { Authorization: `Bearer ${token}` },
+    };
+};
+
+/** Upload a fake PDF and register it as a document. */
+export const createDocument = async (auth, { title = 'Processes and Threads', pages = SAMPLE_PAGES } = {}) => {
+    const fileUrl = putFakeBlob('lecture.pdf', makePdf(pages));
+    const res = await api.post('/api/documents').set(auth).send({ title, fileUrl, fileName: 'lecture.pdf' });
+    if (res.status !== 201) throw new Error(`create document failed: ${res.status} ${JSON.stringify(res.body)}`);
+    return { document: res.body.data, fileUrl };
+};
+
+const usage = {
+    inputTokens: { total: 10, noCache: 10, cacheRead: undefined, cacheWrite: undefined },
+    outputTokens: { total: 20, text: 20, reasoning: undefined },
+};
+
+// Controls for the mock model: set `fail` to make calls throw, read `prompts` to inspect requests
+export const aiMock = { fail: null, prompts: [] };
+
+const promptText = (prompt) =>
+    prompt.map(m => (typeof m.content === 'string'
+        ? m.content
+        : m.content.map(part => part.text || '').join(' '))).join('\n');
+
+const respond = (text) => {
+    if (/educational flashcards/.test(text)) {
+        const count = Number(text.match(/Create exactly (\d+)/)?.[1] || 3);
+        return JSON.stringify({
+            flashcards: Array.from({ length: count }, (_, i) => ({
+                question: `What is concept ${i + 1}?`,
+                answer: `Concept ${i + 1} is explained in the lecture.`,
+                difficulty: ['easy', 'medium', 'hard'][i % 3],
+            })),
+        });
+    }
+    if (/multiple-choice questions/.test(text)) {
+        const count = Number(text.match(/Create exactly (\d+)/)?.[1] || 3);
+        return JSON.stringify({
+            questions: Array.from({ length: count }, (_, i) => ({
+                question: `Question ${i + 1}?`,
+                options: ['Alpha', 'Beta', 'Gamma', 'Delta'],
+                correctOptionIndex: i % 4,
+                explanation: `Because of reason ${i + 1}.`,
+                difficulty: 'medium',
+            })),
+        });
+    }
+    return 'A process is a program in execution; threads share its memory.';
+};
+
+export const mockModel = new MockLanguageModelV4({
+    doGenerate: async (options) => {
+        const text = promptText(options.prompt);
+        aiMock.prompts.push(text);
+        if (aiMock.fail) throw aiMock.fail;
+        return {
+            content: [{ type: 'text', text: respond(text) }],
+            finishReason: { unified: 'stop', raw: undefined },
+            usage,
+            warnings: [],
+        };
+    },
+});
+
+setModelForTesting(mockModel);

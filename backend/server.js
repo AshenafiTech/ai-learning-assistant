@@ -13,8 +13,13 @@ import flashcardRoutes from "./routes/flashcardRoutes.js";
 import aiRoutes from "./routes/aiRoutes.js";
 import quizRoutes from "./routes/quizRoutes.js";
 import progressRoutes from "./routes/progressRoutes.js";
+import protect from "./middleware/auth.js";
+import { getUsage } from "./middleware/quota.js";
 
 const app = express();
+
+// Vercel sits in front of the app; trust its proxy so req.ip is the real client IP (rate limiting)
+app.set("trust proxy", 1);
 
 // CORS configuration (supports comma-separated FRONTEND_URLS)
 const allowedOrigins = (process.env.FRONTEND_URLS || "*")
@@ -30,7 +35,7 @@ app.use(
       return callback(null, allowedOrigins.includes(origin));
     },
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
+    allowedHeaders: ["Content-Type", "Authorization", "X-Timezone"],
   })
 );
 app.use(express.json({ limit: "1mb" }));
@@ -71,6 +76,7 @@ app.use("/api/flashcards", flashcardRoutes);
 app.use("/api/ai", aiRoutes);
 app.use("/api/quizzes", quizRoutes);
 app.use("/api/progress", progressRoutes);
+app.get("/api/usage", protect, getUsage);
 
 // 404 Handler
 app.use((req, res) => {
@@ -85,7 +91,7 @@ app.use((req, res) => {
 app.use(errorHandler);
 
 // Local development: start a server. On Vercel the exported app is used directly.
-if (!process.env.VERCEL) {
+if (!process.env.VERCEL && !process.env.VITEST) {
   const PORT = process.env.PORT || 5000;
   app.listen(PORT, () => {
     console.log(`Server running in ${process.env.NODE_ENV || "development"} mode on port ${PORT}`);

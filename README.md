@@ -41,10 +41,25 @@ A study copilot that turns PDFs into actionable study materials so you stop rere
   - `BLOB_READ_WRITE_TOKEN` - set automatically when the Blob store is connected to the Vercel project
   - `MAX_FILE_SIZE` (default 10 MB)
   - `FRONTEND_URLS` - comma-separated allowed origins
+  - Optional limits: `QUOTA_GENERATE_PER_DAY`, `QUOTA_CHAT_PER_DAY`, `QUOTA_AUDIO_PER_DAY`, `AI_GLOBAL_DAILY_BUDGET`
 - Frontend
   - `VITE_API_BASE_URL` - backend URL
 
 Never commit `.env` files; secrets live in Vercel project environment variables.
+
+## Daily AI limits
+Each account has daily allowances (reset at midnight in the user's time zone, sent by the browser as `X-Timezone`):
+`QUOTA_GENERATE_PER_DAY` (flashcards, quizzes, summaries; default 30), `QUOTA_CHAT_PER_DAY` (chat and explanations; default 100), `QUOTA_AUDIO_PER_DAY` (default 3).
+`AI_GLOBAL_DAILY_BUDGET` (default 3000 units; chat = 1, generation = 3, audio = 20) protects the shared Gemini key for everyone.
+`GET /api/usage` returns today's usage; failed AI calls are refunded.
+
+## Testing
+- Backend unit/integration tests (in-memory MongoDB, mocked Blob and AI): `cd backend && npm test`
+- End-to-end checks against a running deployment (creates a throwaway account and deletes it afterwards):
+  - `cd e2e && npm install`
+  - API: `node api.mjs <apiUrl> <file.pdf> --ai` (set `FRONTEND_ORIGIN` when testing a non-production frontend)
+  - Browser: `npx playwright install chromium && node ui-smoke.mjs <siteUrl> <file.pdf>` (screenshots in `e2e/shots/`)
+- CI (GitHub Actions) runs backend tests and frontend lint + build on every pull request and push to `main`.
 
 ## Deploy
 Both apps are Vercel projects.

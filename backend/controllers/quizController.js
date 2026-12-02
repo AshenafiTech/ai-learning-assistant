@@ -1,5 +1,11 @@
 import Quiz from '../models/Quiz.js';
 
+// Remove answers and explanations so they can't be read before the quiz is submitted
+const withoutAnswers = (quiz) => ({
+    ...quiz,
+    questions: (quiz.questions || []).map(({ correctAnswer, explanation, ...question }) => question),
+});
+
 // @desc Get all quizzes for a document
 // @route GET /api/quizzes/:documentId
 // @access Private
@@ -10,12 +16,13 @@ export const getQuizzes = async (req, res, next) => {
             documentId: req.params.documentId, 
         })
             .populate('documentId', 'title fileName')
-            .sort({ createdAt: -1 });
+            .sort({ createdAt: -1 })
+            .lean();
 
         res.status(200).json({
             success: true,
             count: quizzes.length,
-            data: quizzes,
+            data: quizzes.map(withoutAnswers),
         });
     } catch (error) {
         next(error);
@@ -30,7 +37,7 @@ export const getQuizById = async (req, res, next) => {
         const quiz = await Quiz.findOne({ 
             _id: req.params.id,
             userId: req.user.id,
-        });
+        }).lean();
 
         if (!quiz) {
             return res.status(404).json({
@@ -42,7 +49,8 @@ export const getQuizById = async (req, res, next) => {
 
         res.status(200).json({
             success: true,
-            data: quiz,
+            // Answers are only revealed through the results endpoint after submission
+            data: quiz.completedAt ? quiz : withoutAnswers(quiz),
         });
 
     } catch (error) {

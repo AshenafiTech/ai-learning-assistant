@@ -5,9 +5,11 @@ import {
     login,
     getProfile,
     updateProfile,
-    changePassword
+    changePassword,
+    deleteAccount,
 } from '../controllers/authController.js';
 import protect from '../middleware/auth.js';
+import { loginLimiter, registerLimiter, passwordLimiter } from '../middleware/rateLimit.js';
 
 const router = express.Router();
 
@@ -33,8 +35,9 @@ const registerValidation = [
         .withMessage('Username must be 3-30 characters long'),
     emailField(),
     body('password')
-        .isLength({ min: 6 })
-        .withMessage('Password must be at least 6 characters long'),
+        .isLength({ min: 6, max: 128 })
+        .withMessage('Password must be 6-128 characters long'),
+    body('language').optional().isIn(['en', 'am']).withMessage('Unsupported language'),
     validate,
 ];
 
@@ -53,24 +56,31 @@ const updateProfileValidation = [
         .isLength({ min: 3, max: 30 })
         .withMessage('Username must be 3-30 characters long'),
     emailField().optional({ values: 'falsy' }),
+    body('language').optional().isIn(['en', 'am']).withMessage('Unsupported language'),
     validate,
 ];
 
 const changePasswordValidation = [
     body('currentPassword').notEmpty().withMessage('Current password is required'),
     body('newPassword')
-        .isLength({ min: 6 })
-        .withMessage('New password must be at least 6 characters long'),
+        .isLength({ min: 6, max: 128 })
+        .withMessage('New password must be 6-128 characters long'),
+    validate,
+];
+
+const deleteAccountValidation = [
+    body('password').notEmpty().withMessage('Please enter your password to confirm'),
     validate,
 ];
 
 // Public Routes
-router.post('/register', registerValidation, register);
-router.post('/login', loginValidation, login);
+router.post('/register', registerLimiter, registerValidation, register);
+router.post('/login', loginLimiter, loginValidation, login);
 
 // Protected Routes
 router.get('/profile', protect, getProfile);
 router.put('/profile', protect, updateProfileValidation, updateProfile);
-router.post('/change-password', protect, changePasswordValidation, changePassword);
+router.post('/change-password', protect, passwordLimiter, changePasswordValidation, changePassword);
+router.delete('/account', protect, passwordLimiter, deleteAccountValidation, deleteAccount);
 
 export default router;

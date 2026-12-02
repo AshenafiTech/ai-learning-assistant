@@ -25,7 +25,23 @@ const userSchema = new mongoose.Schema({
     profileImage: {
         type: String,
         default: null,
-    }
+    },
+    // Language for the UI and for AI-generated study material
+    language: {
+        type: String,
+        enum: ['en', 'am'],
+        default: 'en',
+    },
+    // IANA time zone (e.g. "Africa/Addis_Ababa"); defines the user's "day" for quotas and streaks
+    timezone: {
+        type: String,
+        default: 'UTC',
+    },
+    // Incremented to invalidate all existing login tokens (e.g. after a password change)
+    tokenVersion: {
+        type: Number,
+        default: 0,
+    },
 }, {
     timestamps: true,
 });

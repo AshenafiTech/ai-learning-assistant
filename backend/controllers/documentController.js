@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import { handleUpload } from '@vercel/blob/client';
-import { del } from '@vercel/blob';
+import { isOwnBlobUrl, deleteBlobsQuietly } from '../utils/blob.js';
 import Document from '../models/Document.js';
 import Flashcard from '../models/Flashcard.js';
 import Quiz from '../models/Quiz.js';
@@ -11,30 +11,7 @@ import { httpError } from '../utils/httpError.js';
 
 const MAX_FILE_SIZE = parseInt(process.env.MAX_FILE_SIZE, 10) || 10 * 1024 * 1024; // 10 MB
 
-// Blob tokens look like vercel_blob_rw_<storeId>_<secret>; public URLs are https://<storeId>.public.blob.vercel-storage.com/...
-const getBlobStoreId = () => {
-    const token = process.env.BLOB_READ_WRITE_TOKEN || '';
-    const match = token.match(/^vercel_blob_rw_([^_]+)_/);
-    return match ? match[1].toLowerCase() : null;
-};
-
-const isOwnBlobUrl = (value) => {
-    try {
-        const url = new URL(value);
-        if (url.protocol !== 'https:') return false;
-        if (!url.hostname.endsWith('.public.blob.vercel-storage.com')) return false;
-        if (!url.pathname.startsWith('/documents/')) return false;
-        const storeId = getBlobStoreId();
-        return !storeId || url.hostname.split('.')[0].toLowerCase() === storeId;
-    } catch {
-        return false;
-    }
-};
-
-const deleteBlobQuietly = async (url) => {
-    if (!url || !isOwnBlobUrl(url)) return;
-    await del(url).catch(err => console.error('Failed to delete blob:', err.message));
-};
+const deleteBlobQuietly = (url) => deleteBlobsQuietly(url);
 
 // @desc Issue a client upload token so the browser can upload a PDF directly to Vercel Blob
 // @route POST /api/documents/upload-token
@@ -137,6 +114,9 @@ export const createDocument = async (req, res, next) => {
 // @access Private
 export const getDocuments = async (req, res, next) => {
     try {
+        const limit = Math.min(100, Math.max(1, parseInt(req.query.limit, 10) || 100));
+        const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+
         const documents = await Document.aggregate([
             { $match: { userId: new mongoose.Types.ObjectId(String(req.user._id)) } },
             { $project: { extractedText: 0, chunks: 0 } },
@@ -166,11 +146,15 @@ export const getDocuments = async (req, res, next) => {
             },
             { $project: { flashcardSets: 0, quizzes: 0 } },
             { $sort: { uploadDate: -1 } },
+            { $skip: (page - 1) * limit },
+            { $limit: limit },
         ]);
 
         res.status(200).json({
             success: true,
             count: documents.length,
+            page,
+            limit,
             data: documents,
         });
     } catch (error) {
@@ -186,7 +170,7 @@ export const getDocument = async (req, res, next) => {
         const document = await Document.findOneAndUpdate(
             { _id: req.params.id, userId: req.user._id },
             { lastAccessed: Date.now() },
-            { new: true, projection: { chunks: 0 } }
+            { new: true, projection: { chunks: 0, extractedText: 0 } }
         );
 
         if (!document) {

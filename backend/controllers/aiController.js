@@ -37,7 +37,7 @@ export const generateFlashcards = async (req, res, next) => {
         const count = clampInt(req.body.count, 10, 1, 30);
         const document = await loadReadyDocument(documentId, req.user._id);
 
-        const cards = await aiService.generateFlashcards(document.extractedText, count);
+        const cards = await aiService.generateFlashcards(document.extractedText, count, { language: req.user.language });
         if (cards.length === 0) {
             throw httpError(502, 'The AI did not return any flashcards. Please try again.');
         }
@@ -73,7 +73,7 @@ export const generateQuiz = async (req, res, next) => {
         const numQuestions = clampInt(req.body.numQuestions, 5, 1, 20);
         const document = await loadReadyDocument(documentId, req.user._id);
 
-        const questions = await aiService.generateQuiz(document.extractedText, numQuestions);
+        const questions = await aiService.generateQuiz(document.extractedText, numQuestions, { language: req.user.language });
         if (questions.length === 0) {
             throw httpError(502, 'The AI did not return any valid questions. Please try again.');
         }
@@ -88,9 +88,14 @@ export const generateQuiz = async (req, res, next) => {
             score: 0,
         });
 
+        // Don't reveal answers until the quiz is submitted
+        const { questions: fullQuestions, ...quizData } = quiz.toObject();
         res.status(201).json({
             success: true,
-            data: quiz,
+            data: {
+                ...quizData,
+                questions: fullQuestions.map(({ correctAnswer, explanation, ...question }) => question),
+            },
             message: 'Quiz generated successfully',
         });
     } catch (error) {
@@ -104,7 +109,7 @@ export const generateQuiz = async (req, res, next) => {
 export const generateSummary = async (req, res, next) => {
     try {
         const document = await loadReadyDocument(req.body.documentId, req.user._id);
-        const summary = await aiService.generateSummary(document.extractedText);
+        const summary = await aiService.generateSummary(document.extractedText, { language: req.user.language });
 
         res.status(200).json({
             success: true,
@@ -144,7 +149,8 @@ export const chat = async (req, res, next) => {
         const answer = await aiService.chatWithContext(
             question,
             relevantChunks,
-            chatHistory?.messages || []
+            chatHistory?.messages || [],
+            { language: req.user.language }
         );
 
         if (!chatHistory) {
@@ -192,7 +198,7 @@ export const explainConcept = async (req, res, next) => {
         const relevantChunks = findRelevantChunks(getChunks(document), concept, 3);
         const context = relevantChunks.map(c => c.content).join('\n\n');
 
-        const explanation = await aiService.explainConcept(concept, context);
+        const explanation = await aiService.explainConcept(concept, context, { language: req.user.language });
 
         res.status(200).json({
             success: true,
