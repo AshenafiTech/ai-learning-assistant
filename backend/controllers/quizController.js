@@ -111,7 +111,8 @@ export const submitQuiz = async (req, res, next) => {
         });
 
         // Calculate score
-        const score = Math.round((correctCount / quiz.totalQuestions) * 100);
+        const total = quiz.totalQuestions || quiz.questions.length;
+        const score = total > 0 ? Math.round((correctCount / total) * 100) : 0;
 
         // Update quiz with results
         quiz.userAnswers = userAnswers;

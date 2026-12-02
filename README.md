@@ -8,53 +8,52 @@ A study copilot that turns PDFs into actionable study materials so you stop rere
 - Context loss: dashboard tracks documents, flashcard sets, quizzes, and progress per user.
 
 ## What you get
-- PDF ingestion with text extraction and chunking
-- AI-powered flashcards, quizzes, summaries, and Q&A (Gemini)
+- PDF upload straight to Vercel Blob storage, with text extraction and chunking
+- AI-powered flashcards, quizzes, summaries, concept explanations and document chat (Gemini via the AI SDK)
 - Secure user accounts with JWT auth
 - Document viewer with direct PDF access
-- Progress views for flashcards/quizzes per document
+- Flashcard study mode, quizzes with results, profile page, and a progress dashboard
+
+## Live
+- App: https://ai-learning-assistant-iota.vercel.app
+- API: https://ai-learning-assistant-api-rho.vercel.app (health: `/health`)
 
 ## Tech
-- Backend: Express, MongoDB/Mongoose, JWT auth, Multer uploads, Gemini (@google/genai)
-- Frontend: React + Vite, React Router, axios
+- Backend: Express 5 on Vercel Functions, MongoDB Atlas + Mongoose, JWT auth, Vercel Blob (PDF storage), unpdf (text extraction), AI SDK + Gemini (structured output)
+- Frontend: React 19 + Vite, React Router, Tailwind, axios, `@vercel/blob/client` for direct uploads
 
 ## Local setup
 1) Backend
-	 - `cd backend`
-	 - Copy `.env.example` to `.env` and fill values.
-	 - `npm install`
-	 - `npm run dev`
+   - `cd backend && npm install`
+   - `vercel link` (project `ai-learning-assistant-api`) then `vercel env pull .env.local`, or copy `.env.example` to `.env` and fill it in
+   - `npm run dev` (http://localhost:5000)
 2) Frontend
-	 - `cd frontend/ai-learning-assistant`
-	 - Copy `.env.example` to `.env` and fill values.
-	 - `npm install`
-	 - `npm run dev`
+   - `cd frontend/ai-learning-assistant && npm install`
+   - Copy `.env.example` to `.env` (`VITE_API_BASE_URL=http://localhost:5000`)
+   - `npm run dev` (http://localhost:5173)
 
 ## Environment variables
-- Backend (`backend/.env`)
-	- `PORT=5000`
-	- `MONGODB_URI=` (Atlas URI)
-	- `JWT_SECRET=`
-	- `GEMINI_API_KEY=`
-	- `GEMINI_MODEL_QUIZ=` (optional, default gemini-2.5-flash-lite)
-	- `GEMINI_MAX_OUTPUT_TOKENS=1024` (optional)
-	- `GEMINI_TEMPERATURE=0.6` (optional)
-	- `PUBLIC_BASE_URL=http://localhost:5000` (Render URL in prod)
-	- `FRONTEND_URLS=http://localhost:5173` (comma-separated allowed origins)
-- Frontend (`frontend/ai-learning-assistant/.env`)
-	- `VITE_API_BASE_URL=http://localhost:5000`
+- Backend (see `backend/.env.example`)
+  - `MONGODB_URI` - MongoDB Atlas connection string
+  - `JWT_SECRET`, `JWT_EXPIRE` (default `7d`)
+  - `GEMINI_API_KEY` - from https://aistudio.google.com/apikey (if unset, requests go through Vercel AI Gateway)
+  - `AI_MODEL` (default `gemini-3.5-flash-lite`)
+  - `BLOB_READ_WRITE_TOKEN` - set automatically when the Blob store is connected to the Vercel project
+  - `MAX_FILE_SIZE` (default 10 MB)
+  - `FRONTEND_URLS` - comma-separated allowed origins
+- Frontend
+  - `VITE_API_BASE_URL` - backend URL
 
-## Deploy (free tiers)
-- Backend on Render
-	- Use `backend/render.yaml` (web service, `npm start`, health `/health`).
-	- Set envs: `MONGODB_URI`, `JWT_SECRET`, `GEMINI_API_KEY`, `PUBLIC_BASE_URL=https://<render-app>.onrender.com`, `FRONTEND_URLS=https://<vercel-app>.vercel.app` (+ optional Gemini tuning vars).
-	- Mongo: Atlas free tier, plug URI into `MONGODB_URI`.
-- Frontend on Vercel
-	- Root: `frontend/ai-learning-assistant`
-	- Build: `npm run build`; Output: `dist`
-	- Env: `VITE_API_BASE_URL=https://<render-app>.onrender.com`
+Never commit `.env` files; secrets live in Vercel project environment variables.
 
-## Notes
-- Health check: `GET /health` (backend)
-- Uploads: served from `/uploads`; file URLs use `PUBLIC_BASE_URL`
-- CORS: configured via `FRONTEND_URLS` (comma-separated origins); credentials disabled when using `*`
+## Deploy
+Both apps are Vercel projects.
+- Frontend: project `ai-learning-assistant`, root `frontend/ai-learning-assistant` (Vite). `vercel.json` adds the SPA fallback so deep links work.
+- Backend: project `ai-learning-assistant-api`, root `backend` (Express, region `bom1` near the Atlas cluster in `ap-south-1`).
+- Pushing to `main` deploys both. Manual deploy: `vercel deploy --prod` from each app's directory.
+- Atlas free (M0) clusters pause after long inactivity; if `/health` reports the database unavailable, resume the cluster in the Atlas UI.
+
+## How uploads work
+1. The browser asks `POST /api/documents/upload-token` (authenticated) for a short-lived Blob upload token (PDF only, max 10 MB).
+2. The browser uploads the PDF directly to Vercel Blob (bypasses the 4.5 MB serverless body limit).
+3. The browser calls `POST /api/documents` with the blob URL; the API verifies it belongs to our store, extracts the text and stores chunks for AI features.

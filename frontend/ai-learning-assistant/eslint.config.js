@@ -23,7 +23,13 @@ export default defineConfig([
       },
     },
     rules: {
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      // No eslint-plugin-react here, so components used only in JSX (<Icon />, <motion.div>)
+      // look unused; ignore PascalCase names, `motion`, and props dropped via rest-destructuring.
+      'no-unused-vars': ['error', {
+        varsIgnorePattern: '^([A-Z_]|motion$)',
+        argsIgnorePattern: '^[A-Z_]',
+        ignoreRestSiblings: true,
+      }],
     },
   },
 ])

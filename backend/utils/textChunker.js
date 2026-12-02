@@ -12,8 +12,8 @@ export const chunkText = (text, chunkSize = 500, overlap = 50) => {
 
     // Clean text while preserving paragraph structure
     const cleanedText = text
-        .replace(/\r\n/g, '\n')
-        .replace(/\s+/g, ' ')
+        .replace(/\r\n?/g, '\n')
+        .replace(/[^\S\n]+/g, ' ')   // collapse spaces/tabs but keep line breaks
         .replace(/\n /g, '\n')
         .replace(/ \n/g, '\n')
         .trim();
@@ -129,35 +129,41 @@ export const findRelevantChunks = (chunks, query, maxChunks = 3) => {
         'this', 'that', 'these', 'those'
     ]);
 
-    // Extract keywords from query words
-    const queryWords = query
-    .toLowerCase()
-    .split(/\s+/)
-    .filter(w => w.length > 2 && !stopWords.has(w));
+    // Return clean chunk objects without Mongoose metadata
+    const firstChunks = () => chunks.slice(0, maxChunks).map(chunk => ({
+        content: chunk.content,
+        chunkIndex: chunk.chunkIndex,
+        pageNumber: chunk.pageNumber,
+        _id: chunk._id,
+    }));
+
+    // Extract keywords from query words (strip punctuation so "python?" matches "python")
+    const queryWords = [...new Set(query
+        .toLowerCase()
+        .split(/\s+/)
+        .map(w => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''))
+        .filter(w => w.length > 2 && !stopWords.has(w)))];
 
     if (queryWords.length === 0) {
-        // Return clean chunk objects without Mongoose metadata
-        return chunks.slice(0, maxChunks).map(chunk => ({
-            content: chunk.content,
-            chunkIndex: chunk.chunkIndex,
-            pageNumber: chunk.pageNumber,
-            _id: chunk._id,
-        }));
+        return firstChunks();
     }
+
+    const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
     const scoredChunks = chunks.map((chunk, index) => {
         const content = chunk.content.toLowerCase();
-        const contentWords = content.split(/\s+/).length;
+        const contentWords = content.split(/\s+/).length || 1;
         let score = 0;
 
         // Score each query word
         for (const word of queryWords) {
-            // Extract word match (higher score)
-            const exactMatches = (content.match(new RegExp(`\\b${word}\\b`, 'g')) || []).length;
+            const escaped = escapeRegExp(word);
+            // Exact word match (higher score)
+            const exactMatches = (content.match(new RegExp(`\\b${escaped}\\b`, 'g')) || []).length;
             score += exactMatches * 3;
 
             // Partial word match (lower score)
-            const partialMatches = (content.match(new RegExp(word, 'g')) || []).length;
+            const partialMatches = (content.match(new RegExp(escaped, 'g')) || []).length;
             score += Math.max(0, partialMatches - exactMatches) * 1.5;
         }
 
@@ -188,16 +194,15 @@ export const findRelevantChunks = (chunks, query, maxChunks = 3) => {
     });
 
 
-    return scoredChunks
-    .filter(chunk => chunk.score > 0)
-    .sort((a, b) => {
-        if (b.score === a.score) {
-            return b.score - a.score;
-        }
-        if (b.matchWords === a.matchWords) {
-            return b.matchWords - a.matchWords;
-        }
-        return a.chunkIndex - b.chunkIndex;
-    })
-    .slice(0, maxChunks);
+    const ranked = scoredChunks
+        .filter(chunk => chunk.score > 0)
+        .sort((a, b) =>
+            (b.score - a.score) ||
+            (b.matchWords - a.matchWords) ||
+            (a.chunkIndex - b.chunkIndex)
+        )
+        .slice(0, maxChunks);
+
+    // No keyword matched: fall back to the start of the document rather than no context at all
+    return ranked.length > 0 ? ranked : firstChunks();
 };

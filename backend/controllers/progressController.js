@@ -43,10 +43,28 @@ export const getDashboard = async (req, res, next) => {
             .sort({ completedAt: -1 })
             .limit(5)
             .populate('documentId', 'title')
-            .select('title score totalQuestions completedAt');
+            .select('title score totalQuestions completedAt createdAt updatedAt');
 
-        // Study streak 
-        const studyStreak = Math.floor(Math.random() * 7) + 1; // Placeholder for actual streak calculation
+        // Study streak: consecutive days (UTC) with any study activity, ending today or yesterday
+        const activityDocs = await Document.find({ userId }).select('uploadDate lastAccessed');
+        const dayKey = (d) => new Date(d).toISOString().slice(0, 10);
+        const activeDays = new Set();
+        activityDocs.forEach(doc => {
+            if (doc.uploadDate) activeDays.add(dayKey(doc.uploadDate));
+            if (doc.lastAccessed) activeDays.add(dayKey(doc.lastAccessed));
+        });
+        quizzes.forEach(quiz => quiz.completedAt && activeDays.add(dayKey(quiz.completedAt)));
+        flashcardStats.forEach(set => set.cards.forEach(card => {
+            if (card.lastReviewed) activeDays.add(dayKey(card.lastReviewed));
+        }));
+
+        let studyStreak = 0;
+        const cursor = new Date();
+        if (!activeDays.has(dayKey(cursor))) cursor.setUTCDate(cursor.getUTCDate() - 1);
+        while (activeDays.has(dayKey(cursor))) {
+            studyStreak += 1;
+            cursor.setUTCDate(cursor.getUTCDate() - 1);
+        }
 
         res.status(200).json({
             success: true,

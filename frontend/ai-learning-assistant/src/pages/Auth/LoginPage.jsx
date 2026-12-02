@@ -23,12 +23,14 @@ const LoginPage = () => {
 
     try {
       const { token, user } = await authService.login(email, password);
+      if (!token || !user) throw { message: 'Unexpected response from server. Please try again.' };
       login(user, token);
       toast.success('Logged in successfully');
       navigate('/dashboard')
     } catch (err) {
-      setError(err.message || 'Login failed. Please try again with correct credentials.');
-      toast.error(err.message || 'Login failed. Please try again with correct credentials.');
+      const msg = err?.error || err?.message || 'Login failed. Please try again with correct credentials.';
+      setError(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
@@ -53,7 +55,7 @@ const LoginPage = () => {
           </div>
 
           {/* Form */}
-          <div className='space-y-5'>
+          <form className='space-y-5' onSubmit={handleSubmit} noValidate>
             {/* Email Field */}
               <div className='space-y-2'>
                 <label className='block text-xs font-semibold text-slate-700 uppercase tracking-wide'>
@@ -114,7 +116,7 @@ const LoginPage = () => {
 
           {/* Submit Button */}
           <button
-            onClick={handleSubmit}
+            type='submit'
             disabled={loading}
             className='group relative w-full h-12 bg-gradient-to-r from-indigo-500
             to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white active:scale-[0.98] text-sm font-semibold rounded-xl
@@ -135,7 +137,7 @@ const LoginPage = () => {
             </span>
             <div className='absolute inset-0 bg-linear-to-r from-white/0 via-white/20 to-white/0 -translate-x-full group:hover:translate-x-full transition-transform duration-700' />
           </button>
-          </div>
+          </form>
 
         </div>
         {/* Footer */}

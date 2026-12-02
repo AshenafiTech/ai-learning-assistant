@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FileText, Trash2, BookOpen, BrainCircuit, Clock } from 'lucide-react';
+import { FileText, Trash2, BookOpen, BrainCircuit, Clock, AlertTriangle } from 'lucide-react';
 import moment from 'moment';
 
 // Helper function to truncate text
@@ -79,14 +79,26 @@ const DocumentCard = ({ document, onDelete }) => {
                 <div className='flex items-center gap-3 text-xs mb-4'>
                     <div className='flex items-center gap-1.5 px-2 py-1.5 bg-cyan-50 rounded-lg'>
                         <BookOpen className='w-3.5 h-3.5 text-cyan-600' strokeWidth={2} />
-                        <span className='text-xs font-semibold text-cyan-700'>{flashcards} Flashcards</span>
+                        <span className='text-xs font-semibold text-cyan-700'>{flashcards} {flashcards === 1 ? 'Flashcard Set' : 'Flashcard Sets'}</span>
                     </div>
 
                     <div className='flex items-center gap-1.5 px-2.5 py-1.5 bg-pink-50 rounded-lg'>
                         <BrainCircuit className='w-3.5 h-3.5 text-pink-600' strokeWidth={2} />
-                        <span className='text-xs font-semibold text-pink-700'>{quizzes} Quizzes</span>
+                        <span className='text-xs font-semibold text-pink-700'>{quizzes} {quizzes === 1 ? 'Quiz' : 'Quizzes'}</span>
                     </div>
                 </div>
+
+                {document.status === 'failed' && (
+                    <div className='flex items-center gap-1.5 px-2.5 py-1.5 bg-amber-50 border border-amber-200 rounded-lg text-xs font-medium text-amber-700'>
+                        <AlertTriangle className='w-3.5 h-3.5 shrink-0' strokeWidth={2} />
+                        No readable text found
+                    </div>
+                )}
+                {document.status === 'processing' && (
+                    <div className='flex items-center gap-1.5 px-2.5 py-1.5 bg-indigo-50 border border-indigo-200 rounded-lg text-xs font-medium text-indigo-700'>
+                        Processing...
+                    </div>
+                )}
                 
             </div>
 
@@ -96,7 +108,7 @@ const DocumentCard = ({ document, onDelete }) => {
                 <div className='flex items-center gap-1.5 text-xs text-indigo-600/70'>
                     <Clock className='w-3.5 h-3.5' strokeWidth={2} />
                     <span className=''>
-                        Uploaded {moment(document.uploadedAt).fromNow()}
+                        Uploaded {moment(document.uploadDate || document.createdAt).fromNow()}
                     </span>
                 </div>
             </div>

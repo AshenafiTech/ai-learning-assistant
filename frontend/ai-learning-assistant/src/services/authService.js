@@ -1,13 +1,21 @@
 import axiosInstance from "../utils/axiosInstance";
 import { API_PATHS } from "../utils/apiPaths";
 
+// Login and register historically returned different shapes
+// ({ user, token } vs { data: { user, token } }); expose both consistently.
+const normalizeAuthResponse = (body) => ({
+    ...body,
+    token: body?.token ?? body?.data?.token,
+    user: body?.user ?? body?.data?.user,
+});
+
 const login = async (email, password) => {
     try {
         const response = await axiosInstance.post(API_PATHS.AUTH.LOGIN, {
             email,
             password,
         });
-        return response.data;
+        return normalizeAuthResponse(response.data);
     } catch (error) {
         throw error.response?.data || { message: "An unknown error occurred" };
     }
@@ -20,14 +28,14 @@ const register = async (username, email, password) => {
             email,
             password,
         });
-        return response.data;
+        return normalizeAuthResponse(response.data);
     } catch (error) {
         throw error.response?.data || { message: "An unknown error occurred" };
     }
 
 };
 
-const getProfile = async (userData) => {
+const getProfile = async () => {
     try {
         const response = await axiosInstance.get(API_PATHS.AUTH.GET_PROFILE);
         return response.data;

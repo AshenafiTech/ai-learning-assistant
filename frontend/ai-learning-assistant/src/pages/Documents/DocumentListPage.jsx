@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react'
 import { Plus, Upload, FileText, X } from 'lucide-react'
 import toast from "react-hot-toast"
 
-import documentService from '../../services/documentService'
+import documentService, { MAX_UPLOAD_BYTES, isPdfFile } from '../../services/documentService'
+import { getErrorMessage } from '../../utils/errorMessage'
 import Spinner from '../../components/common/Spinner'
 import DocumentCard from '../../components/documents/DocumentCard'
 import Button from '../../components/common/Button'
@@ -17,6 +18,8 @@ const DocumentListPage = () => {
   const [uploadFile, setUploadFile] = useState(null);
   const [uploadTitle, setUploadTitle] = useState("");
   const [uploading, setUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [uploadStage, setUploadStage] = useState("");
 
   // State for delete confirmation
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
@@ -40,37 +43,79 @@ const DocumentListPage = () => {
     fetchDocuments();
   }, []);
 
+  const validateFile = (file) => {
+    if (!isPdfFile(file)) {
+      toast.error("Only PDF files are supported.");
+      return false;
+    }
+    if (file.size > MAX_UPLOAD_BYTES) {
+      toast.error(`"${file.name}" is too large. The maximum size is 10 MB.`);
+      return false;
+    }
+    return true;
+  };
+
   const handleFileChange = (e) => {
     const file = e.target.files[0];
-    if (file) {
-      setUploadFile(file);
+    // Reset the input so selecting the same file again still fires onChange
+    e.target.value = "";
+    if (!file) return;
+    if (!validateFile(file)) return;
+    setUploadFile(file);
+    if (!uploadTitle.trim()) {
       setUploadTitle(file.name.replace(/\.[^/.]+$/, ""));
     }
   };
 
+  const closeUploadModal = () => {
+    if (uploading) return;
+    setIsUploadModalOpen(false);
+    setUploadFile(null);
+    setUploadTitle("");
+  };
+
   const handleUpload = async (e) => {
     e.preventDefault();
-    if (!uploadFile || !uploadTitle) {
-      toast.error("Please select a file to upload.");
+    if (!uploadFile) {
+      toast.error("Please select a PDF file to upload.");
       return;
     }
+    if (!uploadTitle.trim()) {
+      toast.error("Please enter a title for the document.");
+      return;
+    }
+    if (!validateFile(uploadFile)) return;
+
     setUploading(true);
-    const formData = new FormData();
-    formData.append("file", uploadFile);
-    formData.append("title", uploadTitle);  
+    setUploadProgress(0);
+    setUploadStage("Uploading");
 
     try {
-        await documentService.uploadDocument(formData);
-        toast.success("Document uploaded successfully.");
+        const res = await documentService.uploadDocument(
+          uploadFile,
+          uploadTitle.trim(),
+          (percentage) => {
+            setUploadProgress(percentage);
+            if (percentage >= 100) setUploadStage("Extracting text");
+          }
+        );
+        const created = res?.data;
+        if (created?.status === "failed") {
+          toast.error("Uploaded, but no text could be extracted from this PDF (it may be scanned images). AI features won't work for it.", { duration: 6000 });
+        } else {
+          toast.success("Document uploaded and ready to study.");
+        }
         setIsUploadModalOpen(false);
         setUploadFile(null);
         setUploadTitle("");
         setLoading(true);
         fetchDocuments();
     } catch (error) {
-        toast.error("Failed to upload document.");
+        toast.error(getErrorMessage(error, "Failed to upload document."));
     } finally {
         setUploading(false);
+        setUploadProgress(0);
+        setUploadStage("");
     }
   };
 
@@ -95,7 +140,7 @@ const DocumentListPage = () => {
       await documentService.deleteDocument(docId);
       toast.success(`Document "${docTitle}" deleted successfully.`);
     } catch (error) {
-      toast.error(error?.message || "Failed to delete document. Restoring list...");
+      toast.error(getErrorMessage(error, "Failed to delete document. Restoring list..."));
       // Re-fetch documents to restore state
       setLoading(true);
       await fetchDocuments();
@@ -191,7 +236,8 @@ const DocumentListPage = () => {
                 {/* Close Button */}
                 <button
                   type="button"
-                  onClick={() => setIsUploadModalOpen(false)}
+                  onClick={closeUploadModal}
+                  disabled={uploading}
                   className="absolute top-6 right-6 inline-flex h-9 w-9 items-center justify-center rounded-full border border-indigo-200 bg-white text-indigo-600 shadow-sm transition-colors hover:bg-indigo-50 hover:text-indigo-700"
                 >
                   <X className='w-5 h-5' strokeWidth={2.25} />
@@ -238,7 +284,8 @@ const DocumentListPage = () => {
                               type="file"
                               className='absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10'
                               onChange={handleFileChange}
-                              accept=".pdf"
+                              disabled={uploading}
+                              accept="application/pdf,.pdf"
                             />
 
                             <div className='flex flex-col items-center justify-center py-10 px-6'>
@@ -265,6 +312,14 @@ const DocumentListPage = () => {
                                 <p className='text-xs text-indigo-600/70'>
                                     PDF files only. Max size 10MB.
                                 </p>
+                                {uploading && (
+                                  <div className='w-full mt-4 h-1.5 bg-indigo-100 rounded-full overflow-hidden'>
+                                    <div
+                                      className={`h-full bg-gradient-to-r from-indigo-500 to-purple-600 transition-all duration-300 ${uploadStage !== "Uploading" ? "animate-pulse" : ""}`}
+                                      style={{ width: `${uploadStage === "Uploading" ? uploadProgress : 100}%` }}
+                                    />
+                                  </div>
+                                )}
                             </div>
                         </div>
                     </div>
@@ -274,7 +329,7 @@ const DocumentListPage = () => {
                     <div className='flex gap-3 pt-2'> 
                         <button
                             type="button"
-                            onClick={() => setIsUploadModalOpen(false)}
+                            onClick={closeUploadModal}
                             disabled={uploading}
                             className='flex-1 h-11 px-4 border-2 border-indigo-200 rounded-xl bg-white text-indigo-700 text-sm font-semibold hover:bg-indigo-50 hover:border-indigo-300 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed'
                         >
@@ -287,9 +342,10 @@ const DocumentListPage = () => {
                         >
                             {uploading ? (
                                 <span className='flex items-center justify-center gap-2'>
-                                    <div className='w-4 h-4 border-2 border-white/30 border-t-white/30 rounded-full animate-spin' />
-                                        Uploading...
-            
+                                    <div className='w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin' />
+                                    {uploadStage === "Uploading" && uploadProgress > 0
+                                      ? `Uploading ${uploadProgress}%`
+                                      : `${uploadStage || "Uploading"}...`}
                                 </span>
                             ) : (
                                 "Upload Document"
@@ -331,7 +387,7 @@ const DocumentListPage = () => {
                 >
                   {deleting ? (
                     <span className='flex items-center justify-center gap-2'>
-                      <div className='w-4 h-4 border-2 border-white/30 border-t-white/30 rounded-full animate-spin' />
+                      <div className='w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin' />
                       Deleting...
                     </span>
                   ) : (

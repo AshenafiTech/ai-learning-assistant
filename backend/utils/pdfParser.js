@@ -1,30 +1,18 @@
-import fs from 'fs/promises';
-import { PDFParse } from 'pdf-parse';
+import { extractText, getDocumentProxy } from 'unpdf';
 
 /**
- * Extract text content from a PDF file
- * @param {string} filePath - Path to the PDF file
- * @returns {Promise<{text: string, numPages: number }>}
+ * Extract text content from PDF bytes.
+ * @param {Uint8Array|ArrayBuffer|Buffer} data - Raw PDF bytes
+ * @returns {Promise<{text: string, numPages: number}>}
  */
-
-export const extractTextFromFile = async (filePath) => {
-    const dataBuffer = await fs.readFile(filePath);
-    const parser = new PDFParse({ data: dataBuffer });
+export const extractTextFromPdf = async (data) => {
+    const bytes = data instanceof Uint8Array ? new Uint8Array(data) : new Uint8Array(data);
+    const pdf = await getDocumentProxy(bytes);
 
     try {
-        const textResult = await parser.getText();
-        const infoResult = await parser.getInfo().catch(() => ({ info: {}, metadata: {}, total: textResult?.total ?? 0 }));
-
-        const text = textResult?.text || '';
-        const numPages = textResult?.total ?? infoResult?.total ?? textResult?.pages?.length ?? 0;
-        const info = infoResult?.info || {};
-        const metadata = infoResult?.metadata || {};
-
-        return { text, numPages, info, metadata };
-    } catch (error) {
-        console.error('Error extracting text from PDF:', error);
-        throw new Error('Error extracting text from PDF');
+        const { totalPages, text } = await extractText(pdf, { mergePages: true });
+        return { text: text || '', numPages: totalPages || 0 };
     } finally {
-        await parser.destroy().catch(() => {});
+        await pdf.destroy?.().catch?.(() => {});
     }
 };

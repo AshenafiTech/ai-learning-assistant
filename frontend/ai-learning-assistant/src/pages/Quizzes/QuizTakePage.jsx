@@ -151,9 +151,6 @@ const QuizTakePage = () => {
   }
 
   const currentQuestion = quiz.questions[currentQuestionIndex];
-  const isAnswered = selectedAnswers.hasOwnProperty(
-    currentQuestion._id || currentQuestion.id
-  );
   const answeredCount = Object.keys(selectedAnswers).length;
 
   return (
@@ -318,7 +315,8 @@ const QuizTakePage = () => {
       <div className="mt-0 flex items-center justify-center gap-3 flex-wrap">
         {quiz.questions.map((_, idx) => {
           const isCurrent = idx === currentQuestionIndex;
-          const isAnsweredQuestion = selectedAnswers.hasOwnProperty(
+          const isAnsweredQuestion = Object.hasOwn(
+            selectedAnswers,
             quiz.questions[idx]._id || quiz.questions[idx].id
           );
 

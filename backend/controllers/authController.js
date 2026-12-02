@@ -117,7 +117,7 @@ export const login = async (req, res, next) => {
 // @route GET /api/auth/profile
 // @access Private
 export const getProfile = async (req, res, next) => {
-    const user = await User.findById(req.user.id);
+    const user = req.user;
 
     res.status(200).json({
         success: true,
@@ -141,6 +141,20 @@ export const updateProfile = async (req, res, next) => {
         const { username, email, profileImage } = req.body;
 
         const user = await User.findById(req.user.id);
+
+        if ((username && username !== user.username) || (email && email !== user.email)) {
+            const conflict = await User.findOne({
+                _id: { $ne: user._id },
+                $or: [
+                    ...(username ? [{ username }] : []),
+                    ...(email ? [{ email }] : []),
+                ],
+            });
+            if (conflict) {
+                const message = conflict.email === email ? 'Email already registered' : 'Username already taken';
+                return res.status(400).json({ success: false, error: message, message, statusCode: 400 });
+            }
+        }
 
         if (username) user.username = username;
         if (email) user.email = email;
@@ -184,10 +198,11 @@ export const changePassword = async (req, res, next) => {
         const isMatch = await user.matchPassword(currentPassword);
 
         if (!isMatch) {
-            return res.status(401).json({
+            return res.status(400).json({
                 success: false,
                 error: "Current password is incorrect",
-                statusCode: 401,
+                message: "Current password is incorrect",
+                statusCode: 400,
             });
         }
 

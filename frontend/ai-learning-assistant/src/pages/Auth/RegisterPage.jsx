@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { BrainCircuit, Mail, Lock, ArrowRight } from 'lucide-react'
 import toast from 'react-hot-toast'
 import authService from '../../services/authService'
+import { useAuth } from '../../context/AuthContext'
 
 const RegisterPage = () => {
   const [username, setUsername] = useState('');
@@ -13,6 +14,7 @@ const RegisterPage = () => {
   const [focusedField, setFocusedField] = useState(null);
 
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -26,12 +28,19 @@ const RegisterPage = () => {
     setLoading(true);
 
     try {
-      await authService.register(username, email, password);
-      toast.success('Registered successfully');
-      navigate('/login');
+      const { token, user } = await authService.register(username, email, password);
+      toast.success('Account created successfully');
+      if (token && user) {
+        // Registration already returns a session token; skip the extra login step
+        login(user, token);
+        navigate('/dashboard');
+      } else {
+        navigate('/login');
+      }
     } catch (err) {
-      setError(err.message || 'Registration failed. Please try again.');
-      toast.error(err.message || 'Registration failed. Please try again.');
+      const msg = err?.error || err?.message || 'Registration failed. Please try again.';
+      setError(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
@@ -56,7 +65,7 @@ const RegisterPage = () => {
           </div>
 
           {/* Form */}
-          <div className='space-y-5'>
+          <form className='space-y-5' onSubmit={handleSubmit} noValidate>
             {/* Username Field */}
             <div className='space-y-2'>
               <label className='block text-xs font-semibold text-slate-700 uppercase tracking-wide'>
@@ -126,7 +135,7 @@ const RegisterPage = () => {
 
             {/* Submit Button */}
             <button
-              onClick={handleSubmit}
+              type='submit'
               disabled={loading}
               className='group relative w-full h-12 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white active:scale-[0.98] text-sm font-semibold rounded-xl transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-indigo-300/50 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 shadow-lg shadow-indigo-500/30 overflow-hidden'
             >
@@ -144,7 +153,7 @@ const RegisterPage = () => {
                 )}
               </span>
             </button>
-          </div>
+          </form>
         </div>
 
         {/* Footer */}

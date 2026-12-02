@@ -25,7 +25,7 @@ const ChatInterface = () => {
             try {
                 setInitialLoading(true);
                 const response = await aiService.getChatHistory(documentId);
-                setHistory(response);
+                setHistory(Array.isArray(response) ? response : []);
             } catch (error) {
                 console.error("Failed to load chat history:", error);
             } finally {
@@ -87,7 +87,7 @@ const ChatInterface = () => {
             console.error("Chat error:", error);
             const errorMessage = {
                 role: 'assistant',
-                content: "Sorry, something went wrong. Please try again.",
+                content: error?.error || error?.message || "Sorry, something went wrong. Please try again.",
                 timestamp: new Date(),
             };
             setHistory(prev => [...prev, errorMessage]);
@@ -185,7 +185,7 @@ const ChatInterface = () => {
                 <button
                     type='submit'
                     disabled={loading || !message.trim()}
-                    className='shrink-0 w-12 h-12 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white rounded-xl transition-all duration-200 flex items-center justify-center shadow-lg shadow-indigo-500/30 disable:opacity-50 disable:cursor-not-allowed active:scale-95'
+                    className='shrink-0 w-12 h-12 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white rounded-xl transition-all duration-200 flex items-center justify-center shadow-lg shadow-indigo-500/30 disabled:opacity-50 disabled:cursor-not-allowed active:scale-95'
                 >
                     <Send className="w-5 h-5" strokeWidth={2} />
                 </button>

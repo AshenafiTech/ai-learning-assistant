@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import Spinner from "../../components/common/Spinner";
 import progressService from "../../services/progressService";
 import toast from "react-hot-toast";
@@ -12,6 +13,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import StatCard from "../../components/common/StatCard";
+import { getErrorMessage } from "../../utils/errorMessage";
 
 const DashboardPage = () => {
   const [dashboardData, setDashboardData] = useState(null);
@@ -23,7 +25,7 @@ const DashboardPage = () => {
         const data = await progressService.getDashboardData();
         setDashboardData(data);
       } catch (error) {
-        toast.error("Failed to load dashboard data.");
+        toast.error(getErrorMessage(error, "Failed to load dashboard data."));
       } finally {
         setLoading(false);
       }
@@ -118,15 +120,16 @@ const DashboardPage = () => {
                 ...(dashboardData.recentActivities.quizzes || []).map(quiz => ({
                   id: quiz._id,
                   title: quiz.title,
-                  timestamp: quiz.lastAttempted,
+                  timestamp: quiz.completedAt || quiz.updatedAt || quiz.createdAt,
                   type: "quiz",
-                  link: `/quizzes/${quiz._id}`,
+                  completed: Boolean(quiz.completedAt),
+                  link: quiz.completedAt ? `/quizzes/${quiz._id}/results` : `/quizzes/${quiz._id}`,
                 }))
               ]
-              .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
+              .sort((a, b) => (new Date(b.timestamp).getTime() || 0) - (new Date(a.timestamp).getTime() || 0))
               .slice(0, 5)
-              .map((activity, index) => (
-                <div key={activity.id} className="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl hover:bg-slate-100 transition-colors">
+              .map((activity) => (
+                <div key={`${activity.type}-${activity.id}`} className="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl hover:bg-slate-100 transition-colors">
                   <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
                     activity.type === "document" 
                       ? "bg-gradient-to-br from-violet-500 to-purple-600" 
@@ -141,16 +144,20 @@ const DashboardPage = () => {
                   <div className="flex-1">
                     <p className="font-semibold text-slate-900">{activity.title}</p>
                     <p className="text-sm text-slate-600">
-                      {activity.type === "document" ? "Document accessed" : "Quiz attempted"} • 
-                      {new Date(activity.timestamp).toLocaleDateString()}
+                      {activity.type === "document"
+                        ? "Document accessed"
+                        : activity.completed ? "Quiz completed" : "Quiz created"}
+                      {activity.timestamp && !Number.isNaN(new Date(activity.timestamp).getTime())
+                        ? ` • ${new Date(activity.timestamp).toLocaleDateString()}`
+                        : ""}
                     </p>
                   </div>
-                  <a
-                    href={activity.link}
+                  <Link
+                    to={activity.link}
                     className="px-4 py-2 bg-violet-100 text-violet-700 hover:bg-violet-200 rounded-xl text-sm font-medium transition-colors"
                   >
                     View
-                  </a>
+                  </Link>
                 </div>
               ))}
             </div>

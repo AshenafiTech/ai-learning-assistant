@@ -5,16 +5,11 @@ import { useAuth } from "../../context/AuthContext";
 import {
   LayoutDashboard,
   FileText,
+  BookOpen,
   User,
   LogOut,
   GraduationCap,
   X,
-  BarChart2,
-  MessageCircle,
-  Users,
-  Settings,
-  Bell,
-  Bot,
 } from "lucide-react";
 
 const Sidebar = ({ isSidebarOpen, toggleSidebar }) => {
@@ -23,23 +18,19 @@ const Sidebar = ({ isSidebarOpen, toggleSidebar }) => {
 
   const handleLogout = () => {
     logout();
-    navigate("/login");
+  };
+
+  // Only close the drawer when it is actually open (mobile); toggling on desktop
+  // would leave it "open" and flash the overlay when resizing down.
+  const closeSidebar = () => {
+    if (isSidebarOpen && toggleSidebar) toggleSidebar();
   };
 
   const navLinks = [
     { to: "/dashboard", icon: LayoutDashboard, text: "Dashboard" },
     { to: "/documents", icon: FileText, text: "Documents" },
+    { to: "/flashcards", icon: BookOpen, text: "Flashcards" },
     { to: "/profile", icon: User, text: "Profile" },
-  ];
-
-  // Potential future features
-  const potentialLinks = [
-    { to: "/analytics", icon: BarChart2, text: "Analytics" },
-    { to: "/ai-tutor", icon: Bot, text: "AI Tutor" },
-    { to: "/groups", icon: Users, text: "Study Groups" },
-    { to: "/messages", icon: MessageCircle, text: "Messages" },
-    { to: "/notifications", icon: Bell, text: "Notifications" },
-    { to: "/settings", icon: Settings, text: "Settings" },
   ];
   return (
     <>
@@ -62,7 +53,7 @@ const Sidebar = ({ isSidebarOpen, toggleSidebar }) => {
             type="button"
             onClick={() => {
               navigate("/dashboard");
-              if (toggleSidebar) toggleSidebar();
+              closeSidebar();
             }}
             className="flex items-center gap-3"
           >
@@ -96,7 +87,7 @@ const Sidebar = ({ isSidebarOpen, toggleSidebar }) => {
             <NavLink
               key={link.to}
               to={link.to}
-              onClick={toggleSidebar}
+              onClick={closeSidebar}
               className={({ isActive }) =>
                 `flex items-center gap-3 px-4 py-2.5 text-sm rounded-xl text-sm font-semi-medium 
                             transition-all duration-200 ${
@@ -121,39 +112,6 @@ const Sidebar = ({ isSidebarOpen, toggleSidebar }) => {
             </NavLink>
           ))}
 
-          {/* Divider for potential features */}
-          <div className="my-6 border-t border-indigo-100/60" />
-          <div className="text-xs font-semibold text-indigo-400 px-4 pb-2 pt-1 tracking-wide uppercase">
-            More
-          </div>
-          {potentialLinks.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              onClick={toggleSidebar}
-              className={({ isActive }) =>
-                `flex items-center gap-3 px-4 py-2.5 text-sm rounded-xl text-sm font-semi-medium 
-                  transition-all duration-200 ${
-                    isActive
-                      ? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg shadow-indigo-500/30"
-                      : "text-indigo-700 hover:bg-indigo-50 hover:text-indigo-900"
-                  }`
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  <link.icon
-                    size={18}
-                    strokeWidth={2.5}
-                    className={`transition-transform duration-200 ${
-                      isActive ? "" : "group-hover:translate-x-110"
-                    }`}
-                  />
-                  {link.text}
-                </>
-              )}
-            </NavLink>
-          ))}
         </nav>
 
         {/* Logout Button */}

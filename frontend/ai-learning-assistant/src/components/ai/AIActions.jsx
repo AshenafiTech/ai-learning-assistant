@@ -39,7 +39,7 @@ const AIActions = () => {
       setIsModalOpen(true);
       toast.success("Summary generated successfully!");
     } catch (error) {
-      toast.error(error.message || "Failed to generate summary.");
+      toast.error(error?.error || error?.message || "Failed to generate summary.");
     } finally {
       setLoadingAction(null);
     }
@@ -70,7 +70,7 @@ const AIActions = () => {
       setConcept("");
       toast.success("Concept explained successfully!");
     } catch (error) {
-      toast.error(error.message || "Failed to explain concept.");
+      toast.error(error?.error || error?.message || "Failed to explain concept.");
     } finally {
       setLoadingAction(null);
     }

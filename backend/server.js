@@ -1,10 +1,9 @@
 import dotenv from "dotenv";
-dotenv.config();
+dotenv.config({ path: [".env.local", ".env"], quiet: true });
 
 import express from "express";
 import cors from "cors";
-import path from "path";
-import { fileURLToPath } from "url";
+import mongoose from "mongoose";
 import errorHandler from "./middleware/errorHandler.js";
 import connectDB from "./config/db.js";
 
@@ -15,47 +14,57 @@ import aiRoutes from "./routes/aiRoutes.js";
 import quizRoutes from "./routes/quizRoutes.js";
 import progressRoutes from "./routes/progressRoutes.js";
 
-// ES6 module __dirname alternative
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-// Initialize Express app
 const app = express();
-
-// Connect to Database
-connectDB();
 
 // CORS configuration (supports comma-separated FRONTEND_URLS)
 const allowedOrigins = (process.env.FRONTEND_URLS || "*")
   .split(",")
-  .map((origin) => origin.trim())
+  .map((origin) => origin.trim().replace(/\/$/, ""))
   .filter(Boolean);
 
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin) return callback(null, true); // Allow mobile clients / curl
+      if (!origin) return callback(null, true); // Allow curl / server-to-server
       if (allowedOrigins.includes("*")) return callback(null, true);
-      const isAllowed = allowedOrigins.some((allowed) => allowed === origin);
-      return callback(isAllowed ? null : new Error("Not allowed by CORS"), isAllowed);
+      return callback(null, allowedOrigins.includes(origin));
     },
-    methods: ["GET", "POST", "PUT", "DELETE"],
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
-    credentials: !allowedOrigins.includes("*"),
   })
 );
-app.use(express.json());
+app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true }));
 
-// Static folder for uploads
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
-
-// Health check
-app.get("/health", (req, res) => {
-  res.status(200).json({ status: "ok" });
+// Health check: reports whether the database is reachable
+app.get("/health", async (req, res) => {
+  try {
+    await connectDB();
+    res.status(200).json({ status: "ok", database: "connected" });
+  } catch (error) {
+    res.status(503).json({ status: "error", database: "unavailable", error: error.message });
+  }
 });
 
-// Routes
+app.get("/", (req, res) => {
+  res.json({ name: "AI Learning Assistant API", status: "ok" });
+});
+
+// Ensure the database is connected before any API route runs
+app.use("/api", async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    res.status(503).json({
+      success: false,
+      error: "Database unavailable. Please try again shortly.",
+      message: "Database unavailable. Please try again shortly.",
+      statusCode: 503,
+    });
+  }
+});
+
 app.use("/api/auth", authRoutes);
 app.use("/api/documents", documentRoutes);
 app.use("/api/flashcards", flashcardRoutes);
@@ -63,24 +72,31 @@ app.use("/api/ai", aiRoutes);
 app.use("/api/quizzes", quizRoutes);
 app.use("/api/progress", progressRoutes);
 
-app.use(errorHandler);
-
 // 404 Handler
 app.use((req, res) => {
   res.status(404).json({
     success: false,
     error: "Route not found",
-    status: 404,
+    message: "Route not found",
+    statusCode: 404,
   });
 });
 
-// Start Server
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log(`Server running in ${process.env.NODE_ENV} mode on port ${PORT}`);
-});
+app.use(errorHandler);
+
+// Local development: start a server. On Vercel the exported app is used directly.
+if (!process.env.VERCEL) {
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => {
+    console.log(`Server running in ${process.env.NODE_ENV || "development"} mode on port ${PORT}`);
+    connectDB().catch(() => {});
+  });
+}
 
 process.on("unhandledRejection", (err) => {
-  console.log(`Error: ${err.message}`);
-  process.exit(1);
+  console.error("Unhandled rejection:", err?.message || err);
 });
+
+mongoose.set("strictQuery", true);
+
+export default app;

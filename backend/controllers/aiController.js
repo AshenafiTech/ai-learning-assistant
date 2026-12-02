@@ -2,55 +2,46 @@ import Document from '../models/Document.js';
 import Flashcard from '../models/Flashcard.js';
 import Quiz from '../models/Quiz.js';
 import ChatHistory from '../models/ChatHistory.js';
-import * as geminiService from '../utils/geminiService.js';
+import * as aiService from '../utils/aiService.js';
 import { chunkText, findRelevantChunks } from '../utils/textChunker.js';
+import { httpError } from '../utils/httpError.js';
+
+const clampInt = (value, fallback, min, max) => {
+    const n = parseInt(value, 10);
+    if (Number.isNaN(n)) return fallback;
+    return Math.min(max, Math.max(min, n));
+};
+
+// Load a ready document owned by the current user, with its text
+const loadReadyDocument = async (documentId, userId) => {
+    if (!documentId) throw httpError(400, 'Please provide documentId');
+
+    const document = await Document.findOne({ _id: documentId, userId, status: 'ready' });
+    if (!document) throw httpError(404, 'Document not found or not processed yet');
+
+    if (!(document.extractedText || '').trim()) {
+        throw httpError(422, 'This document has no readable text to study from');
+    }
+    return document;
+};
+
+const getChunks = (document) =>
+    document.chunks?.length ? document.chunks : chunkText(document.extractedText || '', 500, 50);
 
 // @desc Generate flashcards for a document
 // @route POST /api/ai/generate-flashcards
 // @access Private
 export const generateFlashcards = async (req, res, next) => {
     try {
-        const { documentId, count = 10 } = req.body;   
-        
-        if (!documentId) {
-            return res.status(400).json({ 
-                success: false, 
-                error: 'Please provide documentId',
-                status: 400,
-            });
+        const { documentId } = req.body;
+        const count = clampInt(req.body.count, 10, 1, 30);
+        const document = await loadReadyDocument(documentId, req.user._id);
+
+        const cards = await aiService.generateFlashcards(document.extractedText, count);
+        if (cards.length === 0) {
+            throw httpError(502, 'The AI did not return any flashcards. Please try again.');
         }
 
-        // Fetch document
-        const document = await Document.findOne({ 
-            _id: documentId,
-            userId: req.user._id,
-            status: 'ready',
-        });
-
-        if (!document) {
-            return res.status(404).json({ 
-                success: false, 
-                error: 'Document not found or not processed yet',
-                status: 404,
-            });
-        }
-
-        const sourceText = document.extractedText || '';
-        if (!sourceText.trim()) {
-            return res.status(422).json({
-                success: false,
-                error: 'Document has no extracted text to generate flashcards',
-                status: 422,
-            });
-        }
-
-        // Generate flashcards using Gemini AI
-        const cards = await geminiService.generateFlashcards(
-            sourceText, 
-            parseInt(count)
-        );
-
-        // Save flashcards to DB
         const flashcardSet = await Flashcard.create({
             userId: req.user._id,
             documentId: document._id,
@@ -66,10 +57,10 @@ export const generateFlashcards = async (req, res, next) => {
         res.status(201).json({
             success: true,
             data: flashcardSet,
-            message: `Flashcards generated successfully` 
+            message: `${cards.length} flashcards generated successfully`,
         });
     } catch (error) {
-        next(error);    
+        next(error);
     }
 };
 
@@ -78,66 +69,32 @@ export const generateFlashcards = async (req, res, next) => {
 // @access Private
 export const generateQuiz = async (req, res, next) => {
     try {
-        const { documentId, numQuestions = 5, title } = req.body;  
-        
-        if (!documentId) {
-            return res.status(400).json({ 
-                success: false, 
-                error: 'Please provide documentId',
-                status: 400,
-            });
+        const { documentId, title } = req.body;
+        const numQuestions = clampInt(req.body.numQuestions, 5, 1, 20);
+        const document = await loadReadyDocument(documentId, req.user._id);
+
+        const questions = await aiService.generateQuiz(document.extractedText, numQuestions);
+        if (questions.length === 0) {
+            throw httpError(502, 'The AI did not return any valid questions. Please try again.');
         }
 
-        // Fetch document
-        const document = await Document.findOne({ 
-            _id: documentId,
-            userId: req.user._id,
-            status: 'ready',
-        });
-
-        if (!document) {
-            return res.status(404).json({ 
-                success: false, 
-                error: 'Document not found or not processed yet',
-                status: 404,
-            });
-        }
-
-
-        const sourceText = document.extractedText || '';
-        if (!sourceText.trim()) {
-            return res.status(422).json({
-                success: false,
-                error: 'Document has no extracted text to generate quiz',
-                status: 422,
-            });
-        }
-
-        // Generate quiz using Gemini AI
-        const questions = await geminiService.generateQuiz(
-            document.extractedText, 
-            parseInt(numQuestions)
-        );
-
-        // Save quiz to DB
         const quiz = await Quiz.create({
             userId: req.user._id,
             documentId: document._id,
-            title: title || `${document.title} - Quiz`,
-            questions: questions,
+            title: (title && String(title).trim()) || `${document.title} - Quiz`,
+            questions,
             totalQuestions: questions.length,
             userAnswers: [],
-            score: 0,         
+            score: 0,
         });
 
         res.status(201).json({
             success: true,
             data: quiz,
-            message: `Quiz generated successfully` 
+            message: 'Quiz generated successfully',
         });
-
     } catch (error) {
-        next(error);    
+        next(error);
     }
 };
 
@@ -146,46 +103,20 @@ export const generateQuiz = async (req, res, next) => {
 // @access Private
 export const generateSummary = async (req, res, next) => {
     try {
-        const { documentId } = req.body; 
-        
-        if (!documentId) {
-            return res.status(400).json({ 
-                success: false, 
-                error: 'Please provide documentId',
-                status: 400,
-            });
-        }
-
-        // Fetch document
-        const document = await Document.findOne({ 
-            _id: documentId,
-            userId: req.user._id,
-            status: 'ready',
-        });
-
-        if (!document) {
-            return res.status(404).json({ 
-                success: false, 
-                error: 'Document not found or not processed yet',
-                statusCode: 404,
-            });
-        }
-
-        // Generate summary using Gemini AI
-        const summary = await geminiService.generateSummary(document.extractedText);
+        const document = await loadReadyDocument(req.body.documentId, req.user._id);
+        const summary = await aiService.generateSummary(document.extractedText);
 
         res.status(200).json({
             success: true,
             data: {
                 documentId: document._id,
                 title: document.title,
-                summary
+                summary,
             },
-            message: 'Summary generated successfully'
+            message: 'Summary generated successfully',
         });
-
     } catch (error) {
-        next(error);    
+        next(error);
     }
 };
 
@@ -194,68 +125,40 @@ export const generateSummary = async (req, res, next) => {
 // @access Private
 export const chat = async (req, res, next) => {
     try {
-        const { documentId, question } = req.body; 
-        
+        const { documentId } = req.body;
+        const question = typeof req.body.question === 'string' ? req.body.question.trim() : '';
         if (!documentId || !question) {
-            return res.status(400).json({ 
-                success: false, 
-                error: 'Please provide documentId and question',
-                status: 400,
-            });
+            throw httpError(400, 'Please provide documentId and question');
         }
 
-        // Fetch document
-        const document = await Document.findOne({ 
-            _id: documentId,
-            userId: req.user._id,
-            status: 'ready',
-        });
+        const document = await loadReadyDocument(documentId, req.user._id);
 
-        if (!document) {
-            return res.status(404).json({ 
-                success: false, 
-                error: 'Document not found or not processed yet',
-                statusCode: 404,
-            });
-        }
+        const relevantChunks = findRelevantChunks(getChunks(document), question, 4);
+        const chunkIndices = relevantChunks.map(c => c.chunkIndex);
 
-        // Build chunks from document text, then find the most relevant ones
-        const chunks = chunkText(document.extractedText || '', 500, 50);
-        const relevantChunks = findRelevantChunks(chunks, question, 3);
-        const chunkIndices = relevantChunks.map(c => c.chunkIndex)
-
-        // Get or Generate chat history
         let chatHistory = await ChatHistory.findOne({
             userId: req.user._id,
             documentId: document._id,
-        })
+        });
+
+        const answer = await aiService.chatWithContext(
+            question,
+            relevantChunks,
+            chatHistory?.messages || []
+        );
 
         if (!chatHistory) {
-            chatHistory = await ChatHistory.create({
+            chatHistory = new ChatHistory({
                 userId: req.user._id,
                 documentId: document._id,
-                messages: []
+                messages: [],
             });
         }
 
-        // Generate reponse using Gemini AI with context
-        const answer = await geminiService.chatWithContext(question, relevantChunks);
-
-        // Save chat message
-        chatHistory.messages.push({
-            role: 'user',
-            content: question,
-            timestamp: new Date(),
-            relevantChunks: []
-        },
-        {
-            role: 'assistant',
-            content: answer,
-            timestamp: new Date(),
-            relevantChunks: chunkIndices
-        }
-    );
-
+        chatHistory.messages.push(
+            { role: 'user', content: question, timestamp: new Date(), relevantChunks: [] },
+            { role: 'assistant', content: answer || '(no answer)', timestamp: new Date(), relevantChunks: chunkIndices }
+        );
         await chatHistory.save();
 
         res.status(200).json({
@@ -266,10 +169,10 @@ export const chat = async (req, res, next) => {
                 relevantChunks: chunkIndices,
                 chatHistoryId: chatHistory._id,
             },
-            message: 'Chat response generated successfully'
-        }); 
+            message: 'Chat response generated successfully',
+        });
     } catch (error) {
-        next(error);    
+        next(error);
     }
 };
 
@@ -278,37 +181,18 @@ export const chat = async (req, res, next) => {
 // @access Private
 export const explainConcept = async (req, res, next) => {
     try {
-        const { documentId, concept } = req.body; 
-        
+        const { documentId } = req.body;
+        const concept = typeof req.body.concept === 'string' ? req.body.concept.trim() : '';
         if (!documentId || !concept) {
-            return res.status(400).json({ 
-                success: false, 
-                error: 'Please provide documentId and concept',
-                status: 400,
-            });
+            throw httpError(400, 'Please provide documentId and concept');
         }
 
-        // Fetch document
-        const document = await Document.findOne({ 
-            _id: documentId,
-            userId: req.user._id,
-            status: 'ready',
-        });
+        const document = await loadReadyDocument(documentId, req.user._id);
 
-        if (!document) {
-            return res.status(404).json({ 
-                success: false, 
-                error: 'Document not found or not processed yet',
-                statusCode: 404,
-            });
-        }
-
-        // Find Relevant chunks for the concept
-        const relevantChunks = findRelevantChunks(document.chunks, concept, 3);
+        const relevantChunks = findRelevantChunks(getChunks(document), concept, 3);
         const context = relevantChunks.map(c => c.content).join('\n\n');
 
-        // Generate explanation using Gemini AI
-        const explanation = await geminiService.explainConcept(concept, context);
+        const explanation = await aiService.explainConcept(concept, context);
 
         res.status(200).json({
             success: true,
@@ -317,10 +201,10 @@ export const explainConcept = async (req, res, next) => {
                 explanation,
                 relevantChunks: relevantChunks.map(c => c.chunkIndex),
             },
-            message: ' Explanation generated successfully'
+            message: 'Explanation generated successfully',
         });
     } catch (error) {
-        next(error);    
+        next(error);
     }
 };
 
@@ -329,35 +213,17 @@ export const explainConcept = async (req, res, next) => {
 // @access Private
 export const getChatHistory = async (req, res, next) => {
     try {
-        const { documentId } = req.params;
-
-        if (!documentId) {
-            return res.status(400).json({ 
-                success: false, 
-                error: 'Please provide documentId',
-                status: 400,
-            });
-        }
-
         const chatHistory = await ChatHistory.findOne({
             userId: req.user._id,
-            documentId: documentId,
-        }).select('messages'); // Only retrieve the messages array
-
-        if (!chatHistory) {
-            return res.status(200).json({ 
-                success: true, 
-                data:[], // Return an empty array if no history
-                message: 'No chat history found for this document'
-            });
-        }
+            documentId: req.params.documentId,
+        }).select('messages');
 
         res.status(200).json({
             success: true,
-            data: chatHistory.messages,
-            message: 'Chat history retrieved successfully'
+            data: chatHistory?.messages || [],
+            message: chatHistory ? 'Chat history retrieved successfully' : 'No chat history found for this document',
         });
     } catch (error) {
-        next(error);    
+        next(error);
     }
 };

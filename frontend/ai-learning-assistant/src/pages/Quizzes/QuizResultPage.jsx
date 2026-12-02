@@ -34,7 +34,7 @@ const QuizResultPage = () => {
         const data = await quizService.getQuizResults(quizId);
         setResults(data);
       } catch (error) {
-        toast.error("Failed to load quiz results.");
+        toast.error(error?.error || error?.message || "Failed to load quiz results.");
       } finally {
         setLoading(false);
       }
@@ -45,7 +45,7 @@ const QuizResultPage = () => {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-[60hv]">
+      <div className="flex items-center justify-center min-h-[60vh]">
         <Spinner />
       </div>
     );
@@ -53,7 +53,7 @@ const QuizResultPage = () => {
 
   if (!results || !results.data) {
     return (
-      <div className="flex items-center justify-center min-h-[60hv]">
+      <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
           <p className="text-indigo-600/80 text-lg ">
             No results available for this quiz.
@@ -93,14 +93,18 @@ const QuizResultPage = () => {
     e.preventDefault();
     setGenerating(true);
     try {
-      const documentId = quiz.document._id;
+      const documentId = quiz.document?._id;
+      if (!documentId) {
+        toast.error("The source document for this quiz was deleted.");
+        return;
+      }
       await aiService.generateQuiz(documentId, { numQuestions });
       toast.success("New quiz generated successfully!");
       setIsGenerateModalOpen(false);
       // Navigate to document page to see the new quiz
       navigate(`/documents/${documentId}`);
     } catch (error) {
-      toast.error(error?.message || "Failed to generate new quiz.");
+      toast.error(error?.error || error?.message || "Failed to generate new quiz.");
       console.log(error);
     } finally {
       setGenerating(false);
@@ -112,7 +116,7 @@ const QuizResultPage = () => {
       {/* Back Button */}
       <div className="mb-6">
         <Link
-          to={`/documents/${quiz.document._id}`}
+          to={quiz.document?._id ? `/documents/${quiz.document._id}` : "/documents"}
           className="group inline-flex items-center gap-2 text-sm font-medium text-indigo-600 hover:text-indigo-700 transition-colors duration-200"
         >
           <ArrowLeft

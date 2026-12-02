@@ -16,7 +16,9 @@ export const API_PATHS = {
   },
 
   DOCUMENTS: {
-    UPLOAD: "/api/documents/upload",
+    // Step 1: browser -> Vercel Blob (token issued here); Step 2: register the blob URL
+    UPLOAD_TOKEN: "/api/documents/upload-token",
+    CREATE: "/api/documents",
     GET_DOCUMENTS: "/api/documents",
     GET_DOCUMENT_BY_ID: (id) => `/api/documents/${id}`,
     UPDATE_DOCUMENT: (id) => `/api/documents/${id}`,

@@ -13,12 +13,14 @@ import {
 } from "lucide-react";
 import toast from "react-hot-toast";
 import moment from "moment";
+import { Link } from "react-router-dom";
 
 import Modal from "../common/Modal";
 import Spinner from "../common/Spinner";
 import Flashcard from "./Flashcard";
 import flashcardService from "../../services/flashcardService";
 import aiService from "../../services/aiService";
+import { getErrorMessage } from "../../utils/errorMessage";
 
 const FlashcardManager = ({ documentId }) => {
   const [flashcards, setFlashcards] = useState([]);
@@ -37,9 +39,9 @@ const FlashcardManager = ({ documentId }) => {
       const response = await flashcardService.getFlashcardsForDocument(
         documentId
       );
-      setFlashcards(response.data);
+      setFlashcards(Array.isArray(response?.data) ? response.data : []);
     } catch (error) {
-      toast.error("Failed to load flashcards.");
+      toast.error(getErrorMessage(error, "Failed to load flashcards."));
       console.error(error);
     } finally {
       setLoading(false);
@@ -61,7 +63,7 @@ const FlashcardManager = ({ documentId }) => {
       toast.success("Flashcards generated successfully!");
       fetchFlashcardSets();
     } catch (error) {
-      toast.error("Failed to generate flashcards.");
+      toast.error(getErrorMessage(error, "Failed to generate flashcards."));
       console.error(error);
     } finally {
       setGenerating(false);
@@ -93,9 +95,8 @@ const FlashcardManager = ({ documentId }) => {
 
     try {
       await flashcardService.reviewFlashcard(currentCard._id, index);
-      toast.success("Flashcard marked as reviewed!");
     } catch (error) {
-      toast.error("Failed to mark flashcard as reviewed.");
+      console.error("Failed to mark flashcard as reviewed:", error);
     }
   };
 
@@ -114,7 +115,7 @@ const FlashcardManager = ({ documentId }) => {
       setFlashcards(updatedSets);
       setSelectedSet(updatedSets.find((set) => set._id === selectedSet._id));
     } catch (error) {
-      toast.error("Failed to toggle star on flashcard.");
+      toast.error(getErrorMessage(error, "Failed to toggle star on flashcard."));
     }
   };
 
@@ -134,7 +135,7 @@ const FlashcardManager = ({ documentId }) => {
       setSetToDelete(null);
       fetchFlashcardSets();
     } catch (error) {
-      toast.error("Failed to delete flashcard set.");
+      toast.error(getErrorMessage(error, "Failed to delete flashcard set."));
     } finally {
       setDeliting(false);
     }
@@ -155,18 +156,26 @@ const FlashcardManager = ({ documentId }) => {
     return (
       <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
         {/* Header: Back to Sets */}
-        <button
-          type="button"
-          onClick={() => setSelectedSet(null)}
-          className="group inline-flex items-center gap-2 text-sm font-medium text-indigo-600 hover:text-indigo-700 transition-all duration-200 hover:gap-3"
-        >
-          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-          Back to Sets
-        </button>
+        <div className="flex items-center justify-between gap-3 flex-wrap">
+          <button
+            type="button"
+            onClick={() => setSelectedSet(null)}
+            className="group inline-flex items-center gap-2 text-sm font-medium text-indigo-600 hover:text-indigo-700 transition-all duration-200 hover:gap-3"
+          >
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+            Back to Sets
+          </button>
+          <Link
+            to={`/documents/${documentId}/flashcards?set=${selectedSet._id}`}
+            className="text-sm font-medium text-cyan-700 hover:text-cyan-800 transition-colors"
+          >
+            Open study mode →
+          </Link>
+        </div>
 
         <div className="w-full max-w-4xl mx-auto px-2 sm:px-0">
           <div className="animate-in fade-in zoom-in-95 duration-300">
-            <Flashcard flashcard={currentCard} onToggleStar={handleToggleStar} />
+            <Flashcard key={currentCard._id} flashcard={currentCard} onToggleStar={handleToggleStar} />
           </div>
           
           <div className="mt-8 flex items-center gap-4 justify-center">

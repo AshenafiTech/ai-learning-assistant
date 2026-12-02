@@ -8,7 +8,7 @@ import Spinner from "../common/Spinner";
 import Button from "../common/Button";
 import Modal from "../common/Modal";
 import QuizCard from "./QuizCard";
-import EmptyState from "../common/EmptyState";
+import { getErrorMessage } from "../../utils/errorMessage";
 
 const QuizManager = ({ documentId }) => {
   const [quizzes, setQuizzes] = useState([]);
@@ -28,9 +28,10 @@ const QuizManager = ({ documentId }) => {
     setLoading(true);
     try {
       const data = await quizService.getQuizzesForDocument(documentId);
-      setQuizzes(data?.data ?? data ?? []);
+      const list = data?.data ?? data;
+      setQuizzes(Array.isArray(list) ? list : []);
     } catch (error) {
-      toast.error("Failed to fetch quizzes.");
+      toast.error(getErrorMessage(error, "Failed to fetch quizzes."));
       console.log(error);
     } finally {
       setLoading(false);
@@ -44,16 +45,17 @@ const QuizManager = ({ documentId }) => {
 
   const handleGenerateQuiz = async (e) => {
     e.preventDefault();
+    const count = Math.min(Math.max(parseInt(numQuestions, 10) || 5, 1), 20);
     setGenerating(true);
     setIsSuccess(false);
     try {
-      await aiService.generateQuiz(documentId, { numQuestions });
+      await aiService.generateQuiz(documentId, { numQuestions: count });
       setIsSuccess(true);
       toast.success("Quiz generated successfully!");
       setIsGenerateModalOpen(false);
       fetchQuizzes();
     } catch (error) {
-      toast.error("Failed to generate quiz.");
+      toast.error(getErrorMessage(error, "Failed to generate quiz."));
       console.log(error);
     } finally {
       setGenerating(false);
@@ -73,7 +75,7 @@ const QuizManager = ({ documentId }) => {
       setIsDeleteModalOpen(false);
       fetchQuizzes();
     } catch (error) {
-      toast.error("Failed to delete quiz.");
+      toast.error(getErrorMessage(error, "Failed to delete quiz."));
       console.log(error);
     } finally {
       setDeleting(false);
@@ -189,7 +191,7 @@ const QuizManager = ({ documentId }) => {
                 min={1}
                 max={20}
                 value={numQuestions}
-                onChange={(e) => setNumQuestions(parseInt(e.target.value, 10))}
+                onChange={(e) => setNumQuestions(e.target.value)}
                 onFocus={() => setFocusedInput(true)}
                 onBlur={() => setFocusedInput(false)}
                 className={`w-full h-12 px-4 border-2 rounded-xl text-slate-900 text-sm font-medium transition-all duration-300 ${

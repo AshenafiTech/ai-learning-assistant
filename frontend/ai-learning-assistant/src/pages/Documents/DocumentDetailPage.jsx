@@ -3,7 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import documentService from "../../services/documentService";
 import Spinner from "../../components/common/Spinner";
 import toast from "react-hot-toast";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft, ExternalLink, AlertTriangle } from "lucide-react";
 import PageHeader from "../../components/common/PageHeader";
 import Tabs from "../../components/common/Tabs";
 import ChatInterface from "../../components/chat/ChatInterface";
@@ -152,6 +152,15 @@ const DocumentDetailPage = () => {
         </Link>
       </div>
       <PageHeader title={document.title} />
+      {document.status === "failed" && (
+        <div className="mb-4 flex items-start gap-3 p-4 rounded-xl border border-amber-200 bg-amber-50 text-sm text-amber-800">
+          <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
+          <span>
+            We couldn't extract any text from this PDF (it may be a scanned image). You can still view it,
+            but chat, summaries, flashcards and quizzes need a PDF with selectable text.
+          </span>
+        </div>
+      )}
       <Tabs tabs={tabs} activeTab={activeTab} setActiveTab={setActiveTab} />
     </div>
   );

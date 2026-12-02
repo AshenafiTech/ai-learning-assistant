@@ -1,10 +1,16 @@
 import axios from 'axios';
-import { BASE_URL } from './apiPaths';
+import { BASE_URL, API_PATHS } from './apiPaths';
 
+// Requests where a 401 means "wrong credentials", not "session expired"
+const AUTH_ATTEMPT_PATHS = [
+    API_PATHS.AUTH.LOGIN,
+    API_PATHS.AUTH.REGISTER,
+    API_PATHS.AUTH.CHANGE_PASSWORD,
+];
 
 const axiosInstance = axios.create({
     baseURL: BASE_URL,
-    timeout: 80000, // 80 seconds timeout
+    timeout: 120000, // AI generation can take a while
     headers: {
         'Content-Type': 'application/json',
         Accept: "application/json",
@@ -32,6 +38,18 @@ axiosInstance.interceptors.response.use(
     },
     (error) => {
         if (error.response) {
+            const requestUrl = error.config?.url || '';
+            const isAuthAttempt = AUTH_ATTEMPT_PATHS.some((p) => requestUrl.includes(p));
+
+            // Expired/invalid session: clear it and send the user to log in again
+            if (error.response.status === 401 && !isAuthAttempt) {
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                if (window.location.pathname !== '/login') {
+                    window.location.href = '/login';
+                }
+            }
+
             if (error.response.status === 500) {
                 console.log('Server error occurred. Please try again later.');
             }

@@ -1,6 +1,7 @@
 import React from "react"
+import { Link } from "react-router-dom"
 import { useAuth } from "../../context/AuthContext"
-import { Bell, User, Menu } from "lucide-react"
+import { User, Menu } from "lucide-react"
 
 const Header = ({ toggleSidebar }) => {
     const { user } = useAuth();
@@ -22,17 +23,9 @@ const Header = ({ toggleSidebar }) => {
                 <div className=" hidden md:block"></div>
 
                 <div className="flex items-center gap-3">
-                    <button className="relative inline-flex items-center justify-center w-10
-                    w-10 h-10 text-indigo-600 hover:text-indigo-700
-                    hover:bg-indigo-50 rounded-xl transition-all duration-200 group">
-                        <Bell size={20} strokeWidth={2} className="group-hover:scale-110 transition-transform duration-200" />
-
-                        <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-cyan-500 rounded-full ring-2 ring-white"></span>
-                    </button>
-
                     {/* User Profile */}
-                    <div className="flex items-center gap-3 pl-3 border-l border-indigo-100/60">
-                        <div className="flex items-center gap-3 px-3 py-1.5 rounded-xl hover:bg-indigo-50/50 
+                    <div className="flex items-center gap-3">
+                        <Link to="/profile" className="flex items-center gap-3 px-3 py-1.5 rounded-xl hover:bg-indigo-50/50 
                         transition-colors duration-200">
                             <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 
                             flex items-center justify-center text-white shadow-md shadow-indigo-500/30 group-hover:shadow-lg 
@@ -41,13 +34,13 @@ const Header = ({ toggleSidebar }) => {
                             </div>
                             <div>
                                 <p className="text-sm font-semibold text-slate-900">
-                                    {user?.name || 'User'}
+                                    {user?.username || 'User'}
                                 </p>
                                 <p className="text-xs text-indigo-600/70">
-                                    {user?.email || 'user@example.com'}
+                                    {user?.email || ''}
                                 </p>
                             </div>
-                        </div>
+                        </Link>
                     </div>
                 </div>
             </div>

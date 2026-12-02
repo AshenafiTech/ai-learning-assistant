@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel
+
+# Local uploads (files now live in Vercel Blob)
+backend/uploads/
+
+# Build output / logs / OS files
+dist/
+*.log
+.DS_Store
+.env*
