@@ -5,6 +5,7 @@ import Flashcard from "../models/Flashcard.js";
 import Quiz from "../models/Quiz.js";
 import ChatHistory from "../models/ChatHistory.js";
 import StudyAsset from "../models/StudyAsset.js";
+import QuizAttempt from "../models/QuizAttempt.js";
 import Usage from "../models/Usage.js";
 import ReviewLog from "../models/ReviewLog.js";
 import { deleteBlobsQuietly } from "../utils/blob.js";
@@ -184,6 +185,7 @@ export const deleteAccount = async (req, res, next) => {
             Quiz.deleteMany({ userId }),
             ChatHistory.deleteMany({ userId }),
             StudyAsset.deleteMany({ userId }),
+            QuizAttempt.deleteMany({ userId }),
             Usage.deleteMany({ key: `u:${userId}` }),
             ReviewLog.deleteMany({ userId }),
         ]);

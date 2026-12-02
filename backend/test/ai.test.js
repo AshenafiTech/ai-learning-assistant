@@ -53,8 +53,10 @@ describe('AI study tools', () => {
         const results = await api.get(`/api/quizzes/${quizId}/results`).set(auth);
         expect(results.body.data.results[3]).toMatchObject({ correctAnswer: 'Delta', selectedAnswer: 'Alpha', isCorrect: false });
 
+        // Still hidden afterwards: the quiz can be retaken (answers come with an attempt's results)
         const afterSubmit = await api.get(`/api/quizzes/quiz/${quizId}`).set(auth);
-        expect(afterSubmit.body.data.questions[0].correctAnswer).toBe('Alpha');
+        expect(afterSubmit.body.data.questions[0].correctAnswer).toBeUndefined();
+        expect(afterSubmit.body.data).toMatchObject({ attemptCount: 1, bestScore: 75 });
 
         const all = await api.get('/api/quizzes').set(auth);
         expect(all.status).toBe(200);

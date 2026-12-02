@@ -65,6 +65,15 @@ them, and the server sends the cited sources with a verbatim supporting quote (`
 chips that open the quote and jump to the page in the in-app PDF viewer. `POST /api/ai/chat` is the same without streaming.
 Summaries are saved per document and language (`StudyAsset`), so reopening one costs no AI quota.
 
+## Quizzes
+Quizzes are generated with options (`POST /api/ai/generate-quiz`: question count, types `mcq`/`truefalse`/`short`,
+difficulty, topic, and `focus: 'weak'` to target questions the student missed and flashcards they keep forgetting); each
+question records its PDF page. Every try is a `QuizAttempt` (`/api/quizzes/:id/attempts`): practice attempts grade each
+answer at once, exam attempts save answers (optional time limit) and grade on submit; an unfinished attempt resumes after
+a refresh, and quizzes can be retaken. Short answers are graded by AI in one batched call, with an automatic word-overlap
+fallback when AI is unavailable. Results offer "explain my mistake" (AI, citing pages, saved) and turning missed questions
+into a flashcard deck. Older completed quizzes are converted into an attempt the first time they're opened.
+
 ## AI models and quota
 The app uses `AI_MODEL` (default `gemini-3.5-flash-lite`) and falls back through `AI_MODEL_FALLBACKS`
 (default `gemini-3.1-flash-lite,gemini-2.5-flash-lite,gemini-3.5-flash`) when a model is out of quota (429) or

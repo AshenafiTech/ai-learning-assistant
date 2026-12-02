@@ -11,6 +11,18 @@ const flashcardSchema = new mongoose.Schema({
         ref: 'Document',
         required: true,
     },
+    // Optional name (e.g. a deck made from missed quiz questions); unnamed decks show their date
+    title: {
+        type: String,
+        trim: true,
+        maxlength: 200,
+    },
+    // Where the deck came from, when it was made from a quiz
+    sourceQuizId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Quiz',
+        default: null,
+    },
     cards: [
         {
             question: { type: String, required: true },

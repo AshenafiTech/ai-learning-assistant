@@ -17,15 +17,28 @@ const quizSchema = new mongoose.Schema({
         trim: true
     },
     questions: [{
+        // mcq: 4 options; truefalse: 2 options (in the quiz's language); short: typed answer
+        type: {
+            type: String,
+            enum: ['mcq', 'truefalse', 'short'],
+            default: 'mcq'
+        },
         question: {
             type: String,
             required: true
         },
         options: {
             type: [String],
-            required: true,
-            validate: [array => array.length === 4, 'There must be exactly 4 options']
+            default: [],
+            validate: {
+                validator: function (options) {
+                    const expected = { mcq: 4, truefalse: 2, short: 0 }[this.type || 'mcq'];
+                    return options.length === expected;
+                },
+                message: 'Wrong number of options for this question type',
+            },
         },
+        // The correct option, or for short answers a model answer used for grading
         correctAnswer: {
             type: String,
             required: true
@@ -38,8 +51,29 @@ const quizSchema = new mongoose.Schema({
             type: String,
             enum: ['easy', 'medium', 'hard'],
             default: 'medium'
+        },
+        // PDF page the question is based on (null for documents without pages)
+        page: {
+            type: Number,
+            default: null
         }
     }],
+    // How the quiz was generated
+    settings: {
+        difficulty: { type: String, enum: ['mixed', 'easy', 'medium', 'hard'], default: 'mixed' },
+        types: { type: [String], default: undefined },
+        topic: { type: String, default: '' },
+        focus: { type: String, enum: ['all', 'weak'], default: 'all' },
+    },
+    // Attempts (QuizAttempt); score/completedAt/userAnswers mirror the latest completed attempt
+    attemptCount: {
+        type: Number,
+        default: 0
+    },
+    bestScore: {
+        type: Number,
+        default: null
+    },
     userAnswers: [{
         questionIndex: {
             type: Number,
@@ -47,7 +81,7 @@ const quizSchema = new mongoose.Schema({
         },
         selectedAnswer: {
             type: String,
-            required: true
+            default: '' // empty when the question was left unanswered
         },
         isCorrect: {
             type: Boolean,

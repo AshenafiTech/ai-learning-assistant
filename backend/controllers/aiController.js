@@ -5,7 +5,9 @@ import { createUIMessageStream, generateId, pipeUIMessageStreamToResponse, toUIM
 import ChatHistory from '../models/ChatHistory.js';
 import StudyAsset from '../models/StudyAsset.js';
 import * as aiService from '../utils/aiService.js';
-import { chunkText, findRelevantChunks, selectContext } from '../utils/textChunker.js';
+import { findRelevantChunks, selectContext } from '../utils/textChunker.js';
+import { getChunks, loadReadyDocument, studyText } from '../utils/documentText.js';
+import { weakSpotsFor } from '../utils/weakSpots.js';
 import { citedSources, publicSource, stripCitations, toSources } from '../utils/citations.js';
 import { httpError } from '../utils/httpError.js';
 
@@ -14,22 +16,6 @@ const clampInt = (value, fallback, min, max) => {
     if (Number.isNaN(n)) return fallback;
     return Math.min(max, Math.max(min, n));
 };
-
-// Load a ready document owned by the current user, with its text
-const loadReadyDocument = async (documentId, userId) => {
-    if (!documentId) throw httpError(400, 'Please provide documentId');
-
-    const document = await Document.findOne({ _id: documentId, userId, status: 'ready' });
-    if (!document) throw httpError(404, 'Document not found or not processed yet');
-
-    if (!(document.extractedText || '').trim()) {
-        throw httpError(422, 'This document has no readable text to study from');
-    }
-    return document;
-};
-
-const getChunks = (document) =>
-    document.chunks?.length ? document.chunks : chunkText(document.extractedText || '', 500, 50);
 
 // @desc Generate flashcards for a document
 // @route POST /api/ai/generate-flashcards
@@ -70,13 +56,30 @@ export const generateFlashcards = async (req, res, next) => {
 // @desc Generate quiz for a document
 // @route POST /api/ai/generate-quiz
 // @access Private
+const QUESTION_TYPES = ['mcq', 'truefalse', 'short'];
+const DIFFICULTIES = ['mixed', 'easy', 'medium', 'hard'];
+
 export const generateQuiz = async (req, res, next) => {
     try {
         const { documentId, title } = req.body;
         const numQuestions = clampInt(req.body.numQuestions, 5, 1, 20);
-        const document = await loadReadyDocument(documentId, req.user._id);
+        const types = Array.isArray(req.body.types)
+            ? [...new Set(req.body.types.filter((t) => QUESTION_TYPES.includes(t)))]
+            : ['mcq'];
+        if (!types.length) throw httpError(400, 'Choose at least one question type');
+        const difficulty = DIFFICULTIES.includes(req.body.difficulty) ? req.body.difficulty : 'mixed';
+        const topic = typeof req.body.topic === 'string' ? req.body.topic.trim().slice(0, 200) : '';
+        const focus = req.body.focus === 'weak' ? 'weak' : 'all';
 
-        const questions = await aiService.generateQuiz(document.extractedText, numQuestions, { language: req.user.language });
+        const document = await loadReadyDocument(documentId, req.user._id);
+        const weakSpots = focus === 'weak' ? await weakSpotsFor(req.user._id, document._id) : [];
+        if (focus === 'weak' && !weakSpots.length) {
+            throw httpError(400, 'No weak spots yet: take a quiz or review some flashcards for this document first.');
+        }
+
+        const questions = await aiService.generateQuiz(studyText(document, topic), {
+            count: numQuestions, types, difficulty, topic, weakSpots, language: req.user.language,
+        });
         if (questions.length === 0) {
             throw httpError(502, 'The AI did not return any valid questions. Please try again.');
         }
@@ -84,14 +87,15 @@ export const generateQuiz = async (req, res, next) => {
         const quiz = await Quiz.create({
             userId: req.user._id,
             documentId: document._id,
-            title: (title && String(title).trim()) || `${document.title} - Quiz`,
+            title: (title && String(title).trim().slice(0, 200)) || `${document.title} - Quiz`,
             questions,
             totalQuestions: questions.length,
+            settings: { difficulty, types, topic, focus },
             userAnswers: [],
             score: 0,
         });
 
-        // Don't reveal answers until the quiz is submitted
+        // Don't reveal answers: they come with the results of an attempt
         const { questions: fullQuestions, ...quizData } = quiz.toObject();
         res.status(201).json({
             success: true,

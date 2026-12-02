@@ -117,6 +117,33 @@ const respond = (text) => {
             })),
         });
     }
+    if (/quiz questions that test understanding/.test(text)) {
+        const count = Number(text.match(/Create exactly (\d+)/)?.[1] || 3);
+        const types = ['mcq', 'truefalse', 'short'].filter((t) => text.includes(`("${t}")`));
+        const page = /\[Page 1\]/.test(text) ? 1 : null;
+        return JSON.stringify({
+            questions: Array.from({ length: count }, (_, i) => {
+                const type = types[i % types.length] || 'mcq';
+                const base = { type, question: `Question ${i + 1}?`, explanation: `Because of reason ${i + 1}.`, difficulty: 'medium', page };
+                if (type === 'truefalse') return { ...base, isTrue: i % 2 === 0 };
+                if (type === 'short') return { ...base, answer: 'Threads of a process share its memory and open files.' };
+                return { ...base, options: ['Alpha', 'Beta', 'Gamma', 'Delta'], correctOptionIndex: i % 4 };
+            }),
+        });
+    }
+    if (/Grade a student's short answers/.test(text)) {
+        const answers = [...text.matchAll(/#(\d+)\nQuestion:[^\n]*\nModel answer:[^\n]*\nStudent answer: ([^\n]*)/g)];
+        return JSON.stringify({
+            grades: answers.map(([, index, response]) => ({
+                index: Number(index),
+                grade: /memory/i.test(response) ? 'correct' : /thread/i.test(response) ? 'partial' : 'incorrect',
+                feedback: `Feedback for answer ${index}.`,
+            })),
+        });
+    }
+    if (/Help them understand their mistake/.test(text)) {
+        return 'Threads share their process memory [S1]. That is why the answer is correct [S1].';
+    }
     if (/multiple-choice questions/.test(text)) {
         const count = Number(text.match(/Create exactly (\d+)/)?.[1] || 3);
         return JSON.stringify({

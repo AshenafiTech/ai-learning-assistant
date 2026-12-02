@@ -188,11 +188,38 @@ ${clip(text, 60000)}`,
     }
 };
 
+export const TRUE_FALSE_LABELS = { en: ['True', 'False'], am: ['እውነት', 'ሐሰት'] };
+
+const QUESTION_TYPE_RULES = {
+    mcq: 'multiple choice ("mcq"): exactly 4 distinct, plausible options with exactly one correct; vary its position',
+    truefalse: 'true/false ("truefalse"): a clear statement that is definitely true or definitely false per the text; set isTrue',
+    short: 'short answer ("short"): answerable in 1-3 sentences; put a model answer in "answer"',
+};
+
+const DIFFICULTY_RULES = {
+    easy: 'All questions easy: recall of key facts and definitions.',
+    medium: 'All questions medium: understanding and applying ideas, not just recall.',
+    hard: 'All questions hard: analysis, comparison, multi-step reasoning or applying ideas to new cases.',
+    mixed: 'Mix difficulties: some easy, mostly medium, a few hard.',
+};
+
 /**
- * Generate multiple-choice quiz questions from document text.
- * @returns {Promise<Array<{question: string, options: string[], correctAnswer: string, explanation: string, difficulty: string}>>}
+ * Generate quiz questions from document text.
+ * @param {string} text - document text; PDFs carry "[Page N]" markers
+ * @param {object} options
+ * @param {number} options.count
+ * @param {Array<'mcq'|'truefalse'|'short'>} [options.types]
+ * @param {'mixed'|'easy'|'medium'|'hard'} [options.difficulty]
+ * @param {string} [options.topic] - only ask about this
+ * @param {string[]} [options.weakSpots] - questions/cards the student got wrong: target these ideas
+ * @returns {Promise<Array<{type, question, options, correctAnswer, explanation, difficulty, page}>>}
  */
-export const generateQuiz = async (text, numQuestions = 5, { language = 'en' } = {}) => {
+export const generateQuiz = async (text, {
+    count = 5, types = ['mcq'], difficulty = 'mixed', topic = '', weakSpots = [], language = 'en',
+} = {}) => {
+    const allowed = types.filter((t) => QUESTION_TYPE_RULES[t]);
+    const useTypes = allowed.length ? allowed : ['mcq'];
+    const paged = /\[Page \d+\]/.test(text);
     try {
         const { output } = await withModelFallback((model) => generateText({
             model,
@@ -201,43 +228,130 @@ export const generateQuiz = async (text, numQuestions = 5, { language = 'en' } =
             output: Output.object({
                 schema: z.object({
                     questions: z.array(z.object({
+                        type: z.enum(['mcq', 'truefalse', 'short']).catch(useTypes[0]),
                         question: z.string(),
-                        options: z.array(z.string()).describe('Exactly 4 distinct answer options'),
-                        correctOptionIndex: z.number().int().describe('0-based index of the correct option'),
-                        explanation: z.string().describe('Brief explanation of why the answer is correct'),
+                        options: z.array(z.string()).optional().describe('mcq only: exactly 4 options'),
+                        correctOptionIndex: z.number().int().optional().describe('mcq only: 0-based index of the correct option'),
+                        isTrue: z.boolean().optional().describe('truefalse only'),
+                        answer: z.string().optional().describe('short only: a model answer'),
+                        explanation: z.string().describe('Brief explanation of the correct answer'),
                         difficulty: difficultySchema,
+                        page: z.number().int().nullable().optional().describe('Page the question is based on'),
                     })),
                 }),
             }),
-            prompt: `Create exactly ${numQuestions} multiple-choice questions that test understanding of the text below.
-Each question must have exactly 4 distinct options with exactly one correct answer.
-Vary which option position is correct. Make wrong options plausible.
+            prompt: `Create exactly ${count} quiz questions that test understanding of the study material below.
+Question types to use${useTypes.length > 1 ? ' (mix them roughly evenly)' : ''}:
+${useTypes.map((t) => `- ${QUESTION_TYPE_RULES[t]}`).join('\n')}
+${DIFFICULTY_RULES[difficulty] || DIFFICULTY_RULES.mixed}
+${topic ? `Only ask about this topic: ${topic}\n` : ''}${weakSpots.length ? `The student recently got these wrong. Target the same ideas from new angles (don't repeat them word for word):\n${weakSpots.map((w) => `- ${w}`).join('\n')}\n` : ''}Every question must be answerable from the material. Keep questions independent of each other.
+${paged ? 'The material is marked with [Page N]; set "page" to the page each question is based on.' : 'Set "page" to null.'}
 ${languageRule(language)}
 
-Text:
+Material:
 ${clip(text, 60000)}`,
         }));
 
+        const [trueLabel, falseLabel] = TRUE_FALSE_LABELS[language] || TRUE_FALSE_LABELS.en;
         return (output?.questions || [])
-            .map(q => {
-                const options = (q.options || []).map(o => String(o).trim()).filter(Boolean);
-                return {
+            .map((q) => {
+                const base = {
+                    type: q.type,
                     question: q.question?.trim(),
-                    options,
-                    correctAnswer: options[q.correctOptionIndex],
                     explanation: q.explanation?.trim() || '',
                     difficulty: q.difficulty || 'medium',
+                    page: paged && Number.isInteger(q.page) && q.page > 0 ? q.page : null,
                 };
+                if (q.type === 'truefalse' && typeof q.isTrue === 'boolean') {
+                    return { ...base, options: [trueLabel, falseLabel], correctAnswer: q.isTrue ? trueLabel : falseLabel };
+                }
+                if (q.type === 'short') {
+                    return { ...base, options: [], correctAnswer: q.answer?.trim() || '' };
+                }
+                const options = (q.options || []).map((o) => String(o).trim()).filter(Boolean);
+                return { ...base, type: 'mcq', options, correctAnswer: options[q.correctOptionIndex] };
             })
-            .filter(q =>
+            .filter((q) =>
                 q.question &&
-                q.options.length === 4 &&
-                new Set(q.options).size === 4 &&
-                q.correctAnswer
-            )
-            .slice(0, numQuestions);
+                q.correctAnswer &&
+                useTypes.includes(q.type) &&
+                (q.type !== 'mcq' || (q.options.length === 4 && new Set(q.options).size === 4)))
+            .slice(0, count);
     } catch (error) {
         throw toFriendlyError(error, 'generate the quiz');
+    }
+};
+
+/**
+ * Grade short answers against model answers in one call.
+ * @param {Array<{question: string, reference: string, response: string}>} items
+ * @returns {Promise<Array<{grade: 'correct'|'partial'|'incorrect', feedback: string}>>} in input order
+ */
+export const gradeShortAnswers = async (items, { language = 'en' } = {}) => {
+    try {
+        const { output } = await withModelFallback((model) => generateText({
+            model,
+            temperature: 0.2,
+            maxOutputTokens: 4096,
+            output: Output.object({
+                schema: z.object({
+                    grades: z.array(z.object({
+                        index: z.number().int(),
+                        grade: z.enum(['correct', 'partial', 'incorrect']).catch('incorrect'),
+                        feedback: z.string(),
+                    })),
+                }),
+            }),
+            prompt: `Grade a student's short answers. Compare each answer with the model answer.
+- "correct": the key idea is right (different wording, spelling mistakes or extra detail are fine)
+- "partial": partly right, or right but missing an important part
+- "incorrect": wrong, irrelevant or empty
+Feedback: 1-2 encouraging sentences saying what was right and what was missing. Address the student as "you".
+Answers may be in English or Amharic; judge the meaning, not the language. ${languageRule(language)}
+
+${items.map((item, i) => `#${i}
+Question: ${item.question}
+Model answer: ${item.reference}
+Student answer: ${item.response}`).join('\n\n')}`,
+        }));
+        const byIndex = new Map((output?.grades || []).map((g) => [g.index, g]));
+        return items.map((_, i) => {
+            const g = byIndex.get(i);
+            return g ? { grade: g.grade, feedback: g.feedback?.trim() || '' } : null;
+        });
+    } catch (error) {
+        throw toFriendlyError(error, 'grade your answers');
+    }
+};
+
+/**
+ * Explain why a quiz answer was wrong, citing numbered sources from the document.
+ * @returns {Promise<string>} Markdown with [S1] citations
+ */
+export const explainMistake = async ({ question, correctAnswer, response, explanation, sources, title, language = 'en' }) => {
+    const sourceBlocks = sources
+        .map((s) => `<source id="${s.id}"${s.page ? ` page="${s.page}"` : ''}>\n${s.content}\n</source>`)
+        .join('\n');
+    try {
+        const { text } = await withModelFallback((model) => generateText({
+            model,
+            temperature: 0.4,
+            maxOutputTokens: 900,
+            prompt: `A student studying "${title}" answered a quiz question. Help them understand their mistake, kindly and briefly (3-6 sentences).
+Explain what the correct answer means and why, and${response ? ' what is wrong or missing in their answer' : ' that they left it blank'}. Use the sources; end each sentence that uses one with its id, e.g. [S2]. Use only the ids below.
+${languageRule(language)}
+
+Question: ${question}
+Correct answer: ${correctAnswer}
+Student's answer: ${response || '(no answer)'}
+${explanation ? `Quiz explanation: ${explanation}\n` : ''}
+<sources>
+${sourceBlocks || '(no matching text found in the document)'}
+</sources>`,
+        }));
+        return text.trim();
+    } catch (error) {
+        throw toFriendlyError(error, 'explain this answer');
     }
 };
 

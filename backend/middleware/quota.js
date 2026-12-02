@@ -70,44 +70,53 @@ const quotaError = (res, statusCode, message, extra = {}) =>
 
 /**
  * Charge one unit of `kind` against the user's daily allowance and the global AI budget.
- * Refunds automatically when the request ends in an error (status >= 400).
+ * @returns {Promise<{ ok: true, refund: () => void } | { ok: false, statusCode: number, message: string, extra?: object }>}
+ */
+export const chargeQuota = async (user, kind) => {
+    const limit = getLimits()[kind];
+    const userKey = `u:${user._id}`;
+    const userDay = dayKey(user.timezone);
+
+    if (!(await tryConsume(userKey, userDay, kind, 1, limit))) {
+        return {
+            ok: false,
+            statusCode: 429,
+            message: `You've reached today's limit of ${limit} ${kind === 'chat' ? 'AI messages' : 'AI generations'}. It resets at midnight.`,
+            extra: { quota: { kind, limit, remaining: 0 } },
+        };
+    }
+
+    const globalDay = dayKey('UTC');
+    const weight = GLOBAL_WEIGHTS[kind] ?? 1;
+    if (!(await tryConsume('global', globalDay, 'units', weight, getGlobalBudget()))) {
+        await release(userKey, userDay, kind, 1);
+        return { ok: false, statusCode: 503, message: 'Gobez has reached its AI capacity for today. Please try again tomorrow.' };
+    }
+
+    let refunded = false;
+    const refund = () => {
+        if (refunded) return;
+        refunded = true;
+        release(userKey, userDay, kind, 1);
+        release('global', globalDay, 'units', weight);
+    };
+    return { ok: true, refund };
+};
+
+/**
+ * Middleware: charge one unit of `kind` before the handler runs.
+ * Refunds automatically when the request ends in an error (status >= 400); streaming handlers call
+ * `req.refundQuota()` themselves when the answer fails after the 200 status was already sent.
  * Must run after `protect`.
  */
 export const requireQuota = (kind) => async (req, res, next) => {
     try {
-        const limit = getLimits()[kind];
-        const userKey = `u:${req.user._id}`;
-        const userDay = dayKey(req.user.timezone);
-
-        if (!(await tryConsume(userKey, userDay, kind, 1, limit))) {
-            return quotaError(
-                res,
-                429,
-                `You've reached today's limit of ${limit} ${kind === 'chat' ? 'AI messages' : 'AI generations'}. It resets at midnight.`,
-                { quota: { kind, limit, remaining: 0 } }
-            );
-        }
-
-        const globalDay = dayKey('UTC');
-        const weight = GLOBAL_WEIGHTS[kind] ?? 1;
-        if (!(await tryConsume('global', globalDay, 'units', weight, getGlobalBudget()))) {
-            await release(userKey, userDay, kind, 1);
-            return quotaError(res, 503, 'Gobez has reached its AI capacity for today. Please try again tomorrow.');
-        }
-
-        let refunded = false;
-        // Give the unit back (once). Streaming handlers call this when the answer fails after the
-        // 200 status was already sent; other handlers are refunded automatically on errors.
-        req.refundQuota = () => {
-            if (refunded) return;
-            refunded = true;
-            release(userKey, userDay, kind, 1);
-            release('global', globalDay, 'units', weight);
-        };
+        const charge = await chargeQuota(req.user, kind);
+        if (!charge.ok) return quotaError(res, charge.statusCode, charge.message, charge.extra);
+        req.refundQuota = charge.refund;
         res.on('finish', () => {
             if (res.statusCode >= 400) req.refundQuota();
         });
-
         next();
     } catch (error) {
         next(error);

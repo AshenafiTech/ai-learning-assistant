@@ -6,6 +6,7 @@ import Flashcard from '../models/Flashcard.js';
 import Quiz from '../models/Quiz.js';
 import ChatHistory from '../models/ChatHistory.js';
 import StudyAsset from '../models/StudyAsset.js';
+import QuizAttempt from '../models/QuizAttempt.js';
 import ReviewLog from '../models/ReviewLog.js';
 import { extractTextFromPdf } from '../utils/pdfParser.js';
 import { chunkPages } from '../utils/textChunker.js';
@@ -228,6 +229,7 @@ export const deleteDocument = async (req, res, next) => {
             ChatHistory.deleteMany(filter),
             ReviewLog.deleteMany(filter),
             StudyAsset.deleteMany(filter),
+            QuizAttempt.deleteMany(filter),
             deleteBlobQuietly(document.filePath),
         ]);
 
