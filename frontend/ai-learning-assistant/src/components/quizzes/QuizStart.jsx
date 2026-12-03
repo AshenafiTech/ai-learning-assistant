@@ -46,9 +46,9 @@ const QuizStart = ({ quizId }) => {
   });
 
   const openAttempt = (view) => {
-    // Seed the attempt (the page refetches it for the document details) and enter it
+    // Seed the attempt (the start response includes its document) and enter it. No refetch here:
+    // on a slow connection it could arrive after the first answer and hide its feedback.
     queryClient.setQueryData(queryKeys.quizAttempt(view._id), view);
-    queryClient.invalidateQueries({ queryKey: queryKeys.quizAttempt(view._id) });
     queryClient.invalidateQueries({ queryKey: queryKeys.quizzes });
     setSearchParams({ attempt: view._id });
   };

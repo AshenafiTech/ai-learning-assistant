@@ -15,6 +15,11 @@ mkdirSync(shots, { recursive: true });
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 860 } });
+// Like a slow mobile connection: loading an attempt takes 2s (catches stale data overwriting answers)
+await page.route('**/api/quizzes/attempts/*', async (route) => {
+  if (route.request().method() === 'GET') await new Promise((resolve) => setTimeout(resolve, 2000));
+  await route.continue();
+});
 const results = [];
 const errors = [];
 const step = async (name, fn) => {

@@ -66,6 +66,16 @@ export const createAnswerStore = ({ attempt, queryClient }) => {
 
   const isPending = (i) => state.local[i] !== undefined && state.local[i] !== state.confirmed[i];
 
+  /*
+   * Send an answer after cancelling any fetch of the attempt that is still in flight: on a slow
+   * connection, an older copy of the attempt arriving after the graded answer would overwrite it
+   * (the feedback would vanish and the question would look unanswered).
+   */
+  const sendAnswer = async (i, value) => {
+    await queryClient.cancelQueries({ queryKey: key });
+    return quizService.answerQuestion(attemptId, i, value);
+  };
+
   const persist = () => {
     const graded = (i) => Boolean(answerFor(queryClient.getQueryData(key), Number(i))?.grade);
     const pending = Object.fromEntries(
@@ -113,8 +123,7 @@ export const createAnswerStore = ({ attempt, queryClient }) => {
     }
     const value = state.local[i];
     setStatus(i, { state: "saving" });
-    const request = quizService
-      .answerQuestion(attemptId, i, value)
+    const request = sendAnswer(i, value)
       .then((result) => {
         queryClient.setQueryData(key, (old) => mergeAnswer(old, result));
         retryCounts.delete(i);
@@ -177,7 +186,7 @@ export const createAnswerStore = ({ attempt, queryClient }) => {
       if (disposed || !value || state.checking != null) return null;
       set({ checking: i, checkError: null });
       try {
-        const result = await quizService.answerQuestion(attemptId, i, value);
+        const result = await sendAnswer(i, value);
         // The local value stays (it's what was sent) so nothing flickers before the cache update renders
         queryClient.setQueryData(key, (old) => mergeAnswer(old, result));
         set({ checking: null });
