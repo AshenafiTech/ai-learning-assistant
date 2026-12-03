@@ -51,7 +51,12 @@
     "generic": "Something went wrong. Please try again.",
     "network": "Can't reach Gobez. Check your connection and try again.",
     "timeout": "This is taking longer than expected. Please try again.",
-    "notFound": "We couldn't find that."
+    "notFound": "We couldn't find that.",
+    "pageLoad": {
+      "title": "This page didn't load",
+      "body": "Gobez was probably just updated. Reload to get the newest version.",
+      "reload": "Reload"
+    }
   },
   "auth": {
     "sessionExpired": "Your session has expired. Please log in again."

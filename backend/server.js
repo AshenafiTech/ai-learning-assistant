@@ -38,6 +38,10 @@ app.use(
     },
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization", "X-Timezone"],
+    // Every API call sends Authorization, so browsers ask permission first (a preflight). Let them
+    // remember the answer (Chrome caps this at 2 hours) instead of repeating it on almost every call:
+    // without this each request costs an extra round trip
+    maxAge: 86400,
   })
 );
 app.use(express.json({ limit: "1mb" }));

@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { useAuth } from "./context/AuthContext";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 import PublicOrAppLayout from "./components/layout/PublicLayout";
+import RouteErrorBoundary from "./components/layout/RouteErrorBoundary";
 import { PageSpinner } from "./components/ui";
 
 // Each page is its own chunk, so visitors only download what they open
@@ -34,38 +35,41 @@ const PublicOnly = ({ children }) => {
 
 const App = () => {
   const { isAuthenticated } = useAuth();
+  const { pathname } = useLocation();
 
   return (
-    <Suspense fallback={<PageSpinner />}>
-      <Routes>
-        <Route path="/" element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <LandingPage />} />
-        <Route path="/login" element={<PublicOnly><LoginPage /></PublicOnly>} />
-        <Route path="/register" element={<PublicOnly><RegisterPage /></PublicOnly>} />
-        <Route path="/privacy" element={<PrivacyPage />} />
+    <RouteErrorBoundary resetKey={pathname}>
+      <Suspense fallback={<PageSpinner />}>
+        <Routes>
+          <Route path="/" element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <LandingPage />} />
+          <Route path="/login" element={<PublicOnly><LoginPage /></PublicOnly>} />
+          <Route path="/register" element={<PublicOnly><RegisterPage /></PublicOnly>} />
+          <Route path="/privacy" element={<PrivacyPage />} />
 
-        {/* The library works for visitors and signed-in users */}
-        <Route element={<PublicOrAppLayout />}>
-          <Route path="/library" element={<LibraryPage />} />
-          <Route path="/library/:slug" element={<LibraryTopicPage />} />
-        </Route>
+          {/* The library works for visitors and signed-in users */}
+          <Route element={<PublicOrAppLayout />}>
+            <Route path="/library" element={<LibraryPage />} />
+            <Route path="/library/:slug" element={<LibraryTopicPage />} />
+          </Route>
 
-        <Route element={<ProtectedRoute />}>
-          <Route path="/dashboard" element={<DashboardPage />} />
-          <Route path="/review" element={<ReviewPage />} />
-          <Route path="/documents" element={<DocumentListPage />} />
-          <Route path="/documents/:id" element={<DocumentDetailPage />} />
-          <Route path="/documents/:id/flashcards" element={<FlashcardPage />} />
-          <Route path="/flashcards" element={<FlashcardsListPage />} />
-          <Route path="/learn/:deckId" element={<LearnPage />} />
-          <Route path="/quizzes" element={<QuizzesPage />} />
-          <Route path="/quizzes/:quizId" element={<QuizTakePage />} />
-          <Route path="/quizzes/:quizId/results" element={<QuizResultPage />} />
-          <Route path="/profile" element={<ProfilePage />} />
-        </Route>
+          <Route element={<ProtectedRoute />}>
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/review" element={<ReviewPage />} />
+            <Route path="/documents" element={<DocumentListPage />} />
+            <Route path="/documents/:id" element={<DocumentDetailPage />} />
+            <Route path="/documents/:id/flashcards" element={<FlashcardPage />} />
+            <Route path="/flashcards" element={<FlashcardsListPage />} />
+            <Route path="/learn/:deckId" element={<LearnPage />} />
+            <Route path="/quizzes" element={<QuizzesPage />} />
+            <Route path="/quizzes/:quizId" element={<QuizTakePage />} />
+            <Route path="/quizzes/:quizId/results" element={<QuizResultPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
+          </Route>
 
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
-    </Suspense>
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </Suspense>
+    </RouteErrorBoundary>
   );
 };
 

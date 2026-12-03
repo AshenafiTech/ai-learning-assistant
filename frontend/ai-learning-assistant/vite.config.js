@@ -85,6 +85,14 @@ export default defineConfig({
             options: {
               cacheName: 'gobez-assets',
               expiration: { maxEntries: 250, maxAgeSeconds: 60 * 24 * 60 * 60 },
+              // Never keep an error page or an HTML page in place of a build file
+              cacheableResponse: { statuses: [200] },
+              plugins: [
+                {
+                  cacheWillUpdate: async ({ response }) =>
+                    (response.headers.get('content-type') || '').includes('text/html') ? null : response,
+                },
+              ],
             },
           },
         ],

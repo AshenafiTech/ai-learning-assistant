@@ -46,7 +46,10 @@
     "time.justNow": "just now",
     "loading": "Loading…",
     "pwa.updateReady": "A new version of Gobez is ready.",
-    "pwa.reload": "Update"
+    "pwa.reload": "Update",
+    "errors.pageLoad.title": "This page didn't load",
+    "errors.pageLoad.body": "Gobez was probably just updated. Reload to get the newest version.",
+    "errors.pageLoad.reload": "Reload"
   },
   "auth": {
     "login.title": "Welcome back",
