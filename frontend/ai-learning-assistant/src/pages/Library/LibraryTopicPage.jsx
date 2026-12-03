@@ -6,6 +6,7 @@ import toast from "react-hot-toast";
 import { ArrowLeft, BookOpenCheck, Clock, ExternalLink, Layers, ListChecks, MessageSquare, Sparkles } from "lucide-react";
 import libraryService from "../../services/libraryService";
 import { useAuth } from "../../context/AuthContext";
+import useAddedTopics from "../../hooks/useAddedTopics";
 import { queryKeys } from "../../lib/queryClient";
 import { Badge, Button, Card, EmptyState, ErrorState, Skeleton } from "../../components/ui";
 
@@ -57,8 +58,11 @@ const LibraryTopicPage = () => {
     onError: (err) => toast.error(err?.message || t("common:errors.generic")),
   });
 
+  // Already in the user's documents: go straight to it
+  const addedDocumentId = useAddedTopics().get(slug);
   const onStart = () => {
-    if (isAuthenticated) start.mutate();
+    if (addedDocumentId) navigate(`/documents/${addedDocumentId}?tab=content`);
+    else if (isAuthenticated) start.mutate();
     else navigate("/register", { state: { from: `/library/${slug}` } });
   };
 
@@ -85,7 +89,13 @@ const LibraryTopicPage = () => {
 
   const startButton = (
     <Button size="lg" onClick={onStart} loading={start.isPending} leftIcon={Sparkles} className="w-full sm:w-auto">
-      {isAuthenticated ? (start.isPending ? t("topic.starting") : t("topic.start")) : t("topic.signUpToStart")}
+      {addedDocumentId
+        ? t("topic.continue")
+        : isAuthenticated
+          ? start.isPending
+            ? t("topic.starting")
+            : t("topic.start")
+          : t("topic.signUpToStart")}
     </Button>
   );
 

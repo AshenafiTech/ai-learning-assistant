@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -7,6 +7,7 @@ import libraryService from "../../services/libraryService";
 import { queryKeys } from "../../lib/queryClient";
 import { Button, Skeleton } from "../ui";
 import TopicCard from "./TopicCard";
+import useAddedTopics from "../../hooks/useAddedTopics";
 
 // One pick per level first, then the rest, so suggestions feel varied
 const diversify = (topics, count) => {
@@ -17,18 +18,23 @@ const diversify = (topics, count) => {
   return [...firsts, ...rest].slice(0, count);
 };
 
-/** A few ready-made topics with a link to the full library. */
+/** A few ready-made topics (ones the user hasn't added yet) with a link to the full library. */
 const SuggestedTopics = ({ count = 3, className }) => {
   const { t, i18n } = useTranslation("library");
   const params = { lang: i18n.language };
-  const { data: topics, isPending, isError } = useQuery({
+  const added = useAddedTopics();
+  const { data: all, isPending, isError } = useQuery({
     queryKey: queryKeys.library(params),
     queryFn: () => libraryService.listTopics(params),
-    select: (body) => diversify(body?.data || [], count),
+    select: (body) => body?.data || [],
     staleTime: 10 * 60 * 1000,
   });
+  const topics = useMemo(
+    () => diversify((all || []).filter((topic) => !added.has(topic.slug)), count),
+    [all, added, count]
+  );
 
-  if (isError) return null;
+  if (isError || (!isPending && topics.length === 0)) return null;
 
   return (
     <section aria-labelledby="suggested-topics" className={className}>

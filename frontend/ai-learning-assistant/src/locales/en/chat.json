@@ -8,7 +8,8 @@
   "cleared": "Chat cleared.",
   "empty": {
     "title": "Ask anything about this document",
-    "description": "Gobez answers from your document and links each answer to the page it comes from."
+    "description": "Gobez answers from your document and links each answer to the page it comes from.",
+    "descriptionNotes": "Gobez answers from these study notes and quotes the passage each answer comes from."
   },
   "suggestions": {
     "label": "Try asking",
@@ -45,5 +46,6 @@
     "close": "Close source",
     "cardLabel": "Source quote",
     "noQuote": "Gobez used this part of your document."
-  }
+  },
+  "subtitleNotes": "Answers come from these study notes and quote the passage they use."
 }

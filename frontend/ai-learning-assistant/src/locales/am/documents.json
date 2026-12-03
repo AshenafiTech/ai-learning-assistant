@@ -32,7 +32,9 @@
     "quizzes_other": "{{count}} ፈተናዎች",
     "statusFailed": "ማንበብ አልተቻለም",
     "statusProcessing": "በሂደት ላይ",
-    "menuLabel": "ለ {{title}} የሚደረጉ ድርጊቶች"
+    "menuLabel": "ለ {{title}} የሚደረጉ ድርጊቶች",
+    "fromLibrary": "ከGobez ቤተ መጻሕፍት",
+    "added": "{{time}} ተጨምሯል"
   },
   "delete": {
     "title": "ይህን ሰነድ መሰረዝ ይፈልጋሉ?",

@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { FileText, Layers, ListChecks, Trash2, ExternalLink, AlertTriangle, Loader2 } from "lucide-react";
+import { FileText, Library, Layers, ListChecks, Trash2, ExternalLink, AlertTriangle, Loader2 } from "lucide-react";
 import { Badge, Card, Menu } from "../ui";
 import { formatBytes, timeAgo } from "../../lib/format";
 
@@ -15,12 +15,15 @@ const DocumentCard = ({ document, onDelete }) => {
   const uploaded = document.uploadDate || document.createdAt;
   const flashcardSets = document.flashcardSetCount ?? document.flashcardCount ?? 0;
   const quizzes = document.quizCount ?? 0;
+  // Library topics have no uploaded file: say where they came from instead of an internal file name
+  const fromLibrary = document.sourceType === "library";
+  const Icon = fromLibrary ? Library : FileText;
 
   return (
     <Card as="article" interactive className="relative flex h-full flex-col p-4 focus-within:border-primary">
       <div className="flex items-start gap-3">
         <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary-text">
-          <FileText className="size-5" aria-hidden="true" />
+          <Icon className="size-5" aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1 pr-8">
           <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-fg">
@@ -28,9 +31,13 @@ const DocumentCard = ({ document, onDelete }) => {
               {document.title}
             </Link>
           </h3>
-          <p className="mt-0.5 truncate text-xs text-subtle" title={document.fileName}>
-            {[document.fileName, formatBytes(document.fileSize)].filter(Boolean).join(" · ")}
-          </p>
+          {fromLibrary ? (
+            <p className="mt-0.5 truncate text-xs text-subtle">{t("card.fromLibrary")}</p>
+          ) : (
+            <p className="mt-0.5 truncate text-xs text-subtle" title={document.fileName}>
+              {[document.fileName, formatBytes(document.fileSize)].filter(Boolean).join(" · ")}
+            </p>
+          )}
         </div>
       </div>
 
@@ -71,7 +78,7 @@ const DocumentCard = ({ document, onDelete }) => {
       </div>
       {uploaded && (
         <p className="mt-3 border-t border-border pt-3 text-xs text-subtle">
-          {t("card.uploaded", { time: timeAgo(uploaded) })}
+          {t(fromLibrary ? "card.added" : "card.uploaded", { time: timeAgo(uploaded) })}
         </p>
       )}
     </Card>

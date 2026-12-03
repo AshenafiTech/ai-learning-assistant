@@ -1,4 +1,4 @@
-import React, { useId, useRef, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { cn } from "../../lib/cn";
 
@@ -20,6 +20,18 @@ const Tabs = ({ tabs, value, onChange, urlParam, defaultValue, className, listCl
 
   const [mounted, setMounted] = useState(() => new Set([active]));
   if (!mounted.has(active)) setMounted(new Set([...mounted, active]));
+
+  // On narrow screens the tab bar scrolls sideways: keep the active tab in view (e.g. when a
+  // link opens ?tab=quizzes), without moving the page itself
+  useEffect(() => {
+    const scroller = listRef.current?.parentElement;
+    const tab = listRef.current?.querySelector('[aria-selected="true"]');
+    if (!scroller || !tab || scroller.scrollWidth <= scroller.clientWidth) return;
+    const left = tab.getBoundingClientRect().left - scroller.getBoundingClientRect().left + scroller.scrollLeft;
+    const right = left + tab.offsetWidth;
+    if (left < scroller.scrollLeft) scroller.scrollLeft = left - 16;
+    else if (right > scroller.scrollLeft + scroller.clientWidth) scroller.scrollLeft = right - scroller.clientWidth + 16;
+  }, [active]);
 
   const select = (id) => {
     if (urlParam) {

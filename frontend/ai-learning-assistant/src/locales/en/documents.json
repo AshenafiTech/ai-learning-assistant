@@ -32,7 +32,9 @@
     "quizzes_other": "{{count}} quizzes",
     "statusFailed": "Couldn't read",
     "statusProcessing": "Processing",
-    "menuLabel": "Actions for {{title}}"
+    "menuLabel": "Actions for {{title}}",
+    "fromLibrary": "From the Gobez library",
+    "added": "Added {{time}}"
   },
   "delete": {
     "title": "Delete this document?",
