@@ -7,6 +7,7 @@ import { httpError } from '../utils/httpError.js';
 
 const AUDIENCES = ['high-school', 'university', 'general'];
 const QUIZ_WORD = { en: 'Quiz', am: 'ፈተና' };
+const CARDS_WORD = { en: 'Flashcards', am: 'ፍላሽ ካርዶች' };
 
 const languageOf = (value) => (value === 'am' ? 'am' : 'en');
 const pick = (field, lang) => field?.[lang] || field?.en || '';
@@ -145,6 +146,7 @@ export const addLibraryItem = async (req, res, next) => {
             cards.length && Flashcard.create({
                 userId,
                 documentId: document._id,
+                title: `${title} — ${CARDS_WORD[lang]}`,
                 cards: cards.map(c => ({ question: c.question, answer: c.answer, difficulty: c.difficulty, reviewCount: 0, isStarred: false })),
             }),
             questions.length && Quiz.create({

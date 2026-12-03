@@ -33,7 +33,7 @@
     "includesTitle": "What's included",
     "includeNotes": "Clear study notes",
     "includeCards": "{{count}} flashcards",
-    "includeQuiz": "A {{count}}-question quiz",
+    "includeQuiz": "{{count}} quiz questions",
     "includeAi": "AI chat and explanations about this topic",
     "notesTitle": "Study notes",
     "sampleCardsTitle": "Sample flashcards",
@@ -41,7 +41,8 @@
     "notFound": "This topic doesn't exist or is no longer available.",
     "error": "Couldn't load this topic",
     "sourceTitle": "Source and licence",
-    "source": "Based on “{{title}}” from {{publisher}}, licensed {{license}}. Notes, flashcards and quiz were written with AI from this source — double-check facts that matter for your exam."
+    "source": "Based on “{{title}}” from {{publisher}}, licensed {{license}}. Notes, flashcards and quiz were written with AI from this source — double-check facts that matter for your exam.",
+    "continue": "Continue studying"
   },
   "suggested": {
     "title": "Start with a ready-made topic",
@@ -51,5 +52,8 @@
   "public": {
     "signIn": "Sign in",
     "getStarted": "Get started"
+  },
+  "card": {
+    "added": "Added"
   }
 }

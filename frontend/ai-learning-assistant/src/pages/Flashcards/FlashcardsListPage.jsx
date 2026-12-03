@@ -23,6 +23,16 @@ import DeckEditorDialog from "../../components/flashcards/DeckEditorDialog";
 
 const documentOf = (set) => (set.documentId && typeof set.documentId === "object" ? set.documentId : null);
 
+// The card already shows the document's title, so a library deck named "<document> — Flashcards"
+// only needs "Flashcards · <date>" underneath (decks made from a quiz keep their full name)
+const deckSubtitle = (set, documentTitle, t) => {
+  const date = formatDate(set.createdAt);
+  if (!set.title) return t("deck.name", { date });
+  const prefix = documentTitle ? `${documentTitle} — ` : null;
+  const name = prefix && !set.sourceQuizId && set.title.startsWith(prefix) ? set.title.slice(prefix.length) : set.title;
+  return `${name} · ${date}`;
+};
+
 const FlashcardsListPage = () => {
   const { t } = useTranslation("flashcards");
   const queryClient = useQueryClient();
@@ -87,7 +97,7 @@ const FlashcardsListPage = () => {
               <DeckCard
                 deck={set}
                 title={doc?.title || t("set.deletedDocument")}
-                subtitle={set.title ? `${set.title} · ${formatDate(set.createdAt)}` : t("deck.name", { date: formatDate(set.createdAt) })}
+                subtitle={deckSubtitle(set, doc?.title, t)}
                 documentId={doc?._id}
                 onEdit={(deck) => setEditingId(deck._id)}
                 onDelete={setToDelete}

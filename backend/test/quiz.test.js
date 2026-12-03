@@ -52,6 +52,7 @@ describe('quiz generation', () => {
         const res = await api.post('/api/ai/generate-quiz').set(amharic.auth)
             .send({ documentId: document._id, numQuestions: 2, types: ['truefalse'] });
         expect(res.body.data.questions[0].options).toEqual(['እውነት', 'ሐሰት']);
+        expect(res.body.data.title).toMatch(/ — ፈተና$/);
     });
 
     it('validates options', async () => {

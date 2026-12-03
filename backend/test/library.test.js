@@ -82,13 +82,18 @@ describe('library', () => {
 
         const decks = await api.get(`/api/flashcards/${documentId}`).set(auth);
         expect(decks.body.data[0].cards[0].question).toBe('am Q1?');
+        // Named after the topic (like its quiz), not left as an undated "set"
+        expect(decks.body.data[0].title).toBe('ርዕስ photosynthesis — ፍላሽ ካርዶች');
 
         const quizzes = await api.get(`/api/quizzes/${documentId}`).set(auth);
         expect(quizzes.body.data[0].questions[0].correctAnswer).toBeUndefined();
         expect(quizzes.body.data[0].title).toMatch(/ፈተና/);
 
         expect(await Usage.countDocuments({ key: `u:${user.id}` })).toBe(0);
-        expect((await api.get('/api/documents').set(auth)).body.data).toHaveLength(1);
+        const list = (await api.get('/api/documents').set(auth)).body.data;
+        expect(list).toHaveLength(1);
+        // The list tells the library which topics this user already has
+        expect(list[0].librarySlug).toBe('photosynthesis');
     });
 
     it('handles parallel adds without duplicates', async () => {

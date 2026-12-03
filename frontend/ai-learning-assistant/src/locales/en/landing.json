@@ -23,7 +23,7 @@
     "items": {
       "chat": {
         "title": "Chat with your document",
-        "body": "Ask questions in plain language and get answers based on the PDF you uploaded."
+        "body": "Ask questions in plain language and get answers from your PDF, each linked to the page it comes from."
       },
       "summary": {
         "title": "Summaries and explanations",
@@ -35,7 +35,7 @@
       },
       "quizzes": {
         "title": "Quizzes with feedback",
-        "body": "Test yourself with multiple-choice questions and see the right answer and an explanation for every mistake."
+        "body": "Practice with instant feedback or take a timed exam, with multiple-choice, true/false and short-answer questions and an explanation for every mistake."
       },
       "progress": {
         "title": "Track your progress",
@@ -67,7 +67,6 @@
   "roadmap": {
     "title": "Coming soon",
     "items": {
-      "citations": "Answers that cite the exact page",
       "guides": "Study guides, mind maps and audio overviews",
       "mobile": "Android and iPhone apps"
     }

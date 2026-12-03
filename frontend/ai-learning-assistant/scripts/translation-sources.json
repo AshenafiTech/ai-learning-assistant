@@ -194,7 +194,9 @@
     "upload.errors.noTitle": "Enter a title for this document.",
     "upload.errors.failed": "Upload failed. Please try again.",
     "upload.success": "“{{title}}” is ready to study.",
-    "upload.warningFailed": "The file was uploaded, but its text couldn't be read."
+    "upload.warningFailed": "The file was uploaded, but its text couldn't be read.",
+    "card.fromLibrary": "From the Gobez library",
+    "card.added": "Added {{time}}"
   },
   "flashcards": {
     "title": "Flashcards",
@@ -305,13 +307,13 @@
     "features.title": "Everything you need to learn from a document",
     "features.subtitle": "One place for the study tools that actually help you retain what you read.",
     "features.items.chat.title": "Chat with your document",
-    "features.items.chat.body": "Ask questions in plain language and get answers based on the PDF you uploaded.",
+    "features.items.chat.body": "Ask questions in plain language and get answers from your PDF, each linked to the page it comes from.",
     "features.items.summary.title": "Summaries and explanations",
     "features.items.summary.body": "Get a clear summary of the key ideas, or ask for any concept to be explained simply with an example.",
     "features.items.flashcards.title": "Flashcards with spaced repetition",
     "features.items.flashcards.body": "Generate a deck in seconds, then review a few cards each day. Gobez schedules every card just before you would forget it.",
     "features.items.quizzes.title": "Quizzes with feedback",
-    "features.items.quizzes.body": "Test yourself with multiple-choice questions and see the right answer and an explanation for every mistake.",
+    "features.items.quizzes.body": "Practice with instant feedback or take a timed exam, with multiple-choice, true/false and short-answer questions and an explanation for every mistake.",
     "features.items.progress.title": "Track your progress",
     "features.items.progress.body": "Your dashboard shows your documents, cards reviewed, quiz scores and your study streak.",
     "features.items.language.title": "English and Amharic",
@@ -324,7 +326,6 @@
     "steps.items.practice.title": "Practice and improve",
     "steps.items.practice.body": "Review your cards, take quizzes and watch your progress grow on the dashboard.",
     "roadmap.title": "Coming soon",
-    "roadmap.items.citations": "Answers that cite the exact page",
     "roadmap.items.guides": "Study guides, mind maps and audio overviews",
     "roadmap.items.mobile": "Android and iPhone apps",
     "cta.title": "Ready to hear “Gobez!”?",
@@ -650,7 +651,7 @@
     "topic.includesTitle": "What's included",
     "topic.includeNotes": "Clear study notes",
     "topic.includeCards": "{{count}} flashcards",
-    "topic.includeQuiz": "A {{count}}-question quiz",
+    "topic.includeQuiz": "{{count}} quiz questions",
     "topic.includeAi": "AI chat and explanations about this topic",
     "topic.notesTitle": "Study notes",
     "topic.sampleCardsTitle": "Sample flashcards",
@@ -663,7 +664,9 @@
     "suggested.description": "No upload needed — notes, flashcards and a quiz are ready.",
     "suggested.browse": "Browse the library",
     "public.signIn": "Sign in",
-    "public.getStarted": "Get started"
+    "public.getStarted": "Get started",
+    "topic.continue": "Continue studying",
+    "card.added": "Added"
   },
   "review": {
     "title": "Review",
@@ -753,7 +756,9 @@
     "sources.showPage": "Open page {{page}}",
     "sources.close": "Close source",
     "sources.cardLabel": "Source quote",
-    "sources.noQuote": "Gobez used this part of your document."
+    "sources.noQuote": "Gobez used this part of your document.",
+    "subtitleNotes": "Answers come from these study notes and quote the passage they use.",
+    "empty.descriptionNotes": "Gobez answers from these study notes and quotes the passage each answer comes from."
   },
   "document": {
     "back": "Back to Documents",

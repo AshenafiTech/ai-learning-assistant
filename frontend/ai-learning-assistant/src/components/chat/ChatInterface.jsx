@@ -182,7 +182,7 @@ const SUGGESTIONS = [
   { key: "simple", icon: Lightbulb },
 ];
 
-const EmptyChat = ({ onAsk }) => {
+const EmptyChat = ({ onAsk, notes }) => {
   const { t } = useTranslation("chat");
   return (
     <div className="flex min-h-full flex-col items-center justify-center py-6 text-center">
@@ -190,7 +190,7 @@ const EmptyChat = ({ onAsk }) => {
         <MessageSquare className="size-6" aria-hidden="true" />
       </div>
       <h3 className="text-base font-semibold text-fg">{t("empty.title")}</h3>
-      <p className="mt-1 max-w-sm text-sm text-muted">{t("empty.description")}</p>
+      <p className="mt-1 max-w-sm text-sm text-muted">{t(notes ? "empty.descriptionNotes" : "empty.description")}</p>
       <p className="mb-2 mt-6 text-xs font-medium uppercase tracking-wide text-subtle">{t("suggestions.label")}</p>
       <div className="grid w-full max-w-md gap-2 sm:grid-cols-2">
         {SUGGESTIONS.map(({ key, icon: Icon }) => (
@@ -263,10 +263,11 @@ const ChatSession = ({ documentId, initialMessages, draft, onDraftConsumed }) =>
     if (finished) queryClient.setQueryData(historyKey, toHistory(messages));
   }, [status, messages, queryClient, historyKey]);
 
-  // Follow new text while the reader is at the bottom; don't yank them down while reading back
+  // Follow new text while the reader is at the bottom; don't yank them down while reading back.
+  // With no messages yet, stay at the top so the whole welcome (title first) is visible on phones.
   useEffect(() => {
     const el = scrollRef.current;
-    if (el && stickToBottom.current) el.scrollTop = el.scrollHeight;
+    if (el && stickToBottom.current && messages.length > 0) el.scrollTop = el.scrollHeight;
   }, [messages, status]);
 
   const ask = (text) => {
@@ -350,7 +351,7 @@ const ChatSession = ({ documentId, initialMessages, draft, onDraftConsumed }) =>
             <Sparkles className="size-4 text-primary-text" aria-hidden="true" />
             {t("title")}
           </p>
-          <p className="truncate text-xs text-subtle">{t("subtitle")}</p>
+          <p className="line-clamp-2 text-xs text-subtle">{t(canShowPage || !document ? "subtitle" : "subtitleNotes")}</p>
         </div>
         {messages.length > 0 && (
           <Button variant="ghost" size="sm" leftIcon={Eraser} onClick={() => setConfirmClear(true)} disabled={busy}>
@@ -371,7 +372,7 @@ const ChatSession = ({ documentId, initialMessages, draft, onDraftConsumed }) =>
         aria-busy={busy}
       >
         {messages.length === 0 && !busy ? (
-          <EmptyChat onAsk={ask} />
+          <EmptyChat onAsk={ask} notes={Boolean(document) && !canShowPage} />
         ) : (
           messages.map((message, index) =>
             message.role === "user" ? (

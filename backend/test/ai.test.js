@@ -32,6 +32,7 @@ describe('AI study tools', () => {
         const gen = await api.post('/api/ai/generate-quiz').set(auth).send({ documentId, numQuestions: 4 });
         expect(gen.status).toBe(201);
         const quizId = gen.body.data._id;
+        expect(gen.body.data.title).toMatch(/ — Quiz$/);
         for (const q of gen.body.data.questions) {
             expect(q.options).toHaveLength(4);
             expect(q.correctAnswer).toBeUndefined();

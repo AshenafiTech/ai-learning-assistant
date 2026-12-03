@@ -31,6 +31,7 @@ UI strings live in `frontend/ai-learning-assistant/src/locales/<lang>/<namespace
    - `cd backend && npm install`
    - `vercel link` (project `ai-learning-assistant-api`) then `vercel env pull .env.local`, or copy `.env.example` to `.env` and fill it in
    - `npm run dev` (http://localhost:5000)
+   - On macOS, AirPlay Receiver already listens on port 5000 (requests get a 403 from `AirTunes`): set `PORT=5050` in `backend/.env` and point the frontend's `VITE_API_BASE_URL` at it, or turn AirPlay Receiver off in System Settings
 2) Frontend
    - `cd frontend/ai-learning-assistant && npm install`
    - Copy `.env.example` to `.env` (`VITE_API_BASE_URL=http://localhost:5000`)

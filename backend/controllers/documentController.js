@@ -149,6 +149,15 @@ export const getDocuments = async (req, res, next) => {
                 $addFields: {
                     flashcardSetCount: { $size: '$flashcardSets' },
                     quizCount: { $size: '$quizzes' },
+                    // Library documents are stored as `library:<slug>`; the slug lets the library
+                    // show which topics this user has already added
+                    librarySlug: {
+                        $cond: [
+                            { $eq: ['$sourceType', 'library'] },
+                            { $substrCP: ['$filePath', 'library:'.length, 200] },
+                            '$$REMOVE',
+                        ],
+                    },
                 },
             },
             { $project: { flashcardSets: 0, quizzes: 0 } },

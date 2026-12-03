@@ -8,6 +8,7 @@ import { queryKeys } from "../../lib/queryClient";
 import { cn } from "../../lib/cn";
 import { EmptyState, ErrorState, Field, PageHeader, Skeleton } from "../../components/ui";
 import TopicCard from "../../components/library/TopicCard";
+import useAddedTopics from "../../hooks/useAddedTopics";
 
 const AUDIENCES = ["all", "high-school", "university", "general"];
 
@@ -39,6 +40,7 @@ const LibraryPage = () => {
 
   // Fetch the whole (small) catalogue once per language; filter on the client for instant results
   const params = { lang: i18n.language };
+  const added = useAddedTopics();
   const { data: topics = [], isPending, isError, error, refetch } = useQuery({
     queryKey: queryKeys.library(params),
     queryFn: () => libraryService.listTopics(params),
@@ -136,7 +138,7 @@ const LibraryPage = () => {
           </p>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {visible.map((topic) => (
-              <TopicCard key={topic.slug} topic={topic} />
+              <TopicCard key={topic.slug} topic={topic} added={added.has(topic.slug)} />
             ))}
           </div>
         </>

@@ -87,7 +87,7 @@ export const generateQuiz = async (req, res, next) => {
         const quiz = await Quiz.create({
             userId: req.user._id,
             documentId: document._id,
-            title: (title && String(title).trim().slice(0, 200)) || `${document.title} - Quiz`,
+            title: (title && String(title).trim().slice(0, 200)) || `${document.title} — ${req.user.language === 'am' ? 'ፈተና' : 'Quiz'}`,
             questions,
             totalQuestions: questions.length,
             settings: { difficulty, types, topic, focus },
