@@ -4,12 +4,13 @@ import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import reviewService from "../../services/reviewService";
 import { queryKeys } from "../../lib/queryClient";
-import { LayoutDashboard, Library, FileText, Layers, ListChecks, PanelLeftClose, PanelLeftOpen, Repeat } from "lucide-react";
+import { LayoutDashboard, Library, FileText, GraduationCap, Layers, ListChecks, PanelLeftClose, PanelLeftOpen, Repeat } from "lucide-react";
 import { cn } from "../../lib/cn";
 import Logo from "./Logo";
 
 const NAV_ITEMS = [
   { to: "/dashboard", icon: LayoutDashboard, key: "dashboard" },
+  { to: "/prep", icon: GraduationCap, key: "prep" },
   { to: "/review", icon: Repeat, key: "review", badge: "review" },
   { to: "/library", icon: Library, key: "library" },
   { to: "/documents", icon: FileText, key: "documents" },

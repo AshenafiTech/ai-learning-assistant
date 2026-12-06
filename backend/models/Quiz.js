@@ -56,8 +56,24 @@ const quizSchema = new mongoose.Schema({
         page: {
             type: Number,
             default: null
-        }
+        },
+        // Exam prep questions: a picture the app draws (e.g. a road sign), and where the question
+        // sits in the track (unit/skill) so mastery can be tracked; prepId is its id in the bank
+        image: { type: String, default: undefined },
+        unit: { type: String, default: undefined },
+        skill: { type: String, default: undefined },
+        prepId: { type: String, default: undefined },
     }],
+    // Exam prep quizzes (practice sessions and mock exams) belong to a track, not to a document list
+    prep: {
+        type: {
+            _id: false,
+            track: { type: String, required: true },
+            kind: { type: String, enum: ['practice', 'mock'], required: true },
+            unit: { type: String, default: null },
+        },
+        default: undefined,
+    },
     // How the quiz was generated
     settings: {
         difficulty: { type: String, enum: ['mixed', 'easy', 'medium', 'hard'], default: 'mixed' },
@@ -110,6 +126,7 @@ const quizSchema = new mongoose.Schema({
 
 // Index for faster queries
 quizSchema.index({ userId: 1, documentId: 1 });
+quizSchema.index({ userId: 1, 'prep.track': 1 }, { partialFilterExpression: { 'prep.track': { $type: 'string' } } });
 
 const Quiz = mongoose.model('Quiz', quizSchema);
 

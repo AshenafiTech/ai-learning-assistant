@@ -33,6 +33,18 @@ const userSchema = new mongoose.Schema({
         default: 'en',
     },
     // IANA time zone (e.g. "Africa/Addis_Ababa"); defines the user's "day" for quotas and streaks
+    // What they chose on "What are you preparing for?" (null until they choose)
+    studyGoal: {
+        type: String,
+        enum: ['driving', 'exit', 'notes', 'library', null],
+        default: null,
+    },
+    // University department for the exit exam (a key from the app's department list)
+    examDepartment: {
+        type: String,
+        default: null,
+        maxlength: 80,
+    },
     timezone: {
         type: String,
         default: 'UTC',

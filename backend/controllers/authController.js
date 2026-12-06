@@ -24,6 +24,8 @@ const publicUser = (user) => ({
     profileImage: user.profileImage,
     language: user.language || 'en',
     timezone: user.timezone || 'UTC',
+    studyGoal: user.studyGoal || null,
+    examDepartment: user.examDepartment || null,
     createdAt: user.createdAt,
     updatedAt: user.updatedAt,
 });
@@ -104,7 +106,7 @@ export const getProfile = async (req, res) => {
 // @access Private
 export const updateProfile = async (req, res, next) => {
     try {
-        const { username, email, profileImage, language, timezone } = req.body;
+        const { username, email, profileImage, language, timezone, studyGoal, examDepartment } = req.body;
         const user = await User.findById(req.user._id);
 
         if ((username && username !== user.username) || (email && email !== user.email)) {
@@ -125,6 +127,8 @@ export const updateProfile = async (req, res, next) => {
         if (profileImage) user.profileImage = profileImage;
         if (language === 'en' || language === 'am') user.language = language;
         if (timezone && isValidTimezone(timezone)) user.timezone = timezone;
+        if (studyGoal !== undefined) user.studyGoal = studyGoal || null;
+        if (examDepartment !== undefined) user.examDepartment = examDepartment || null;
 
         await user.save();
 

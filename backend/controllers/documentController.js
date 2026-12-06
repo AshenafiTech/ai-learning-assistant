@@ -125,7 +125,8 @@ export const getDocuments = async (req, res, next) => {
         const page = Math.max(1, parseInt(req.query.page, 10) || 1);
 
         const documents = await Document.aggregate([
-            { $match: { userId: new mongoose.Types.ObjectId(String(req.user._id)) } },
+            // Exam prep tracks have their own pages; their hidden documents aren't listed
+            { $match: { userId: new mongoose.Types.ObjectId(String(req.user._id)), sourceType: { $ne: 'prep' } } },
             { $project: { extractedText: 0, chunks: 0 } },
             {
                 $lookup: {

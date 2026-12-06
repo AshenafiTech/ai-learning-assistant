@@ -12,6 +12,8 @@ import { httpError } from '../utils/httpError.js';
 
 const MAX_RESPONSE_CHARS = 2000;
 const DEADLINE_GRACE_MS = 30 * 1000; // network delay after the timer ends
+import { unitBreakdown } from './prepController.js';
+
 const isId = (value) => /^[0-9a-fA-F]{24}$/.test(String(value));
 
 // Remove answers and explanations so they can't be read before an attempt is graded
@@ -83,7 +85,7 @@ const withAttemptInfo = async (userId, quizzes) => {
 };
 
 // What the student may see of an attempt: answers, and for graded questions the correct answer
-const attemptView = (attempt, quiz) => {
+const attemptView = (attempt, quiz, language) => {
     const graded = new Map(attempt.answers.filter((a) => a.grade).map((a) => [a.questionIndex, a]));
     const reveal = attempt.status === 'completed';
     return {
@@ -102,6 +104,9 @@ const attemptView = (attempt, quiz) => {
         totalQuestions: attempt.totalQuestions,
         points: attempt.points,
         score: attempt.score,
+        // Exam prep: which track it belongs to, and once completed how each unit went
+        prep: quiz.prep?.track ? { track: quiz.prep.track, kind: quiz.prep.kind, unit: quiz.prep.unit || null } : null,
+        units: quiz.prep?.track ? unitBreakdown(quiz, attempt, language) : null,
         answers: attempt.answers.map((a) => ({
             questionIndex: a.questionIndex,
             response: a.response,
@@ -119,6 +124,8 @@ const attemptView = (attempt, quiz) => {
                 question: q.question,
                 options: q.options,
                 difficulty: q.difficulty,
+                ...(q.image ? { image: q.image } : {}),
+                ...(q.unit ? { unit: q.unit } : {}),
                 ...(show ? { correctAnswer: q.correctAnswer, explanation: q.explanation, page: q.page ?? null } : {}),
             };
         }),
@@ -205,7 +212,7 @@ const finishAttempt = async (attempt, quiz, user) => {
 // @access Private
 export const getAllQuizzes = async (req, res, next) => {
     try {
-        const quizzes = await Quiz.find({ userId: req.user._id })
+        const quizzes = await Quiz.find({ userId: req.user._id, 'prep.track': { $exists: false } })
             .populate('documentId', 'title')
             .sort({ createdAt: -1 })
             .lean();
@@ -286,7 +293,7 @@ export const startAttempt = async (req, res, next) => {
         const document = await Document.findOne({ _id: quiz.documentId, userId: req.user._id }).select('title sourceType').lean();
         res.status(resumed ? 200 : 201).json({
             success: true,
-            data: { ...attemptView(attempt, quiz), title: quiz.title, document, resumed },
+            data: { ...attemptView(attempt, quiz, req.user.language), title: quiz.title, document, resumed },
         });
     } catch (error) {
         next(error);
@@ -303,7 +310,7 @@ export const getAttempt = async (req, res, next) => {
         if (!quiz) throw httpError(404, 'Quiz not found');
         res.status(200).json({
             success: true,
-            data: { ...attemptView(attempt, quiz), title: quiz.title, document: quiz.documentId },
+            data: { ...attemptView(attempt, quiz, req.user.language), title: quiz.title, document: quiz.documentId },
         });
     } catch (error) {
         next(error);
@@ -377,7 +384,7 @@ export const submitAttempt = async (req, res, next) => {
         const quiz = await Quiz.findOne({ _id: attempt.quizId, userId: req.user._id });
         if (!quiz) throw httpError(404, 'Quiz not found');
         if (attempt.status === 'in_progress') await finishAttempt(attempt, quiz, req.user);
-        res.status(200).json({ success: true, data: { ...attemptView(attempt, quiz), title: quiz.title } });
+        res.status(200).json({ success: true, data: { ...attemptView(attempt, quiz, req.user.language), title: quiz.title } });
     } catch (error) {
         next(error);
     }
@@ -554,7 +561,7 @@ export const getQuizResults = async (req, res, next) => {
             .sort({ completedAt: -1 });
         if (!attempt) throw httpError(400, 'Quiz has not been completed yet');
 
-        const view = attemptView(attempt, quiz);
+        const view = attemptView(attempt, quiz, req.user.language);
         res.status(200).json({
             success: true,
             data: {

@@ -1,9 +1,12 @@
 import Document from '../models/Document.js';
 import Flashcard from '../models/Flashcard.js';
 import Quiz from '../models/Quiz.js';
-import { dayKey, isValidTimezone } from '../utils/day.js';
+import { computeStreak, isValidTimezone } from '../utils/day.js';
 import ReviewLog from '../models/ReviewLog.js';
 import { computeReviewStats } from './reviewController.js';
+
+// Exam prep quizzes have their own track page (they still count towards the study streak)
+const NOT_PREP = { 'prep.track': { $exists: false } };
 
 // Distinct activity days (YYYY-MM-DD in the user's time zone) for a date field, newest first
 const activityDays = (Model, userId, field, timezone, unwind) => Model.aggregate([
@@ -12,19 +15,6 @@ const activityDays = (Model, userId, field, timezone, unwind) => Model.aggregate
     { $match: { [field]: { $ne: null, $gte: new Date(Date.now() - 400 * 24 * 60 * 60 * 1000) } } },
     { $group: { _id: { $dateToString: { format: '%Y-%m-%d', date: `$${field}`, timezone } } } },
 ]);
-
-// Consecutive days with activity ending today (or yesterday, so the streak survives until tonight)
-const computeStreak = (days, timezone) => {
-    const set = new Set(days);
-    const cursor = new Date();
-    if (!set.has(dayKey(timezone, cursor))) cursor.setUTCDate(cursor.getUTCDate() - 1);
-    let streak = 0;
-    while (set.has(dayKey(timezone, cursor))) {
-        streak += 1;
-        cursor.setUTCDate(cursor.getUTCDate() - 1);
-    }
-    return streak;
-};
 
 // @desc    Get user learning stats for dashboard
 // @route   GET /api/progress/dashboard
@@ -45,10 +35,10 @@ export const getDashboard = async (req, res, next) => {
             recentQuizzes,
             ...dayGroups
         ] = await Promise.all([
-            Document.countDocuments({ userId }),
+            Document.countDocuments({ userId, sourceType: { $ne: 'prep' } }),
             Flashcard.countDocuments({ userId }),
-            Quiz.countDocuments({ userId }),
-            Quiz.countDocuments({ userId, completedAt: { $ne: null } }),
+            Quiz.countDocuments({ userId, ...NOT_PREP }),
+            Quiz.countDocuments({ userId, ...NOT_PREP, completedAt: { $ne: null } }),
             Flashcard.aggregate([
                 { $match: { userId } },
                 { $project: {
@@ -59,15 +49,15 @@ export const getDashboard = async (req, res, next) => {
                 { $group: { _id: null, total: { $sum: '$total' }, reviewed: { $sum: '$reviewed' }, starred: { $sum: '$starred' } } },
             ]),
             Quiz.aggregate([
-                { $match: { userId, completedAt: { $ne: null } } },
+                { $match: { userId, ...NOT_PREP, completedAt: { $ne: null } } },
                 { $group: { _id: null, averageScore: { $avg: '$score' } } },
             ]),
-            Document.find({ userId })
+            Document.find({ userId, sourceType: { $ne: 'prep' } })
                 .sort({ updatedAt: -1 })
                 .limit(5)
                 .select('title fileName lastAccessed status')
                 .lean(),
-            Quiz.find({ userId })
+            Quiz.find({ userId, ...NOT_PREP })
                 .sort({ completedAt: -1, createdAt: -1 })
                 .limit(5)
                 .populate('documentId', 'title')

@@ -25,6 +25,8 @@ import { cn } from "../../lib/cn";
 import { Badge, Button, Card, ConfirmDialog, ErrorState, Progress, Skeleton } from "../ui";
 import QuestionInput from "./QuestionInput";
 import { AnswerDetails } from "./QuizParts";
+import { QuestionImage } from "../prep/RoadSign";
+import ReportQuestion from "../prep/ReportQuestion";
 import { createAnswerStore } from "./answerStore";
 import useCountdown from "./useCountdown";
 import { answerFor, formatClock, isGraded, justSubmitted } from "./quizUtils";
@@ -365,7 +367,7 @@ const AttemptRunner = ({ quizId, attempt }) => {
     <div className="mx-auto max-w-2xl">
       <div className="mb-3 flex items-center justify-between gap-3">
         <Link
-          to={documentId ? `/documents/${documentId}?tab=quizzes` : "/quizzes"}
+          to={attempt.prep ? `/prep/${attempt.prep.track}` : documentId ? `/documents/${documentId}?tab=quizzes` : "/quizzes"}
           className="inline-flex min-h-10 items-center gap-1.5 rounded text-sm font-medium text-muted hover:text-fg"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
@@ -414,6 +416,7 @@ const AttemptRunner = ({ quizId, attempt }) => {
           <Badge>{t(`types.${question.type || "mcq"}`)}</Badge>
           {question.difficulty && <Badge>{t(`difficulty.${question.difficulty}`)}</Badge>}
         </div>
+        {question.image && <QuestionImage name={question.image} className="mb-5" />}
         <h2
           id={headingId}
           ref={headingRef}
@@ -439,6 +442,9 @@ const AttemptRunner = ({ quizId, attempt }) => {
         <div aria-live="polite">
           {graded && question.correctAnswer !== undefined && (
             <PracticeFeedback question={question} answer={answer} pageDocumentId={pageDocumentId} />
+          )}
+          {attempt.prep && graded && (
+            <ReportQuestion key={index} track={attempt.prep.track} quizId={quizId} questionIndex={index} className="mt-3" />
           )}
           {checking && question.type === "short" && (
             <p className="mt-4 inline-flex items-center gap-2 text-sm text-muted">

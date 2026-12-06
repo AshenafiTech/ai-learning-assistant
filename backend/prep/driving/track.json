@@ -1,0 +1,85 @@
+{
+  "id": "driving",
+  "title": { "en": "Driver's license", "am": "መንጃ ፈቃድ" },
+  "subtitle": { "en": "Theory test", "am": "የንድፈ ሀሳብ ፈተና" },
+  "review": "draft",
+  "mock": { "questions": 25, "minutes": 25, "passMark": null },
+  "practiceSize": 8,
+  "dailyGoal": 20,
+  "units": [
+    {
+      "id": "signs",
+      "title": { "en": "Road signs", "am": "የመንገድ ምልክቶች" },
+      "skills": [
+        { "id": "warning-signs", "title": { "en": "Warning signs", "am": "የማስጠንቀቂያ ምልክቶች" } },
+        { "id": "prohibitory-signs", "title": { "en": "Prohibitory signs", "am": "የክልከላ ምልክቶች" } },
+        { "id": "priority-signs", "title": { "en": "Stop and give way", "am": "ቁምና ቅድሚያ ስጥ" } },
+        { "id": "mandatory-signs", "title": { "en": "Mandatory signs", "am": "የግዴታ ምልክቶች" } },
+        { "id": "information-signs", "title": { "en": "Information signs", "am": "የመረጃ ምልክቶች" } }
+      ]
+    },
+    {
+      "id": "signals",
+      "title": { "en": "Traffic lights and road markings", "am": "የትራፊክ መብራቶችና የመንገድ ላይ ቅቦች" },
+      "skills": [
+        { "id": "lights-police", "title": { "en": "Traffic lights and police signals", "am": "የትራፊክ መብራቶችና የፖሊስ ምልክቶች" } },
+        { "id": "road-markings", "title": { "en": "Road markings", "am": "የመንገድ ላይ ቅቦች" } }
+      ]
+    },
+    {
+      "id": "priority",
+      "title": { "en": "Right of way and roundabouts", "am": "ቅድሚያ መስጠትና አደባባዮች" },
+      "skills": [
+        { "id": "roundabouts", "title": { "en": "Roundabouts", "am": "አደባባዮች" } },
+        { "id": "junctions", "title": { "en": "Junctions", "am": "መገናኛዎች" } },
+        { "id": "emergency-vehicles", "title": { "en": "Emergency vehicles", "am": "የአደጋ ጊዜ ተሽከርካሪዎች" } }
+      ]
+    },
+    {
+      "id": "speed",
+      "title": { "en": "Speed, overtaking and distance", "am": "ፍጥነት፣ ማለፍና ርቀት" },
+      "skills": [
+        { "id": "overtaking", "title": { "en": "Overtaking", "am": "ማለፍ" } },
+        { "id": "following-distance", "title": { "en": "Following distance", "am": "የመከተያ ርቀት" } },
+        { "id": "speed-control", "title": { "en": "Choosing your speed", "am": "ፍጥነትን መምረጥ" } }
+      ]
+    },
+    {
+      "id": "hazards",
+      "title": { "en": "Pedestrians, night and bad weather", "am": "እግረኞች፣ ማታና መጥፎ የአየር ሁኔታ" },
+      "skills": [
+        { "id": "pedestrians-animals", "title": { "en": "Pedestrians and animals", "am": "እግረኞችና እንስሳት" } },
+        { "id": "night-driving", "title": { "en": "Driving at night", "am": "ማታ ማሽከርከር" } },
+        { "id": "bad-weather", "title": { "en": "Rain, fog and water", "am": "ዝናብ፣ ጭጋግና ውሃ" } }
+      ]
+    },
+    {
+      "id": "vehicle",
+      "title": { "en": "Your vehicle: checks and faults", "am": "ተሽከርካሪዎ፡ ፍተሻና ብልሽቶች" },
+      "skills": [
+        { "id": "tyres-brakes", "title": { "en": "Tyres and brakes", "am": "ጎማና ፍሬን" } },
+        { "id": "warning-lights", "title": { "en": "Warning lights", "am": "የማስጠንቀቂያ መብራቶች" } },
+        { "id": "vehicle-checks", "title": { "en": "Regular checks", "am": "መደበኛ ፍተሻዎች" } }
+      ]
+    },
+    {
+      "id": "emergencies",
+      "title": { "en": "Crashes, first aid and breakdowns", "am": "አደጋ፣ የመጀመሪያ ዕርዳታና ብልሽት" },
+      "skills": [
+        { "id": "at-the-scene", "title": { "en": "At a crash scene", "am": "በአደጋ ቦታ" } },
+        { "id": "first-aid", "title": { "en": "First aid", "am": "የመጀመሪያ ዕርዳታ" } },
+        { "id": "breakdowns", "title": { "en": "Breakdowns", "am": "ብልሽቶች" } }
+      ]
+    },
+    {
+      "id": "responsibility",
+      "title": { "en": "The driver's responsibilities", "am": "የአሽከርካሪው ኃላፊነቶች" },
+      "skills": [
+        { "id": "alcohol-drugs", "title": { "en": "Alcohol and medicines", "am": "አልኮልና መድኃኒቶች" } },
+        { "id": "phones-tiredness", "title": { "en": "Phones and tiredness", "am": "ስልክና ድካም" } },
+        { "id": "seatbelts-children", "title": { "en": "Seatbelts and children", "am": "የደህንነት ቀበቶና ልጆች" } },
+        { "id": "licence", "title": { "en": "Your licence", "am": "መንጃ ፈቃድዎ" } }
+      ]
+    }
+  ]
+}

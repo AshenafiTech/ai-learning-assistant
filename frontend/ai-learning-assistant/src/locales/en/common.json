@@ -15,7 +15,8 @@
     "expand": "Expand sidebar",
     "library": "Library",
     "review": "Review",
-    "reviewDue": "{{count}} cards to review"
+    "reviewDue": "{{count}} cards to review",
+    "prep": "Exam prep"
   },
   "userMenu": {
     "label": "Account menu",
