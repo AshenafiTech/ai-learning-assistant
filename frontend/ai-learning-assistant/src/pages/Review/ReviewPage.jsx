@@ -282,7 +282,7 @@ const ReviewPage = () => {
         {revealed ? (
           <div className="mt-6 border-t border-border pt-6 animate-in fade-in-0 slide-in-from-bottom-1 duration-200">
             <p className="text-xs font-medium uppercase tracking-wide text-subtle">{t("answer")}</p>
-            <p className="mt-2 text-base leading-relaxed text-fg">{current.answer}</p>
+            <p className="mt-2 whitespace-pre-line text-base leading-relaxed text-fg">{current.answer}</p>
           </div>
         ) : (
           <div className="mt-auto pt-8">
