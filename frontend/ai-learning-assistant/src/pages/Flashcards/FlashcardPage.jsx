@@ -150,14 +150,16 @@ const FlashcardPage = () => {
     }
   };
 
+  // Exam prep decks (cards from missed prep questions) belong to a hidden document: go back to the track
+  const prepTrack = document?.prepTrack;
   const back = (
     <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
       <Link
-        to={`/documents/${documentId}?tab=flashcards`}
+        to={prepTrack ? `/prep/${prepTrack}` : `/documents/${documentId}?tab=flashcards`}
         className="inline-flex items-center gap-1.5 rounded text-sm font-medium text-muted hover:text-fg"
       >
         <ArrowLeft className="size-4" aria-hidden="true" />
-        Back to Document
+        {prepTrack ? t("prep:results.backToTrack") : "Back to Document"}
       </Link>
       <Link to="/flashcards" className="rounded text-sm font-medium text-primary-text hover:underline">
         All flashcard sets

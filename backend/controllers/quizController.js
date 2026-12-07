@@ -485,15 +485,19 @@ export const cardsFromMistakes = async (req, res, next) => {
                 cards: [],
             });
         }
-        const existing = new Set(deck.cards.map((c) => c.question.trim()));
+        // Same text with a different picture is a different card ("What does this sign mean?")
+        const cardKey = (text, image) => `${text.trim()}\u0000${image || ''}`;
+        const existing = new Set(deck.cards.map((c) => cardKey(c.question, c.image)));
         let added = 0;
         for (const question of missed) {
             const front = question.question.trim();
-            if (existing.has(front)) continue;
-            existing.add(front);
+            const key = cardKey(front, question.image);
+            if (existing.has(key)) continue;
+            existing.add(key);
             deck.cards.push({
                 question: front,
                 answer: question.explanation ? `${question.correctAnswer}\n\n${question.explanation}` : question.correctAnswer,
+                ...(question.image ? { image: question.image } : {}),
                 difficulty: question.difficulty || 'medium',
             });
             added += 1;

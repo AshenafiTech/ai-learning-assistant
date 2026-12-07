@@ -2,6 +2,7 @@
 // Uses a library topic (its quiz and deck need no AI). Practice attempt with a refresh mid-quiz,
 // results, "explain my mistake" (1 AI request), cards from mistakes, an exam retake with a timer and
 // the unanswered warning, then a Learn session that records reviews. Deletes the account afterwards.
+// Set NO_AI=1 to skip the AI request (local runs without a Gemini key).
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
 
@@ -49,6 +50,9 @@ await step('sign up and add a library topic', async () => {
   await page.getByPlaceholder('Enter your email').fill(`quiz${stamp}@example.com`);
   await page.getByPlaceholder('Choose a secure password').fill('secret123');
   await page.locator('button[type=submit]').click();
+  // New accounts are first asked what they're preparing for: skip to the dashboard
+  await page.waitForURL(/\/start$/, { timeout: 30000 });
+  await page.getByRole('link', { name: /skip for now/i }).click();
   await page.waitForURL(/dashboard/);
   token = await page.evaluate(() => localStorage.getItem('token'));
   documentId = (await call('/api/library/photosynthesis/add', { method: 'POST' })).data.documentId;
@@ -83,7 +87,7 @@ await step('practice: instant feedback, resumes after refresh', async () => {
 
 await step('explain my mistake (AI) and cards from mistakes', async () => {
   const explain = page.getByRole('button', { name: /explain my mistake/i }).first();
-  if (await explain.count()) {
+  if (!process.env.NO_AI && (await explain.count())) {
     await explain.click();
     await page.getByText(/why it's wrong/i).first().waitFor({ timeout: 60000 });
   }

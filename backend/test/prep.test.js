@@ -148,6 +148,64 @@ describe('exam prep API', () => {
         expect((await report(other.auth, { reason: 'unclear' })).status).toBe(404);
     });
 
+    it('counts only answered questions towards the goal, streak and mastery', async () => {
+        const { auth } = await registerUser();
+        const { attemptId } = (await api.post('/api/prep/driving/mock').set(auth)).body.data;
+        const [first] = (await api.get(`/api/quizzes/attempts/${attemptId}`).set(auth)).body.data.questions;
+        await answer(auth, attemptId, first.index, bankQuestion(first).options[0].en);
+
+        // Submitting grades the 24 blanks as incorrect: they count in the score...
+        const done = await api.post(`/api/quizzes/attempts/${attemptId}/submit`).set(auth);
+        expect(done.status).toBe(200);
+        expect(done.body.data.score).toBe(4);
+
+        // ...but they aren't answers, so they don't fill the daily goal or mark skills as attempted
+        const home = (await api.get('/api/prep/driving').set(auth)).body.data;
+        expect(home).toMatchObject({ answeredToday: 1, streak: 1 });
+        const touched = home.units.flatMap((u) => u.skills).filter((s) => s.level !== 'not_started');
+        expect(touched.map((s) => s.id)).toEqual([bankQuestion(first).skill]);
+    });
+
+    it('turns missed sign questions into cards that keep their picture', async () => {
+        const { auth } = await registerUser();
+        const size = track.practiceSize;
+        track.practiceSize = 50; // every sign question in one session
+        let attemptId;
+        try {
+            ({ attemptId } = (await api.post('/api/prep/driving/practice').set(auth).send({ unit: 'signs' })).body.data);
+        } finally {
+            track.practiceSize = size;
+        }
+        const signs = track.questions.filter((q) => q.unit === 'signs');
+        const sameText = signs.filter((q) => q.question.en === 'What does this sign mean?');
+        expect(sameText.length).toBeGreaterThan(1);
+
+        await api.post(`/api/quizzes/attempts/${attemptId}/submit`).set(auth);
+        const made = await api.post(`/api/quizzes/attempts/${attemptId}/cards`).set(auth).send({});
+        expect(made.status).toBe(201);
+        // Same question text, different picture: still one card each
+        expect(made.body.data).toMatchObject({ added: signs.length, total: signs.length });
+        const again = await api.post(`/api/quizzes/attempts/${attemptId}/cards`).set(auth).send({});
+        expect(again.body.data).toMatchObject({ added: 0, total: signs.length });
+
+        // The daily review shows the picture with the question
+        const queue = (await api.get(`/api/review/queue?deckId=${made.body.data.deckId}`).set(auth)).body.data;
+        const pictured = queue.cards.filter((c) => c.question === 'What does this sign mean?');
+        expect(pictured).toHaveLength(sameText.length);
+        expect(new Set(pictured.map((c) => c.image))).toEqual(new Set(sameText.map((q) => q.image)));
+        expect(queue.cards.filter((c) => !c.image).length).toBe(signs.filter((q) => !q.image).length);
+    });
+
+    it('deletes reports along with the account', async () => {
+        const { auth, user } = await registerUser();
+        const { quizId } = (await api.post('/api/prep/driving/practice').set(auth).send({})).body.data;
+        await api.post('/api/prep/driving/report').set(auth).send({ quizId, questionIndex: 0, reason: 'unclear' });
+        expect(await PrepReport.countDocuments({ userId: user.id })).toBe(1);
+
+        expect((await api.delete('/api/auth/account').set(auth).send({ password: 'secret123' })).status).toBe(200);
+        expect(await PrepReport.countDocuments({ userId: user.id })).toBe(0);
+    });
+
     it('saves what the student is preparing for', async () => {
         const { auth } = await registerUser();
         const res = await api.put('/api/auth/profile').set(auth).send({ studyGoal: 'exit', examDepartment: 'computer-science' });

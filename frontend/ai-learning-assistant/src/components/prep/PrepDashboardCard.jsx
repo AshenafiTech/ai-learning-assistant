@@ -32,6 +32,8 @@ const PrepDashboardCard = () => {
     queryKey: queryKeys.prepTrack("driving"),
     queryFn: () => prepService.getTrack("driving"),
     enabled: goal === "driving",
+    // Progress changes in the quiz player: always refresh
+    staleTime: 0,
   });
 
   if (goal === "driving") {

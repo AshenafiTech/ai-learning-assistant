@@ -99,6 +99,12 @@ Raise these if Gemini billing is enabled.
   - API: `node api.mjs <apiUrl> <file.pdf> --ai` (set `FRONTEND_ORIGIN` when testing a non-production frontend)
   - Library journey: `node library-flow.mjs <siteUrl> <apiUrl>`; review session: `node review-flow.mjs <siteUrl> <apiUrl>`
   - Browser: `npx playwright install chromium && node ui-smoke.mjs <siteUrl> <file.pdf>` (screenshots in `e2e/shots/`)
+  - Quizzes and Learn mode: `node quiz-flow.mjs <siteUrl> <apiUrl>` (`NO_AI=1` skips the one AI request)
+  - Exam prep: `node prep-api.mjs <apiUrl>` and `node prep-ui.mjs <siteUrl>` (`--report` on prep-api files a real
+    question report, which deleting the account doesn't remove: leave it off against shared databases)
+  - Against a local stack, start the backend on a throwaway database (not the one in `.env`), seed the library
+    (`MONGODB_URI=... node scripts/library/seed.mjs`), and raise `REGISTER_LIMIT_PER_HOUR`: every flow signs up a new
+    account and the default allows 10 an hour per network
 - CI (GitHub Actions) runs backend tests and frontend lint + build on every pull request and push to `main`.
 
 ## Deploy

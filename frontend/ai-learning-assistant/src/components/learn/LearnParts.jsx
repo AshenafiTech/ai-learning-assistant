@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { CheckCircle2, CircleHelp, ListChecks, PencilLine, RotateCcw, X, XCircle } from "lucide-react";
 import { cn } from "../../lib/cn";
 import { Badge, Button, Card, Progress } from "../ui";
+import { QuestionImage } from "../prep/RoadSign";
 
 /** Session header: deck title, round, learned / total, the round's progress bar and Exit. */
 export const LearnProgress = ({ title, round, learned, total, roundDone, roundTotal, onExit }) => {
@@ -48,6 +49,7 @@ export const PromptCard = ({ item, stage, reverse, promptId, headingRef, childre
       <p className="text-xs font-medium uppercase tracking-wide text-subtle">
         {t(reverse ? "prompt.answer" : "prompt.question")}
       </p>
+      {item.image && <QuestionImage name={item.image} size={120} className="mt-3 py-4" />}
       <h2
         id={promptId}
         ref={headingRef}

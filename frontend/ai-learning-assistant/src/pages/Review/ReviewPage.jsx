@@ -10,6 +10,7 @@ import { formatInterval, timeAgo } from "../../lib/format";
 import { celebrate } from "../../lib/celebrate";
 import { cn } from "../../lib/cn";
 import { Badge, Button, Card, EmptyState, ErrorState, PageHeader, Progress, Skeleton } from "../../components/ui";
+import { QuestionImage } from "../../components/prep/RoadSign";
 
 const STATE_KEYS = ["new", "learning", "review", "relearning"];
 const STATE_TONE = ["info", "warning", "success", "warning"];
@@ -272,6 +273,7 @@ const ReviewPage = () => {
           {current.documentTitle && <span className="truncate">{current.documentTitle}</span>}
         </div>
         <p className="text-xs font-medium uppercase tracking-wide text-subtle">{t("question")}</p>
+        {current.image && <QuestionImage name={current.image} size={120} className="mt-3 py-4" />}
         <p className="mt-2 text-lg font-medium leading-relaxed text-fg sm:text-xl">{current.question}</p>
 
         {revealed ? (

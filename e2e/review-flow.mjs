@@ -33,6 +33,9 @@ await step('sign up and add a library topic', async () => {
   await page.getByPlaceholder('Enter your email').fill(`rev${stamp}@example.com`);
   await page.getByPlaceholder('Choose a secure password').fill('secret123');
   await page.locator('button[type=submit]').click();
+  // New accounts are first asked what they're preparing for: skip to the dashboard
+  await page.waitForURL(/\/start$/, { timeout: 30000 });
+  await page.getByRole('link', { name: /skip for now/i }).click();
   await page.waitForURL(/dashboard/);
   token = await page.evaluate(() => localStorage.getItem('token'));
   await page.goto(site + '/library/photosynthesis', { waitUntil: 'networkidle' });

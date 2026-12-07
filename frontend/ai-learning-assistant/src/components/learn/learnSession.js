@@ -70,6 +70,8 @@ export const buildItems = (cards, deckCards, reverse) => {
     return {
       id: card._id,
       prompt: (reverse ? card.answer : card.question).trim(),
+      // A picture belongs to the question side (exam prep road signs)
+      image: reverse ? null : card.image || null,
       target,
       options: distractors ? shuffle([target, ...distractors]) : null,
       stage: distractors ? "recognize" : "recall",

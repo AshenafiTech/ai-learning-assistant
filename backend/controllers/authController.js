@@ -8,6 +8,7 @@ import StudyAsset from "../models/StudyAsset.js";
 import QuizAttempt from "../models/QuizAttempt.js";
 import Usage from "../models/Usage.js";
 import ReviewLog from "../models/ReviewLog.js";
+import PrepReport from "../models/PrepReport.js";
 import { deleteBlobsQuietly } from "../utils/blob.js";
 import { isValidTimezone } from "../utils/day.js";
 
@@ -192,6 +193,7 @@ export const deleteAccount = async (req, res, next) => {
             QuizAttempt.deleteMany({ userId }),
             Usage.deleteMany({ key: `u:${userId}` }),
             ReviewLog.deleteMany({ userId }),
+            PrepReport.deleteMany({ userId }),
         ]);
         await User.deleteOne({ _id: userId });
 

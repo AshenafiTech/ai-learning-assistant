@@ -76,14 +76,16 @@ const answerHistory = async (userId, trackId) => {
     if (!quizzes.length) return { answers: [], quizzes, attempts: [] };
     const byQuiz = new Map(quizzes.map((q) => [String(q._id), q]));
     const attempts = await QuizAttempt.find({ userId, quizId: { $in: quizzes.map((q) => q._id) } })
-        .select('quizId status score completedAt answers.questionIndex answers.grade answers.answeredAt')
+        .select('quizId status score completedAt answers.questionIndex answers.response answers.grade answers.answeredAt')
         .lean();
     const answers = [];
     for (const attempt of attempts) {
         const quiz = byQuiz.get(String(attempt.quizId));
         for (const answer of attempt.answers) {
             const question = quiz?.questions[answer.questionIndex];
-            if (!answer.grade || !question?.prepId) continue;
+            // Questions left blank are graded incorrect on submit (they count in the score), but
+            // they aren't answers: they don't count towards the daily goal, streak or mastery
+            if (!answer.grade || !answer.response || !question?.prepId) continue;
             answers.push({
                 prepId: question.prepId,
                 unit: question.unit,

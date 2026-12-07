@@ -115,6 +115,8 @@ const PrepTrackPage = () => {
   const { data: track, isPending, isError, refetch } = useQuery({
     queryKey: queryKeys.prepTrack(trackId),
     queryFn: () => prepService.getTrack(trackId),
+    // Progress changes in the quiz player (answers, finished practice and mocks): always refresh
+    staleTime: 0,
   });
 
   const practice = useMutation({

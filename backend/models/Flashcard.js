@@ -27,6 +27,8 @@ const flashcardSchema = new mongoose.Schema({
         {
             question: { type: String, required: true },
             answer: { type: String, required: true },
+            // A picture the app draws with the question (exam prep road signs), by name
+            image: { type: String, default: undefined },
             difficulty: {
                 type: String,
                 enum: ['easy', 'medium', 'hard'],
