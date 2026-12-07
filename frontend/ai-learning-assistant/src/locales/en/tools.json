@@ -20,5 +20,42 @@
     "generating": "Explaining…",
     "failed": "Couldn't explain that concept.",
     "resultTitle": "Explanation: {{concept}}"
+  },
+  "pageShort": "p. {{page}}",
+  "pageLink": "Open page {{page}}",
+  "guide": {
+    "title": "Study guide",
+    "description": "Key terms, main ideas and likely exam questions, with the page each comes from. It's saved here for next time.",
+    "action": "Make a study guide",
+    "again": "Make it again",
+    "generating": "Writing your study guide…",
+    "done": "Study guide ready.",
+    "failed": "Couldn't make a study guide for this document.",
+    "keyTerms": "Key terms",
+    "mainIdeas": "Main ideas",
+    "examQuestions": "Likely exam questions",
+    "examHint": "Try answering each one before you open it."
+  },
+  "mindmap": {
+    "title": "Mind map",
+    "description": "The main topics of the document and how they connect, at a glance. It's saved here for next time.",
+    "action": "Make a mind map",
+    "again": "Make it again",
+    "generating": "Drawing your mind map…",
+    "done": "Mind map ready.",
+    "failed": "Couldn't make a mind map for this document.",
+    "label": "Mind map of {{topic}}"
+  },
+  "audio": {
+    "title": "Audio overview",
+    "description": "A 2-minute spoken overview of the document, to listen to on the way or before an exam. Uses your daily audio allowance.",
+    "action": "Make an audio overview",
+    "again": "Make it again",
+    "generating": "Recording…",
+    "wait": "Writing the script and recording it. This can take a minute.",
+    "done": "Audio overview ready.",
+    "failed": "Couldn't make an audio overview for this document.",
+    "script": "Read the script",
+    "download": "Download the audio"
   }
 }

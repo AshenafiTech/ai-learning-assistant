@@ -5,7 +5,7 @@ import Document from '../models/Document.js';
 import Flashcard from '../models/Flashcard.js';
 import Quiz from '../models/Quiz.js';
 import ChatHistory from '../models/ChatHistory.js';
-import StudyAsset from '../models/StudyAsset.js';
+import StudyAsset, { audioUrls } from '../models/StudyAsset.js';
 import QuizAttempt from '../models/QuizAttempt.js';
 import ReviewLog from '../models/ReviewLog.js';
 import { extractTextFromPdf } from '../utils/pdfParser.js';
@@ -233,6 +233,7 @@ export const deleteDocument = async (req, res, next) => {
         }
 
         const filter = { documentId: document._id, userId: req.user._id };
+        const audio = await audioUrls(filter);
         await Promise.all([
             Flashcard.deleteMany(filter),
             Quiz.deleteMany(filter),
@@ -241,6 +242,7 @@ export const deleteDocument = async (req, res, next) => {
             StudyAsset.deleteMany(filter),
             QuizAttempt.deleteMany(filter),
             deleteBlobQuietly(document.filePath),
+            deleteBlobsQuietly(audio),
         ]);
 
         res.status(200).json({

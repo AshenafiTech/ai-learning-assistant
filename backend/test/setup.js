@@ -13,6 +13,11 @@ process.env.MONGODB_URI = `${inject('mongoUri').replace(/\/$/, '')}/test_${rando
 globalThis.__blob = { files: new Map(), deleted: [] };
 
 vi.mock('@vercel/blob', () => ({
+    put: vi.fn(async (pathname, body, { contentType } = {}) => {
+        const url = `https://teststore.public.blob.vercel-storage.com/${pathname.replace(/(\.\w+)$/, `-${randomUUID().slice(0, 8)}$1`)}`;
+        globalThis.__blob.files.set(url, new Uint8Array(body));
+        return { url, pathname, contentType };
+    }),
     del: vi.fn(async (urls) => {
         for (const url of [].concat(urls)) {
             globalThis.__blob.deleted.push(url);

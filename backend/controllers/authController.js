@@ -4,7 +4,7 @@ import Document from "../models/Document.js";
 import Flashcard from "../models/Flashcard.js";
 import Quiz from "../models/Quiz.js";
 import ChatHistory from "../models/ChatHistory.js";
-import StudyAsset from "../models/StudyAsset.js";
+import StudyAsset, { audioUrls } from "../models/StudyAsset.js";
 import QuizAttempt from "../models/QuizAttempt.js";
 import Usage from "../models/Usage.js";
 import ReviewLog from "../models/ReviewLog.js";
@@ -186,7 +186,7 @@ export const deleteAccount = async (req, res, next) => {
         const userId = user._id;
         const documents = await Document.find({ userId }).select('filePath').lean();
 
-        await deleteBlobsQuietly(documents.map(d => d.filePath));
+        await deleteBlobsQuietly([...documents.map(d => d.filePath), ...(await audioUrls({ userId }))]);
         await Promise.all([
             Document.deleteMany({ userId }),
             Flashcard.deleteMany({ userId }),

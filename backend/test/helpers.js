@@ -156,6 +156,32 @@ const respond = (text) => {
             })),
         });
     }
+    if (/Write a study guide/.test(text)) {
+        // Page 99 doesn't exist: the server must drop it
+        return JSON.stringify({
+            overview: 'Processes and threads: how programs run.',
+            keyTerms: [
+                { term: 'Process', definition: 'A program in execution with its own address space.', page: 1 },
+                { term: 'Thread', definition: 'The unit of execution inside a process.', page: 99 },
+                { term: '', definition: 'An empty term is dropped.', page: 1 },
+            ],
+            mainIdeas: [{ title: 'Threads share memory', points: ['Threads of a process share memory and open files.'], page: 2 }],
+            examQuestions: [{ question: 'Why is a thread switch cheaper?', answer: 'Threads share their address space.', page: 2 }],
+        });
+    }
+    if (/spoken audio overview/.test(text)) {
+        // Markdown that a speech model would read out: the server strips it
+        return `**Processes and threads.** ${'A process is a program in execution with its own memory, and its threads share that memory. '.repeat(4)}`;
+    }
+    if (/Make a mind map/.test(text)) {
+        return JSON.stringify({
+            central: 'Processes and threads',
+            branches: [
+                { label: 'Processes', page: 1, children: [{ label: 'Own address space', details: ['Scheduled by the OS'] }] },
+                { label: 'Threads', page: 2, children: [{ label: 'Share memory', details: [] }, { label: 'Cheap switching', details: [] }] },
+            ],
+        });
+    }
     if (/<source id="S2"/.test(text)) {
         return 'Threads of the same process **share memory and open files** [S2]. Each process has its own address space [S1].';
     }

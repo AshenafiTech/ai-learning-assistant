@@ -3,7 +3,8 @@ import Flashcard from '../models/Flashcard.js';
 import Quiz from '../models/Quiz.js';
 import { createUIMessageStream, generateId, pipeUIMessageStreamToResponse, toUIMessageStream } from 'ai';
 import ChatHistory from '../models/ChatHistory.js';
-import StudyAsset from '../models/StudyAsset.js';
+import StudyAsset, { audioUrls } from '../models/StudyAsset.js';
+import { deleteBlobsQuietly, putAudio } from '../utils/blob.js';
 import * as aiService from '../utils/aiService.js';
 import { findRelevantChunks, selectContext } from '../utils/textChunker.js';
 import { getChunks, loadReadyDocument, studyText } from '../utils/documentText.js';
@@ -389,6 +390,107 @@ export const clearChatHistory = async (req, res, next) => {
         if (!/^[0-9a-fA-F]{24}$/.test(req.params.documentId)) throw httpError(400, 'Invalid document id');
         await ChatHistory.deleteOne({ userId: req.user._id, documentId: req.params.documentId });
         res.status(200).json({ success: true, message: 'Chat cleared' });
+    } catch (error) {
+        next(error);
+    }
+};
+
+// Study tools saved per document and language, like summaries: [StudyAsset type, generator]
+const STUDY_TOOLS = {
+    guide: aiService.generateStudyGuide,
+    mindmap: aiService.generateMindMap,
+};
+
+/** How many pages a PDF document has (0 for documents without pages, e.g. library notes). */
+const pageCount = (document) => getChunks(document).reduce((max, chunk) => Math.max(max, chunk.pageNumber || 0), 0);
+
+/**
+ * POST handler that generates a study tool for a document and saves it.
+ * @route POST /api/ai/generate-study-guide | /api/ai/generate-mind-map  { documentId }
+ */
+export const generateStudyTool = (type) => async (req, res, next) => {
+    try {
+        const document = await loadReadyDocument(req.body.documentId, req.user._id);
+        const language = req.user.language === 'am' ? 'am' : 'en';
+        const content = await STUDY_TOOLS[type](studyText(document), { language, pages: pageCount(document) });
+        const asset = await StudyAsset.findOneAndUpdate(
+            { documentId: document._id, type, language },
+            { $set: { userId: req.user._id, content } },
+            { upsert: true, new: true }
+        );
+        res.status(200).json({ success: true, data: { content, language, updatedAt: asset.updatedAt } });
+    } catch (error) {
+        next(error);
+    }
+};
+
+/**
+ * GET handler for a saved study tool (in the user's language when there is one), or null.
+ * @route GET /api/ai/study-guide/:documentId | /api/ai/mind-map/:documentId
+ */
+export const getStudyTool = (type) => async (req, res, next) => {
+    try {
+        if (!/^[0-9a-fA-F]{24}$/.test(req.params.documentId)) throw httpError(400, 'Invalid document id');
+        const assets = await StudyAsset.find({ userId: req.user._id, documentId: req.params.documentId, type })
+            .sort({ updatedAt: -1 }).lean();
+        const asset = assets.find((a) => a.language === (req.user.language || 'en')) || assets[0];
+        res.status(200).json({
+            success: true,
+            data: asset ? { content: asset.content, language: asset.language, updatedAt: asset.updatedAt } : null,
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
+const MAX_AUDIO_BYTES = 20 * 1024 * 1024;
+
+/** Audio overview routes answer 404 while the feature is off (AUDIO_OVERVIEWS). Use before the quota. */
+export const requireAudio = (req, res, next) =>
+    aiService.audioEnabled() ? next() : next(httpError(404, 'Audio overviews are not available'));
+
+// @desc Make a ~2 minute spoken overview of a document (script by AI, read by a speech model)
+// @route POST /api/ai/generate-audio  { documentId }
+// @access Private (audio allowance)
+export const generateAudioOverview = async (req, res, next) => {
+    try {
+        const document = await loadReadyDocument(req.body.documentId, req.user._id);
+        const language = req.user.language === 'am' ? 'am' : 'en';
+        const script = await aiService.generateAudioScript(studyText(document), { language });
+        const { bytes, mediaType } = await aiService.speak(script);
+        if (bytes.length > MAX_AUDIO_BYTES) throw httpError(502, 'Failed to record the audio overview. Please try again.');
+        const url = await putAudio(bytes, mediaType);
+
+        const filter = { documentId: document._id, type: 'audio', language };
+        const previous = await audioUrls({ documentId: document._id, language });
+        const asset = await StudyAsset.findOneAndUpdate(
+            filter,
+            { $set: { userId: req.user._id, content: { url, script, mediaType, bytes: bytes.length } } },
+            { upsert: true, new: true }
+        );
+        await deleteBlobsQuietly(previous.filter((old) => old !== url));
+        res.status(200).json({ success: true, data: { content: asset.content, language, updatedAt: asset.updatedAt } });
+    } catch (error) {
+        next(error);
+    }
+};
+
+// @desc Whether audio overviews are on, and the saved one for a document (user's language first)
+// @route GET /api/ai/audio/:documentId
+// @access Private
+export const getAudioOverview = async (req, res, next) => {
+    try {
+        if (!/^[0-9a-fA-F]{24}$/.test(req.params.documentId)) throw httpError(400, 'Invalid document id');
+        const assets = await StudyAsset.find({ userId: req.user._id, documentId: req.params.documentId, type: 'audio' })
+            .sort({ updatedAt: -1 }).lean();
+        const asset = assets.find((a) => a.language === (req.user.language || 'en')) || assets[0];
+        res.status(200).json({
+            success: true,
+            data: {
+                enabled: aiService.audioEnabled(),
+                audio: asset ? { content: asset.content, language: asset.language, updatedAt: asset.updatedAt } : null,
+            },
+        });
     } catch (error) {
         next(error);
     }

@@ -1,4 +1,4 @@
-import { gateway, generateText, streamText, Output } from 'ai';
+import { gateway, generateSpeech, generateText, streamText, Output } from 'ai';
 import { createGoogle } from '@ai-sdk/google';
 import { z } from 'zod';
 import { httpError } from './httpError.js';
@@ -376,6 +376,194 @@ ${clip(text, 80000)}`,
         return summary;
     } catch (error) {
         throw toFriendlyError(error, 'generate the summary');
+    }
+};
+
+const pageSchema = z.number().int().nullable().catch(null).describe('The [Page N] this comes from, or null');
+const PAGE_RULE = 'The text may have [Page N] markers. Set "page" to the page each item comes from, or null when the text has no page markers.';
+
+const cleanText = (value, max) => (typeof value === 'string' ? value.trim().slice(0, max) : '');
+/** A page the document actually has, else null (models sometimes invent pages). */
+const validPage = (page, pages) => (Number.isInteger(page) && page >= 1 && page <= pages ? page : null);
+
+/**
+ * A study guide for exam preparation: overview, key terms, main ideas and likely exam questions,
+ * each tied to its page when the text has [Page N] markers.
+ * @param {string} text Study text (see studyText)
+ * @param {{language?: string, pages?: number}} options pages: how many pages the document has
+ */
+export const generateStudyGuide = async (text, { language = 'en', pages = 0 } = {}) => {
+    try {
+        const { output } = await withModelFallback((model) => generateText({
+            model,
+            temperature: TEMPERATURE,
+            maxOutputTokens: 8192,
+            output: Output.object({
+                schema: z.object({
+                    overview: z.string().describe('2-3 sentences on what the material covers'),
+                    keyTerms: z.array(z.object({ term: z.string(), definition: z.string(), page: pageSchema })),
+                    mainIdeas: z.array(z.object({ title: z.string(), points: z.array(z.string()), page: pageSchema })),
+                    examQuestions: z.array(z.object({ question: z.string(), answer: z.string(), page: pageSchema })),
+                }),
+            }),
+            prompt: `Write a study guide that helps a student prepare for an exam on the text below.
+- overview: 2-3 sentences on what the material covers.
+- keyTerms: 6-12 of the most important terms, each with a one-sentence definition taken from the text.
+- mainIdeas: 3-7 main ideas, each with a short title and 2-4 short bullet points.
+- examQuestions: 5-8 questions likely to come up in an exam on this material, each with a model answer of 1-3 sentences.
+Use only what the text says. ${PAGE_RULE}
+${languageRule(language)}
+
+Text:
+${clip(text, 80000)}`,
+        }));
+
+        const guide = {
+            overview: cleanText(output?.overview, 1200),
+            keyTerms: (output?.keyTerms || [])
+                .map((k) => ({ term: cleanText(k.term, 120), definition: cleanText(k.definition, 600), page: validPage(k.page, pages) }))
+                .filter((k) => k.term && k.definition)
+                .slice(0, 15),
+            mainIdeas: (output?.mainIdeas || [])
+                .map((m) => ({
+                    title: cleanText(m.title, 160),
+                    points: (m.points || []).map((p) => cleanText(p, 400)).filter(Boolean).slice(0, 6),
+                    page: validPage(m.page, pages),
+                }))
+                .filter((m) => m.title && m.points.length)
+                .slice(0, 8),
+            examQuestions: (output?.examQuestions || [])
+                .map((q) => ({ question: cleanText(q.question, 400), answer: cleanText(q.answer, 800), page: validPage(q.page, pages) }))
+                .filter((q) => q.question && q.answer)
+                .slice(0, 10),
+        };
+        if (!guide.keyTerms.length && !guide.mainIdeas.length) throw new Error('Empty study guide');
+        return guide;
+    } catch (error) {
+        throw toFriendlyError(error, 'generate the study guide');
+    }
+};
+
+/**
+ * A mind map of the main concepts: a central topic with branches (themes), their sub-topics and
+ * short details. Labels are short phrases, not sentences.
+ * @returns {Promise<{central: string, branches: Array<{label: string, page: number|null, children: Array<{label: string, details: string[]}>}>}>}
+ */
+export const generateMindMap = async (text, { language = 'en', pages = 0 } = {}) => {
+    try {
+        const { output } = await withModelFallback((model) => generateText({
+            model,
+            temperature: TEMPERATURE,
+            maxOutputTokens: 4096,
+            output: Output.object({
+                schema: z.object({
+                    central: z.string().describe('The central topic, 2-5 words'),
+                    branches: z.array(z.object({
+                        label: z.string(),
+                        page: pageSchema,
+                        children: z.array(z.object({ label: z.string(), details: z.array(z.string()) })),
+                    })),
+                }),
+            }),
+            prompt: `Make a mind map of the main concepts in the text below.
+- central: the central topic in 2-5 words.
+- branches: 4-7 main themes. Each has 2-5 children (sub-topics), and each child has 0-3 short details.
+Every label and detail is a short phrase of at most 8 words, not a sentence. Order branches as the text covers them.
+${PAGE_RULE}
+${languageRule(language)}
+
+Text:
+${clip(text, 80000)}`,
+        }));
+
+        const map = {
+            central: cleanText(output?.central, 80),
+            branches: (output?.branches || [])
+                .map((b) => ({
+                    label: cleanText(b.label, 80),
+                    page: validPage(b.page, pages),
+                    children: (b.children || [])
+                        .map((c) => ({
+                            label: cleanText(c.label, 80),
+                            details: (c.details || []).map((d) => cleanText(d, 100)).filter(Boolean).slice(0, 4),
+                        }))
+                        .filter((c) => c.label)
+                        .slice(0, 6),
+                }))
+                .filter((b) => b.label)
+                .slice(0, 8),
+        };
+        if (!map.central || map.branches.length < 2) throw new Error('Empty mind map');
+        return map;
+    } catch (error) {
+        throw toFriendlyError(error, 'make the mind map');
+    }
+};
+
+// Audio overviews: a short spoken script read aloud by a Gemini speech model
+let speechModelForTesting = null;
+export const setSpeechModelForTesting = (model) => {
+    speechModelForTesting = model;
+};
+
+/**
+ * Audio overviews are off unless AUDIO_OVERVIEWS=on, and need a Gemini API key (speech goes to
+ * Google directly, not through the gateway).
+ */
+export const audioEnabled = () =>
+    process.env.AUDIO_OVERVIEWS === 'on' && Boolean(speechModelForTesting || process.env.GEMINI_API_KEY);
+
+const speechModel = () =>
+    speechModelForTesting ||
+    createGoogle({ apiKey: process.env.GEMINI_API_KEY }).speech(process.env.AUDIO_MODEL || 'gemini-3.8-flash-lite-tts');
+
+/** The script of a ~2 minute spoken overview of the text, written to be read aloud. */
+export const generateAudioScript = async (text, { language = 'en' } = {}) => {
+    try {
+        const { text: script } = await withModelFallback((model) => generateText({
+            model,
+            temperature: TEMPERATURE,
+            maxOutputTokens: 2048,
+            prompt: `Write the script of a short spoken audio overview of the text below, for a student to listen to while revising.
+- About 2 minutes long: 250-320 words.
+- Start with what the material is about, explain its 3-5 most important ideas in a natural order, and end with a one-sentence recap.
+- It will be read aloud by a single voice: write plain, friendly spoken sentences. No Markdown, headings, lists, symbols, page numbers or citations. Say abbreviations in full the first time.
+- Use only what the text says.
+${languageRule(language)}
+
+Text:
+${clip(text, 60000)}`,
+        }));
+        const clean = (script || '').replace(/[*#_`>]/g, '').replace(/\n{3,}/g, '\n\n').trim().slice(0, 4000);
+        if (clean.split(/\s+/).length < 40) throw new Error('Audio script too short');
+        return clean;
+    } catch (error) {
+        throw toFriendlyError(error, 'write the audio overview');
+    }
+};
+
+const SPEECH_TIMEOUT_MS = 150_000;
+
+/**
+ * Read a script aloud. Gemini speech models return a WAV file.
+ * @returns {Promise<{bytes: Uint8Array, mediaType: string}>}
+ */
+export const speak = async (script) => {
+    try {
+        const { audio } = await generateSpeech({
+            model: speechModel(),
+            text: script,
+            voice: process.env.AUDIO_VOICE || 'Kore',
+            outputFormat: 'wav',
+            abortSignal: AbortSignal.timeout(SPEECH_TIMEOUT_MS),
+        });
+        const bytes = audio?.uint8Array;
+        if (!bytes?.length) throw new Error('No audio returned');
+        // Trust the file's own header over the SDK's guess
+        const isWav = Buffer.from(bytes.subarray(0, 4)).toString('latin1') === 'RIFF';
+        return { bytes, mediaType: isWav ? 'audio/wav' : audio.mediaType || 'audio/wav' };
+    } catch (error) {
+        throw toFriendlyError(error, 'record the audio overview');
     }
 };
 
