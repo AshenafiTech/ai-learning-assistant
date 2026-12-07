@@ -29,6 +29,7 @@ const LearnPage = lazy(() => import("./pages/Learn/LearnPage"));
 const StartPage = lazy(() => import("./pages/Prep/StartPage"));
 const PrepTrackPage = lazy(() => import("./pages/Prep/PrepTrackPage"));
 const ExitExamPage = lazy(() => import("./pages/Prep/ExitExamPage"));
+const ReportsPage = lazy(() => import("./pages/Admin/ReportsPage"));
 
 /** /prep: straight to what the student is preparing for, or ask them first. */
 const PrepHome = () => {
@@ -87,6 +88,7 @@ const App = () => {
             <Route path="/prep" element={<PrepHome />} />
             <Route path="/prep/exit" element={<ExitExamPage />} />
             <Route path="/prep/:track" element={<PrepTrackPage />} />
+            <Route path="/admin/reports" element={<ReportsPage />} />
           </Route>
 
           <Route path="*" element={<NotFoundPage />} />

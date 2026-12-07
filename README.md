@@ -46,6 +46,7 @@ UI strings live in `frontend/ai-learning-assistant/src/locales/<lang>/<namespace
   - `BLOB_READ_WRITE_TOKEN` - set automatically when the Blob store is connected to the Vercel project
   - `MAX_FILE_SIZE` (default 10 MB)
   - `FRONTEND_URLS` - comma-separated allowed origins
+  - `ADMIN_EMAILS` - comma-separated emails of the accounts that review question reports (unset: no admins)
   - Optional limits: `QUOTA_GENERATE_PER_DAY`, `QUOTA_CHAT_PER_DAY`, `QUOTA_AUDIO_PER_DAY`, `AI_GLOBAL_DAILY_BUDGET`
 - Frontend
   - `VITE_API_BASE_URL` - backend URL
@@ -88,6 +89,10 @@ with a `track.json` is loaded and validated at startup and in tests, so a broken
 - Practice by unit with instant feedback, timed mock exams across every unit, per-skill mastery and readiness, results by
   unit, and cards from missed questions (pictures and code kept). Students can report a question.
 - All questions are drafts (`"review": "draft"`) until a qualified reviewer checks them.
+- Question reports: accounts listed in `ADMIN_EMAILS` get "Question reports" in the sidebar (`/admin/reports`). Reports
+  are grouped by question, most reported first, with the question in every language and the correct answer marked
+  (never who reported it). Fix the question in the bank, deploy, then mark its reports fixed (or dismiss them). Everyone
+  else gets a 404 from `/api/admin/*`.
 
 ## AI models and quota
 The app uses `AI_MODEL` (default `gemini-3.5-flash-lite`) and falls back through `AI_MODEL_FALLBACKS`
@@ -116,6 +121,7 @@ Raise these if Gemini billing is enabled.
   - Quizzes and Learn mode: `node quiz-flow.mjs <siteUrl> <apiUrl>` (`NO_AI=1` skips the one AI request)
   - Exam prep: `node prep-api.mjs <apiUrl>` and `node prep-ui.mjs <siteUrl>` (`--report` on prep-api files a real
     question report, which deleting the account doesn't remove: leave it off against shared databases)
+  - Question report review: `ADMIN_EMAIL=<an address in ADMIN_EMAILS, without an account> node admin-reports.mjs <siteUrl>`
   - Against a local stack, start the backend on a throwaway database (not the one in `.env`), seed the library
     (`MONGODB_URI=... node scripts/library/seed.mjs`), and raise `REGISTER_LIMIT_PER_HOUR`: every flow signs up a new
     account and the default allows 10 an hour per network

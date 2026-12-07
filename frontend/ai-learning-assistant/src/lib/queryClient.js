@@ -34,5 +34,6 @@ export const queryKeys = {
   reviewQueue: (deckId) => ["review", "queue", deckId || "all"],
   libraryTopic: (slug, lang) => ["library", "topic", slug, lang],
   prepTracks: ["prep", "list"],
+  adminReports: (filters) => (filters ? ["admin", "reports", filters] : ["admin", "reports"]),
   prepTrack: (track) => ["prep", "track", track],
 };

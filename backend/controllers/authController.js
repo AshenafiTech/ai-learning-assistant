@@ -11,6 +11,7 @@ import ReviewLog from "../models/ReviewLog.js";
 import PrepReport from "../models/PrepReport.js";
 import { deleteBlobsQuietly } from "../utils/blob.js";
 import { isValidTimezone } from "../utils/day.js";
+import { isAdmin } from "../middleware/admin.js";
 
 // Tokens carry the user's tokenVersion so they can be revoked by bumping it
 const generateToken = (user) =>
@@ -27,6 +28,8 @@ const publicUser = (user) => ({
     timezone: user.timezone || 'UTC',
     studyGoal: user.studyGoal || null,
     examDepartment: user.examDepartment || null,
+    // Shows the admin pages in the app; the API checks ADMIN_EMAILS on every admin request
+    isAdmin: isAdmin(user),
     createdAt: user.createdAt,
     updatedAt: user.updatedAt,
 });

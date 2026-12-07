@@ -16,7 +16,8 @@
     "library": "Library",
     "review": "Review",
     "reviewDue": "{{count}} cards to review",
-    "prep": "Exam prep"
+    "prep": "Exam prep",
+    "adminReports": "Question reports"
   },
   "userMenu": {
     "label": "Account menu",
