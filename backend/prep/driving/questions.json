@@ -59,7 +59,7 @@
     "question": { "en": "What does this sign warn you about?", "am": "ይህ ምልክት ስለምን ያስጠነቅቃል?" },
     "options": [
       { "en": "A roundabout ahead", "am": "ወደፊት አደባባይ አለ" },
-      { "en": "U-turns are allowed", "am": "መዞር ተፈቅዷል" },
+      { "en": "U-turns are allowed", "am": "ወደ ኋላ መዞር (ዩ-ተርን) ተፈቅዷል" },
       { "en": "Road works ahead", "am": "ወደፊት የመንገድ ሥራ አለ" },
       { "en": "A one-way system", "am": "የአንድ አቅጣጫ መንገድ" }
     ],
@@ -458,20 +458,20 @@
     "id": "hazards-04", "unit": "hazards", "skill": "night-driving", "difficulty": "easy",
     "question": { "en": "You are driving at night with full-beam headlights and a car comes towards you. What should you do?", "am": "ማታ የፊት መብራትዎን ሙሉ (ረጅም) አድርገው እየነዱ ነው፤ ከፊትዎ መኪና ይመጣል። ምን ማድረግ አለብዎት?" },
     "options": [
-      { "en": "Dip your headlights so you don't dazzle the other driver", "am": "ሌላውን አሽከርካሪ እንዳያደነቁሩ መብራትዎን ዝቅ (አጭር) ያድርጉ" },
+      { "en": "Dip your headlights so you don't dazzle the other driver", "am": "የሌላውን አሽከርካሪ ዓይን እንዳያጥበረብሩ መብራትዎን ዝቅ (አጭር) ያድርጉ" },
       { "en": "Keep full beam on so you can see better", "am": "በደንብ ለማየት ሙሉ መብራቱን ያቆዩ" },
       { "en": "Switch off your lights", "am": "መብራትዎን ያጥፉ" },
       { "en": "Flash your lights again and again", "am": "መብራትዎን ደጋግመው ብልጭ ያድርጉ" }
     ],
-    "explanation": { "en": "Full beam dazzles oncoming drivers. Dip your headlights when a vehicle comes towards you or when you are close behind another vehicle.", "am": "ሙሉ (ረጅም) መብራት ከፊት የሚመጡ አሽከርካሪዎችን ያደነቁራል። ተሽከርካሪ ከፊትዎ ሲመጣ ወይም ከሌላ ተሽከርካሪ ኋላ ሲጠጉ መብራትዎን ዝቅ ያድርጉ።" }
+    "explanation": { "en": "Full beam dazzles oncoming drivers. Dip your headlights when a vehicle comes towards you or when you are close behind another vehicle.", "am": "ሙሉ (ረጅም) መብራት ከፊት የሚመጡ አሽከርካሪዎችን ዓይን ያጥበረብራል። ተሽከርካሪ ከፊትዎ ሲመጣ ወይም ከሌላ ተሽከርካሪ ኋላ ሲጠጉ መብራትዎን ዝቅ ያድርጉ።" }
   },
   {
     "id": "hazards-05", "unit": "hazards", "skill": "night-driving", "difficulty": "medium",
-    "question": { "en": "The lights of an oncoming vehicle dazzle you at night. What should you do?", "am": "ማታ ከፊት የሚመጣ ተሽከርካሪ መብራት አደነቆርዎ። ምን ማድረግ አለብዎት?" },
+    "question": { "en": "The lights of an oncoming vehicle dazzle you at night. What should you do?", "am": "ማታ ከፊት የሚመጣ ተሽከርካሪ መብራት ዓይንዎን ያጥበረብራል። ምን ማድረግ አለብዎት?" },
     "options": [
       { "en": "Slow down and look towards the right edge of the road", "am": "ፍጥነት ቀንሰው ወደ መንገዱ የቀኝ ጠርዝ ይመልከቱ" },
       { "en": "Look straight into the lights", "am": "በቀጥታ ወደ መብራቱ ይመልከቱ" },
-      { "en": "Switch on full beam to dazzle them back", "am": "እሱንም ለማደንቆር ሙሉ መብራትዎን ያብሩ" },
+      { "en": "Switch on full beam to dazzle them back", "am": "የእሱንም ዓይን ለማጥበርበር ሙሉ መብራትዎን ያብሩ" },
       { "en": "Speed up to pass them quickly", "am": "በፍጥነት ለማለፍ ፍጥነት ይጨምሩ" }
     ],
     "explanation": { "en": "Don't look into the lights. Slow down, look at the right edge of your lane, and stop if you can't see.", "am": "ወደ መብራቱ አይመልከቱ። ፍጥነት ቀንሰው ወደ መስመርዎ የቀኝ ጠርዝ ይመልከቱ፤ ማየት ካልቻሉም ይቁሙ።" }
@@ -739,7 +739,7 @@
       { "en": "Your valid driving licence", "am": "የሚሠራ መንጃ ፈቃድዎን" },
       { "en": "Your school certificate", "am": "የትምህርት ቤት ሰርተፊኬትዎን" },
       { "en": "Your birth certificate", "am": "የልደት ሰርተፊኬትዎን" },
-      { "en": "Nothing; the police can look you up", "am": "ምንም፤ ፖሊስ ሊፈልግዎት ይችላል" }
+      { "en": "Nothing; the police can look you up", "am": "ምንም፤ ፖሊስ መረጃዎን ፈልጎ ማግኘት ይችላል" }
     ],
     "explanation": { "en": "You need a valid driving licence for the type of vehicle you drive, and you must show it to the traffic police when asked.", "am": "ለሚያሽከረክሩት ተሽከርካሪ ዓይነት የሚሠራ መንጃ ፈቃድ ሊኖርዎት ይገባል፤ ትራፊክ ፖሊስ ሲጠይቅም ማሳየት አለብዎት።" }
   },

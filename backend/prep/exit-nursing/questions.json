@@ -1374,7 +1374,7 @@
       }
     ],
     "explanation": {
-      "en": "Inviting the patient to say more (a broad opening) shows acceptance and encourages them to express feelings. False reassurance dismisses the feeling, \"why\" questions sound judgemental, and giving advice blocks communication."
+      "en": "Inviting the patient to say more about the feeling (exploring) shows acceptance and encourages them to express feelings. False reassurance dismisses the feeling, \"why\" questions sound judgemental, and giving advice blocks communication."
     }
   },
   {
@@ -1829,7 +1829,7 @@
     },
     "options": [
       {
-        "en": "The dependent (outcome) variable"
+        "en": "The dependent variable"
       },
       {
         "en": "The independent variable"

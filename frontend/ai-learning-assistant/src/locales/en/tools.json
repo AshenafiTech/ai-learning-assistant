@@ -48,7 +48,7 @@
   },
   "audio": {
     "title": "Audio overview",
-    "description": "A 2-minute spoken overview of the document, to listen to on the way or before an exam. Uses your daily audio allowance.",
+    "description": "A short spoken overview of the document (1–2 minutes), to listen to on the way or before an exam. Uses your daily audio allowance.",
     "action": "Make an audio overview",
     "again": "Make it again",
     "generating": "Recording…",

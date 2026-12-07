@@ -956,6 +956,8 @@ Reviewed by Claude (2026-12-02): terminology, polite/gender-neutral forms, scrip
 
 ## Not reviewed yet: added on the exam-prep branch (2026-12-07)
 
+AI second check (2026-12-07): 23 strings changed; still needs a native speaker.
+
 Written by Claude, not yet checked by a native speaker. Exam prep track, unit and skill titles for the exit exams
 (`backend/prep/exit-*/track.json`) need the same review.
 
@@ -964,15 +966,15 @@ Written by Claude, not yet checked by a native speaker. Exam prep track, unit an
 | Key | English | Amharic |
 |---|---|---|
 | `track.changeDepartment` | Change department | የትምህርት ክፍል ይቀይሩ |
-| `track.mock.passMark` | Pass mark: {{passMark}}%. | የማለፊያ ነጥብ፡ {{passMark}}%። |
-| `track.draftNoteExit` | Gobez wrote these questions from the main courses of the program. A lecturer in the field hasn't checked them yet. If one looks wrong, use “Report a problem” on the question. | እነዚህን ጥያቄዎች Gobez ከፕሮግራሙ ዋና ዋና ኮርሶች አዘጋጅቷቸዋል። የዘርፉ መምህር ገና አልፈተሻቸውም። ስህተት የሚመስል ካለ በጥያቄው ላይ “ችግር ሪፖርት አድርግ” ይጠቀሙ። |
+| `track.mock.passMark` | Pass mark: {{passMark}}%. | የማለፊያ ነጥቡ {{passMark}}% ነው። |
+| `track.draftNoteExit` | Gobez wrote these questions from the main courses of the program. A lecturer in the field hasn't checked them yet. If one looks wrong, use “Report a problem” on the question. | እነዚህን ጥያቄዎች Gobez ከፕሮግራሙ ዋና ዋና ኮርሶች አዘጋጅቷቸዋል። የዘርፉ መምህር ገና አልፈተሻቸውም። ስህተት የሚመስል ካለ በጥያቄው ላይ “ችግር ሪፖርት አድርግ” የሚለውን ይጠቀሙ። |
 | `track.englishOnly` | Questions are in English, like the real exam. | ጥያቄዎቹ ልክ እንደ ትክክለኛው ፈተና በእንግሊዝኛ ናቸው። |
 | `track.error` | Couldn't load this exam practice. | ይህን የፈተና ልምምድ መጫን አልተቻለም። |
-| `exit.subtitle` | Pick your department to practise for the national exit exam. Departments marked “Practice ready” have questions and timed mock exams now, and we're adding more. | ለብሔራዊ መውጫ ፈተና ለመለማመድ የትምህርት ክፍልዎን ይምረጡ። “ልምምድ ዝግጁ ነው” የሚል ምልክት ያላቸው ክፍሎች አሁን ጥያቄዎችና በጊዜ የተገደቡ የሙከራ ፈተናዎች አሏቸው፤ ተጨማሪ እየጨመርን ነው። |
+| `exit.subtitle` | Pick your department to practise for the national exit exam. Departments marked “Practice ready” have questions and timed mock exams now, and we're adding more. | ለብሔራዊ መውጫ ፈተና ለመለማመድ የትምህርት ክፍልዎን ይምረጡ። “ልምምድ ዝግጁ ነው” የሚል ምልክት ያላቸው የትምህርት ክፍሎች አሁን ጥያቄዎችና በጊዜ የተገደቡ የሙከራ ፈተናዎች አሏቸው፤ ሌሎችንም እየጨመርን ነው። |
 | `exit.ready` | Practice ready | ልምምድ ዝግጁ ነው |
 | `exit.readyBody` | {{count}} practice questions and timed mock exams are ready for {{name}}. | ለ{{name}} {{count}} የልምምድ ጥያቄዎችና በጊዜ የተገደቡ የሙከራ ፈተናዎች ተዘጋጅተዋል። |
 | `exit.startPractice` | Start practising | መለማመድ ይጀምሩ |
-| `results.passed` | You reached the {{passMark}}% pass mark. | የ{{passMark}}% የማለፊያ ነጥቡን አልፈዋል። |
+| `results.passed` | You reached the {{passMark}}% pass mark. | የ{{passMark}}% የማለፊያ ነጥቡን አሟልተዋል። |
 | `results.notPassed` | The pass mark is {{passMark}}%. Practise your weak units and try again. | የማለፊያ ነጥቡ {{passMark}}% ነው። ደካማ ክፍሎችዎን ተለማምደው እንደገና ይሞክሩ። |
 | `dashboard.trackSummary` | {{readiness}}% ready to pass · {{done}} of {{goal}} questions today | ለማለፍ {{readiness}}% ዝግጁ · ዛሬ ከ{{goal}} ጥያቄዎች {{done}} |
 
@@ -981,7 +983,7 @@ Written by Claude, not yet checked by a native speaker. Exam prep track, unit an
 | Key | English | Amharic |
 |---|---|---|
 | `title` | Question reports | የጥያቄ ሪፖርቶች |
-| `subtitle` | What students reported about exam prep questions. Fix a question in backend/prep/<track>/questions.json, deploy, then mark its reports fixed. | ተማሪዎች ስለ ፈተና ዝግጅት ጥያቄዎች ሪፖርት ያደረጉት። ጥያቄውን በbackend/prep/<track>/questions.json ውስጥ ያስተካክሉ፣ ያሰማሩ፣ ከዚያም ሪፖርቶቹን እንደተስተካከሉ ምልክት ያድርጉ። |
+| `subtitle` | What students reported about exam prep questions. Fix a question in backend/prep/<track>/questions.json, deploy, then mark its reports fixed. | ተማሪዎች ስለ ፈተና ዝግጅት ጥያቄዎች ያቀረቧቸው ሪፖርቶች። ጥያቄውን በbackend/prep/<track>/questions.json ውስጥ ያስተካክሉ፣ ዲፕሎይ ያድርጉ፣ ከዚያም ሪፖርቶቹን እንደተስተካከሉ ምልክት ያድርጉ። |
 | `filters.status` | Status | ሁኔታ |
 | `filters.track` | Track | የፈተና ዘርፍ |
 | `filters.reason` | Reason | ምክንያት |
@@ -998,12 +1000,12 @@ Written by Claude, not yet checked by a native speaker. Exam prep track, unit an
 | `correct` | Correct answer | ትክክለኛ መልስ |
 | `explanation` | Explanation | ማብራሪያ |
 | `removed` | This question is no longer in the question bank. | ይህ ጥያቄ አሁን በጥያቄ ባንኩ ውስጥ የለም። |
-| `whatStudentsSaid` | What students said | ተማሪዎች ያሉት |
+| `whatStudentsSaid` | What students said | ተማሪዎች የሰጡት አስተያየት |
 | `noNote` | No note | ማስታወሻ የለም |
 | `reportMeta` | {{language}} · {{when}} | {{language}} · {{when}} |
 | `languages.en` | English | እንግሊዝኛ |
 | `languages.am` | Amharic | አማርኛ |
-| `markFixed` | Mark fixed | ተስተካክሏል በል |
+| `markFixed` | Mark fixed | እንደተስተካከለ ምልክት አድርግ |
 | `dismiss` | Dismiss | ውድቅ አድርግ |
 | `reopen` | Reopen | እንደገና ክፈት |
 | `done.fixed_one` | Marked {{count}} report fixed. | {{count}} ሪፖርት እንደተስተካከለ ምልክት ተደርጓል። |
@@ -1016,7 +1018,7 @@ Written by Claude, not yet checked by a native speaker. Exam prep track, unit an
 | `empty.open` | No open reports | ክፍት ሪፖርት የለም |
 | `empty.fixed` | No fixed reports | የተስተካከለ ሪፖርት የለም |
 | `empty.dismissed` | No dismissed reports | ውድቅ የተደረገ ሪፖርት የለም |
-| `emptyHint` | Reports appear here when a student uses “Report a problem” on an exam prep question. | አንድ ተማሪ በፈተና ዝግጅት ጥያቄ ላይ “ችግር ሪፖርት አድርግ” ሲጠቀም ሪፖርቶች እዚህ ይታያሉ። |
+| `emptyHint` | Reports appear here when a student uses “Report a problem” on an exam prep question. | ተማሪዎች በፈተና ዝግጅት ጥያቄ ላይ “ችግር ሪፖርት አድርግ” የሚለውን ሲጠቀሙ ሪፖርቶቹ እዚህ ይታያሉ። |
 | `truncated` | Showing the 2,000 most recent reports. Filter by track or reason to see the rest. | የቅርብ ጊዜዎቹ 2,000 ሪፖርቶች ብቻ እየታዩ ነው። ቀሪዎቹን ለማየት በዘርፍ ወይም በምክንያት ያጣሩ። |
 | `error` | Couldn't load the reports. | ሪፖርቶቹን መጫን አልተቻለም። |
 
@@ -1031,28 +1033,28 @@ Written by Claude, not yet checked by a native speaker. Exam prep track, unit an
 | Key | English | Amharic |
 |---|---|---|
 | `pageShort` | p. {{page}} | ገጽ {{page}} |
-| `pageLink` | Open page {{page}} | ገጽ {{page}} ክፈት |
+| `pageLink` | Open page {{page}} | ገጽ {{page}}ን ክፈት |
 | `guide.title` | Study guide | የጥናት መመሪያ |
-| `guide.description` | Key terms, main ideas and likely exam questions, with the page each comes from. It's saved here for next time. | ዋና ቃላት፣ ዋና ሀሳቦችና በፈተና ሊመጡ የሚችሉ ጥያቄዎች፣ ከየትኛው ገጽ እንደተወሰዱ ጋር። ለሚቀጥለው ጊዜ እዚህ ይቀመጣል። |
+| `guide.description` | Key terms, main ideas and likely exam questions, with the page each comes from. It's saved here for next time. | ቁልፍ ቃላት፣ ዋና ዋና ሐሳቦችና በፈተና ሊመጡ የሚችሉ ጥያቄዎች፣ እያንዳንዳቸው ከተወሰዱበት ገጽ ጋር። ለሚቀጥለው ጊዜ እዚህ ይቀመጣል። |
 | `guide.action` | Make a study guide | የጥናት መመሪያ አዘጋጅ |
 | `guide.again` | Make it again | እንደገና አዘጋጅ |
 | `guide.generating` | Writing your study guide… | የጥናት መመሪያዎን በማዘጋጀት ላይ… |
 | `guide.done` | Study guide ready. | የጥናት መመሪያው ዝግጁ ነው። |
 | `guide.failed` | Couldn't make a study guide for this document. | ለዚህ ሰነድ የጥናት መመሪያ ማዘጋጀት አልተቻለም። |
-| `guide.keyTerms` | Key terms | ዋና ቃላት |
-| `guide.mainIdeas` | Main ideas | ዋና ሀሳቦች |
+| `guide.keyTerms` | Key terms | ቁልፍ ቃላት |
+| `guide.mainIdeas` | Main ideas | ዋና ዋና ሐሳቦች |
 | `guide.examQuestions` | Likely exam questions | በፈተና ሊመጡ የሚችሉ ጥያቄዎች |
 | `guide.examHint` | Try answering each one before you open it. | እያንዳንዱን ከመክፈትዎ በፊት ለመመለስ ይሞክሩ። |
-| `mindmap.title` | Mind map | የሃሳብ ካርታ |
+| `mindmap.title` | Mind map | የሐሳብ ካርታ |
 | `mindmap.description` | The main topics of the document and how they connect, at a glance. It's saved here for next time. | የሰነዱ ዋና ዋና ርዕሶችና እርስ በርስ እንዴት እንደሚገናኙ በአንድ እይታ። ለሚቀጥለው ጊዜ እዚህ ይቀመጣል። |
-| `mindmap.action` | Make a mind map | የሃሳብ ካርታ አዘጋጅ |
+| `mindmap.action` | Make a mind map | የሐሳብ ካርታ አዘጋጅ |
 | `mindmap.again` | Make it again | እንደገና አዘጋጅ |
-| `mindmap.generating` | Drawing your mind map… | የሃሳብ ካርታዎን በመሳል ላይ… |
-| `mindmap.done` | Mind map ready. | የሃሳብ ካርታው ዝግጁ ነው። |
-| `mindmap.failed` | Couldn't make a mind map for this document. | ለዚህ ሰነድ የሃሳብ ካርታ ማዘጋጀት አልተቻለም። |
-| `mindmap.label` | Mind map of {{topic}} | የ{{topic}} የሃሳብ ካርታ |
+| `mindmap.generating` | Drawing your mind map… | የሐሳብ ካርታዎን በመሳል ላይ… |
+| `mindmap.done` | Mind map ready. | የሐሳብ ካርታው ዝግጁ ነው። |
+| `mindmap.failed` | Couldn't make a mind map for this document. | ለዚህ ሰነድ የሐሳብ ካርታ ማዘጋጀት አልተቻለም። |
+| `mindmap.label` | Mind map of {{topic}} | የ{{topic}} የሐሳብ ካርታ |
 | `audio.title` | Audio overview | የድምፅ አጠቃላይ እይታ |
-| `audio.description` | A 2-minute spoken overview of the document, to listen to on the way or before an exam. Uses your daily audio allowance. | የሰነዱ የ2 ደቂቃ የድምፅ አጠቃላይ እይታ፤ በመንገድ ላይ ወይም ከፈተና በፊት ለማዳመጥ። ከዕለታዊ የድምፅ ድርሻዎ ይቆጠራል። |
+| `audio.description` | A 2-minute spoken overview of the document, to listen to on the way or before an exam. Uses your daily audio allowance. | የሰነዱ የ2 ደቂቃ የድምፅ አጠቃላይ እይታ፤ በመንገድ ላይ ወይም ከፈተና በፊት ለማዳመጥ። በዕለታዊ የድምፅ አጠቃቀም ገደብዎ ውስጥ ይቆጠራል። |
 | `audio.action` | Make an audio overview | የድምፅ አጠቃላይ እይታ አዘጋጅ |
 | `audio.again` | Make it again | እንደገና አዘጋጅ |
 | `audio.generating` | Recording… | በመቅዳት ላይ… |
@@ -1061,3 +1063,18 @@ Written by Claude, not yet checked by a native speaker. Exam prep track, unit an
 | `audio.failed` | Couldn't make an audio overview for this document. | ለዚህ ሰነድ የድምፅ አጠቃላይ እይታ ማዘጋጀት አልተቻለም። |
 | `audio.script` | Read the script | ጽሑፉን ያንብቡ |
 | `audio.download` | Download the audio | ድምፁን ያውርዱ |
+
+### Follow-up fixes after the AI check (2026-12-07)
+
+| Key | English | Amharic |
+|---|---|---|
+| `tools:audio.description` | A short spoken overview of the document (1–2 minutes), to listen to on the way or before an exam. Uses your daily audio allowance. | የሰነዱ አጭር የድምፅ አጠቃላይ እይታ (1–2 ደቂቃ)፤ በመንገድ ላይ ወይም ከፈተና በፊት ለማዳመጥ። በዕለታዊ የድምፅ አጠቃቀም ገደብዎ ውስጥ ይቆጠራል። |
+| `landing:roadmap.items.audio` | Audio overviews to listen to | ለማዳመጥ የድምፅ አጠቃላይ እይታዎች |
+| `prep:start.goals.driving.body` | Theory test: road signs, rules and mock exams | የንድፈ ሀሳብ ፈተና፦ የመንገድ ምልክቶች፣ ሕጎችና የሙከራ ፈተናዎች |
+| `prep:track.continue` | Continue: {{unit}} | ይቀጥሉ፦ {{unit}} |
+| `prep:track.start` | Start: {{unit}} | ይጀምሩ፦ {{unit}} |
+| `prep:track.mock.last` | Last try: {{score}}% | የመጨረሻ ሙከራ፦ {{score}}% |
+| `prep:track.skillLevel` | {{skill}}: {{level}} | {{skill}}፦ {{level}} |
+| `prep:exit.savedTitle` | Saved: {{name}} | ተቀምጧል፦ {{name}} |
+| `prep:track.draftNote` | Gobez wrote these questions from road rules and safe-driving practice. A driving instructor hasn't checked them yet. If one looks wrong, use “Report a problem” on the question. | እነዚህን ጥያቄዎች Gobez ከትራፊክ ሕጎችና ከደህንነቱ የተጠበቀ የአነዳድ ልምድ አዘጋጅቷቸዋል። የማሽከርከር አሰልጣኝ ገና አልፈተሻቸውም። ስህተት የሚመስል ካለ በጥያቄው ላይ “ችግር ሪፖርት አድርግ” የሚለውን ይጠቀሙ። |
+| `prep:track.englishOnly` | Questions are in English, like the real exam. | ጥያቄዎቹ ልክ እንደ ዋናው ፈተና በእንግሊዝኛ ናቸው። |

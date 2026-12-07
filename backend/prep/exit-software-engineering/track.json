@@ -3,8 +3,8 @@
   "exam": "exit",
   "department": "software-engineering",
   "languages": ["en"],
-  "title": { "en": "Software Engineering exit exam", "am": "የሶፍትዌር ምህንድስና የመውጫ ፈተና" },
-  "subtitle": { "en": "Practice for the national exit exam", "am": "ለሀገር አቀፍ የመውጫ ፈተና ይለማመዱ" },
+  "title": { "en": "Software Engineering exit exam", "am": "የሶፍትዌር ምህንድስና መውጫ ፈተና" },
+  "subtitle": { "en": "Practice for the national exit exam", "am": "ለብሔራዊ መውጫ ፈተና ይለማመዱ" },
   "review": "draft",
   "mock": { "questions": 50, "minutes": 75, "passMark": 50 },
   "practiceSize": 10,
@@ -75,7 +75,7 @@
     },
     {
       "id": "systems",
-      "title": { "en": "Operating systems, architecture and AI", "am": "ኦፕሬቲንግ ሲስተም፣ አርኪቴክቸርና AI" },
+      "title": { "en": "Operating systems, architecture and AI", "am": "ኦፕሬቲንግ ሲስተም፣ አርክቴክቸርና AI" },
       "skills": [
         { "id": "processes", "title": { "en": "Processes and scheduling", "am": "ፕሮሰስና ስኬጁሊንግ" } },
         { "id": "memory", "title": { "en": "Memory and computer organization", "am": "ሜሞሪና ኮምፒውተር ኦርጋናይዜሽን" } },

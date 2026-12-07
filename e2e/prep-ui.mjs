@@ -260,7 +260,7 @@ const chooseLanguage = async (label) => {
 };
 await run('exit: Amharic app, English questions', async () => {
   await chooseLanguage('አማርኛ');
-  await expectText('ጥያቄዎቹ ልክ እንደ ትክክለኛው ፈተና በእንግሊዝኛ ናቸው።');
+  await expectText('ጥያቄዎቹ ልክ እንደ ዋናው ፈተና በእንግሊዝኛ ናቸው።');
   // Track and unit titles follow the new language without a reload
   await page.getByRole('heading', { name: 'የነርሲንግ መውጫ ፈተና' }).waitFor({ timeout: 10000 });
   await page.screenshot({ path: `${shots}prep-exit-am.png`, fullPage: true });

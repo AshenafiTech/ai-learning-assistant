@@ -77,12 +77,12 @@ no quota; failed requests are refunded):
   doesn't have are dropped. Uses the "generate" allowance.
 - Mind map (`POST /api/ai/generate-mind-map`, `GET /api/ai/mind-map/:documentId`): a central topic with 4-7 branches,
   their sub-topics and details, drawn as nested lists (readable on phones and by screen readers). "Generate" allowance.
-- Audio overview (`POST /api/ai/generate-audio`, `GET /api/ai/audio/:documentId`): AI writes a ~2 minute script, a Gemini
-  speech model reads it (`generateSpeech`, WAV, roughly 5-7 MB), and it's stored in Vercel Blob under `audio/` and
+- Audio overview (`POST /api/ai/generate-audio`, `GET /api/ai/audio/:documentId`): AI writes a 1-2 minute script, a Gemini
+  speech model reads it (`generateSpeech`, WAV 24 kHz mono, about 3-6 MB), and it's stored in Vercel Blob under `audio/` and
   deleted with its document or account. **Off by default**: set `AUDIO_OVERVIEWS=on` (needs `GEMINI_API_KEY`; speech
   doesn't go through the AI Gateway). Optional `AUDIO_MODEL` (default `gemini-3.8-flash-lite-tts`) and `AUDIO_VOICE`
-  (default `Kore`). Uses the "audio" allowance (`QUOTA_AUDIO_PER_DAY`, default 3). It's tested with a mock speech model
-  only: try it on a preview before turning it on in production.
+  (default `Kore`). Uses the "audio" allowance (`QUOTA_AUDIO_PER_DAY`, default 3). Checked on a preview (2026-12-07):
+  ~17 s to make, a 77 s / 3.5 MB recording for a library topic. On for `exam-prep` previews only so far.
 
 ## Quizzes
 Quizzes are generated with options (`POST /api/ai/generate-quiz`: question count, types `mcq`/`truefalse`/`short`,

@@ -945,20 +945,20 @@
     },
     "options": [
       {
-        "en": "On a background thread, off the main thread"
+        "en": "On a background thread that posts the result back to the UI"
       },
       {
-        "en": "On the main thread, inside onCreate()"
+        "en": "Directly in the button's click listener"
       },
       {
-        "en": "On the main thread, inside the click listener"
+        "en": "In onCreate(), before the screen is drawn"
       },
       {
-        "en": "On the main thread, inside onResume()"
+        "en": "In onResume(), each time the screen appears"
       }
     ],
     "explanation": {
-      "en": "The main (UI) thread draws the screen and handles input, so long network work there freezes the app and can cause an \"Application Not Responding\" error; Android even blocks network calls on it. Long tasks belong on a background thread that posts its result back to the UI."
+      "en": "Click listeners, onCreate() and onResume() all run on the main (UI) thread, which draws the screen and handles input. Long network work there freezes the app and can cause an \"Application Not Responding\" error; Android even blocks network calls on it. The download belongs on a background thread that posts its result back to the UI."
     }
   },
   {
@@ -1582,7 +1582,7 @@
       }
     ],
     "explanation": {
-      "en": "Boundary value analysis tests values just inside and just outside each boundary, where off-by-one errors usually hide: 17 and 18 at the lower edge, 60 and 61 at the upper edge. Each other set misses at least one side of a boundary."
+      "en": "Boundary value analysis tests values just inside and just outside each boundary, where off-by-one errors usually hide: 17 and 18 at the lower edge, 60 and 61 at the upper edge. No other set has the values on both sides of each edge: 18, 39, 60 has no invalid value, 0 and 100 are too far from the edges to catch an off-by-one error, and 19 to 59 are all inside the range."
     }
   },
   {
@@ -1591,7 +1591,7 @@
     "skill": "test-design",
     "difficulty": "medium",
     "question": {
-      "en": "A quantity field takes whole numbers. Orders of 1-9 items get no discount, 10-49 items get 5% and 50-99 items get 10%; any other quantity is rejected. Using equivalence partitioning, how many partitions (valid and invalid) are there?"
+      "en": "A quantity field accepts only whole numbers; nothing else can be typed into it. Orders of 1-9 items get no discount, 10-49 items get 5% and 50-99 items get 10%; any other quantity is rejected. Using equivalence partitioning, how many partitions (valid and invalid) are there?"
     },
     "options": [
       {
@@ -1608,7 +1608,7 @@
       }
     ],
     "explanation": {
-      "en": "There are three valid partitions (1-9, 10-49, 50-99) and two invalid ones (less than 1, and more than 99), giving 5. Forgetting the invalid partitions gives 3."
+      "en": "There are three valid partitions (1-9, 10-49, 50-99) and two invalid ones (less than 1, and more than 99), giving 5. Forgetting the invalid partitions gives 3. Non-numeric input needs no partition of its own here, because the field cannot receive it."
     }
   },
   {

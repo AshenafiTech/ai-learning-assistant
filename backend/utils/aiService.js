@@ -517,7 +517,7 @@ const speechModel = () =>
     speechModelForTesting ||
     createGoogle({ apiKey: process.env.GEMINI_API_KEY }).speech(process.env.AUDIO_MODEL || 'gemini-3.8-flash-lite-tts');
 
-/** The script of a ~2 minute spoken overview of the text, written to be read aloud. */
+/** The script of a 1-2 minute spoken overview of the text, written to be read aloud. */
 export const generateAudioScript = async (text, { language = 'en' } = {}) => {
     try {
         const { text: script } = await withModelFallback((model) => generateText({
@@ -525,7 +525,7 @@ export const generateAudioScript = async (text, { language = 'en' } = {}) => {
             temperature: TEMPERATURE,
             maxOutputTokens: 2048,
             prompt: `Write the script of a short spoken audio overview of the text below, for a student to listen to while revising.
-- About 2 minutes long: 250-320 words.
+- 1-2 minutes long: 180-300 words.
 - Start with what the material is about, explain its 3-5 most important ideas in a natural order, and end with a one-sentence recap.
 - It will be read aloud by a single voice: write plain, friendly spoken sentences. No Markdown, headings, lists, symbols, page numbers or citations. Say abbreviations in full the first time.
 - Use only what the text says.

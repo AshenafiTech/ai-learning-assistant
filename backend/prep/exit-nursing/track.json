@@ -24,7 +24,7 @@
       "title": { "en": "Medical-surgical nursing I", "am": "ሜዲካል-ሰርጂካል ነርሲንግ I" },
       "skills": [
         { "id": "cardiovascular", "title": { "en": "Heart and circulation", "am": "ልብና የደም ዝውውር" } },
-        { "id": "respiratory", "title": { "en": "Breathing and the lungs", "am": "መተንፈሻና ሳንባ" } },
+        { "id": "respiratory", "title": { "en": "Breathing and the lungs", "am": "አተነፋፈስና ሳንባ" } },
         { "id": "endocrine", "title": { "en": "Diabetes and hormones", "am": "የስኳር ሕመምና ሆርሞኖች" } }
       ]
     },
