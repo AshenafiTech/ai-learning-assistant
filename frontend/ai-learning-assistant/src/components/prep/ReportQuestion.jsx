@@ -10,7 +10,7 @@ import { cn } from "../../lib/cn";
 const REASONS = ["wrong_answer", "unclear", "translation", "other"];
 
 /** "Report a problem" for an exam prep question: goes to the content reviewers. */
-const ReportQuestion = ({ track, quizId, questionIndex, className }) => {
+const ReportQuestion = ({ track, languages, quizId, questionIndex, className }) => {
   const { t } = useTranslation("prep");
   const [sent, setSent] = useState(false);
   const report = useMutation({
@@ -35,7 +35,7 @@ const ReportQuestion = ({ track, quizId, questionIndex, className }) => {
     <Menu
       className={className}
       align="start"
-      items={REASONS.map((reason) => ({ label: t(`player.reportReasons.${reason}`), onClick: () => report.mutate(reason) }))}
+      items={REASONS.filter((reason) => reason !== "translation" || !languages || languages.includes("am")).map((reason) => ({ label: t(`player.reportReasons.${reason}`), onClick: () => report.mutate(reason) }))}
       trigger={(props) => (
         <Button variant="ghost" size="sm" leftIcon={Flag} loading={report.isPending} {...props}>
           {t("player.report")}

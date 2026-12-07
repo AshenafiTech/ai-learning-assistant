@@ -12,7 +12,7 @@ import { httpError } from '../utils/httpError.js';
 
 const MAX_RESPONSE_CHARS = 2000;
 const DEADLINE_GRACE_MS = 30 * 1000; // network delay after the timer ends
-import { unitBreakdown } from './prepController.js';
+import { prepSummary, unitBreakdown } from './prepController.js';
 
 const isId = (value) => /^[0-9a-fA-F]{24}$/.test(String(value));
 
@@ -105,7 +105,7 @@ const attemptView = (attempt, quiz, language) => {
         points: attempt.points,
         score: attempt.score,
         // Exam prep: which track it belongs to, and once completed how each unit went
-        prep: quiz.prep?.track ? { track: quiz.prep.track, kind: quiz.prep.kind, unit: quiz.prep.unit || null } : null,
+        prep: prepSummary(quiz),
         units: quiz.prep?.track ? unitBreakdown(quiz, attempt, language) : null,
         answers: attempt.answers.map((a) => ({
             questionIndex: a.questionIndex,

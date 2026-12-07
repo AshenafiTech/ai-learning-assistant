@@ -27,6 +27,7 @@ import QuestionInput from "./QuestionInput";
 import { AnswerDetails } from "./QuizParts";
 import { QuestionImage } from "../prep/RoadSign";
 import ReportQuestion from "../prep/ReportQuestion";
+import QuestionText from "./QuestionText";
 import { createAnswerStore } from "./answerStore";
 import useCountdown from "./useCountdown";
 import { answerFor, formatClock, isGraded, justSubmitted } from "./quizUtils";
@@ -423,7 +424,7 @@ const AttemptRunner = ({ quizId, attempt }) => {
           tabIndex={-1}
           className="mb-5 text-lg font-semibold leading-relaxed text-fg focus:outline-none sm:text-xl"
         >
-          {question.question}
+          <QuestionText text={question.question} />
         </h2>
 
         <QuestionInput
@@ -444,7 +445,7 @@ const AttemptRunner = ({ quizId, attempt }) => {
             <PracticeFeedback question={question} answer={answer} pageDocumentId={pageDocumentId} />
           )}
           {attempt.prep && graded && (
-            <ReportQuestion key={index} track={attempt.prep.track} quizId={quizId} questionIndex={index} className="mt-3" />
+            <ReportQuestion key={index} track={attempt.prep.track} languages={attempt.prep.languages} quizId={quizId} questionIndex={index} className="mt-3" />
           )}
           {checking && question.type === "short" && (
             <p className="mt-4 inline-flex items-center gap-2 text-sm text-muted">

@@ -2,7 +2,7 @@ import Document from '../models/Document.js';
 import Quiz from '../models/Quiz.js';
 import QuizAttempt from '../models/QuizAttempt.js';
 import PrepReport from '../models/PrepReport.js';
-import { getTrack, pick, languageOf } from '../prep/index.js';
+import { TRACKS, getTrack, pick, languageOf, trackLanguages } from '../prep/index.js';
 import { chunkText } from '../utils/textChunker.js';
 import { httpError } from '../utils/httpError.js';
 import { computeStreak, dayKey, isValidTimezone } from '../utils/day.js';
@@ -173,6 +173,40 @@ const createPrepQuiz = async (user, track, questions, prep, title) => {
     });
 };
 
+// @desc The exam prep tracks there are questions for (driving, and exit exams by department)
+// @route GET /api/prep
+// @access Private
+export const listTracks = (req, res) => {
+    const lang = languageOf(req.user.language);
+    res.status(200).json({
+        success: true,
+        data: Object.values(TRACKS).map((track) => ({
+            id: track.id,
+            exam: track.exam,
+            department: track.department || null,
+            title: pick(track.title, lang),
+            subtitle: pick(track.subtitle, lang),
+            questionCount: track.questions.length,
+            review: track.review,
+        })),
+    });
+};
+
+/** What the quiz player and results page need to know about a prep quiz's track. */
+export const prepSummary = (quiz) => {
+    if (!quiz.prep?.track) return null;
+    const track = getTrack(quiz.prep.track);
+    return {
+        track: quiz.prep.track,
+        kind: quiz.prep.kind,
+        unit: quiz.prep.unit || null,
+        exam: track?.exam || null,
+        // Questions written only in English have nothing to report about translation
+        languages: track ? trackLanguages(track) : ['en'],
+        passMark: quiz.prep.kind === 'mock' ? track?.mock.passMark ?? null : null,
+    };
+};
+
 // @desc Track home: units with mastery, readiness, today's goal, streak and mock exams
 // @route GET /api/prep/:track
 // @access Private
@@ -197,6 +231,9 @@ export const getTrackHome = async (req, res, next) => {
             success: true,
             data: {
                 id: track.id,
+                exam: track.exam,
+                department: track.department || null,
+                languages: trackLanguages(track),
                 title: pick(track.title, lang),
                 subtitle: pick(track.subtitle, lang),
                 review: track.review,

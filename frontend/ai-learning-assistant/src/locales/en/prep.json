@@ -32,6 +32,7 @@
   },
   "track": {
     "change": "Change what I'm studying",
+    "changeDepartment": "Change department",
     "streak_one": "{{count}}-day streak",
     "streak_other": "{{count}}-day streak",
     "readiness": "Ready to pass",
@@ -51,6 +52,7 @@
       "title": "Full mock exam",
       "body": "{{questions}} questions from every unit, {{minutes}} minutes.",
       "last": "Last try: {{score}}%",
+      "passMark": "Pass mark: {{passMark}}%.",
       "start": "Start",
       "resume": "Resume",
       "results": "See last results"
@@ -71,13 +73,15 @@
     "skillLevel": "{{skill}}: {{level}}",
     "draftTitle": "Practice questions, not official ones.",
     "draftNote": "Gobez wrote these questions from road rules and safe-driving practice. A driving instructor hasn't checked them yet. If one looks wrong, use “Report a problem” on the question.",
-    "error": "Couldn't load your driver's license practice."
+    "draftNoteExit": "Gobez wrote these questions from the main courses of the program. A lecturer in the field hasn't checked them yet. If one looks wrong, use “Report a problem” on the question.",
+    "englishOnly": "Questions are in English, like the real exam.",
+    "error": "Couldn't load this exam practice."
   },
   "exit": {
     "back": "Change what I'm studying",
     "eyebrow": "University exit exam",
     "title": "Choose your department",
-    "subtitle": "We're building practice exams for each department from the Ministry of Education's exam guidelines. Pick yours and we'll add it here when it's ready.",
+    "subtitle": "Pick your department to practise for the national exit exam. Departments marked “Practice ready” have questions and timed mock exams now, and we're adding more.",
     "search": "Search departments",
     "searchPlaceholder": "Search, e.g. Nursing",
     "fieldsLabel": "Fields",
@@ -93,9 +97,12 @@
       "law": "Law"
     },
     "comingSoon": "Coming soon",
+    "ready": "Practice ready",
     "selected": "Your department",
     "savedTitle": "Saved: {{name}}",
     "savedBody": "We'll show {{name}} practice here as soon as it's ready. Until then, upload your course notes and Gobez turns them into flashcards and quizzes.",
+    "readyBody": "{{count}} practice questions and timed mock exams are ready for {{name}}.",
+    "startPractice": "Start practising",
     "uploadNotes": "Upload course notes",
     "browseLibrary": "Browse ready-made topics",
     "empty": "No department matches “{{query}}”.",
@@ -116,6 +123,8 @@
   },
   "results": {
     "byUnit": "By unit",
+    "passed": "You reached the {{passMark}}% pass mark.",
+    "notPassed": "The pass mark is {{passMark}}%. Practise your weak units and try again.",
     "weakSpot": "Weak spot",
     "practiseUnit": "Practise {{unit}}",
     "backToTrack": "Back to exam prep"
@@ -144,7 +153,7 @@
     "warning-triangle": "Red triangle standing on the road"
   },
   "dashboard": {
-    "drivingSummary": "{{readiness}}% ready to pass · {{done}} of {{goal}} questions today",
+    "trackSummary": "{{readiness}}% ready to pass · {{done}} of {{goal}} questions today",
     "open": "Continue",
     "view": "View",
     "exitSummary": "{{department}} · practice exams coming soon",

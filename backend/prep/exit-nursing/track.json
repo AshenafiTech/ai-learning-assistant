@@ -1,0 +1,86 @@
+{
+  "id": "exit-nursing",
+  "exam": "exit",
+  "department": "nursing",
+  "languages": ["en"],
+  "title": { "en": "Nursing exit exam", "am": "የነርሲንግ መውጫ ፈተና" },
+  "subtitle": { "en": "Practice for the national exit exam", "am": "ለብሔራዊ መውጫ ፈተና ይለማመዱ" },
+  "review": "draft",
+  "mock": { "questions": 50, "minutes": 75, "passMark": 50 },
+  "practiceSize": 10,
+  "dailyGoal": 20,
+  "units": [
+    {
+      "id": "fundamentals",
+      "title": { "en": "Foundations of nursing", "am": "የነርሲንግ መሠረቶች" },
+      "skills": [
+        { "id": "nursing-process", "title": { "en": "Nursing process and assessment", "am": "የነርሲንግ ሂደትና ምዘና" } },
+        { "id": "infection-prevention", "title": { "en": "Infection prevention", "am": "ኢንፌክሽን መከላከል" } },
+        { "id": "medication-safety", "title": { "en": "Safe medication practice", "am": "ደህንነቱ የተጠበቀ የመድኃኒት አሰጣጥ" } }
+      ]
+    },
+    {
+      "id": "medsurg-1",
+      "title": { "en": "Medical-surgical nursing I", "am": "ሜዲካል-ሰርጂካል ነርሲንግ I" },
+      "skills": [
+        { "id": "cardiovascular", "title": { "en": "Heart and circulation", "am": "ልብና የደም ዝውውር" } },
+        { "id": "respiratory", "title": { "en": "Breathing and the lungs", "am": "መተንፈሻና ሳንባ" } },
+        { "id": "endocrine", "title": { "en": "Diabetes and hormones", "am": "የስኳር ሕመምና ሆርሞኖች" } }
+      ]
+    },
+    {
+      "id": "medsurg-2",
+      "title": { "en": "Medical-surgical nursing II", "am": "ሜዲካል-ሰርጂካል ነርሲንግ II" },
+      "skills": [
+        { "id": "perioperative", "title": { "en": "Perioperative care", "am": "የቀዶ ሕክምና እንክብካቤ" } },
+        { "id": "renal-fluids", "title": { "en": "Kidneys and fluid balance", "am": "ኩላሊትና የፈሳሽ ሚዛን" } },
+        { "id": "emergency-care", "title": { "en": "Emergency and critical care", "am": "ድንገተኛና ጽኑ ሕሙማን እንክብካቤ" } }
+      ]
+    },
+    {
+      "id": "maternity",
+      "title": { "en": "Maternity and reproductive health", "am": "የእናቶችና የሥነ-ተዋልዶ ጤና" },
+      "skills": [
+        { "id": "antenatal", "title": { "en": "Antenatal care", "am": "የቅድመ ወሊድ ክትትል" } },
+        { "id": "labour-delivery", "title": { "en": "Labour and delivery", "am": "ምጥና ወሊድ" } },
+        { "id": "postnatal-newborn", "title": { "en": "Postnatal and newborn care", "am": "የድኅረ ወሊድና የጨቅላ ሕፃን እንክብካቤ" } }
+      ]
+    },
+    {
+      "id": "child-health",
+      "title": { "en": "Paediatric and child health", "am": "የሕፃናትና ልጆች ጤና" },
+      "skills": [
+        { "id": "growth-vaccines", "title": { "en": "Growth and immunisation", "am": "እድገትና ክትባት" } },
+        { "id": "childhood-illness", "title": { "en": "Common childhood illnesses", "am": "የተለመዱ የሕፃናት ሕመሞች" } },
+        { "id": "child-nutrition", "title": { "en": "Child nutrition", "am": "የሕፃናት አመጋገብ" } }
+      ]
+    },
+    {
+      "id": "mental-health",
+      "title": { "en": "Mental health nursing", "am": "የአእምሮ ጤና ነርሲንግ" },
+      "skills": [
+        { "id": "therapeutic-communication", "title": { "en": "Therapeutic communication", "am": "ቴራፒዩቲክ ተግባቦት" } },
+        { "id": "mental-disorders", "title": { "en": "Mental disorders and their drugs", "am": "የአእምሮ ሕመሞችና መድኃኒቶቻቸው" } },
+        { "id": "suicide-crisis", "title": { "en": "Suicide risk and crisis care", "am": "ራስን የማጥፋት ስጋትና የቀውስ ጊዜ እንክብካቤ" } }
+      ]
+    },
+    {
+      "id": "leadership",
+      "title": { "en": "Leadership, ethics and teaching", "am": "አመራር፣ ሙያዊ ሥነ-ምግባርና ማስተማር" },
+      "skills": [
+        { "id": "leadership-management", "title": { "en": "Leadership and management", "am": "አመራርና አስተዳደር" } },
+        { "id": "ethics-law", "title": { "en": "Professional ethics and law", "am": "ሙያዊ ሥነ-ምግባርና ሕግ" } },
+        { "id": "teaching", "title": { "en": "Teaching and learning", "am": "ማስተማርና መማር" } }
+      ]
+    },
+    {
+      "id": "research",
+      "title": { "en": "Research, epidemiology and prevention", "am": "ምርምር፣ ኤፒዲሚዮሎጂና በሽታ መከላከል" },
+      "skills": [
+        { "id": "research-methods", "title": { "en": "Research methods", "am": "የምርምር ዘዴዎች" } },
+        { "id": "epidemiology", "title": { "en": "Epidemiology and biostatistics", "am": "ኤፒዲሚዮሎጂና ባዮስታቲስቲክስ" } },
+        { "id": "health-promotion", "title": { "en": "Health promotion and disease prevention", "am": "ጤና ማበልጸግና በሽታ መከላከል" } }
+      ]
+    }
+  ]
+}

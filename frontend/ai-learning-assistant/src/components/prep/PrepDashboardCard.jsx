@@ -9,6 +9,7 @@ import { queryKeys } from "../../lib/queryClient";
 import { departmentName } from "../../lib/departments";
 import { Button, Skeleton } from "../ui";
 import { DrivingArt, ExitArt } from "./GoalArt";
+import { exitTrackFor, usePrepTracks } from "./usePrepTracks";
 
 const Shell = ({ art: Art, tint, title, body, action }) => (
   <section className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4 sm:flex-row sm:items-center">
@@ -28,29 +29,33 @@ const PrepDashboardCard = () => {
   const { t, i18n } = useTranslation("prep");
   const { user } = useAuth();
   const goal = user?.studyGoal || null;
+  const { data: tracks, isPending: tracksPending } = usePrepTracks({ enabled: goal === "exit" });
+  const exitTrack = goal === "exit" ? exitTrackFor(tracks, user?.examDepartment) : null;
+  const trackId = goal === "driving" ? "driving" : exitTrack?.id || null;
   const { data: track, isPending } = useQuery({
-    queryKey: queryKeys.prepTrack("driving"),
-    queryFn: () => prepService.getTrack("driving"),
-    enabled: goal === "driving",
+    queryKey: queryKeys.prepTrack(trackId),
+    queryFn: () => prepService.getTrack(trackId),
+    enabled: Boolean(trackId),
     // Progress changes in the quiz player: always refresh
     staleTime: 0,
   });
 
-  if (goal === "driving") {
+  if (goal === "exit" && tracksPending) return <Skeleton className="h-28" />;
+  if (trackId) {
     if (isPending) return <Skeleton className="h-28" />;
     if (!track) return null;
     return (
       <Shell
-        art={DrivingArt}
-        tint="bg-accent-soft"
+        art={goal === "exit" ? ExitArt : DrivingArt}
+        tint={goal === "exit" ? "bg-primary-soft" : "bg-accent-soft"}
         title={track.title}
-        body={t("dashboard.drivingSummary", {
+        body={t("dashboard.trackSummary", {
           readiness: track.readiness,
           done: Math.min(track.answeredToday, track.dailyGoal),
           goal: track.dailyGoal,
         })}
         action={
-          <Button as={Link} to="/prep/driving" rightIcon={ArrowRight}>
+          <Button as={Link} to={`/prep/${trackId}`} rightIcon={ArrowRight}>
             {t("dashboard.open")}
           </Button>
         }

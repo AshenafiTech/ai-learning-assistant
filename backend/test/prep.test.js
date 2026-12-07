@@ -1,10 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import { api, registerUser } from './helpers.js';
 import { TRACKS, validateTrack } from '../prep/index.js';
+import { DEPARTMENTS } from '../../frontend/ai-learning-assistant/src/lib/departments.js';
 import { skillLevel, mockAllocation } from '../controllers/prepController.js';
 import PrepReport from '../models/PrepReport.js';
 
 const track = TRACKS.driving;
+const exitTracks = Object.values(TRACKS).filter((t) => t.exam === 'exit');
 const sameSet = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
 
 /** The bank question an attempt question was made from (texts are in `lang`). */
@@ -18,6 +20,32 @@ describe('exam prep content', () => {
     it('loads a valid driving track', () => {
         expect(track.questions.length).toBeGreaterThanOrEqual(60);
         expect(track.units).toHaveLength(8);
+    });
+
+    it('loads exit exam tracks: English questions, a known department, every unit in a mock', () => {
+        expect(exitTracks.length).toBeGreaterThanOrEqual(2);
+        const keys = new Set(DEPARTMENTS.map((d) => d.key));
+        for (const exit of exitTracks) {
+            expect(keys.has(exit.department), exit.id).toBe(true);
+            expect(exit.languages).toEqual(['en']);
+            expect(exit.review).toBe('draft');
+            expect(exit.questions.length).toBeGreaterThanOrEqual(60);
+            expect(exit.mock.questions).toBeLessThanOrEqual(exit.questions.length);
+            expect(exit.mock.questions).toBeGreaterThanOrEqual(exit.units.length);
+        }
+    });
+
+    it('needs Amharic only where a track is written in it', () => {
+        const english = { ...track, languages: ['en'] };
+        const noAmharic = track.questions.map((q) => ({
+            ...q,
+            question: { en: q.question.en },
+            options: q.options.map((o) => ({ en: o.en })),
+            explanation: { en: q.explanation.en },
+        }));
+        expect(() => validateTrack(english, noAmharic)).not.toThrow();
+        expect(() => validateTrack(track, noAmharic)).toThrow(/question needs en and am/);
+        expect(() => validateTrack({ ...english, exam: 'exit', department: 'nursing' }, noAmharic)).toThrow(/id exit-<department>/);
     });
 
     it('rejects broken content', () => {
@@ -204,6 +232,42 @@ describe('exam prep API', () => {
 
         expect((await api.delete('/api/auth/account').set(auth).send({ password: 'secret123' })).status).toBe(200);
         expect(await PrepReport.countDocuments({ userId: user.id })).toBe(0);
+    });
+
+    it('lists the tracks there are questions for', async () => {
+        const { auth } = await registerUser();
+        const res = await api.get('/api/prep').set(auth);
+        expect(res.status).toBe(200);
+        expect(res.body.data).toContainEqual(expect.objectContaining({ id: 'driving', exam: 'driving', department: null, questionCount: track.questions.length }));
+        for (const exit of exitTracks) {
+            expect(res.body.data).toContainEqual(expect.objectContaining({ id: exit.id, exam: 'exit', department: exit.department, review: 'draft' }));
+        }
+        expect((await api.get('/api/prep')).status).toBe(401);
+    });
+
+    it('practises an exit exam in English, whatever the app language', async () => {
+        const exit = exitTracks[0];
+        const { auth } = await registerUser({ language: 'am' });
+        const home = (await api.get(`/api/prep/${exit.id}`).set(auth)).body.data;
+        expect(home).toMatchObject({ id: exit.id, exam: 'exit', department: exit.department, languages: ['en'], started: false });
+        expect(home.title).toBe(exit.title.am);
+        expect(home.mock).toMatchObject({ passMark: exit.mock.passMark, questions: exit.mock.questions });
+
+        const { attemptId } = (await api.post(`/api/prep/${exit.id}/practice`).set(auth).send({})).body.data;
+        const attempt = (await api.get(`/api/quizzes/attempts/${attemptId}`).set(auth)).body.data;
+        expect(attempt.prep).toMatchObject({ track: exit.id, kind: 'practice', exam: 'exit', languages: ['en'], passMark: null });
+        expect(attempt.questions).toHaveLength(exit.practiceSize);
+        expect(attempt.questions.every((q) => exit.questions.some((b) => b.question.en === q.question))).toBe(true);
+    });
+
+    it('marks an exit mock exam against its pass mark', async () => {
+        const exit = exitTracks[0];
+        const { auth } = await registerUser();
+        const { attemptId } = (await api.post(`/api/prep/${exit.id}/mock`).set(auth)).body.data;
+        const attempt = (await api.get(`/api/quizzes/attempts/${attemptId}`).set(auth)).body.data;
+        expect(attempt).toMatchObject({ mode: 'exam', timeLimitSec: exit.mock.minutes * 60, prep: { kind: 'mock', passMark: exit.mock.passMark } });
+        expect(attempt.questions).toHaveLength(exit.mock.questions);
+        expect(new Set(attempt.questions.map((q) => q.unit)).size).toBe(exit.units.length);
     });
 
     it('saves what the student is preparing for', async () => {

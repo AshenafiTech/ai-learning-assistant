@@ -1,0 +1,86 @@
+{
+  "id": "exit-software-engineering",
+  "exam": "exit",
+  "department": "software-engineering",
+  "languages": ["en"],
+  "title": { "en": "Software Engineering exit exam", "am": "የሶፍትዌር ምህንድስና የመውጫ ፈተና" },
+  "subtitle": { "en": "Practice for the national exit exam", "am": "ለሀገር አቀፍ የመውጫ ፈተና ይለማመዱ" },
+  "review": "draft",
+  "mock": { "questions": 50, "minutes": 75, "passMark": 50 },
+  "practiceSize": 10,
+  "dailyGoal": 20,
+  "units": [
+    {
+      "id": "programming",
+      "title": { "en": "Programming and OOP", "am": "ፕሮግራሚንግና OOP" },
+      "skills": [
+        { "id": "basics", "title": { "en": "Programming basics", "am": "የፕሮግራሚንግ መሠረታዊ ነገሮች" } },
+        { "id": "classes", "title": { "en": "Classes and encapsulation", "am": "ክላስና ኢንካፕሱሌሽን" } },
+        { "id": "inheritance", "title": { "en": "Inheritance and polymorphism", "am": "ኢንሄሪታንስና ፖሊሞርፊዝም" } }
+      ]
+    },
+    {
+      "id": "dsa",
+      "title": { "en": "Data structures and algorithms", "am": "ዳታ ስትራክቸርና አልጎሪዝም" },
+      "skills": [
+        { "id": "linear", "title": { "en": "Stacks, queues and lists", "am": "ስታክ፣ ኪውና ሊስት" } },
+        { "id": "trees-graphs", "title": { "en": "Trees and graphs", "am": "ትሪና ግራፍ" } },
+        { "id": "algorithms", "title": { "en": "Sorting, searching and complexity", "am": "ሶርቲንግ፣ ሰርቺንግና ኮምፕሌክሲቲ" } }
+      ]
+    },
+    {
+      "id": "databases",
+      "title": { "en": "Databases", "am": "ዳታቤዝ" },
+      "skills": [
+        { "id": "modelling", "title": { "en": "Data modelling and keys", "am": "ዳታ ሞዴሊንግና ኪይ" } },
+        { "id": "sql", "title": { "en": "SQL queries", "am": "የSQL ኩዌሪዎች" } },
+        { "id": "normalization", "title": { "en": "Normalization and transactions", "am": "ኖርማላይዜሽንና ትራንዛክሽን" } }
+      ]
+    },
+    {
+      "id": "web-mobile",
+      "title": { "en": "Web, mobile and HCI", "am": "ዌብ፣ ሞባይልና HCI" },
+      "skills": [
+        { "id": "web", "title": { "en": "Web programming", "am": "ዌብ ፕሮግራሚንግ" } },
+        { "id": "mobile", "title": { "en": "Mobile app development", "am": "የሞባይል አፕሊኬሽን ዴቨሎፕመንት" } },
+        { "id": "hci", "title": { "en": "Human-computer interaction", "am": "ሂዩማን ኮምፒውተር ኢንተራክሽን" } }
+      ]
+    },
+    {
+      "id": "networks",
+      "title": { "en": "Networking and security", "am": "ኔትወርኪንግና ሴኩሪቲ" },
+      "skills": [
+        { "id": "protocols", "title": { "en": "Network models and protocols", "am": "የኔትወርክ ሞዴሎችና ፕሮቶኮሎች" } },
+        { "id": "addressing", "title": { "en": "IP addressing and subnetting", "am": "IP አድሬሲንግና ሰብኔቲንግ" } },
+        { "id": "security", "title": { "en": "Information security", "am": "ኢንፎርሜሽን ሴኩሪቲ" } }
+      ]
+    },
+    {
+      "id": "se-design",
+      "title": { "en": "Software requirements and design", "am": "የሶፍትዌር ሪኩየርመንትና ዲዛይን" },
+      "skills": [
+        { "id": "process-models", "title": { "en": "Process models and agile", "am": "ፕሮሰስ ሞዴሎችና አጃይል" } },
+        { "id": "requirements", "title": { "en": "Requirements engineering", "am": "ሪኩየርመንት ኢንጂነሪንግ" } },
+        { "id": "design-uml", "title": { "en": "Design and UML", "am": "ዲዛይንና UML" } }
+      ]
+    },
+    {
+      "id": "testing-pm",
+      "title": { "en": "Testing, quality and project management", "am": "ቴስቲንግ፣ ኳሊቲና ፕሮጀክት ማኔጅመንት" },
+      "skills": [
+        { "id": "test-design", "title": { "en": "Test case design", "am": "የቴስት ኬዝ ዲዛይን" } },
+        { "id": "quality", "title": { "en": "Test levels and quality", "am": "የቴስቲንግ ደረጃዎችና ኳሊቲ" } },
+        { "id": "project-management", "title": { "en": "Project management", "am": "ፕሮጀክት ማኔጅመንት" } }
+      ]
+    },
+    {
+      "id": "systems",
+      "title": { "en": "Operating systems, architecture and AI", "am": "ኦፕሬቲንግ ሲስተም፣ አርኪቴክቸርና AI" },
+      "skills": [
+        { "id": "processes", "title": { "en": "Processes and scheduling", "am": "ፕሮሰስና ስኬጁሊንግ" } },
+        { "id": "memory", "title": { "en": "Memory and computer organization", "am": "ሜሞሪና ኮምፒውተር ኦርጋናይዜሽን" } },
+        { "id": "ai", "title": { "en": "Artificial intelligence", "am": "አርቲፊሻል ኢንተለጀንስ" } }
+      ]
+    }
+  ]
+}

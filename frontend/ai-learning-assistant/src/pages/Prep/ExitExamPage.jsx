@@ -1,10 +1,11 @@
 import React, { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useMutation } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import {
   ArrowLeft,
+  ArrowRight,
   BookOpen,
   Briefcase,
   Check,
@@ -23,6 +24,7 @@ import authService from "../../services/authService";
 import { Button } from "../../components/ui";
 import { cn } from "../../lib/cn";
 import { DEPARTMENTS, FIELDS, departmentName } from "../../lib/departments";
+import { exitTrackFor, usePrepTracks } from "../../components/prep/usePrepTracks";
 
 const FIELD_LOOK = {
   health: { icon: HeartPulse, tile: "bg-danger-soft text-danger" },
@@ -35,32 +37,44 @@ const FIELD_LOOK = {
   law: { icon: Scale, tile: "bg-primary-soft text-primary-text" },
 };
 
-/** /prep/exit — pick your department for the national exit exam (practice exams are coming). */
+/**
+ * /prep/exit — pick your department for the national exit exam. Departments with a question bank
+ * open their practice track; the others say practice is coming.
+ */
 const ExitExamPage = () => {
   const { t, i18n } = useTranslation("prep");
   const lang = i18n.language === "am" ? "am" : "en";
   const { user, updateUser } = useAuth();
   const [field, setField] = useState("all");
   const [query, setQuery] = useState("");
+  const navigate = useNavigate();
   const chosen = user?.examDepartment || null;
+  const { data: tracks } = usePrepTracks();
+  const ready = useMemo(() => new Set((tracks || []).filter((tr) => tr.exam === "exit").map((tr) => tr.department)), [tracks]);
 
   const save = useMutation({
     mutationFn: (examDepartment) => authService.updateProfile({ examDepartment, studyGoal: "exit" }),
-    onSuccess: (body) => {
+    onSuccess: (body, examDepartment) => {
       if (body?.data) updateUser({ examDepartment: body.data.examDepartment, studyGoal: body.data.studyGoal });
+      // A department with practice opens it; otherwise stay and show what's coming
+      const track = exitTrackFor(tracks, examDepartment);
+      if (track) return navigate(`/prep/${track.id}`);
       window.scrollTo({ top: 0, behavior: "smooth" });
     },
     onError: () => toast.error(t("exit.saveFailed")),
   });
 
+  // Departments with practice first, then the rest in the list's order
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return DEPARTMENTS.filter((d) => field === "all" || d.field === field).filter(
+    const matches = DEPARTMENTS.filter((d) => field === "all" || d.field === field).filter(
       (d) => !q || d.en.toLowerCase().includes(q) || d.am.includes(query.trim())
     );
-  }, [field, query]);
+    return [...matches.filter((d) => ready.has(d.key)), ...matches.filter((d) => !ready.has(d.key))];
+  }, [field, query, ready]);
 
   const chosenName = chosen ? departmentName(chosen, lang) : null;
+  const chosenTrack = exitTrackFor(tracks, chosen);
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -78,15 +92,30 @@ const ExitExamPage = () => {
             <Check className="size-5 text-primary-text" aria-hidden="true" />
             {t("exit.savedTitle", { name: chosenName })}
           </p>
-          <p className="mt-1.5 text-sm leading-relaxed text-muted">{t("exit.savedBody", { name: chosenName })}</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <Button as={Link} to="/documents?upload=1" size="sm" leftIcon={Upload}>
-              {t("exit.uploadNotes")}
-            </Button>
-            <Button as={Link} to="/library" size="sm" variant="secondary" leftIcon={Library}>
-              {t("exit.browseLibrary")}
-            </Button>
-          </div>
+          {chosenTrack ? (
+            <>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                {t("exit.readyBody", { name: chosenName, count: chosenTrack.questionCount })}
+              </p>
+              <div className="mt-3">
+                <Button as={Link} to={`/prep/${chosenTrack.id}`} size="sm" rightIcon={ArrowRight}>
+                  {t("exit.startPractice")}
+                </Button>
+              </div>
+            </>
+          ) : (
+            <>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">{t("exit.savedBody", { name: chosenName })}</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Button as={Link} to="/documents?upload=1" size="sm" leftIcon={Upload}>
+                  {t("exit.uploadNotes")}
+                </Button>
+                <Button as={Link} to="/library" size="sm" variant="secondary" leftIcon={Library}>
+                  {t("exit.browseLibrary")}
+                </Button>
+              </div>
+            </>
+          )}
         </section>
       )}
 
@@ -147,6 +176,8 @@ const ExitExamPage = () => {
                     </span>
                     {selected ? (
                       <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-semibold text-primary-fg">{t("exit.selected")}</span>
+                    ) : ready.has(d.key) ? (
+                      <span className="rounded-full bg-success-soft px-2 py-0.5 text-xs font-semibold text-success">{t("exit.ready")}</span>
                     ) : (
                       <span className="rounded-full bg-surface-3 px-2 py-0.5 text-xs font-semibold text-muted">{t("exit.comingSoon")}</span>
                     )}

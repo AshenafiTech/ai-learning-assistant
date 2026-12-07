@@ -1,6 +1,7 @@
 // Browser test of exam prep: node prep-ui.mjs <siteUrl>
 // Registers a throwaway account, picks a study goal, practises a driving unit, reports a question,
-// takes a mock exam, turns its mistakes into flashcards (sign pictures kept), then checks the exit exam department picker, the dashboard card and phone
+// takes a mock exam, turns its mistakes into flashcards (sign pictures kept), practises a department
+// that has exit exam questions, then checks the exit exam department picker, the dashboard card and phone
 // layouts. Screenshots are written to e2e/shots/prep-*.png. Deletes the account at the end.
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
@@ -216,8 +217,63 @@ await run('dashboard card (exit)', async () => {
   await expectText(/practice exams coming soon/);
 });
 
+// A department with a question bank: Nursing
+let exitTrackUrl;
+await run('exit: departments with practice are marked', async () => {
+  await page.goto(site + '/prep/exit', { waitUntil: 'networkidle' });
+  await expectText('Practice ready');
+  await page.getByPlaceholder('Search, e.g. Nursing').fill('nursing');
+  await page.getByText('Nursing', { exact: true }).first().click();
+  await page.waitForURL(/\/prep\/exit-nursing$/, { timeout: 15000 });
+  exitTrackUrl = page.url();
+  await expectText('Nursing exit exam');
+  await expectText('Pass mark: 50%.');
+  await page.getByRole('link', { name: 'Change department' }).waitFor();
+  await settle();
+});
+
+await run('exit: practice in English with feedback', async () => {
+  await page.getByRole('button', { name: /^Start: / }).first().click();
+  await page.waitForURL(/\/quizzes\/[a-f0-9]{24}/, { timeout: 15000 });
+  await page.locator('label:has(input[type=radio])').first().click();
+  await page.getByRole('button', { name: 'Check', exact: true }).click();
+  await page.getByText(/^(Correct!|Not quite)$/).first().waitFor({ timeout: 15000 });
+  await page.getByRole('button', { name: 'Report a problem' }).click();
+  await page.getByText('The question is unclear').waitFor();
+  // English-only questions: nothing to report about translation
+  if (await page.getByText('The translation is wrong').count()) throw new Error('translation reason offered for English-only questions');
+  await page.keyboard.press('Escape');
+});
+
+await run('exit: dashboard card and sidebar open the track', async () => {
+  await page.goto(site + '/dashboard', { waitUntil: 'networkidle' });
+  await expectText(/% ready to pass · 1 of 20 questions today/);
+  await page.getByRole('link', { name: 'Exam prep' }).first().click();
+  await page.waitForURL(/\/prep\/exit-nursing$/, { timeout: 15000 });
+});
+
+// The language menu also saves the language on the account
+const chooseLanguage = async (label) => {
+  await page.getByRole('button', { name: /^(Language|ቋንቋ): / }).first().click();
+  await page.getByRole('menuitem', { name: label }).click();
+  await settle();
+};
+await run('exit: Amharic app, English questions', async () => {
+  await chooseLanguage('አማርኛ');
+  await expectText('ጥያቄዎቹ ልክ እንደ ትክክለኛው ፈተና በእንግሊዝኛ ናቸው።');
+  // Track and unit titles follow the new language without a reload
+  await page.getByRole('heading', { name: 'የነርሲንግ መውጫ ፈተና' }).waitFor({ timeout: 10000 });
+  await page.screenshot({ path: `${shots}prep-exit-am.png`, fullPage: true });
+  await chooseLanguage('English');
+  await expectText('Full mock exam');
+});
+
 // Phone layouts
 await page.setViewportSize({ width: 390, height: 844 });
+await run('phone: exit exam track', async () => {
+  await page.goto(exitTrackUrl || site + '/prep/exit-nursing', { waitUntil: 'networkidle' });
+  await expectText('Full mock exam');
+});
 await run('phone: start', async () => {
   await page.goto(site + '/start', { waitUntil: 'networkidle' });
   await expectText('What are you preparing for?');

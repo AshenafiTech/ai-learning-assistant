@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import toast from "react-hot-toast";
-import { ArrowLeft, ArrowRight, ChevronRight, Flame, Info, Play, RotateCcw, Timer } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronRight, Flame, Info, Languages, Play, RotateCcw, Timer } from "lucide-react";
 import prepService from "../../services/prepService";
 import { queryKeys } from "../../lib/queryClient";
 import { cn } from "../../lib/cn";
@@ -109,7 +109,7 @@ const UnitCard = ({ unit, n, next, onPractise, busy }) => {
 /** /prep/:track — the track home: readiness, today's goal, the next unit, mock exams, all units. */
 const PrepTrackPage = () => {
   const { track: trackId } = useParams();
-  const { t } = useTranslation("prep");
+  const { t, i18n } = useTranslation("prep");
   const navigate = useNavigate();
 
   const { data: track, isPending, isError, refetch } = useQuery({
@@ -146,14 +146,20 @@ const PrepTrackPage = () => {
   const nextUnit = track.units.find((u) => u.id === track.nextUnit);
   const remaining = track.units.filter((u) => !u.skills.every((s) => PROFICIENT.has(s.level))).length;
   const goalDone = Math.min(track.answeredToday, track.dailyGoal);
+  const exit = track.exam === "exit";
+  // Exit exams are sat in English, so their questions are English only
+  const englishOnly = i18n.language === "am" && !track.languages?.includes("am");
 
   return (
     <div className="mx-auto max-w-3xl">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <Link to="/start" className="inline-flex min-h-10 items-center gap-1.5 rounded text-sm font-medium text-muted hover:text-fg">
+          <Link
+            to={exit ? "/prep/exit" : "/start"}
+            className="inline-flex min-h-10 items-center gap-1.5 rounded text-sm font-medium text-muted hover:text-fg"
+          >
             <ArrowLeft className="size-4" aria-hidden="true" />
-            {t("track.change")}
+            {t(exit ? "track.changeDepartment" : "track.change")}
           </Link>
           <h1 className="font-display text-3xl font-extrabold tracking-tight text-fg">{track.title}</h1>
           <p className="text-muted">{track.subtitle}</p>
@@ -170,9 +176,15 @@ const PrepTrackPage = () => {
         <div className="mt-4 flex gap-3 rounded-xl border border-info/30 bg-info-soft p-3.5 text-sm text-fg">
           <Info className="mt-0.5 size-4 shrink-0 text-info" aria-hidden="true" />
           <p>
-            <strong className="font-semibold">{t("track.draftTitle")}</strong> {t("track.draftNote")}
+            <strong className="font-semibold">{t("track.draftTitle")}</strong> {t(exit ? "track.draftNoteExit" : "track.draftNote")}
           </p>
         </div>
+      )}
+      {englishOnly && (
+        <p className="mt-2 flex items-center gap-2 text-sm text-muted">
+          <Languages className="size-4 shrink-0" aria-hidden="true" />
+          {t("track.englishOnly")}
+        </p>
       )}
 
       <section aria-label={t("track.readiness")} className="mt-5 rounded-3xl bg-accent-soft p-5 sm:p-6">
@@ -222,6 +234,7 @@ const PrepTrackPage = () => {
           <p className="font-display text-lg font-extrabold">{t("track.mock.title")}</p>
           <p className="text-sm opacity-80">
             {t("track.mock.body", { questions: track.mock.questions, minutes: track.mock.minutes })}
+            {track.mock.passMark != null && <> {t("track.mock.passMark", { passMark: track.mock.passMark })}</>}
             {track.mock.lastScore != null && <> {t("track.mock.last", { score: track.mock.lastScore })}</>}
           </p>
           {track.mock.last && !track.mock.inProgress && (

@@ -1,7 +1,10 @@
 import { api } from "../lib/api";
 
-// Exam prep tracks (driver's license theory test). Practice sessions and mock exams are quizzes,
-// taken with the normal quiz player: starting one resolves to { quizId, attemptId }.
+// Exam prep tracks (driver's license theory test, exit exams by department). Practice sessions and
+// mock exams are quizzes, taken with the normal quiz player: starting one resolves to { quizId, attemptId }.
+
+/** Tracks there are questions for: [{ id, exam, department, title, subtitle, questionCount, review }]. */
+const listTracks = () => api.get("/api/prep").then((body) => body?.data || []);
 
 /** Track home: units with mastery, readiness, today's goal, streak, mock exams. */
 const getTrack = (track) => api.get(`/api/prep/${encodeURIComponent(track)}`).then((body) => body?.data);
@@ -17,6 +20,6 @@ const startMock = (track) => api.post(`/api/prep/${encodeURIComponent(track)}/mo
 const reportQuestion = (track, { quizId, questionIndex, reason, note }) =>
   api.post(`/api/prep/${encodeURIComponent(track)}/report`, { quizId, questionIndex, reason, note });
 
-const prepService = { getTrack, startPractice, startMock, reportQuestion };
+const prepService = { listTracks, getTrack, startPractice, startMock, reportQuestion };
 
 export default prepService;

@@ -3,6 +3,7 @@ import { Star, RotateCcw } from "lucide-react";
 import { cn } from "../../lib/cn";
 import { Badge } from "../ui";
 import { QuestionImage } from "../prep/RoadSign";
+import QuestionText from "../quizzes/QuestionText";
 
 const DIFFICULTY_TONE = { easy: "success", medium: "warning", hard: "danger" };
 
@@ -69,7 +70,7 @@ const Flashcard = ({ flashcard, onToggleStar }) => {
         <div className="pointer-events-none flex flex-1 flex-col items-center justify-center gap-4 px-2 py-6">
           {!back && flashcard?.image && <QuestionImage name={flashcard.image} size={110} className="w-full py-4" />}
           <p className={cn("text-center leading-relaxed text-fg", back ? "text-base" : "text-lg font-semibold")}>
-            {back ? flashcard?.answer : flashcard?.question}
+            {back ? flashcard?.answer : <QuestionText text={flashcard?.question} codeClassName="pointer-events-auto" />}
           </p>
         </div>
         <div className="pointer-events-none flex items-center justify-center gap-1.5 text-xs text-subtle">

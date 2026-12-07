@@ -33,5 +33,6 @@ export const queryKeys = {
   reviewStats: ["review", "stats"],
   reviewQueue: (deckId) => ["review", "queue", deckId || "all"],
   libraryTopic: (slug, lang) => ["library", "topic", slug, lang],
-  prepTrack: (track) => ["prep", track],
+  prepTracks: ["prep", "list"],
+  prepTrack: (track) => ["prep", "track", track],
 };

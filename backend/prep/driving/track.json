@@ -1,5 +1,7 @@
 {
   "id": "driving",
+  "exam": "driving",
+  "languages": ["en", "am"],
   "title": { "en": "Driver's license", "am": "መንጃ ፈቃድ" },
   "subtitle": { "en": "Theory test", "am": "የንድፈ ሀሳብ ፈተና" },
   "review": "draft",

@@ -26,6 +26,7 @@ import { Badge, Button, Card, EmptyState, ErrorState, PageHeader, Skeleton } fro
 import { AnswerDetails, ExplainMistake, GradeBadge } from "../../components/quizzes/QuizParts";
 import { QuestionImage } from "../../components/prep/RoadSign";
 import ReportQuestion from "../../components/prep/ReportQuestion";
+import QuestionText from "../../components/quizzes/QuestionText";
 import prepService from "../../services/prepService";
 import {
   answerFor,
@@ -116,6 +117,16 @@ const UnitBreakdown = ({ attempt }) => {
           </Button>
         )}
       </div>
+      {attempt.prep.passMark != null && (
+        <p
+          className={cn(
+            "mb-3 rounded-xl px-4 py-3 text-sm font-medium",
+            attempt.score >= attempt.prep.passMark ? "bg-success-soft text-success" : "bg-warning-soft text-fg"
+          )}
+        >
+          {t(attempt.score >= attempt.prep.passMark ? "results.passed" : "results.notPassed", { passMark: attempt.prep.passMark })}
+        </p>
+      )}
       <Card as="ul" className="space-y-4 p-5">
         {attempt.units.map((unit) => {
           const share = unit.correct / unit.total;
@@ -154,7 +165,9 @@ const ReviewItem = ({ attempt, question, pageDocumentId }) => {
         <GradeBadge answer={answer} />
       </div>
       {question.image && <QuestionImage name={question.image} size={110} className="mb-3 py-3" />}
-      <h3 className="font-semibold leading-snug text-fg">{question.question}</h3>
+      <h3 className="font-semibold leading-snug text-fg">
+        <QuestionText text={question.question} />
+      </h3>
 
       {short ? (
         <div className="mt-4 rounded-lg border border-border p-3.5">
@@ -183,7 +196,7 @@ const ReviewItem = ({ attempt, question, pageDocumentId }) => {
           />
         </div>
       )}
-      {attempt.prep && <ReportQuestion track={attempt.prep.track} quizId={attempt.quizId} questionIndex={question.index} className="mt-3" />}
+      {attempt.prep && <ReportQuestion track={attempt.prep.track} languages={attempt.prep.languages} quizId={attempt.quizId} questionIndex={question.index} className="mt-3" />}
     </Card>
   );
 };

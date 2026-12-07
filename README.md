@@ -75,6 +75,20 @@ a refresh, and quizzes can be retaken. Short answers are graded by AI in one bat
 fallback when AI is unavailable. Results offer "explain my mistake" (AI, citing pages, saved) and turning missed questions
 into a flashcard deck. Older completed quizzes are converted into an attempt the first time they're opened.
 
+## Exam prep
+New accounts are asked what they're preparing for (`/start`). Exam prep tracks live in `backend/prep/<id>/`
+(`track.json`: units → skills, mock exam format, daily goal; `questions.json`: the bank, first option correct). Every folder
+with a `track.json` is loaded and validated at startup and in tests, so a broken edit fails fast.
+- Driver's license theory test (`driving`): English and Amharic, with road signs the app draws.
+- University exit exam, by department (`exit-<department>`, the key from `frontend/.../src/lib/departments.js`):
+  English only, like the real exam (`"languages": ["en"]`; titles stay bilingual). Pilot banks: Nursing (units follow the
+  Ministry of Education's 2023 test blueprint for BSc Comprehensive Nursing) and Software Engineering (the Ministry's
+  competency focus areas). Mock exams are 50 questions in 75 minutes with a 50% pass mark: a practice format, not the
+  official one. Departments without a bank say practice is coming. To add one, create `backend/prep/exit-<department>/`.
+- Practice by unit with instant feedback, timed mock exams across every unit, per-skill mastery and readiness, results by
+  unit, and cards from missed questions (pictures and code kept). Students can report a question.
+- All questions are drafts (`"review": "draft"`) until a qualified reviewer checks them.
+
 ## AI models and quota
 The app uses `AI_MODEL` (default `gemini-3.5-flash-lite`) and falls back through `AI_MODEL_FALLBACKS`
 (default `gemini-3.1-flash-lite,gemini-2.5-flash-lite,gemini-3.5-flash`) when a model is out of quota (429) or

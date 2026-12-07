@@ -5,6 +5,7 @@ import ProtectedRoute from "./components/auth/ProtectedRoute";
 import PublicOrAppLayout from "./components/layout/PublicLayout";
 import RouteErrorBoundary from "./components/layout/RouteErrorBoundary";
 import { PageSpinner } from "./components/ui";
+import { exitTrackFor, usePrepTracks } from "./components/prep/usePrepTracks";
 
 // Each page is its own chunk, so visitors only download what they open
 const LandingPage = lazy(() => import("./pages/LandingPage"));
@@ -32,7 +33,12 @@ const ExitExamPage = lazy(() => import("./pages/Prep/ExitExamPage"));
 /** /prep: straight to what the student is preparing for, or ask them first. */
 const PrepHome = () => {
   const { user } = useAuth();
-  const to = { driving: "/prep/driving", exit: "/prep/exit" }[user?.studyGoal] || "/start";
+  const exit = user?.studyGoal === "exit";
+  // Exit exam students go straight to their department's practice once there is one
+  const { data: tracks, isPending } = usePrepTracks({ enabled: exit });
+  if (exit && isPending) return <PageSpinner />;
+  const exitTrack = exit ? exitTrackFor(tracks, user?.examDepartment) : null;
+  const to = exitTrack ? `/prep/${exitTrack.id}` : { driving: "/prep/driving", exit: "/prep/exit" }[user?.studyGoal] || "/start";
   return <Navigate to={to} replace />;
 };
 

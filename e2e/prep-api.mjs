@@ -1,4 +1,4 @@
-// End-to-end API test of exam prep (driver's license track) against a running backend.
+// End-to-end API test of exam prep (driver's license and exit exam tracks) against a running backend.
 // Usage: node prep-api.mjs <apiBaseUrl> [--report]
 // Creates a throwaway account and deletes it at the end. --report also files a real question
 // report (account deletion doesn't remove reports, so leave it off against shared databases).
@@ -163,6 +163,43 @@ try {
   if (fileReport) {
     r = await api('POST', '/api/prep/driving/report', token, { quizId: practice.quizId, questionIndex: 0, reason: 'unclear', note: 'e2e test' });
     check('report a question', r.status === 201, r.json?.error || r.json?.message);
+  }
+
+  // Exit exam: departments with a question bank
+  r = await api('GET', '/api/prep', token);
+  const exitTracks = (r.json?.data || []).filter((t) => t.exam === 'exit');
+  check('track list includes driving and exit exam departments', r.status === 200 && r.json.data.some((t) => t.id === 'driving') && exitTracks.length > 0,
+    exitTracks.map((t) => t.id).join(', '));
+  const exit = exitTracks[0];
+  if (exit) {
+    r = await api('PUT', '/api/auth/profile', token, { studyGoal: 'exit', examDepartment: exit.department });
+    check('choose a department with practice', r.status === 200 && r.json?.data?.examDepartment === exit.department);
+    r = await api('GET', `/api/prep/${exit.id}`, token);
+    home = r.json?.data;
+    check('exit track home: English questions, pass mark, fresh', r.status === 200 && home?.exam === 'exit' && home?.languages?.join() === 'en' &&
+      home?.mock?.passMark > 0 && home?.started === false, JSON.stringify(home && { exam: home.exam, languages: home.languages, mock: home.mock }));
+    r = await api('POST', `/api/prep/${exit.id}/practice`, token, {});
+    const exitPractice = r.json?.data;
+    check('start exit exam practice', r.status === 201 && exitPractice?.attemptId, r.json?.error);
+    r = await api('GET', `/api/quizzes/attempts/${exitPractice.attemptId}`, token);
+    attempt = r.json?.data;
+    check('exit practice attempt', attempt?.prep?.track === exit.id && attempt?.prep?.exam === 'exit' && attempt?.questions?.length > 0,
+      `${attempt?.questions?.length} questions`);
+    let graded = 0;
+    for (const q of attempt?.questions || []) {
+      r = await api('PUT', `/api/quizzes/attempts/${exitPractice.attemptId}/answers/${q.index}`, token, { response: q.options[0] });
+      if (r.json?.data?.grade) graded += 1;
+    }
+    check('every exit practice answer graded', graded === attempt?.questions?.length, `${graded}/${attempt?.questions?.length}`);
+    r = await api('POST', `/api/prep/${exit.id}/mock`, token);
+    const exitMock = r.json?.data;
+    r = await api('GET', `/api/quizzes/attempts/${exitMock?.attemptId}`, token);
+    attempt = r.json?.data;
+    check('exit mock: timed, every unit, pass mark', attempt?.mode === 'exam' && attempt?.questions?.length === home?.mock?.questions &&
+      new Set(attempt.questions.map((q) => q.unit)).size === home?.units?.length && attempt?.prep?.passMark === home?.mock?.passMark,
+      `${attempt?.questions?.length} questions, passMark ${attempt?.prep?.passMark}`);
+    r = await api('GET', `/api/prep/${exit.id}`, token);
+    check('exit track shows progress', r.json?.data?.started === true && r.json?.data?.answeredToday === graded, `today=${r.json?.data?.answeredToday}`);
   }
 } catch (error) {
   check('run without crashing', false, error.message);
