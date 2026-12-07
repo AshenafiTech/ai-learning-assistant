@@ -4,18 +4,22 @@ import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import reviewService from "../../services/reviewService";
 import { queryKeys } from "../../lib/queryClient";
-import { LayoutDashboard, Library, FileText, Layers, ListChecks, PanelLeftClose, PanelLeftOpen, Repeat } from "lucide-react";
+import { Flag, LayoutDashboard, Library, FileText, GraduationCap, Layers, ListChecks, PanelLeftClose, PanelLeftOpen, Repeat } from "lucide-react";
+import { useAuth } from "../../context/AuthContext";
 import { cn } from "../../lib/cn";
 import Logo from "./Logo";
 
 const NAV_ITEMS = [
   { to: "/dashboard", icon: LayoutDashboard, key: "dashboard" },
+  { to: "/prep", icon: GraduationCap, key: "prep" },
   { to: "/review", icon: Repeat, key: "review", badge: "review" },
   { to: "/library", icon: Library, key: "library" },
   { to: "/documents", icon: FileText, key: "documents" },
   { to: "/flashcards", icon: Layers, key: "flashcards" },
   { to: "/quizzes", icon: ListChecks, key: "quizzes" },
 ];
+// Only for admins (ADMIN_EMAILS on the API)
+const ADMIN_ITEMS = [{ to: "/admin/reports", icon: Flag, key: "adminReports" }];
 
 /** Navigation links; used by both the desktop sidebar and the mobile drawer. */
 export const NavList = ({ collapsed = false, onNavigate }) => {
@@ -28,10 +32,12 @@ export const NavList = ({ collapsed = false, onNavigate }) => {
     refetchInterval: 5 * 60 * 1000,
   });
   const reviewCount = stats?.toStudyNow || 0;
+  const { user } = useAuth();
+  const items = user?.isAdmin ? [...NAV_ITEMS, ...ADMIN_ITEMS] : NAV_ITEMS;
 
   return (
     <ul className="space-y-1">
-      {NAV_ITEMS.map(({ to, icon: Icon, key, badge }) => (
+      {items.map(({ to, icon: Icon, key, badge }) => (
         <li key={to}>
           <NavLink
             to={to}

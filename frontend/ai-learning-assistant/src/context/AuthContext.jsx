@@ -87,12 +87,14 @@ export const AuthProvider = ({ children }) => {
         try {
           const res = await authService.updateProfile({ language: lng });
           if (res?.data) updateUser({ language: res.data.language });
+          // Exam prep titles (and the driving questions) come from the server in the account's language
+          queryClient.invalidateQueries({ queryKey: ["prep"] });
         } catch {
           // The UI still switches; the server keeps the previous language
         }
       }
     },
-    [updateUser]
+    [updateUser, queryClient]
   );
 
   const value = useMemo(

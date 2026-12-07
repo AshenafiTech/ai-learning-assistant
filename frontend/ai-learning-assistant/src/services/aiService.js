@@ -29,7 +29,28 @@ const clearChatHistory = (documentId) => api.delete(API_PATHS.AI.CLEAR_CHAT_HIST
 const getSavedSummary = (documentId) =>
     api.get(API_PATHS.AI.GET_SUMMARY(documentId)).then((body) => body?.data ?? null);
 
+// Study guide and mind map: { content, language, updatedAt } (saved per document and language) | null
+const generateStudyGuide = (documentId) =>
+    api.post(API_PATHS.AI.GENERATE_STUDY_GUIDE, { documentId }).then((body) => body?.data);
+const getStudyGuide = (documentId) =>
+    api.get(API_PATHS.AI.GET_STUDY_GUIDE(documentId)).then((body) => body?.data ?? null);
+const generateMindMap = (documentId) =>
+    api.post(API_PATHS.AI.GENERATE_MIND_MAP, { documentId }).then((body) => body?.data);
+const getMindMap = (documentId) =>
+    api.get(API_PATHS.AI.GET_MIND_MAP(documentId)).then((body) => body?.data ?? null);
+
+// Audio overview: { enabled, audio: { content: { url, script, mediaType, bytes }, language, updatedAt } | null }
+const getAudioOverview = (documentId) => api.get(API_PATHS.AI.GET_AUDIO(documentId)).then((body) => body?.data);
+const generateAudioOverview = (documentId) =>
+    api.post(API_PATHS.AI.GENERATE_AUDIO, { documentId }).then((body) => body?.data);
+
 const aiService = {
+    getAudioOverview,
+    generateAudioOverview,
+    generateStudyGuide,
+    getStudyGuide,
+    generateMindMap,
+    getMindMap,
     generateFlashcards,
     generateQuiz,
     generateSummary,

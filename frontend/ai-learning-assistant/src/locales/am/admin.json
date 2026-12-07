@@ -1,0 +1,51 @@
+{
+  "title": "የጥያቄ ሪፖርቶች",
+  "subtitle": "ተማሪዎች ስለ ፈተና ዝግጅት ጥያቄዎች ያቀረቧቸው ሪፖርቶች። ጥያቄውን በbackend/prep/<track>/questions.json ውስጥ ያስተካክሉ፣ ዲፕሎይ ያድርጉ፣ ከዚያም ሪፖርቶቹን እንደተስተካከሉ ምልክት ያድርጉ።",
+  "filters": {
+    "status": "ሁኔታ",
+    "track": "የፈተና ዘርፍ",
+    "reason": "ምክንያት",
+    "allTracks": "ሁሉም ዘርፎች",
+    "allReasons": "ሁሉም ምክንያቶች"
+  },
+  "status": {
+    "open": "ክፍት",
+    "fixed": "የተስተካከሉ",
+    "dismissed": "ውድቅ የተደረጉ"
+  },
+  "reportCount_one": "{{count}} ሪፖርት",
+  "reportCount_other": "{{count}} ሪፖርቶች",
+  "questionCount_one": "{{count}} ጥያቄ",
+  "questionCount_other": "{{count}} ጥያቄዎች",
+  "options": "አማራጮች",
+  "correct": "ትክክለኛ መልስ",
+  "explanation": "ማብራሪያ",
+  "removed": "ይህ ጥያቄ አሁን በጥያቄ ባንኩ ውስጥ የለም።",
+  "whatStudentsSaid": "ተማሪዎች የሰጡት አስተያየት",
+  "noNote": "ማስታወሻ የለም",
+  "reportMeta": "{{language}} · {{when}}",
+  "languages": {
+    "en": "እንግሊዝኛ",
+    "am": "አማርኛ"
+  },
+  "markFixed": "እንደተስተካከለ ምልክት አድርግ",
+  "dismiss": "ውድቅ አድርግ",
+  "reopen": "እንደገና ክፈት",
+  "done": {
+    "fixed_one": "{{count}} ሪፖርት እንደተስተካከለ ምልክት ተደርጓል።",
+    "fixed_other": "{{count}} ሪፖርቶች እንደተስተካከሉ ምልክት ተደርጓል።",
+    "dismissed_one": "{{count}} ሪፖርት ውድቅ ተደርጓል።",
+    "dismissed_other": "{{count}} ሪፖርቶች ውድቅ ተደርገዋል።",
+    "open_one": "{{count}} ሪፖርት እንደገና ተከፍቷል።",
+    "open_other": "{{count}} ሪፖርቶች እንደገና ተከፍተዋል።"
+  },
+  "updateFailed": "ሪፖርቶቹን ማዘመን አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
+  "empty": {
+    "open": "ክፍት ሪፖርት የለም",
+    "fixed": "የተስተካከለ ሪፖርት የለም",
+    "dismissed": "ውድቅ የተደረገ ሪፖርት የለም"
+  },
+  "emptyHint": "ተማሪዎች በፈተና ዝግጅት ጥያቄ ላይ “ችግር ሪፖርት አድርግ” የሚለውን ሲጠቀሙ ሪፖርቶቹ እዚህ ይታያሉ።",
+  "truncated": "የቅርብ ጊዜዎቹ 2,000 ሪፖርቶች ብቻ እየታዩ ነው። ቀሪዎቹን ለማየት በዘርፍ ወይም በምክንያት ያጣሩ።",
+  "error": "ሪፖርቶቹን መጫን አልተቻለም።"
+}

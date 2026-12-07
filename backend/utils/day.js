@@ -27,3 +27,20 @@ export const dayKey = (timezone = 'UTC', date = new Date()) => {
         day: '2-digit',
     }).format(date);
 };
+
+/**
+ * Consecutive days with activity ending today (or yesterday, so the streak survives until tonight).
+ * @param {string[]} days YYYY-MM-DD keys in `timezone`
+ * @param {string} [timezone]
+ */
+export const computeStreak = (days, timezone) => {
+    const set = new Set(days);
+    const cursor = new Date();
+    if (!set.has(dayKey(timezone, cursor))) cursor.setUTCDate(cursor.getUTCDate() - 1);
+    let streak = 0;
+    while (set.has(dayKey(timezone, cursor))) {
+        streak += 1;
+        cursor.setUTCDate(cursor.getUTCDate() - 1);
+    }
+    return streak;
+};

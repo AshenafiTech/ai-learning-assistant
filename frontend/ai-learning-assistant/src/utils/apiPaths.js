@@ -36,6 +36,12 @@ export const API_PATHS = {
     GET_CHAT_HISTORY: (documentId) => `/api/ai/chat-history/${documentId}`,
     CLEAR_CHAT_HISTORY: (documentId) => `/api/ai/chat-history/${documentId}`,
     GET_SUMMARY: (documentId) => `/api/ai/summary/${documentId}`,
+    GENERATE_STUDY_GUIDE: "/api/ai/generate-study-guide",
+    GET_STUDY_GUIDE: (documentId) => `/api/ai/study-guide/${documentId}`,
+    GENERATE_MIND_MAP: "/api/ai/generate-mind-map",
+    GET_MIND_MAP: (documentId) => `/api/ai/mind-map/${documentId}`,
+    GENERATE_AUDIO: "/api/ai/generate-audio",
+    GET_AUDIO: (documentId) => `/api/ai/audio/${documentId}`,
   },
 
   FLASHCARDS: {

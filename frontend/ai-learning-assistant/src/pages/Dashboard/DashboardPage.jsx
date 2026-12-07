@@ -11,6 +11,7 @@ import { useAuth } from "../../context/AuthContext";
 import { Badge, Button, Card, CardHeader, ErrorState, PageHeader, Skeleton } from "../../components/ui";
 import StatCard from "../../components/dashboard/StatCard";
 import Onboarding from "../../components/dashboard/Onboarding";
+import PrepDashboardCard from "../../components/prep/PrepDashboardCard";
 import SuggestedTopics from "../../components/library/SuggestedTopics";
 import TodayReviewCard from "../../components/dashboard/TodayReviewCard";
 
@@ -116,7 +117,12 @@ const DashboardPage = () => {
   const recentQuizzes = data?.recentActivities?.quizzes || [];
 
   if (!overview.totalDocuments) {
-    return <Onboarding name={name} />;
+    return (
+      <div className="space-y-6">
+        <PrepDashboardCard />
+        <Onboarding name={name} />
+      </div>
+    );
   }
 
   const lastOpened = [...recentDocuments]
@@ -137,6 +143,7 @@ const DashboardPage = () => {
         }
       />
 
+      <PrepDashboardCard />
       <TodayReviewCard review={data?.review} />
       {lastOpened && <ContinueCard document={lastOpened} />}
 

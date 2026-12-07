@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
@@ -13,6 +13,7 @@ import {
   Play,
   RotateCcw,
   Sparkles,
+  Target,
   Trophy,
   XCircle,
 } from "lucide-react";
@@ -23,6 +24,10 @@ import { celebrate } from "../../lib/celebrate";
 import { cn } from "../../lib/cn";
 import { Badge, Button, Card, EmptyState, ErrorState, PageHeader, Skeleton } from "../../components/ui";
 import { AnswerDetails, ExplainMistake, GradeBadge } from "../../components/quizzes/QuizParts";
+import { QuestionImage } from "../../components/prep/RoadSign";
+import ReportQuestion from "../../components/prep/ReportQuestion";
+import QuestionText from "../../components/quizzes/QuestionText";
+import prepService from "../../services/prepService";
 import {
   answerFor,
   formatDuration,
@@ -86,6 +91,66 @@ const ChoiceReview = ({ question, answer }) => {
   );
 };
 
+const WEAK = 0.7;
+
+/** Exam prep results by unit, with a shortcut to practise the weakest one. */
+const UnitBreakdown = ({ attempt }) => {
+  const { t } = useTranslation("prep");
+  const navigate = useNavigate();
+  const practise = useMutation({
+    mutationFn: (unit) => prepService.startPractice(attempt.prep.track, unit),
+    onSuccess: ({ quizId, attemptId }) => navigate(`/quizzes/${quizId}?attempt=${attemptId}`),
+    onError: () => toast.error(t("track.startFailed")),
+  });
+  const weakest = [...attempt.units].sort((a, b) => a.correct / a.total - b.correct / b.total)[0];
+  const showPractice = weakest && weakest.correct / weakest.total < 1;
+
+  return (
+    <section className="mb-8" aria-labelledby="by-unit">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <h2 id="by-unit" className="text-lg font-semibold text-fg">
+          {t("results.byUnit")}
+        </h2>
+        {showPractice && (
+          <Button size="sm" leftIcon={Target} loading={practise.isPending} onClick={() => practise.mutate(weakest.id)}>
+            {t("results.practiseUnit", { unit: weakest.title })}
+          </Button>
+        )}
+      </div>
+      {attempt.prep.passMark != null && (
+        <p
+          className={cn(
+            "mb-3 rounded-xl px-4 py-3 text-sm font-medium",
+            attempt.score >= attempt.prep.passMark ? "bg-success-soft text-success" : "bg-warning-soft text-fg"
+          )}
+        >
+          {t(attempt.score >= attempt.prep.passMark ? "results.passed" : "results.notPassed", { passMark: attempt.prep.passMark })}
+        </p>
+      )}
+      <Card as="ul" className="space-y-4 p-5">
+        {attempt.units.map((unit) => {
+          const share = unit.correct / unit.total;
+          const weak = share < WEAK;
+          return (
+            <li key={unit.id}>
+              <div className="flex items-center gap-2 text-sm">
+                <span className="min-w-0 flex-1 font-medium text-fg">{unit.title}</span>
+                {weak && <Badge tone="warning">{t("results.weakSpot")}</Badge>}
+                <span className="w-12 text-right font-semibold tabular-nums text-muted">
+                  {unit.correct}/{unit.total}
+                </span>
+              </div>
+              <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-surface-3" aria-hidden="true">
+                <div className={cn("h-full rounded-full", weak ? "bg-accent" : "bg-primary")} style={{ width: `${share * 100}%` }} />
+              </div>
+            </li>
+          );
+        })}
+      </Card>
+    </section>
+  );
+};
+
 const ReviewItem = ({ attempt, question, pageDocumentId }) => {
   const { t } = useTranslation("quizzes");
   const answer = answerFor(attempt, question.index) || { grade: "incorrect", response: "" };
@@ -99,7 +164,10 @@ const ReviewItem = ({ attempt, question, pageDocumentId }) => {
         </p>
         <GradeBadge answer={answer} />
       </div>
-      <h3 className="font-semibold leading-snug text-fg">{question.question}</h3>
+      {question.image && <QuestionImage name={question.image} size={110} className="mb-3 py-3" />}
+      <h3 className="font-semibold leading-snug text-fg">
+        <QuestionText text={question.question} />
+      </h3>
 
       {short ? (
         <div className="mt-4 rounded-lg border border-border p-3.5">
@@ -128,6 +196,7 @@ const ReviewItem = ({ attempt, question, pageDocumentId }) => {
           />
         </div>
       )}
+      {attempt.prep && <ReportQuestion track={attempt.prep.track} languages={attempt.prep.languages} quizId={attempt.quizId} questionIndex={question.index} className="mt-3" />}
     </Card>
   );
 };
@@ -220,11 +289,11 @@ const AttemptResults = ({ quizId, attempt, attempts }) => {
       <PageHeader
         back={
           <Link
-            to={documentId ? `/documents/${documentId}?tab=quizzes` : "/quizzes"}
+            to={attempt.prep ? `/prep/${attempt.prep.track}` : documentId ? `/documents/${documentId}?tab=quizzes` : "/quizzes"}
             className="mb-3 inline-flex min-h-9 items-center gap-1.5 rounded text-sm font-medium text-muted hover:text-fg"
           >
             <ArrowLeft className="size-4" aria-hidden="true" />
-            {documentId ? t("take.backToDocument") : t("take.allQuizzes")}
+            {attempt.prep ? t("prep:results.backToTrack") : documentId ? t("take.backToDocument") : t("take.allQuizzes")}
           </Link>
         }
         title={attempt.title || t("summary.title")}
@@ -275,6 +344,8 @@ const AttemptResults = ({ quizId, attempt, attempts }) => {
           {missed > 0 && <CardsFromMistakes attempt={attempt} missed={missed} documentId={documentId} />}
         </div>
       </Card>
+
+      {attempt.units?.length > 0 && <UnitBreakdown attempt={attempt} />}
 
       {attempts.length > 1 && (
         <section className="mb-8" aria-labelledby="attempt-history">

@@ -34,7 +34,7 @@ const STEPS = [
   { key: "practice", icon: Target },
 ];
 
-const ROADMAP = ["guides", "mobile"];
+const ROADMAP = ["audio", "mobile"];
 
 // If a screenshot is missing, show the empty frame rather than a broken-image icon
 const hideBrokenImage = (e) => {

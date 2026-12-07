@@ -15,7 +15,9 @@
     "expand": "ጎንዮሽ ማውጫ ዘርጋ",
     "library": "ቤተ መጻሕፍት",
     "review": "ክለሳ",
-    "reviewDue": "{{count}} ካርዶች ለክለሳ ዝግጁ"
+    "reviewDue": "{{count}} ካርዶች ለክለሳ ዝግጁ",
+    "prep": "የፈተና ዝግጅት",
+    "adminReports": "የጥያቄ ሪፖርቶች"
   },
   "userMenu": {
     "label": "የመለያ ማውጫ",

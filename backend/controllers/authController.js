@@ -4,12 +4,14 @@ import Document from "../models/Document.js";
 import Flashcard from "../models/Flashcard.js";
 import Quiz from "../models/Quiz.js";
 import ChatHistory from "../models/ChatHistory.js";
-import StudyAsset from "../models/StudyAsset.js";
+import StudyAsset, { audioUrls } from "../models/StudyAsset.js";
 import QuizAttempt from "../models/QuizAttempt.js";
 import Usage from "../models/Usage.js";
 import ReviewLog from "../models/ReviewLog.js";
+import PrepReport from "../models/PrepReport.js";
 import { deleteBlobsQuietly } from "../utils/blob.js";
 import { isValidTimezone } from "../utils/day.js";
+import { isAdmin } from "../middleware/admin.js";
 
 // Tokens carry the user's tokenVersion so they can be revoked by bumping it
 const generateToken = (user) =>
@@ -24,6 +26,10 @@ const publicUser = (user) => ({
     profileImage: user.profileImage,
     language: user.language || 'en',
     timezone: user.timezone || 'UTC',
+    studyGoal: user.studyGoal || null,
+    examDepartment: user.examDepartment || null,
+    // Shows the admin pages in the app; the API checks ADMIN_EMAILS on every admin request
+    isAdmin: isAdmin(user),
     createdAt: user.createdAt,
     updatedAt: user.updatedAt,
 });
@@ -104,7 +110,7 @@ export const getProfile = async (req, res) => {
 // @access Private
 export const updateProfile = async (req, res, next) => {
     try {
-        const { username, email, profileImage, language, timezone } = req.body;
+        const { username, email, profileImage, language, timezone, studyGoal, examDepartment } = req.body;
         const user = await User.findById(req.user._id);
 
         if ((username && username !== user.username) || (email && email !== user.email)) {
@@ -125,6 +131,8 @@ export const updateProfile = async (req, res, next) => {
         if (profileImage) user.profileImage = profileImage;
         if (language === 'en' || language === 'am') user.language = language;
         if (timezone && isValidTimezone(timezone)) user.timezone = timezone;
+        if (studyGoal !== undefined) user.studyGoal = studyGoal || null;
+        if (examDepartment !== undefined) user.examDepartment = examDepartment || null;
 
         await user.save();
 
@@ -178,7 +186,7 @@ export const deleteAccount = async (req, res, next) => {
         const userId = user._id;
         const documents = await Document.find({ userId }).select('filePath').lean();
 
-        await deleteBlobsQuietly(documents.map(d => d.filePath));
+        await deleteBlobsQuietly([...documents.map(d => d.filePath), ...(await audioUrls({ userId }))]);
         await Promise.all([
             Document.deleteMany({ userId }),
             Flashcard.deleteMany({ userId }),
@@ -188,6 +196,7 @@ export const deleteAccount = async (req, res, next) => {
             QuizAttempt.deleteMany({ userId }),
             Usage.deleteMany({ key: `u:${userId}` }),
             ReviewLog.deleteMany({ userId }),
+            PrepReport.deleteMany({ userId }),
         ]);
         await User.deleteOne({ _id: userId });
 

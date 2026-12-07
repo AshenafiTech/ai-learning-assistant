@@ -1,0 +1,2056 @@
+[
+  {
+    "id": "fundamentals-01",
+    "unit": "fundamentals",
+    "skill": "nursing-process",
+    "difficulty": "easy",
+    "question": {
+      "en": "Which step of the nursing process involves systematically collecting subjective and objective data about the patient?"
+    },
+    "options": [
+      {
+        "en": "Assessment"
+      },
+      {
+        "en": "Nursing diagnosis"
+      },
+      {
+        "en": "Planning"
+      },
+      {
+        "en": "Implementation"
+      }
+    ],
+    "explanation": {
+      "en": "Assessment is the first step: the nurse gathers subjective data (what the patient says) and objective data (what is observed or measured). Nursing diagnosis comes next, when those data are analysed to identify the patient's problems."
+    }
+  },
+  {
+    "id": "fundamentals-02",
+    "unit": "fundamentals",
+    "skill": "nursing-process",
+    "difficulty": "easy",
+    "question": {
+      "en": "Which of the following is objective data?"
+    },
+    "options": [
+      {
+        "en": "A blood pressure of 150/95 mmHg"
+      },
+      {
+        "en": "The patient says he feels dizzy"
+      },
+      {
+        "en": "The patient rates his pain as 7 out of 10"
+      },
+      {
+        "en": "The patient's wife says he sleeps poorly"
+      }
+    ],
+    "explanation": {
+      "en": "Objective data are observed or measured by the nurse, such as vital signs. Pain ratings, feelings and reports from family are subjective, because they depend on what someone tells the nurse."
+    }
+  },
+  {
+    "id": "fundamentals-03",
+    "unit": "fundamentals",
+    "skill": "nursing-process",
+    "difficulty": "medium",
+    "question": {
+      "en": "A nurse writes in a care plan: \"The patient will walk 20 metres in the corridor with a walker by the third day after surgery.\" What is this statement?"
+    },
+    "options": [
+      {
+        "en": "An expected outcome"
+      },
+      {
+        "en": "A nursing diagnosis"
+      },
+      {
+        "en": "A nursing intervention"
+      },
+      {
+        "en": "An evaluation of care"
+      }
+    ],
+    "explanation": {
+      "en": "It is a patient-centred, measurable and time-limited goal (expected outcome), written during planning. An intervention would describe what the nurse does, such as \"assist the patient to walk three times a day\", and evaluation later compares the patient's progress with this goal."
+    }
+  },
+  {
+    "id": "fundamentals-04",
+    "unit": "fundamentals",
+    "skill": "nursing-process",
+    "difficulty": "medium",
+    "question": {
+      "en": "A care plan for \"risk for impaired skin integrity\" has been followed for three days. The sacrum is intact, but the nurse now finds a red area on the heel that does not blanch when pressed. What should the nurse do next?"
+    },
+    "options": [
+      {
+        "en": "Reassess and revise the plan to include heel protection"
+      },
+      {
+        "en": "Continue the current plan unchanged, since the sacrum is intact"
+      },
+      {
+        "en": "Mark the nursing diagnosis as resolved"
+      },
+      {
+        "en": "Wait for the physician to write a new care plan"
+      }
+    ],
+    "explanation": {
+      "en": "Evaluation that reveals a new problem sends the nurse back to assessment and planning, because the nursing process is cyclical. Non-blanchable redness is an early pressure injury, and revising the nursing care plan is within the nurse's own scope, so there is no need to wait for the physician."
+    }
+  },
+  {
+    "id": "fundamentals-05",
+    "unit": "fundamentals",
+    "skill": "infection-prevention",
+    "difficulty": "easy",
+    "question": {
+      "en": "What is the single most effective measure for preventing healthcare-associated infections?"
+    },
+    "options": [
+      {
+        "en": "Hand hygiene by all health workers"
+      },
+      {
+        "en": "Prophylactic antibiotics for all admitted patients"
+      },
+      {
+        "en": "Wearing gloves for every patient contact"
+      },
+      {
+        "en": "Fumigating the wards every day"
+      }
+    ],
+    "explanation": {
+      "en": "Most healthcare-associated infections are carried from patient to patient on health workers' hands, so hand hygiene at the right moments prevents the most infections. Gloves do not replace hand hygiene, and routine antibiotics encourage resistance."
+    }
+  },
+  {
+    "id": "fundamentals-06",
+    "unit": "fundamentals",
+    "skill": "infection-prevention",
+    "difficulty": "medium",
+    "question": {
+      "en": "A patient with a productive cough for six weeks, night sweats and weight loss is admitted with suspected pulmonary tuberculosis. Which precautions should the nurse use?"
+    },
+    "options": [
+      {
+        "en": "Airborne precautions: an isolation room and an N95 respirator"
+      },
+      {
+        "en": "Droplet precautions: a surgical mask within 1 metre of the patient"
+      },
+      {
+        "en": "Contact precautions: a gown and gloves when touching the patient"
+      },
+      {
+        "en": "Standard precautions only, as long as the patient covers the cough"
+      }
+    ],
+    "explanation": {
+      "en": "TB spreads through tiny airborne particles that stay suspended in the air, so the patient needs a well-ventilated single room and staff need a fitted respirator such as an N95. A surgical mask (droplet precautions) does not filter these small particles; the patient wears one when leaving the room."
+    }
+  },
+  {
+    "id": "fundamentals-07",
+    "unit": "fundamentals",
+    "skill": "infection-prevention",
+    "difficulty": "medium",
+    "question": {
+      "en": "A nurse gets a needlestick injury from a used needle. The patient's HIV status is unknown. What should the nurse do first?"
+    },
+    "options": [
+      {
+        "en": "Wash the site with soap and running water and report it at once"
+      },
+      {
+        "en": "Squeeze the wound to make it bleed, then soak it in bleach"
+      },
+      {
+        "en": "Wait for the patient's HIV result before doing anything"
+      },
+      {
+        "en": "Cover the wound and report it at the end of the shift"
+      }
+    ],
+    "explanation": {
+      "en": "Wash the wound gently with soap and running water without squeezing or using harsh chemicals, then report immediately so the exposure can be assessed for post-exposure prophylaxis (PEP). PEP works best when started as early as possible, ideally within hours, so waiting for results or the end of the shift wastes time."
+    }
+  },
+  {
+    "id": "fundamentals-08",
+    "unit": "fundamentals",
+    "skill": "medication-safety",
+    "difficulty": "easy",
+    "question": {
+      "en": "Before giving a medication, the nurse must confirm the patient's identity with two identifiers. Which pair is acceptable?"
+    },
+    "options": [
+      {
+        "en": "Full name and medical record number"
+      },
+      {
+        "en": "Bed number and ward name"
+      },
+      {
+        "en": "Diagnosis and room number"
+      },
+      {
+        "en": "Name of the admitting doctor and the bed number"
+      }
+    ],
+    "explanation": {
+      "en": "Identifiers must belong to the patient, such as the full name, the medical record number or the date of birth. Bed and room numbers change when patients move, so relying on them can lead to giving a drug to the wrong person."
+    }
+  },
+  {
+    "id": "fundamentals-09",
+    "unit": "fundamentals",
+    "skill": "medication-safety",
+    "difficulty": "medium",
+    "question": {
+      "en": "A nurse realises she has given a patient a dose of an antihypertensive drug that was prescribed for another patient. The patient currently looks well. What should she do?"
+    },
+    "options": [
+      {
+        "en": "Assess the patient, inform the prescriber and report the incident"
+      },
+      {
+        "en": "Watch the patient quietly and report it only if a problem develops"
+      },
+      {
+        "en": "Record the dose under the patient it was prescribed for"
+      },
+      {
+        "en": "Tell only the head nurse and take no further action"
+      }
+    ],
+    "explanation": {
+      "en": "The patient's safety comes first: check the vital signs (especially blood pressure here), tell the prescriber so harm can be prevented, and complete an incident report. Hiding or falsifying an error is unethical and puts the patient at risk, while reporting helps the unit prevent the same error again."
+    }
+  },
+  {
+    "id": "fundamentals-10",
+    "unit": "fundamentals",
+    "skill": "medication-safety",
+    "difficulty": "hard",
+    "question": {
+      "en": "1,000 mL of normal saline is to run over 8 hours. The giving set delivers 20 drops per mL. What is the drip rate?"
+    },
+    "options": [
+      {
+        "en": "42 drops per minute"
+      },
+      {
+        "en": "125 drops per minute"
+      },
+      {
+        "en": "21 drops per minute"
+      },
+      {
+        "en": "63 drops per minute"
+      }
+    ],
+    "explanation": {
+      "en": "Drops per minute = volume (mL) × drop factor ÷ time (minutes) = 1,000 × 20 ÷ 480 ≈ 42. 125 is the rate in mL per hour, not drops per minute."
+    }
+  },
+  {
+    "id": "medsurg-1-01",
+    "unit": "medsurg-1",
+    "skill": "cardiovascular",
+    "difficulty": "easy",
+    "question": {
+      "en": "Before giving digoxin to an adult, which assessment is most important?"
+    },
+    "options": [
+      {
+        "en": "Apical pulse counted for one full minute"
+      },
+      {
+        "en": "Blood glucose level before breakfast"
+      },
+      {
+        "en": "Temperature and respiratory rate"
+      },
+      {
+        "en": "Pedal pulses in both feet"
+      }
+    ],
+    "explanation": {
+      "en": "Digoxin slows the heart rate and has a narrow safety margin. The nurse counts the apical pulse for a full minute and usually withholds the dose and informs the prescriber if it is below 60 in an adult or a new irregular rhythm appears."
+    }
+  },
+  {
+    "id": "medsurg-1-02",
+    "unit": "medsurg-1",
+    "skill": "cardiovascular",
+    "difficulty": "medium",
+    "question": {
+      "en": "A 58-year-old man arrives with crushing central chest pain that started 30 minutes ago, and he is sweating. Which test should be done first?"
+    },
+    "options": [
+      {
+        "en": "A 12-lead ECG"
+      },
+      {
+        "en": "A chest X-ray"
+      },
+      {
+        "en": "A lipid profile"
+      },
+      {
+        "en": "An exercise stress test"
+      }
+    ],
+    "explanation": {
+      "en": "In suspected acute coronary syndrome a 12-lead ECG should be recorded within about 10 minutes of arrival, because findings such as ST elevation change the immediate treatment. An exercise stress test is dangerous during active chest pain."
+    }
+  },
+  {
+    "id": "medsurg-1-03",
+    "unit": "medsurg-1",
+    "skill": "cardiovascular",
+    "difficulty": "medium",
+    "question": {
+      "en": "A patient with heart failure wakes at night breathless and must sit up to breathe. Crackles are heard at both lung bases. What do these findings mainly indicate?"
+    },
+    "options": [
+      {
+        "en": "Left-sided failure causing lung congestion"
+      },
+      {
+        "en": "Right-sided failure causing systemic congestion"
+      },
+      {
+        "en": "Fluid loss from too much diuretic"
+      },
+      {
+        "en": "Air in the pleural space on both sides"
+      }
+    ],
+    "explanation": {
+      "en": "When the left ventricle fails, blood backs up into the lungs, causing orthopnoea, paroxysmal nocturnal dyspnoea and crackles. Right-sided failure backs blood into the systemic veins instead, causing raised neck veins, an enlarged liver and leg oedema."
+    }
+  },
+  {
+    "id": "medsurg-1-04",
+    "unit": "medsurg-1",
+    "skill": "cardiovascular",
+    "difficulty": "medium",
+    "question": {
+      "en": "A patient taking furosemide for heart failure reports muscle weakness and leg cramps. The ECG shows flattened T waves and U waves. Which result does the nurse expect?"
+    },
+    "options": [
+      {
+        "en": "Low serum potassium"
+      },
+      {
+        "en": "High serum potassium"
+      },
+      {
+        "en": "High serum sodium"
+      },
+      {
+        "en": "Low serum calcium"
+      }
+    ],
+    "explanation": {
+      "en": "Loop diuretics such as furosemide cause potassium loss in the urine. Hypokalaemia causes weakness, cramps, flattened T waves and U waves, and makes digoxin toxicity more likely; high potassium causes tall, peaked T waves instead."
+    }
+  },
+  {
+    "id": "medsurg-1-05",
+    "unit": "medsurg-1",
+    "skill": "respiratory",
+    "difficulty": "easy",
+    "question": {
+      "en": "Which position usually helps a breathless patient with COPD breathe most easily?"
+    },
+    "options": [
+      {
+        "en": "Sitting up and leaning forward on a table"
+      },
+      {
+        "en": "Lying flat on the back without pillows"
+      },
+      {
+        "en": "Lying with the head lower than the feet"
+      },
+      {
+        "en": "Lying face down with the arms at the sides"
+      }
+    ],
+    "explanation": {
+      "en": "Sitting upright and leaning forward (the tripod position) lets the diaphragm move down and the accessory muscles work better. Lying flat or head-down pushes the abdominal organs against the diaphragm and makes breathing harder."
+    }
+  },
+  {
+    "id": "medsurg-1-06",
+    "unit": "medsurg-1",
+    "skill": "respiratory",
+    "difficulty": "medium",
+    "question": {
+      "en": "A patient with long-standing COPD and known carbon dioxide retention has an oxygen saturation of 85%. Oxygen is prescribed. What is the safest approach?"
+    },
+    "options": [
+      {
+        "en": "Give controlled low-flow oxygen and watch for drowsiness"
+      },
+      {
+        "en": "Give high-flow oxygen through a non-rebreather mask"
+      },
+      {
+        "en": "Withhold oxygen, as it is dangerous in COPD"
+      },
+      {
+        "en": "Give oxygen only while the patient is asleep"
+      }
+    ],
+    "explanation": {
+      "en": "In patients who retain CO2, too much oxygen can raise the CO2 further and cause drowsiness and acidosis, so oxygen is given in a controlled way, commonly to a target saturation of about 88–92%. Withholding oxygen is also wrong, because hypoxia is the more immediate danger."
+    }
+  },
+  {
+    "id": "medsurg-1-07",
+    "unit": "medsurg-1",
+    "skill": "respiratory",
+    "difficulty": "medium",
+    "question": {
+      "en": "A patient with pulmonary tuberculosis has been on treatment for one month, feels well and wants to stop the drugs. What is the nurse's best response?"
+    },
+    "options": [
+      {
+        "en": "Explain why the full course must be completed"
+      },
+      {
+        "en": "Agree to stop the drugs, since the symptoms have gone"
+      },
+      {
+        "en": "Advise taking the drugs only on days with a cough"
+      },
+      {
+        "en": "Suggest halving the dose to reduce side effects"
+      }
+    ],
+    "explanation": {
+      "en": "Symptoms improve long before all the bacilli are killed. Stopping early or taking the drugs irregularly leads to relapse and drug-resistant TB, so the nurse explains this and supports adherence, for example with directly observed treatment."
+    }
+  },
+  {
+    "id": "medsurg-1-08",
+    "unit": "medsurg-1",
+    "skill": "respiratory",
+    "difficulty": "medium",
+    "question": {
+      "en": "A patient's chest drain accidentally disconnects from the underwater-seal bottle. What should the nurse do immediately?"
+    },
+    "options": [
+      {
+        "en": "Put the end of the tube 2–3 cm under sterile water"
+      },
+      {
+        "en": "Clamp the tube near the chest and leave it clamped for hours"
+      },
+      {
+        "en": "Pull out the chest tube and cover the site"
+      },
+      {
+        "en": "Leave the tube open to air and call the physician"
+      }
+    ],
+    "explanation": {
+      "en": "Putting the open end under sterile water restores the water seal and stops air entering the pleural space while the system is reconnected. Leaving the tube clamped for long can cause a tension pneumothorax, and leaving it open lets air in."
+    }
+  },
+  {
+    "id": "medsurg-1-09",
+    "unit": "medsurg-1",
+    "skill": "endocrine",
+    "difficulty": "easy",
+    "question": {
+      "en": "A patient with diabetes who takes insulin becomes sweaty, shaky, anxious and confused before lunch. What is the most likely cause?"
+    },
+    "options": [
+      {
+        "en": "Hypoglycaemia"
+      },
+      {
+        "en": "Hyperglycaemia"
+      },
+      {
+        "en": "Diabetic ketoacidosis"
+      },
+      {
+        "en": "Hyperthyroidism"
+      }
+    ],
+    "explanation": {
+      "en": "Sweating, tremor, anxiety and confusion are classic signs of low blood glucose, which is common before meals in patients on insulin. Diabetic ketoacidosis develops more slowly, with thirst, passing a lot of urine, deep breathing and dehydration."
+    }
+  },
+  {
+    "id": "medsurg-1-10",
+    "unit": "medsurg-1",
+    "skill": "endocrine",
+    "difficulty": "medium",
+    "question": {
+      "en": "A patient with diabetes is alert and able to swallow. The blood glucose is 50 mg/dL (2.8 mmol/L). What should the nurse do first?"
+    },
+    "options": [
+      {
+        "en": "Give 15–20 g of fast-acting sugar, then recheck in 15 minutes"
+      },
+      {
+        "en": "Give the next insulin dose early to stabilise the glucose"
+      },
+      {
+        "en": "Give a high-protein meal and recheck in two hours"
+      },
+      {
+        "en": "Give 50% dextrose IV even though the patient can swallow"
+      }
+    ],
+    "explanation": {
+      "en": "A conscious patient who can swallow should get fast-acting carbohydrate by mouth, such as juice or sugar in water, with the glucose rechecked after about 15 minutes and the treatment repeated if it is still low. Protein acts too slowly, and IV dextrose is kept for patients who cannot swallow safely."
+    }
+  },
+  {
+    "id": "medsurg-1-11",
+    "unit": "medsurg-1",
+    "skill": "endocrine",
+    "difficulty": "hard",
+    "question": {
+      "en": "A patient in diabetic ketoacidosis is receiving IV fluids and an insulin infusion. Which blood result must the nurse watch most closely as treatment continues?"
+    },
+    "options": [
+      {
+        "en": "Serum potassium"
+      },
+      {
+        "en": "Serum calcium"
+      },
+      {
+        "en": "Haemoglobin"
+      },
+      {
+        "en": "Serum albumin"
+      }
+    ],
+    "explanation": {
+      "en": "Insulin drives potassium from the blood into the cells, so serum potassium can fall quickly during DKA treatment and cause dangerous arrhythmias. Potassium is usually added to the fluids according to the results."
+    }
+  },
+  {
+    "id": "medsurg-2-01",
+    "unit": "medsurg-2",
+    "skill": "perioperative",
+    "difficulty": "easy",
+    "question": {
+      "en": "Why is an adult kept nil by mouth before an elective operation under general anaesthesia?"
+    },
+    "options": [
+      {
+        "en": "To reduce the risk of aspirating stomach contents"
+      },
+      {
+        "en": "To prevent constipation after the operation"
+      },
+      {
+        "en": "To lower the blood glucose level before the operation"
+      },
+      {
+        "en": "To reduce the amount of urine during surgery"
+      }
+    ],
+    "explanation": {
+      "en": "General anaesthesia depresses the protective airway reflexes, so food or fluid in the stomach can be regurgitated and inhaled, causing aspiration pneumonia. Fasting keeps the stomach empty."
+    }
+  },
+  {
+    "id": "medsurg-2-02",
+    "unit": "medsurg-2",
+    "skill": "perioperative",
+    "difficulty": "medium",
+    "question": {
+      "en": "On the morning of surgery, a patient who has signed the consent form says, \"I'm not really sure what they are going to do to me.\" What should the nurse do?"
+    },
+    "options": [
+      {
+        "en": "Inform the surgeon so that the operation can be explained again"
+      },
+      {
+        "en": "Explain the operation and its risks herself, then proceed"
+      },
+      {
+        "en": "Reassure the patient that the form has already been signed"
+      },
+      {
+        "en": "Give the premedication and send the patient to theatre"
+      }
+    ],
+    "explanation": {
+      "en": "Consent is valid only if the patient understands the procedure, its risks and alternatives, and explaining these is the surgeon's responsibility. The nurse acts as the patient's advocate by pausing the process and informing the surgeon before any premedication is given."
+    }
+  },
+  {
+    "id": "medsurg-2-03",
+    "unit": "medsurg-2",
+    "skill": "perioperative",
+    "difficulty": "medium",
+    "question": {
+      "en": "Two hours after abdominal surgery, a patient is restless, with cool clammy skin, a pulse of 118/min and a blood pressure of 86/54 mmHg. What should the nurse suspect first?"
+    },
+    "options": [
+      {
+        "en": "Hypovolaemic shock from bleeding"
+      },
+      {
+        "en": "A normal effect of the anaesthetic"
+      },
+      {
+        "en": "An infection of the surgical wound"
+      },
+      {
+        "en": "Paralytic ileus after bowel handling"
+      }
+    ],
+    "explanation": {
+      "en": "Restlessness, cold clammy skin, a fast pulse and low blood pressure soon after surgery point to hypovolaemic shock, most often from haemorrhage. Wound infection usually appears after several days, with fever and a red, painful wound."
+    }
+  },
+  {
+    "id": "medsurg-2-04",
+    "unit": "medsurg-2",
+    "skill": "perioperative",
+    "difficulty": "hard",
+    "question": {
+      "en": "On the sixth day after abdominal surgery, a patient coughs and says something \"gave way\". The nurse sees loops of bowel coming through the incision. What should the nurse do first?"
+    },
+    "options": [
+      {
+        "en": "Cover the wound with sterile saline-soaked dressings"
+      },
+      {
+        "en": "Push the bowel gently back into the abdomen with sterile gloves"
+      },
+      {
+        "en": "Apply a dry gauze dressing and tape it tightly"
+      },
+      {
+        "en": "Help the patient walk to the procedure room"
+      }
+    ],
+    "explanation": {
+      "en": "This is evisceration, a surgical emergency. The nurse stays with the patient, covers the bowel with sterile dressings moistened with normal saline, places the patient in a low Fowler's position with the knees bent, and calls the surgeon; the bowel is never pushed back."
+    }
+  },
+  {
+    "id": "medsurg-2-05",
+    "unit": "medsurg-2",
+    "skill": "renal-fluids",
+    "difficulty": "easy",
+    "question": {
+      "en": "What is the minimum urine output that is considered adequate for an adult?"
+    },
+    "options": [
+      {
+        "en": "About 0.5 mL/kg per hour"
+      },
+      {
+        "en": "About 0.1 mL/kg per hour"
+      },
+      {
+        "en": "About 5 mL/kg per day"
+      },
+      {
+        "en": "About 1 mL/kg per day"
+      }
+    ],
+    "explanation": {
+      "en": "An adult should pass at least about 0.5 mL/kg per hour, roughly 30 mL per hour for an average adult. Less than this for several hours is oliguria and may signal hypovolaemia or acute kidney injury."
+    }
+  },
+  {
+    "id": "medsurg-2-06",
+    "unit": "medsurg-2",
+    "skill": "renal-fluids",
+    "difficulty": "medium",
+    "question": {
+      "en": "Which dietary advice is appropriate for a patient with chronic kidney disease who is not on dialysis?"
+    },
+    "options": [
+      {
+        "en": "Limit potassium-rich foods such as bananas"
+      },
+      {
+        "en": "Eat extra protein to build up strength"
+      },
+      {
+        "en": "Drink at least three litres of fluid a day"
+      },
+      {
+        "en": "Use a salt substitute in place of table salt"
+      }
+    ],
+    "explanation": {
+      "en": "Failing kidneys cannot excrete potassium well, so high-potassium foods are limited. Salt substitutes are dangerous because they contain potassium chloride, and protein and fluid are usually restricted rather than increased."
+    }
+  },
+  {
+    "id": "medsurg-2-07",
+    "unit": "medsurg-2",
+    "skill": "renal-fluids",
+    "difficulty": "hard",
+    "question": {
+      "en": "A patient with acute kidney injury has a serum potassium of 6.8 mmol/L and tall, peaked T waves on the ECG. Which drug does the nurse expect to give first to protect the heart?"
+    },
+    "options": [
+      {
+        "en": "IV calcium gluconate"
+      },
+      {
+        "en": "IV potassium chloride"
+      },
+      {
+        "en": "Oral spironolactone"
+      },
+      {
+        "en": "IV digoxin"
+      }
+    ],
+    "explanation": {
+      "en": "IV calcium gluconate stabilises the heart muscle membrane within minutes and protects against arrhythmias, although it does not lower the potassium level. Other measures, such as insulin with glucose, then shift potassium into the cells; potassium chloride and the potassium-sparing spironolactone would make things worse."
+    }
+  },
+  {
+    "id": "medsurg-2-08",
+    "unit": "medsurg-2",
+    "skill": "emergency-care",
+    "difficulty": "easy",
+    "question": {
+      "en": "During adult cardiopulmonary resuscitation (CPR), at what rate should chest compressions be given?"
+    },
+    "options": [
+      {
+        "en": "100–120 per minute"
+      },
+      {
+        "en": "60–80 per minute"
+      },
+      {
+        "en": "80–90 per minute"
+      },
+      {
+        "en": "140–160 per minute"
+      }
+    ],
+    "explanation": {
+      "en": "Resuscitation guidelines recommend 100–120 compressions per minute, about 5–6 cm deep, allowing full chest recoil between compressions. Slower rates produce too little blood flow, and very fast rates do not let the heart refill."
+    }
+  },
+  {
+    "id": "medsurg-2-09",
+    "unit": "medsurg-2",
+    "skill": "emergency-care",
+    "difficulty": "medium",
+    "question": {
+      "en": "An adult has burns over the whole front of the trunk and over both arms completely. Using the rule of nines, about what percentage of the body surface is burned?"
+    },
+    "options": [
+      {
+        "en": "36%"
+      },
+      {
+        "en": "27%"
+      },
+      {
+        "en": "45%"
+      },
+      {
+        "en": "18%"
+      }
+    ],
+    "explanation": {
+      "en": "In the rule of nines the front of the trunk is 18% and each whole arm is 9%, so 18 + 9 + 9 = 36%. 27% counts only one arm."
+    }
+  },
+  {
+    "id": "medsurg-2-10",
+    "unit": "medsurg-2",
+    "skill": "emergency-care",
+    "difficulty": "medium",
+    "question": {
+      "en": "A patient with a head injury becomes increasingly drowsy. The blood pressure is rising, the pulse is slowing and breathing is becoming irregular. What do these signs suggest?"
+    },
+    "options": [
+      {
+        "en": "Rising intracranial pressure"
+      },
+      {
+        "en": "Hypovolaemic shock"
+      },
+      {
+        "en": "Low blood glucose"
+      },
+      {
+        "en": "Normal recovery from concussion"
+      }
+    ],
+    "explanation": {
+      "en": "A falling level of consciousness with rising blood pressure, a slow pulse and irregular breathing (Cushing's triad) is a late sign of raised intracranial pressure. Shock shows the opposite pattern: low blood pressure and a fast pulse."
+    }
+  },
+  {
+    "id": "medsurg-2-11",
+    "unit": "medsurg-2",
+    "skill": "emergency-care",
+    "difficulty": "hard",
+    "question": {
+      "en": "Minutes after an IV antibiotic is started, a patient develops wheezing, swollen lips and a blood pressure of 80/50 mmHg. The nurse has stopped the infusion. Which drug is the first-line treatment?"
+    },
+    "options": [
+      {
+        "en": "Intramuscular adrenaline (epinephrine)"
+      },
+      {
+        "en": "Oral chlorphenamine (an antihistamine)"
+      },
+      {
+        "en": "IV hydrocortisone (a corticosteroid)"
+      },
+      {
+        "en": "Nebulised salbutamol (a bronchodilator)"
+      }
+    ],
+    "explanation": {
+      "en": "This is anaphylaxis. Intramuscular adrenaline reverses the airway swelling, bronchospasm and low blood pressure and is the first and most important drug; antihistamines and steroids act slowly and are only add-on treatment."
+    }
+  },
+  {
+    "id": "maternity-01",
+    "unit": "maternity",
+    "skill": "antenatal",
+    "difficulty": "easy",
+    "question": {
+      "en": "A pregnant woman's last normal menstrual period began on 10 March. Using Naegele's rule, what is her expected date of delivery?"
+    },
+    "options": [
+      {
+        "en": "17 December"
+      },
+      {
+        "en": "10 December"
+      },
+      {
+        "en": "3 December"
+      },
+      {
+        "en": "17 January"
+      }
+    ],
+    "explanation": {
+      "en": "Naegele's rule: add 7 days to the first day of the last menstrual period, subtract 3 months and add a year. 10 March + 7 days = 17 March, and 3 months earlier is 17 December."
+    }
+  },
+  {
+    "id": "maternity-02",
+    "unit": "maternity",
+    "skill": "antenatal",
+    "difficulty": "hard",
+    "question": {
+      "en": "A woman with severe pre-eclampsia is on a magnesium sulfate infusion. Her respiratory rate is 10/min and her knee-jerk reflexes are absent. What should the nurse do first?"
+    },
+    "options": [
+      {
+        "en": "Stop the infusion and prepare IV calcium gluconate"
+      },
+      {
+        "en": "Increase the infusion to prevent eclamptic fits"
+      },
+      {
+        "en": "Continue the infusion and give oxygen by mask"
+      },
+      {
+        "en": "Recheck the reflexes and respirations in one hour"
+      }
+    ],
+    "explanation": {
+      "en": "Absent knee-jerk reflexes and slow breathing are signs of magnesium toxicity, which can progress to respiratory arrest. The infusion is stopped, the prescriber informed, and calcium gluconate (the antidote) given as ordered."
+    }
+  },
+  {
+    "id": "maternity-03",
+    "unit": "maternity",
+    "skill": "antenatal",
+    "difficulty": "medium",
+    "question": {
+      "en": "An Rh-negative woman whose antibody screen is negative has just given birth to an Rh-positive baby. What does the nurse expect?"
+    },
+    "options": [
+      {
+        "en": "Anti-D for the mother within 72 hours of birth"
+      },
+      {
+        "en": "Anti-D for the newborn baby within 72 hours"
+      },
+      {
+        "en": "No treatment, as the baby has already been born"
+      },
+      {
+        "en": "An exchange transfusion for the mother"
+      }
+    ],
+    "explanation": {
+      "en": "Rh-positive fetal cells entering the mother's blood at birth can sensitise her and cause haemolytic disease in a future Rh-positive baby. Anti-D given to the unsensitised mother within 72 hours prevents her from forming antibodies; the baby does not receive it."
+    }
+  },
+  {
+    "id": "maternity-04",
+    "unit": "maternity",
+    "skill": "labour-delivery",
+    "difficulty": "easy",
+    "question": {
+      "en": "Which stage of labour ends with the complete delivery of the placenta and membranes?"
+    },
+    "options": [
+      {
+        "en": "Third stage"
+      },
+      {
+        "en": "First stage"
+      },
+      {
+        "en": "Second stage"
+      },
+      {
+        "en": "Fourth stage"
+      }
+    ],
+    "explanation": {
+      "en": "The first stage ends at full cervical dilatation, the second with the birth of the baby, and the third with delivery of the placenta and membranes. The fourth stage is the first hours after the placenta is delivered."
+    }
+  },
+  {
+    "id": "maternity-05",
+    "unit": "maternity",
+    "skill": "labour-delivery",
+    "difficulty": "medium",
+    "question": {
+      "en": "Which action is part of the active management of the third stage of labour?"
+    },
+    "options": [
+      {
+        "en": "Giving oxytocin within one minute of the baby's birth"
+      },
+      {
+        "en": "Pulling firmly on the cord before the uterus has contracted"
+      },
+      {
+        "en": "Pressing on the fundus to push the placenta out"
+      },
+      {
+        "en": "Waiting for the placenta to come out on its own"
+      }
+    ],
+    "explanation": {
+      "en": "Active management means giving a uterotonic (oxytocin is preferred) within about a minute of birth, then controlled cord traction during a contraction and uterine massage, which reduces postpartum haemorrhage. Pulling the cord without a contracted uterus, or fundal pressure, can invert the uterus."
+    }
+  },
+  {
+    "id": "maternity-06",
+    "unit": "maternity",
+    "skill": "labour-delivery",
+    "difficulty": "hard",
+    "question": {
+      "en": "After the membranes rupture during labour, the nurse sees a loop of umbilical cord at the vaginal opening. What should the nurse do first?"
+    },
+    "options": [
+      {
+        "en": "Call for help and lift the presenting part off the cord"
+      },
+      {
+        "en": "Gently push the cord back up into the vagina with sterile gloves"
+      },
+      {
+        "en": "Encourage the woman to push hard to speed delivery"
+      },
+      {
+        "en": "Wrap the cord in a dry towel and wait for the doctor"
+      }
+    ],
+    "explanation": {
+      "en": "Cord prolapse is an emergency because the presenting part compresses the cord and cuts off the baby's oxygen. The nurse calls for help, relieves the pressure with a gloved hand on the presenting part, and positions the mother knee-chest or with the hips raised while urgent delivery is arranged; the cord is not pushed back."
+    }
+  },
+  {
+    "id": "maternity-07",
+    "unit": "maternity",
+    "skill": "labour-delivery",
+    "difficulty": "medium",
+    "question": {
+      "en": "Fifteen minutes after a normal delivery, a woman is bleeding heavily and her uterus feels soft and boggy. What should the nurse do first?"
+    },
+    "options": [
+      {
+        "en": "Massage the uterine fundus until it is firm"
+      },
+      {
+        "en": "Pack the vagina tightly with gauze"
+      },
+      {
+        "en": "Help her walk to the toilet so she can pass urine"
+      },
+      {
+        "en": "Put an ice pack on the perineum"
+      }
+    ],
+    "explanation": {
+      "en": "A soft, boggy uterus means uterine atony, the most common cause of postpartum haemorrhage. Fundal massage makes the uterus contract and compress the bleeding vessels while the nurse calls for help and gives uterotonics as ordered; walking a bleeding woman to the toilet risks collapse."
+    }
+  },
+  {
+    "id": "maternity-08",
+    "unit": "maternity",
+    "skill": "postnatal-newborn",
+    "difficulty": "easy",
+    "question": {
+      "en": "After a normal birth, when should breastfeeding ideally begin?"
+    },
+    "options": [
+      {
+        "en": "Within the first hour after birth"
+      },
+      {
+        "en": "After 24 hours, when the milk comes in"
+      },
+      {
+        "en": "After the baby's first bath"
+      },
+      {
+        "en": "After the baby has been given water"
+      }
+    ],
+    "explanation": {
+      "en": "Starting breastfeeding within the first hour gives the baby colostrum, which protects against infection, keeps the baby warm through skin-to-skin contact and helps the uterus contract. Water or other feeds before breastfeeding are not recommended."
+    }
+  },
+  {
+    "id": "maternity-09",
+    "unit": "maternity",
+    "skill": "postnatal-newborn",
+    "difficulty": "medium",
+    "question": {
+      "en": "A term newborn is still not breathing after being dried and stimulated. What is the next step?"
+    },
+    "options": [
+      {
+        "en": "Start ventilation with a bag and mask"
+      },
+      {
+        "en": "Bathe the baby in warm water to stimulate breathing"
+      },
+      {
+        "en": "Hold the baby upside down and slap its back"
+      },
+      {
+        "en": "Wait another five minutes for breathing to start"
+      }
+    ],
+    "explanation": {
+      "en": "If a baby is not breathing after drying and stimulation, the head is positioned, the airway cleared if needed, and bag-and-mask ventilation started within the first minute of life (the \"Golden Minute\"). Delay risks brain damage, and bathing or slapping wastes time."
+    }
+  },
+  {
+    "id": "maternity-10",
+    "unit": "maternity",
+    "skill": "postnatal-newborn",
+    "difficulty": "hard",
+    "question": {
+      "en": "At one minute, a newborn has a heart rate of 90/min, slow irregular breathing, some flexion of the limbs, a grimace when the nose is suctioned, and a pink body with blue hands and feet. What is the Apgar score?"
+    },
+    "options": [
+      {
+        "en": "5"
+      },
+      {
+        "en": "3"
+      },
+      {
+        "en": "7"
+      },
+      {
+        "en": "6"
+      }
+    ],
+    "explanation": {
+      "en": "Each sign scores 1 here: heart rate below 100, slow or irregular breathing, some flexion, a grimace, and a pink body with blue extremities, giving 5. A heart rate of 100 or more, a good cry, active movement, a cough or sneeze and a completely pink body would each score 2."
+    }
+  },
+  {
+    "id": "child-health-01",
+    "unit": "child-health",
+    "skill": "growth-vaccines",
+    "difficulty": "easy",
+    "question": {
+      "en": "By about what age does a healthy infant's birth weight usually triple?"
+    },
+    "options": [
+      {
+        "en": "12 months"
+      },
+      {
+        "en": "4 months"
+      },
+      {
+        "en": "6 months"
+      },
+      {
+        "en": "24 months"
+      }
+    ],
+    "explanation": {
+      "en": "Birth weight roughly doubles by around 4–6 months and triples by about 12 months. Growth then slows during the second year."
+    }
+  },
+  {
+    "id": "child-health-02",
+    "unit": "child-health",
+    "skill": "growth-vaccines",
+    "difficulty": "medium",
+    "question": {
+      "en": "A 10-week-old infant brought for scheduled vaccines has a mild cold and a temperature of 37.8°C. What should the nurse do?"
+    },
+    "options": [
+      {
+        "en": "Give the vaccines, as a mild illness is not a contraindication"
+      },
+      {
+        "en": "Postpone all vaccines until the cold has fully cleared"
+      },
+      {
+        "en": "Give half of each vaccine dose now and the rest next week"
+      },
+      {
+        "en": "Start an antibiotic today and give the vaccines in two weeks"
+      }
+    ],
+    "explanation": {
+      "en": "A minor illness such as a cold or low-grade fever is not a reason to delay vaccination, and postponing creates missed opportunities. Vaccination is delayed only for moderate or severe illness or a true contraindication."
+    }
+  },
+  {
+    "id": "child-health-03",
+    "unit": "child-health",
+    "skill": "growth-vaccines",
+    "difficulty": "hard",
+    "question": {
+      "en": "At an outreach session, the nurse sees that the inner square of a vaccine vial monitor (VVM) is darker than the outer circle. What should the nurse do?"
+    },
+    "options": [
+      {
+        "en": "Discard the vial, as it has had too much heat"
+      },
+      {
+        "en": "Use the vial, since the VVM only shows the expiry date"
+      },
+      {
+        "en": "Use this vial first, before the other vials"
+      },
+      {
+        "en": "Shake the vial and use it if no flakes settle"
+      }
+    ],
+    "explanation": {
+      "en": "The VVM records cumulative heat exposure: once the inner square matches or is darker than the outer circle, the vaccine must not be used. The shake test checks for freeze damage, not heat, and the VVM does not replace checking the expiry date."
+    }
+  },
+  {
+    "id": "child-health-04",
+    "unit": "child-health",
+    "skill": "childhood-illness",
+    "difficulty": "easy",
+    "question": {
+      "en": "What is the recommended treatment for a child with acute watery diarrhoea and some dehydration?"
+    },
+    "options": [
+      {
+        "en": "Oral rehydration solution (ORS) and zinc"
+      },
+      {
+        "en": "Antibiotics for every child with diarrhoea"
+      },
+      {
+        "en": "Stopping all feeding until the diarrhoea ends"
+      },
+      {
+        "en": "An antidiarrhoeal drug such as loperamide"
+      }
+    ],
+    "explanation": {
+      "en": "ORS replaces lost fluid and salts, and zinc shortens the illness and reduces future episodes. Feeding should continue, antibiotics are only for specific causes such as bloody diarrhoea or cholera, and antidiarrhoeal drugs are not given to young children."
+    }
+  },
+  {
+    "id": "child-health-05",
+    "unit": "child-health",
+    "skill": "childhood-illness",
+    "difficulty": "medium",
+    "question": {
+      "en": "A 2-year-old with diarrhoea is lethargic, has sunken eyes, drinks poorly, and a skin pinch goes back very slowly. How should the dehydration be classified?"
+    },
+    "options": [
+      {
+        "en": "Severe dehydration"
+      },
+      {
+        "en": "Some dehydration"
+      },
+      {
+        "en": "No dehydration"
+      },
+      {
+        "en": "Persistent diarrhoea"
+      }
+    ],
+    "explanation": {
+      "en": "Two or more of these signs (lethargy or unconsciousness, sunken eyes, not able to drink or drinking poorly, a very slow skin pinch) classify severe dehydration, which needs urgent IV fluids. Some dehydration shows restlessness, eager drinking and a slow (not very slow) skin pinch."
+    }
+  },
+  {
+    "id": "child-health-06",
+    "unit": "child-health",
+    "skill": "childhood-illness",
+    "difficulty": "medium",
+    "question": {
+      "en": "An 8-month-old child with a cough has a respiratory rate of 54 breaths per minute, counted for a full minute while calm. How should the breathing be classified?"
+    },
+    "options": [
+      {
+        "en": "Fast breathing for the child's age"
+      },
+      {
+        "en": "Normal breathing for the child's age"
+      },
+      {
+        "en": "Slow breathing for the child's age"
+      },
+      {
+        "en": "Not possible to judge without an X-ray"
+      }
+    ],
+    "explanation": {
+      "en": "For infants aged 2 to 12 months, 50 breaths per minute or more is fast breathing, a sign of pneumonia; for children aged 1 to 5 years the cut-off is 40 or more. The rate is counted for a full minute while the child is calm."
+    }
+  },
+  {
+    "id": "child-health-07",
+    "unit": "child-health",
+    "skill": "childhood-illness",
+    "difficulty": "hard",
+    "question": {
+      "en": "Using the Holliday–Segar method, what is the daily maintenance fluid requirement for a 15 kg child?"
+    },
+    "options": [
+      {
+        "en": "1,250 mL"
+      },
+      {
+        "en": "1,500 mL"
+      },
+      {
+        "en": "1,000 mL"
+      },
+      {
+        "en": "750 mL"
+      }
+    ],
+    "explanation": {
+      "en": "The method gives 100 mL/kg for the first 10 kg (1,000 mL) plus 50 mL/kg for the next 10 kg (5 × 50 = 250 mL), so 1,250 mL a day. 1,500 mL wrongly applies 100 mL/kg to the whole weight."
+    }
+  },
+  {
+    "id": "child-health-08",
+    "unit": "child-health",
+    "skill": "child-nutrition",
+    "difficulty": "easy",
+    "question": {
+      "en": "For how long should a baby be exclusively breastfed?"
+    },
+    "options": [
+      {
+        "en": "For the first 6 months"
+      },
+      {
+        "en": "For the first 2 months"
+      },
+      {
+        "en": "For the first 4 months"
+      },
+      {
+        "en": "For the first 12 months"
+      }
+    ],
+    "explanation": {
+      "en": "Babies should receive only breast milk, with no water or other foods, for the first 6 months. From 6 months complementary foods are added while breastfeeding continues to 2 years or beyond."
+    }
+  },
+  {
+    "id": "child-health-09",
+    "unit": "child-health",
+    "skill": "child-nutrition",
+    "difficulty": "medium",
+    "question": {
+      "en": "A 3-year-old has pitting oedema of both feet. The weight-for-height is within the normal range. How should this child's nutrition be classified?"
+    },
+    "options": [
+      {
+        "en": "Severe acute malnutrition"
+      },
+      {
+        "en": "Moderate acute malnutrition"
+      },
+      {
+        "en": "Normal nutrition, as the weight is normal"
+      },
+      {
+        "en": "Chronic malnutrition (stunting)"
+      }
+    ],
+    "explanation": {
+      "en": "Bilateral pitting oedema on its own classifies severe acute malnutrition (the oedematous form, kwashiorkor), whatever the weight-for-height. The oedema fluid can hide wasting, so the weight may look normal."
+    }
+  },
+  {
+    "id": "child-health-10",
+    "unit": "child-health",
+    "skill": "child-nutrition",
+    "difficulty": "hard",
+    "question": {
+      "en": "A child admitted with severe acute malnutrition is in the stabilisation phase. Why is F-75 therapeutic milk used rather than F-100?"
+    },
+    "options": [
+      {
+        "en": "Its low protein and sodium suit the weakened body"
+      },
+      {
+        "en": "It has more calories, so the child gains weight faster"
+      },
+      {
+        "en": "It contains antibiotics that treat hidden infections"
+      },
+      {
+        "en": "It is thicker, so the child is less likely to vomit"
+      }
+    ],
+    "explanation": {
+      "en": "In the stabilisation phase the child's heart, liver and gut are weak, so F-75 gives moderate energy with little protein and sodium to avoid overload and refeeding problems. F-100, richer in energy and protein, is used later in the rehabilitation phase for catch-up growth."
+    }
+  },
+  {
+    "id": "mental-health-01",
+    "unit": "mental-health",
+    "skill": "therapeutic-communication",
+    "difficulty": "easy",
+    "question": {
+      "en": "A patient says, \"I feel like nothing will ever get better.\" Which response by the nurse is therapeutic?"
+    },
+    "options": [
+      {
+        "en": "\"Tell me more about feeling that way.\""
+      },
+      {
+        "en": "\"Don't worry, everything will be fine.\""
+      },
+      {
+        "en": "\"Why do you always think so negatively?\""
+      },
+      {
+        "en": "\"You should try to think positively.\""
+      }
+    ],
+    "explanation": {
+      "en": "Inviting the patient to say more about the feeling (exploring) shows acceptance and encourages them to express feelings. False reassurance dismisses the feeling, \"why\" questions sound judgemental, and giving advice blocks communication."
+    }
+  },
+  {
+    "id": "mental-health-02",
+    "unit": "mental-health",
+    "skill": "therapeutic-communication",
+    "difficulty": "medium",
+    "question": {
+      "en": "A patient with schizophrenia says, \"The radio is sending me messages that I will die.\" What is the best response by the nurse?"
+    },
+    "options": [
+      {
+        "en": "\"I don't hear that, but you seem frightened.\""
+      },
+      {
+        "en": "\"Radios can't send messages, so stop worrying.\""
+      },
+      {
+        "en": "\"Which radio station is sending the messages?\""
+      },
+      {
+        "en": "\"Let's not talk about that. Go and rest.\""
+      }
+    ],
+    "explanation": {
+      "en": "The nurse neither argues with the false belief nor reinforces it, but gently presents reality and responds to the feeling behind it. Arguing makes the patient defensive, and asking for details of the delusion reinforces it."
+    }
+  },
+  {
+    "id": "mental-health-03",
+    "unit": "mental-health",
+    "skill": "therapeutic-communication",
+    "difficulty": "medium",
+    "question": {
+      "en": "In which phase of the nurse–patient relationship do the nurse and patient first meet, agree on goals and set the terms of their work together (the contract)?"
+    },
+    "options": [
+      {
+        "en": "Orientation phase"
+      },
+      {
+        "en": "Pre-interaction phase"
+      },
+      {
+        "en": "Working phase"
+      },
+      {
+        "en": "Termination phase"
+      }
+    ],
+    "explanation": {
+      "en": "In the orientation phase trust begins to develop, and the nurse and patient agree on goals, meeting times and confidentiality. In the pre-interaction phase the nurse prepares alone before meeting the patient, and problems are worked on in the working phase."
+    }
+  },
+  {
+    "id": "mental-health-04",
+    "unit": "mental-health",
+    "skill": "mental-disorders",
+    "difficulty": "easy",
+    "question": {
+      "en": "Which of these is a positive symptom of schizophrenia?"
+    },
+    "options": [
+      {
+        "en": "Hallucinations"
+      },
+      {
+        "en": "Flat affect"
+      },
+      {
+        "en": "Social withdrawal"
+      },
+      {
+        "en": "Poverty of speech"
+      }
+    ],
+    "explanation": {
+      "en": "Positive symptoms are experiences added to normal function, such as hallucinations, delusions and disorganised speech. Flat affect, withdrawal and poverty of speech are negative symptoms, a loss of normal function."
+    }
+  },
+  {
+    "id": "mental-health-05",
+    "unit": "mental-health",
+    "skill": "mental-disorders",
+    "difficulty": "medium",
+    "question": {
+      "en": "A patient taking lithium for bipolar disorder develops vomiting, diarrhoea, a coarse tremor and confusion. What should the nurse suspect?"
+    },
+    "options": [
+      {
+        "en": "Lithium toxicity"
+      },
+      {
+        "en": "Neuroleptic malignant syndrome"
+      },
+      {
+        "en": "A relapse of mania"
+      },
+      {
+        "en": "Acute dystonic reaction"
+      }
+    ],
+    "explanation": {
+      "en": "Lithium has a narrow therapeutic range, and vomiting, diarrhoea, coarse tremor and confusion are signs of toxicity. The nurse withholds the dose, informs the prescriber and expects a serum lithium level; dehydration and low salt intake raise lithium levels."
+    }
+  },
+  {
+    "id": "mental-health-06",
+    "unit": "mental-health",
+    "skill": "mental-disorders",
+    "difficulty": "hard",
+    "question": {
+      "en": "Three days after starting haloperidol, a patient develops a temperature of 40°C, severe muscle rigidity, sweating, fluctuating blood pressure and confusion. What is the priority action?"
+    },
+    "options": [
+      {
+        "en": "Stop the antipsychotic and notify the physician urgently"
+      },
+      {
+        "en": "Give the next haloperidol dose to calm the patient"
+      },
+      {
+        "en": "Give an anticholinergic drug and continue the same treatment"
+      },
+      {
+        "en": "Move the patient to a quiet room and check hourly"
+      }
+    ],
+    "explanation": {
+      "en": "High fever, rigidity, unstable blood pressure and confusion after starting an antipsychotic suggest neuroleptic malignant syndrome, a life-threatening emergency. The drug is stopped at once and the patient needs urgent medical care, cooling and fluids; anticholinergics treat dystonia, not this."
+    }
+  },
+  {
+    "id": "mental-health-07",
+    "unit": "mental-health",
+    "skill": "suicide-crisis",
+    "difficulty": "medium",
+    "question": {
+      "en": "A patient with depression says, \"I won't be a burden to anyone much longer.\" What should the nurse do first?"
+    },
+    "options": [
+      {
+        "en": "Ask directly about suicidal thoughts"
+      },
+      {
+        "en": "Change the subject to something more cheerful"
+      },
+      {
+        "en": "Tell the patient that they are not a burden"
+      },
+      {
+        "en": "Wait to see whether the patient says it again"
+      }
+    ],
+    "explanation": {
+      "en": "This may be a hidden statement of suicidal intent. Asking directly does not put the idea into the patient's mind; it shows concern and lets the nurse assess the risk (thoughts, plan, means) and keep the patient safe."
+    }
+  },
+  {
+    "id": "mental-health-08",
+    "unit": "mental-health",
+    "skill": "suicide-crisis",
+    "difficulty": "medium",
+    "question": {
+      "en": "A severely depressed patient who has been withdrawn for weeks suddenly appears calm and cheerful and gives away personal belongings. What should the nurse conclude?"
+    },
+    "options": [
+      {
+        "en": "The suicide risk may have increased; observe closely"
+      },
+      {
+        "en": "The antidepressant is working; reduce observation"
+      },
+      {
+        "en": "The patient is ready to be discharged home"
+      },
+      {
+        "en": "The patient is trying to manipulate the staff"
+      }
+    ],
+    "explanation": {
+      "en": "A sudden lift in mood together with giving away possessions can mean the patient has decided on suicide and feels relief. The nurse increases observation and assesses suicide risk directly."
+    }
+  },
+  {
+    "id": "mental-health-09",
+    "unit": "mental-health",
+    "skill": "suicide-crisis",
+    "difficulty": "medium",
+    "question": {
+      "en": "A patient on the ward is shouting, pacing and clenching his fists, and is threatening staff. What should the nurse try first?"
+    },
+    "options": [
+      {
+        "en": "Talk calmly and offer him choices"
+      },
+      {
+        "en": "Apply physical restraints straight away"
+      },
+      {
+        "en": "Argue firmly to show who is in control"
+      },
+      {
+        "en": "Lock him alone in a room until he calms down"
+      }
+    ],
+    "explanation": {
+      "en": "Verbal de-escalation (a calm voice, a safe distance, listening and offering choices) is the first step with an agitated patient. Restraint or seclusion is a last resort, used only when less restrictive measures fail and the patient is a danger to himself or others."
+    }
+  },
+  {
+    "id": "leadership-01",
+    "unit": "leadership",
+    "skill": "leadership-management",
+    "difficulty": "easy",
+    "question": {
+      "en": "A head nurse makes all decisions alone and expects staff to follow orders without discussion. Which leadership style is this?"
+    },
+    "options": [
+      {
+        "en": "Autocratic"
+      },
+      {
+        "en": "Democratic"
+      },
+      {
+        "en": "Laissez-faire"
+      },
+      {
+        "en": "Transformational"
+      }
+    ],
+    "explanation": {
+      "en": "An autocratic leader keeps decision-making to themselves and directs others; this can help in emergencies but lowers staff morale over time. A democratic leader involves staff in decisions, and a laissez-faire leader gives little direction."
+    }
+  },
+  {
+    "id": "leadership-02",
+    "unit": "leadership",
+    "skill": "leadership-management",
+    "difficulty": "medium",
+    "question": {
+      "en": "Which task can a registered nurse appropriately delegate to a trained nursing assistant?"
+    },
+    "options": [
+      {
+        "en": "Measuring and recording a stable patient's vital signs"
+      },
+      {
+        "en": "Assessing a newly admitted patient"
+      },
+      {
+        "en": "Teaching a patient to inject insulin"
+      },
+      {
+        "en": "Evaluating a patient's response to a pain drug"
+      }
+    ],
+    "explanation": {
+      "en": "Routine, predictable tasks for stable patients, such as measuring vital signs, can be delegated. Assessment, patient teaching and evaluation need professional nursing judgement and remain the registered nurse's responsibility."
+    }
+  },
+  {
+    "id": "leadership-03",
+    "unit": "leadership",
+    "skill": "leadership-management",
+    "difficulty": "hard",
+    "question": {
+      "en": "At the start of a shift, a nurse receives report on four patients. Which patient should the nurse see first?"
+    },
+    "options": [
+      {
+        "en": "A patient 2 hours after thyroid surgery who has stridor"
+      },
+      {
+        "en": "A patient with diabetes whose morning insulin is due before breakfast"
+      },
+      {
+        "en": "A patient with pneumonia asking for something for a headache"
+      },
+      {
+        "en": "A patient who is waiting for discharge teaching"
+      }
+    ],
+    "explanation": {
+      "en": "Stridor after thyroid surgery suggests airway obstruction from bleeding, swelling or nerve injury and is life-threatening, so the airway comes first. The insulin, mild pain and teaching needs are important but can safely wait a few minutes."
+    }
+  },
+  {
+    "id": "leadership-04",
+    "unit": "leadership",
+    "skill": "ethics-law",
+    "difficulty": "easy",
+    "question": {
+      "en": "A mentally competent adult refuses a recommended blood transfusion after being told the risks. Which ethical principle requires the nurse to respect this decision?"
+    },
+    "options": [
+      {
+        "en": "Autonomy"
+      },
+      {
+        "en": "Beneficence"
+      },
+      {
+        "en": "Justice"
+      },
+      {
+        "en": "Veracity"
+      }
+    ],
+    "explanation": {
+      "en": "Autonomy is the right of a competent person to make decisions about their own care, including refusing treatment. Beneficence (doing good) might favour the transfusion, but it does not override a competent patient's informed refusal."
+    }
+  },
+  {
+    "id": "leadership-05",
+    "unit": "leadership",
+    "skill": "ethics-law",
+    "difficulty": "medium",
+    "question": {
+      "en": "A relative telephones the ward and asks for a patient's HIV test result. The patient has not given permission to share it. What should the nurse do?"
+    },
+    "options": [
+      {
+        "en": "Politely decline to give the result"
+      },
+      {
+        "en": "Give it, since the caller is a close relative"
+      },
+      {
+        "en": "Give it only if the result is negative"
+      },
+      {
+        "en": "Ask the physician to give it by phone"
+      }
+    ],
+    "explanation": {
+      "en": "Health information, especially HIV status, is confidential and may be shared only with the patient's consent or where the law requires it. Even a negative result is the patient's private information, and a telephone caller's identity cannot be confirmed."
+    }
+  },
+  {
+    "id": "leadership-06",
+    "unit": "leadership",
+    "skill": "ethics-law",
+    "difficulty": "hard",
+    "question": {
+      "en": "A nurse forgets to raise the bed rails for a sedated patient, as hospital policy requires. The patient does not fall and is unharmed. Which element needed to prove malpractice is missing?"
+    },
+    "options": [
+      {
+        "en": "Harm to the patient"
+      },
+      {
+        "en": "A duty of care"
+      },
+      {
+        "en": "A breach of the standard of care"
+      },
+      {
+        "en": "A foreseeable risk of injury"
+      }
+    ],
+    "explanation": {
+      "en": "Malpractice (professional negligence) requires a duty of care, a breach of that duty, harm to the patient, and the breach causing the harm. Here there was a duty and a breach but no harm, so it is a near miss that should still be reported and corrected."
+    }
+  },
+  {
+    "id": "leadership-07",
+    "unit": "leadership",
+    "skill": "teaching",
+    "difficulty": "easy",
+    "question": {
+      "en": "A nurse teaches a patient how to give himself an insulin injection. Which domain of learning is mainly involved?"
+    },
+    "options": [
+      {
+        "en": "Psychomotor"
+      },
+      {
+        "en": "Cognitive"
+      },
+      {
+        "en": "Affective"
+      },
+      {
+        "en": "Interpersonal"
+      }
+    ],
+    "explanation": {
+      "en": "Learning a physical skill such as giving an injection belongs to the psychomotor domain and is best taught by demonstration and return demonstration. The cognitive domain covers knowledge, and the affective domain covers attitudes and values."
+    }
+  },
+  {
+    "id": "leadership-08",
+    "unit": "leadership",
+    "skill": "teaching",
+    "difficulty": "medium",
+    "question": {
+      "en": "Which is a correctly written learning objective for a patient with diabetes?"
+    },
+    "options": [
+      {
+        "en": "By discharge, the patient will self-inject insulin correctly"
+      },
+      {
+        "en": "The patient will understand the causes and effects of diabetes"
+      },
+      {
+        "en": "The nurse will teach the patient about a diabetic diet"
+      },
+      {
+        "en": "The patient will know the importance of regular exercise"
+      }
+    ],
+    "explanation": {
+      "en": "A good objective is learner-centred, uses a measurable action verb (demonstrate, list, state) and has a time frame. \"Understand\" and \"know\" cannot be observed, and a statement about what the nurse will do is part of a teaching plan, not a learning objective."
+    }
+  },
+  {
+    "id": "leadership-09",
+    "unit": "leadership",
+    "skill": "teaching",
+    "difficulty": "medium",
+    "question": {
+      "en": "A nurse planned to teach a patient about chemotherapy today. The patient was told an hour ago that she has breast cancer and is crying. What should the nurse do?"
+    },
+    "options": [
+      {
+        "en": "Delay the detailed teaching and first support her feelings"
+      },
+      {
+        "en": "Go ahead with the full teaching session as planned"
+      },
+      {
+        "en": "Give her written leaflets and leave her alone"
+      },
+      {
+        "en": "Teach her family instead, without involving her at all"
+      }
+    ],
+    "explanation": {
+      "en": "High anxiety and grief block learning, so the patient is not yet ready to learn. The nurse first offers emotional support and returns to teaching when she is calmer, giving only brief, essential information for now."
+    }
+  },
+  {
+    "id": "research-01",
+    "unit": "research",
+    "skill": "research-methods",
+    "difficulty": "easy",
+    "question": {
+      "en": "A study tests whether a new pre-operative teaching programme lowers patients' anxiety. What is \"anxiety level\" in this study?"
+    },
+    "options": [
+      {
+        "en": "The dependent variable"
+      },
+      {
+        "en": "The independent variable"
+      },
+      {
+        "en": "A confounding variable"
+      },
+      {
+        "en": "The study population"
+      }
+    ],
+    "explanation": {
+      "en": "The dependent variable is the outcome that is measured and expected to change, here anxiety. The teaching programme is the independent variable that the researcher introduces."
+    }
+  },
+  {
+    "id": "research-02",
+    "unit": "research",
+    "skill": "research-methods",
+    "difficulty": "easy",
+    "question": {
+      "en": "Researchers randomly assign patients to receive either a new wound dressing or the standard dressing, then compare healing. What type of study is this?"
+    },
+    "options": [
+      {
+        "en": "Randomised controlled trial"
+      },
+      {
+        "en": "Prospective cohort study"
+      },
+      {
+        "en": "Case–control study"
+      },
+      {
+        "en": "Descriptive cross-sectional survey"
+      }
+    ],
+    "explanation": {
+      "en": "Randomly assigning participants to an intervention or a control group is the defining feature of a randomised controlled trial, an experimental design. In cohort and case–control studies the researcher observes exposures but does not assign them."
+    }
+  },
+  {
+    "id": "research-03",
+    "unit": "research",
+    "skill": "research-methods",
+    "difficulty": "hard",
+    "question": {
+      "en": "A study comparing two wound dressings reports p = 0.03, with the significance level set at 0.05. What is the correct interpretation?"
+    },
+    "options": [
+      {
+        "en": "The difference is statistically significant"
+      },
+      {
+        "en": "There is a 97% chance the new dressing is better"
+      },
+      {
+        "en": "The difference is not statistically significant"
+      },
+      {
+        "en": "The difference is large enough to matter clinically"
+      }
+    ],
+    "explanation": {
+      "en": "Because p is below 0.05, a difference this large would be unlikely if there were truly no difference, so the null hypothesis is rejected. The p-value is not the probability that the hypothesis is true, and statistical significance alone does not show that a difference is clinically important."
+    }
+  },
+  {
+    "id": "research-04",
+    "unit": "research",
+    "skill": "epidemiology",
+    "difficulty": "easy",
+    "question": {
+      "en": "Which measure gives the number of new cases of a disease in a population at risk during a specified period?"
+    },
+    "options": [
+      {
+        "en": "Incidence"
+      },
+      {
+        "en": "Prevalence"
+      },
+      {
+        "en": "Mortality rate"
+      },
+      {
+        "en": "Case fatality rate"
+      }
+    ],
+    "explanation": {
+      "en": "Incidence counts new cases over a period of time and reflects the risk of getting the disease. Prevalence counts all existing cases, old and new, at a point or during a period of time."
+    }
+  },
+  {
+    "id": "research-05",
+    "unit": "research",
+    "skill": "epidemiology",
+    "difficulty": "medium",
+    "question": {
+      "en": "During a cholera outbreak, 200 people became ill and 10 of them died. What is the case fatality rate?"
+    },
+    "options": [
+      {
+        "en": "5%"
+      },
+      {
+        "en": "2%"
+      },
+      {
+        "en": "10%"
+      },
+      {
+        "en": "20%"
+      }
+    ],
+    "explanation": {
+      "en": "Case fatality rate = deaths from the disease ÷ people with the disease × 100 = 10 ÷ 200 × 100 = 5%. It measures how deadly the disease is among those who get it."
+    }
+  },
+  {
+    "id": "research-06",
+    "unit": "research",
+    "skill": "epidemiology",
+    "difficulty": "hard",
+    "question": {
+      "en": "A screening test is used on 100 people who have a disease and 200 people who do not. It is positive in 90 of those with the disease and negative in 160 of those without it. What is the test's sensitivity?"
+    },
+    "options": [
+      {
+        "en": "90%"
+      },
+      {
+        "en": "80%"
+      },
+      {
+        "en": "69%"
+      },
+      {
+        "en": "83%"
+      }
+    ],
+    "explanation": {
+      "en": "Sensitivity = true positives ÷ all who have the disease = 90 ÷ 100 = 90%. 80% is the specificity (160 ÷ 200), and 69% is the positive predictive value (90 ÷ 130)."
+    }
+  },
+  {
+    "id": "research-07",
+    "unit": "research",
+    "skill": "health-promotion",
+    "difficulty": "easy",
+    "question": {
+      "en": "Immunising children against measles is an example of which level of prevention?"
+    },
+    "options": [
+      {
+        "en": "Primary prevention"
+      },
+      {
+        "en": "Secondary prevention"
+      },
+      {
+        "en": "Tertiary prevention"
+      },
+      {
+        "en": "Primordial prevention"
+      }
+    ],
+    "explanation": {
+      "en": "Primary prevention stops a disease from occurring, through health promotion and specific protection such as immunisation. Secondary prevention detects disease early (screening), and tertiary prevention limits disability once disease is present."
+    }
+  },
+  {
+    "id": "research-08",
+    "unit": "research",
+    "skill": "health-promotion",
+    "difficulty": "medium",
+    "question": {
+      "en": "A man knows that smoking causes lung cancer but says, \"It won't happen to me.\" According to the Health Belief Model, which belief is low?"
+    },
+    "options": [
+      {
+        "en": "Perceived susceptibility"
+      },
+      {
+        "en": "Perceived severity"
+      },
+      {
+        "en": "Perceived benefits"
+      },
+      {
+        "en": "Perceived barriers to action"
+      }
+    ],
+    "explanation": {
+      "en": "Perceived susceptibility is a person's belief about their own chance of getting the disease, and \"it won't happen to me\" shows it is low. He may still accept that lung cancer is serious (perceived severity)."
+    }
+  },
+  {
+    "id": "research-09",
+    "unit": "research",
+    "skill": "health-promotion",
+    "difficulty": "medium",
+    "question": {
+      "en": "A woman says she intends to start using family planning next month and has already asked the nurse about the methods available. Which stage of change is she in?"
+    },
+    "options": [
+      {
+        "en": "Preparation"
+      },
+      {
+        "en": "Contemplation"
+      },
+      {
+        "en": "Action"
+      },
+      {
+        "en": "Precontemplation"
+      }
+    ],
+    "explanation": {
+      "en": "In the preparation stage a person intends to act soon, usually within the next month, and has taken small steps such as gathering information. In contemplation the person is thinking about change but has no plan yet, and in action the new behaviour has started."
+    }
+  }
+]

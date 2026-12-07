@@ -1,0 +1,2082 @@
+[
+  {
+    "id": "programming-01",
+    "unit": "programming",
+    "skill": "basics",
+    "difficulty": "easy",
+    "question": {
+      "en": "In C++, what value does the expression 7 / 2 produce when both operands are of type int?"
+    },
+    "options": [
+      {
+        "en": "3"
+      },
+      {
+        "en": "3.5"
+      },
+      {
+        "en": "4"
+      },
+      {
+        "en": "2"
+      }
+    ],
+    "explanation": {
+      "en": "Dividing two ints performs integer division, which discards the fractional part, so 7 / 2 is 3. To get 3.5, at least one operand must be a floating-point value, e.g. 7.0 / 2."
+    }
+  },
+  {
+    "id": "programming-02",
+    "unit": "programming",
+    "skill": "basics",
+    "difficulty": "medium",
+    "question": {
+      "en": "What does this C++ code print?\n\nint sum = 0;\nfor (int i = 1; i <= 10; i += 3)\n    sum += i;\ncout << sum;"
+    },
+    "options": [
+      {
+        "en": "22"
+      },
+      {
+        "en": "12"
+      },
+      {
+        "en": "55"
+      },
+      {
+        "en": "18"
+      }
+    ],
+    "explanation": {
+      "en": "i takes the values 1, 4, 7 and 10 (10 <= 10 is still true), so sum = 1 + 4 + 7 + 10 = 22. Stopping before 10 gives 12, a typical off-by-one mistake."
+    }
+  },
+  {
+    "id": "programming-03",
+    "unit": "programming",
+    "skill": "basics",
+    "difficulty": "medium",
+    "question": {
+      "en": "What does this C++ code print?\n\nint a = 5;\nint b = a++ + 2;\ncout << a << \" \" << b;"
+    },
+    "options": [
+      {
+        "en": "6 7"
+      },
+      {
+        "en": "6 8"
+      },
+      {
+        "en": "5 7"
+      },
+      {
+        "en": "5 8"
+      }
+    ],
+    "explanation": {
+      "en": "The post-increment a++ gives the old value 5 to the expression and then sets a to 6, so b = 5 + 2 = 7. With the pre-increment ++a, b would have been 8."
+    }
+  },
+  {
+    "id": "programming-04",
+    "unit": "programming",
+    "skill": "basics",
+    "difficulty": "medium",
+    "question": {
+      "en": "What does this C++ program print?\n\nvoid f(int x, int &y) {\n    x = x + 1;\n    y = y + x;\n}\nint main() {\n    int a = 2, b = 3;\n    f(a, b);\n    cout << a << \" \" << b;\n}"
+    },
+    "options": [
+      {
+        "en": "2 6"
+      },
+      {
+        "en": "3 6"
+      },
+      {
+        "en": "2 5"
+      },
+      {
+        "en": "3 5"
+      }
+    ],
+    "explanation": {
+      "en": "x is a copy of a, so a stays 2 while x becomes 3. y is a reference to b, so b becomes 3 + 3 = 6. The answer 3 6 wrongly assumes a is also passed by reference."
+    }
+  },
+  {
+    "id": "programming-05",
+    "unit": "programming",
+    "skill": "classes",
+    "difficulty": "easy",
+    "question": {
+      "en": "Which object-oriented principle keeps an object's data private and allows access to it only through the object's own methods?"
+    },
+    "options": [
+      {
+        "en": "Encapsulation"
+      },
+      {
+        "en": "Inheritance"
+      },
+      {
+        "en": "Polymorphism"
+      },
+      {
+        "en": "Composition"
+      }
+    ],
+    "explanation": {
+      "en": "Encapsulation bundles data with the methods that work on it and hides the data, for example private fields with public getters and setters. Inheritance and polymorphism are about reusing and substituting types, not hiding data."
+    }
+  },
+  {
+    "id": "programming-06",
+    "unit": "programming",
+    "skill": "classes",
+    "difficulty": "hard",
+    "question": {
+      "en": "What does this C++ program print?\n\nclass Counter {\npublic:\n    static int count;\n    Counter() { count++; }\n};\nint Counter::count = 0;\n\nint main() {\n    Counter a, b;\n    Counter c = a;\n    cout << Counter::count;\n}"
+    },
+    "options": [
+      {
+        "en": "2"
+      },
+      {
+        "en": "3"
+      },
+      {
+        "en": "1"
+      },
+      {
+        "en": "0"
+      }
+    ],
+    "explanation": {
+      "en": "a and b are built by the default constructor, which increments the shared static count twice. c is built by the compiler-generated copy constructor, which does not run the user-written default constructor, so count stays 2."
+    }
+  },
+  {
+    "id": "programming-07",
+    "unit": "programming",
+    "skill": "classes",
+    "difficulty": "medium",
+    "question": {
+      "en": "In C++, which code can directly access a private data member of a class named Account?"
+    },
+    "options": [
+      {
+        "en": "Member functions and friends of Account"
+      },
+      {
+        "en": "Any function in the same source file"
+      },
+      {
+        "en": "Member functions of classes derived from Account"
+      },
+      {
+        "en": "Any class declared in the same namespace"
+      }
+    ],
+    "explanation": {
+      "en": "Private members are accessible only to the class's own member functions and to the functions or classes it declares as friend. Derived classes can use protected members, but not private ones."
+    }
+  },
+  {
+    "id": "programming-08",
+    "unit": "programming",
+    "skill": "inheritance",
+    "difficulty": "medium",
+    "question": {
+      "en": "What does this Java code print?\n\nclass Animal {\n    String sound() { return \"...\"; }\n}\nclass Dog extends Animal {\n    String sound() { return \"Woof\"; }\n}\n\n// in main():\nAnimal a = new Dog();\nSystem.out.println(a.sound());"
+    },
+    "options": [
+      {
+        "en": "Woof"
+      },
+      {
+        "en": "..."
+      },
+      {
+        "en": "Nothing; it does not compile"
+      },
+      {
+        "en": "Nothing; it throws an exception"
+      }
+    ],
+    "explanation": {
+      "en": "Java chooses an overridden method at run time from the actual object type (dynamic dispatch). a refers to a Dog, so Dog's sound() runs even though the variable's declared type is Animal."
+    }
+  },
+  {
+    "id": "programming-09",
+    "unit": "programming",
+    "skill": "inheritance",
+    "difficulty": "easy",
+    "question": {
+      "en": "Defining several methods with the same name but different parameter lists in the same class is called:"
+    },
+    "options": [
+      {
+        "en": "Method overloading"
+      },
+      {
+        "en": "Method overriding"
+      },
+      {
+        "en": "Method hiding"
+      },
+      {
+        "en": "Late binding"
+      }
+    ],
+    "explanation": {
+      "en": "Overloading means the same name with different parameters, resolved at compile time. Overriding is a subclass redefining a method with the same signature as in its superclass."
+    }
+  },
+  {
+    "id": "programming-10",
+    "unit": "programming",
+    "skill": "inheritance",
+    "difficulty": "hard",
+    "question": {
+      "en": "What does this C++ program print?\n\nclass A {\npublic:\n    void f() { cout << \"A\"; }\n    virtual void g() { cout << \"A\"; }\n};\nclass B : public A {\npublic:\n    void f() { cout << \"B\"; }\n    void g() { cout << \"B\"; }\n};\nint main() {\n    A *p = new B();\n    p->f();\n    p->g();\n}"
+    },
+    "options": [
+      {
+        "en": "AB"
+      },
+      {
+        "en": "BB"
+      },
+      {
+        "en": "AA"
+      },
+      {
+        "en": "BA"
+      }
+    ],
+    "explanation": {
+      "en": "f is not virtual, so p->f() is bound at compile time to the pointer's type A and prints A. g is virtual, so p->g() uses the object's real type B and prints B."
+    }
+  },
+  {
+    "id": "dsa-01",
+    "unit": "dsa",
+    "skill": "linear",
+    "difficulty": "easy",
+    "question": {
+      "en": "Which data structure removes elements in Last-In, First-Out (LIFO) order?"
+    },
+    "options": [
+      {
+        "en": "Stack"
+      },
+      {
+        "en": "Queue"
+      },
+      {
+        "en": "Circular queue"
+      },
+      {
+        "en": "Priority queue"
+      }
+    ],
+    "explanation": {
+      "en": "A stack adds and removes items at the same end (the top), so the last item pushed is the first one popped. Queues remove from the other end (FIFO), and a priority queue removes by priority."
+    }
+  },
+  {
+    "id": "dsa-02",
+    "unit": "dsa",
+    "skill": "linear",
+    "difficulty": "medium",
+    "question": {
+      "en": "Starting with an empty stack, these operations are performed in order:\n\npush(4), push(7), pop(), push(2), push(9), pop(), pop()\n\nWhich element is now on top of the stack?"
+    },
+    "options": [
+      {
+        "en": "4"
+      },
+      {
+        "en": "2"
+      },
+      {
+        "en": "7"
+      },
+      {
+        "en": "9"
+      }
+    ],
+    "explanation": {
+      "en": "After push(4), push(7) and pop() the stack holds only 4. Pushing 2 and 9 gives 4, 2, 9; the next two pops remove 9 and then 2, leaving 4 on top."
+    }
+  },
+  {
+    "id": "dsa-03",
+    "unit": "dsa",
+    "skill": "linear",
+    "difficulty": "medium",
+    "question": {
+      "en": "A singly linked list keeps only a head pointer (no tail pointer). What is the time complexity of inserting a new node at the end of a list of n nodes?"
+    },
+    "options": [
+      {
+        "en": "O(n)"
+      },
+      {
+        "en": "O(1)"
+      },
+      {
+        "en": "O(log n)"
+      },
+      {
+        "en": "O(n log n)"
+      }
+    ],
+    "explanation": {
+      "en": "Without a tail pointer you must walk from the head through all n nodes to reach the last one before linking the new node, which is O(n). Inserting at the head would be O(1)."
+    }
+  },
+  {
+    "id": "dsa-04",
+    "unit": "dsa",
+    "skill": "linear",
+    "difficulty": "hard",
+    "question": {
+      "en": "With the usual rules (* before + and -, and left to right for operators of equal precedence), what is the postfix form of the infix expression A + B * C - D?"
+    },
+    "options": [
+      {
+        "en": "A B C * + D -"
+      },
+      {
+        "en": "A B + C * D -"
+      },
+      {
+        "en": "A B C + * D -"
+      },
+      {
+        "en": "A B C D - * +"
+      }
+    ],
+    "explanation": {
+      "en": "B * C is evaluated first, then added to A, and D is subtracted from that result: ((A + (B * C)) - D), which in postfix is A B C * + D -. A B + C * D - would wrongly compute (A + B) * C."
+    }
+  },
+  {
+    "id": "dsa-05",
+    "unit": "dsa",
+    "skill": "trees-graphs",
+    "difficulty": "medium",
+    "question": {
+      "en": "The keys 50, 30, 70, 20, 40, 60 are inserted in that order into an empty binary search tree. What is the preorder traversal of the tree?"
+    },
+    "options": [
+      {
+        "en": "50 30 20 40 70 60"
+      },
+      {
+        "en": "20 30 40 50 60 70"
+      },
+      {
+        "en": "20 40 30 60 70 50"
+      },
+      {
+        "en": "50 30 70 20 40 60"
+      }
+    ],
+    "explanation": {
+      "en": "50 is the root, 30 and 70 are its children, 20 and 40 are under 30, and 60 is the left child of 70. Preorder visits root, left subtree, right subtree: 50 30 20 40 70 60. The sorted order is the inorder traversal."
+    }
+  },
+  {
+    "id": "dsa-06",
+    "unit": "dsa",
+    "skill": "trees-graphs",
+    "difficulty": "medium",
+    "question": {
+      "en": "An undirected graph has the edges A-B, A-E, B-C, B-D and E-F. Neighbours are visited in alphabetical order. What is the breadth-first search (BFS) order starting from A?"
+    },
+    "options": [
+      {
+        "en": "A B E C D F"
+      },
+      {
+        "en": "A B C D E F"
+      },
+      {
+        "en": "A E B F C D"
+      },
+      {
+        "en": "A B E F C D"
+      }
+    ],
+    "explanation": {
+      "en": "BFS visits all neighbours of A (B, E) before going deeper, then B's unvisited neighbours (C, D), then E's (F). A B C D E F is the depth-first order, which follows one branch to the end first."
+    }
+  },
+  {
+    "id": "dsa-07",
+    "unit": "dsa",
+    "skill": "trees-graphs",
+    "difficulty": "hard",
+    "question": {
+      "en": "A weighted undirected graph has these edges:\n\nA-B 4, A-C 1, B-C 2, B-D 5, C-D 8, D-E 3, C-E 9\n\nWhat is the total weight of its minimum spanning tree?"
+    },
+    "options": [
+      {
+        "en": "11"
+      },
+      {
+        "en": "10"
+      },
+      {
+        "en": "15"
+      },
+      {
+        "en": "14"
+      }
+    ],
+    "explanation": {
+      "en": "Kruskal's algorithm takes A-C (1), B-C (2) and D-E (3), skips A-B (4) because it would close a cycle, then adds B-D (5): 1 + 2 + 3 + 5 = 11. Taking the four lightest edges (total 10) is wrong because they include a cycle."
+    }
+  },
+  {
+    "id": "dsa-08",
+    "unit": "dsa",
+    "skill": "algorithms",
+    "difficulty": "easy",
+    "question": {
+      "en": "What is the worst-case time complexity of binary search on a sorted array of n elements?"
+    },
+    "options": [
+      {
+        "en": "O(log n)"
+      },
+      {
+        "en": "O(n)"
+      },
+      {
+        "en": "O(1)"
+      },
+      {
+        "en": "O(n log n)"
+      }
+    ],
+    "explanation": {
+      "en": "Each comparison halves the part of the array still to be searched, so at most about log2 n comparisons are needed. O(n) is the cost of linear search."
+    }
+  },
+  {
+    "id": "dsa-09",
+    "unit": "dsa",
+    "skill": "algorithms",
+    "difficulty": "medium",
+    "question": {
+      "en": "What is the time complexity of this code fragment in terms of n?\n\nfor (int i = 1; i < n; i = i * 2)\n    for (int j = 0; j < n; j++)\n        count++;"
+    },
+    "options": [
+      {
+        "en": "O(n log n)"
+      },
+      {
+        "en": "O(n²)"
+      },
+      {
+        "en": "O(log n)"
+      },
+      {
+        "en": "O(n)"
+      }
+    ],
+    "explanation": {
+      "en": "The outer loop doubles i, so it runs about log2 n times, and the inner loop runs n times for each of those, giving about n log n steps. It would be O(n²) only if i increased by 1."
+    }
+  },
+  {
+    "id": "dsa-10",
+    "unit": "dsa",
+    "skill": "algorithms",
+    "difficulty": "medium",
+    "question": {
+      "en": "Bubble sort (ascending) makes one full pass over [5, 1, 4, 2, 8], swapping adjacent elements that are out of order. What is the array after this first pass?"
+    },
+    "options": [
+      {
+        "en": "[1, 4, 2, 5, 8]"
+      },
+      {
+        "en": "[1, 2, 4, 5, 8]"
+      },
+      {
+        "en": "[1, 5, 4, 2, 8]"
+      },
+      {
+        "en": "[1, 4, 5, 2, 8]"
+      }
+    ],
+    "explanation": {
+      "en": "The pass swaps 5 and 1, then 5 and 4, then 5 and 2, and leaves 5 and 8 alone, giving [1, 4, 2, 5, 8]. One pass moves the largest value to the end but does not sort the whole array."
+    }
+  },
+  {
+    "id": "databases-01",
+    "unit": "databases",
+    "skill": "modelling",
+    "difficulty": "easy",
+    "question": {
+      "en": "A column in the Orders table stores values of the Customers table's primary key, linking each order to a customer. What is this column called?"
+    },
+    "options": [
+      {
+        "en": "A foreign key"
+      },
+      {
+        "en": "A candidate key"
+      },
+      {
+        "en": "A super key"
+      },
+      {
+        "en": "A surrogate key"
+      }
+    ],
+    "explanation": {
+      "en": "A foreign key refers to the primary key of another table and enforces referential integrity between the two tables. Candidate keys and super keys identify rows within their own table."
+    }
+  },
+  {
+    "id": "databases-02",
+    "unit": "databases",
+    "skill": "modelling",
+    "difficulty": "medium",
+    "question": {
+      "en": "In an ER model, a student can enrol in many courses and a course can have many students. How is this relationship normally implemented in a relational database?"
+    },
+    "options": [
+      {
+        "en": "A separate table holding the keys of both"
+      },
+      {
+        "en": "A course ID column in the Student table"
+      },
+      {
+        "en": "A student ID column in the Course table"
+      },
+      {
+        "en": "A list of course IDs in one Student column"
+      }
+    ],
+    "explanation": {
+      "en": "A many-to-many relationship needs a junction table, e.g. Enrolment(StudentID, CourseID), with a foreign key to each side. One foreign key column can only represent one-to-many, and a list in one column breaks 1NF."
+    }
+  },
+  {
+    "id": "databases-03",
+    "unit": "databases",
+    "skill": "modelling",
+    "difficulty": "easy",
+    "question": {
+      "en": "A relation has 5 attributes and 8 tuples. What are its degree and cardinality?"
+    },
+    "options": [
+      {
+        "en": "Degree 5, cardinality 8"
+      },
+      {
+        "en": "Degree 8, cardinality 5"
+      },
+      {
+        "en": "Degree 5, cardinality 5"
+      },
+      {
+        "en": "Degree 8, cardinality 8"
+      }
+    ],
+    "explanation": {
+      "en": "In the relational model, degree is the number of attributes (columns) and cardinality is the number of tuples (rows), so the degree is 5 and the cardinality is 8."
+    }
+  },
+  {
+    "id": "databases-04",
+    "unit": "databases",
+    "skill": "sql",
+    "difficulty": "easy",
+    "question": {
+      "en": "Which SQL clause filters groups after GROUP BY has been applied, for example to keep only departments with more than 10 employees?"
+    },
+    "options": [
+      {
+        "en": "HAVING"
+      },
+      {
+        "en": "WHERE"
+      },
+      {
+        "en": "ORDER BY"
+      },
+      {
+        "en": "DISTINCT"
+      }
+    ],
+    "explanation": {
+      "en": "WHERE filters individual rows before grouping and cannot use aggregates such as COUNT(*). HAVING filters the groups that GROUP BY produces."
+    }
+  },
+  {
+    "id": "databases-05",
+    "unit": "databases",
+    "skill": "sql",
+    "difficulty": "medium",
+    "question": {
+      "en": "Table Employee(name, dept, salary) holds these rows:\n\n('Abebe', 'IT', 8000)\n('Sara', 'IT', 12000)\n('Kebede', 'HR', 7000)\n('Hana', 'HR', 9000)\n('Tolu', 'Sales', 6000)\n\nWhat does this query return?\n\nSELECT dept, COUNT(*)\nFROM Employee\nWHERE salary > 7000\nGROUP BY dept\nHAVING COUNT(*) >= 2;"
+    },
+    "options": [
+      {
+        "en": "One row: IT, 2"
+      },
+      {
+        "en": "Two rows: IT, 2 and HR, 1"
+      },
+      {
+        "en": "Two rows: IT, 2 and HR, 2"
+      },
+      {
+        "en": "No rows"
+      }
+    ],
+    "explanation": {
+      "en": "WHERE keeps only Abebe, Sara and Hana (Kebede's 7000 is not greater than 7000). Grouping gives IT with 2 rows and HR with 1, and HAVING keeps only IT."
+    }
+  },
+  {
+    "id": "databases-06",
+    "unit": "databases",
+    "skill": "sql",
+    "difficulty": "medium",
+    "question": {
+      "en": "Students(id, name) holds (1, 'Almaz'), (2, 'Bekele'), (3, 'Chaltu').\nEnrolments(student_id, course) holds (1, 'DB'), (1, 'OS'), (3, 'DB').\n\nHow many rows does this query return?\n\nSELECT s.name, e.course\nFROM Students s\nLEFT JOIN Enrolments e ON s.id = e.student_id;"
+    },
+    "options": [
+      {
+        "en": "4"
+      },
+      {
+        "en": "3"
+      },
+      {
+        "en": "9"
+      },
+      {
+        "en": "2"
+      }
+    ],
+    "explanation": {
+      "en": "Almaz matches two enrolments and Chaltu one, and Bekele has none but is still kept, with course NULL, because of the LEFT JOIN: 2 + 1 + 1 = 4 rows. An INNER JOIN would return 3."
+    }
+  },
+  {
+    "id": "databases-07",
+    "unit": "databases",
+    "skill": "sql",
+    "difficulty": "hard",
+    "question": {
+      "en": "Table T has a column bonus with the values 100, NULL, 200, NULL, 300. What does this query return?\n\nSELECT COUNT(bonus), AVG(bonus) FROM T;"
+    },
+    "options": [
+      {
+        "en": "3 and 200"
+      },
+      {
+        "en": "5 and 120"
+      },
+      {
+        "en": "5 and 200"
+      },
+      {
+        "en": "3 and 120"
+      }
+    ],
+    "explanation": {
+      "en": "Aggregate functions on a column skip NULLs: COUNT(bonus) counts 3 values and AVG(bonus) is 600 / 3 = 200. COUNT(*) would count all 5 rows, and treating NULL as 0 would give an average of 120."
+    }
+  },
+  {
+    "id": "databases-08",
+    "unit": "databases",
+    "skill": "normalization",
+    "difficulty": "medium",
+    "question": {
+      "en": "Table Grade(StudentID, CourseID, StudentName, Mark) has the primary key (StudentID, CourseID), all values are atomic, and the dependencies are (StudentID, CourseID) → Mark and StudentID → StudentName. What is the highest normal form it satisfies?"
+    },
+    "options": [
+      {
+        "en": "1NF"
+      },
+      {
+        "en": "2NF"
+      },
+      {
+        "en": "3NF"
+      },
+      {
+        "en": "BCNF"
+      }
+    ],
+    "explanation": {
+      "en": "StudentName depends on only part of the composite key (a partial dependency), which violates 2NF. Since all values are atomic the table is in 1NF, so 1NF is the highest normal form it reaches."
+    }
+  },
+  {
+    "id": "databases-09",
+    "unit": "databases",
+    "skill": "normalization",
+    "difficulty": "hard",
+    "question": {
+      "en": "Employee(EmpID, DeptID, DeptName) has the key EmpID and the dependencies EmpID → DeptID and DeptID → DeptName. Which decomposition brings it to 3NF while being lossless and preserving all dependencies?"
+    },
+    "options": [
+      {
+        "en": "(EmpID, DeptID) and (DeptID, DeptName)"
+      },
+      {
+        "en": "(EmpID, DeptName) and (DeptID, DeptName)"
+      },
+      {
+        "en": "(EmpID, DeptID) and (EmpID, DeptName)"
+      },
+      {
+        "en": "(EmpID) and (DeptID, DeptName)"
+      }
+    ],
+    "explanation": {
+      "en": "DeptName depends on EmpID only through DeptID (a transitive dependency), so it moves to its own table keyed by DeptID, and DeptID stays with EmpID. Splitting into (EmpID, DeptID) and (EmpID, DeptName) is lossless but no longer enforces DeptID → DeptName."
+    }
+  },
+  {
+    "id": "databases-10",
+    "unit": "databases",
+    "skill": "normalization",
+    "difficulty": "easy",
+    "question": {
+      "en": "Which ACID property guarantees that once a transaction has committed, its changes survive a later system crash?"
+    },
+    "options": [
+      {
+        "en": "Durability"
+      },
+      {
+        "en": "Atomicity"
+      },
+      {
+        "en": "Consistency"
+      },
+      {
+        "en": "Isolation"
+      }
+    ],
+    "explanation": {
+      "en": "Durability means committed changes are permanently recorded, for example in the log, and survive failures. Atomicity means a transaction happens completely or not at all."
+    }
+  },
+  {
+    "id": "web-mobile-01",
+    "unit": "web-mobile",
+    "skill": "web",
+    "difficulty": "easy",
+    "question": {
+      "en": "Which HTTP status code tells the browser that the requested resource was not found on the server?"
+    },
+    "options": [
+      {
+        "en": "404"
+      },
+      {
+        "en": "500"
+      },
+      {
+        "en": "301"
+      },
+      {
+        "en": "403"
+      }
+    ],
+    "explanation": {
+      "en": "404 Not Found means the server has nothing at that URL. 500 is an internal server error, 301 a permanent redirect and 403 means access is forbidden."
+    }
+  },
+  {
+    "id": "web-mobile-02",
+    "unit": "web-mobile",
+    "skill": "web",
+    "difficulty": "easy",
+    "question": {
+      "en": "HTTP is a stateless protocol. How does a typical web application remember that a user has logged in as they move between pages?"
+    },
+    "options": [
+      {
+        "en": "It sends a session ID in a cookie with each request"
+      },
+      {
+        "en": "It keeps one TCP connection open for the whole visit"
+      },
+      {
+        "en": "It recognises the user by the IP address of each request"
+      },
+      {
+        "en": "It stores the password in each page's HTML head section"
+      }
+    ],
+    "explanation": {
+      "en": "After login the server creates a session and gives the browser a session ID in a cookie, which the browser sends back with every request. IP addresses are shared and can change, so they cannot identify a logged-in user."
+    }
+  },
+  {
+    "id": "web-mobile-03",
+    "unit": "web-mobile",
+    "skill": "web",
+    "difficulty": "medium",
+    "question": {
+      "en": "Given this CSS, what colour is the text of <p id=\"intro\" class=\"note\">Hello</p>?\n\n#intro { color: red; }\n.note { color: green; }\np { color: blue; }"
+    },
+    "options": [
+      {
+        "en": "Red"
+      },
+      {
+        "en": "Green"
+      },
+      {
+        "en": "Blue"
+      },
+      {
+        "en": "Black"
+      }
+    ],
+    "explanation": {
+      "en": "When rules conflict, the more specific selector wins whatever its position: an id selector beats a class selector, which beats a type selector. Source order only decides between rules of equal specificity."
+    }
+  },
+  {
+    "id": "web-mobile-04",
+    "unit": "web-mobile",
+    "skill": "web",
+    "difficulty": "hard",
+    "question": {
+      "en": "What does this JavaScript statement print?\n\nconsole.log(\"5\" + 3 - 1);"
+    },
+    "options": [
+      {
+        "en": "52"
+      },
+      {
+        "en": "7"
+      },
+      {
+        "en": "531"
+      },
+      {
+        "en": "NaN"
+      }
+    ],
+    "explanation": {
+      "en": "Evaluation goes left to right: \"5\" + 3 is string concatenation, giving \"53\". Then \"53\" - 1 converts the string to a number, because - only works on numbers, giving 52."
+    }
+  },
+  {
+    "id": "web-mobile-05",
+    "unit": "web-mobile",
+    "skill": "mobile",
+    "difficulty": "easy",
+    "question": {
+      "en": "In Android, which app component represents a single screen with a user interface?"
+    },
+    "options": [
+      {
+        "en": "Activity"
+      },
+      {
+        "en": "Service"
+      },
+      {
+        "en": "Broadcast receiver"
+      },
+      {
+        "en": "Content provider"
+      }
+    ],
+    "explanation": {
+      "en": "An Activity is a screen the user interacts with. A Service does work in the background without a UI, a broadcast receiver reacts to system-wide events, and a content provider shares data between apps."
+    }
+  },
+  {
+    "id": "web-mobile-06",
+    "unit": "web-mobile",
+    "skill": "mobile",
+    "difficulty": "medium",
+    "question": {
+      "en": "When an Android activity is launched for the first time, in what order are its lifecycle callbacks called?"
+    },
+    "options": [
+      {
+        "en": "onCreate(), onStart(), onResume()"
+      },
+      {
+        "en": "onStart(), onCreate(), onResume()"
+      },
+      {
+        "en": "onCreate(), onResume(), onStart()"
+      },
+      {
+        "en": "onResume(), onStart(), onCreate()"
+      }
+    ],
+    "explanation": {
+      "en": "onCreate() sets the activity up, onStart() makes it visible, and onResume() brings it to the foreground so the user can interact with it."
+    }
+  },
+  {
+    "id": "web-mobile-07",
+    "unit": "web-mobile",
+    "skill": "mobile",
+    "difficulty": "medium",
+    "question": {
+      "en": "An Android app must download a large file when the user taps a button. Where should the download code run?"
+    },
+    "options": [
+      {
+        "en": "On a background thread that posts the result back to the UI"
+      },
+      {
+        "en": "Directly in the button's click listener"
+      },
+      {
+        "en": "In onCreate(), before the screen is drawn"
+      },
+      {
+        "en": "In onResume(), each time the screen appears"
+      }
+    ],
+    "explanation": {
+      "en": "Click listeners, onCreate() and onResume() all run on the main (UI) thread, which draws the screen and handles input. Long network work there freezes the app and can cause an \"Application Not Responding\" error; Android even blocks network calls on it. The download belongs on a background thread that posts its result back to the UI."
+    }
+  },
+  {
+    "id": "web-mobile-08",
+    "unit": "web-mobile",
+    "skill": "hci",
+    "difficulty": "medium",
+    "question": {
+      "en": "According to Fitts's law, the time a user needs to point at an on-screen target depends mainly on:"
+    },
+    "options": [
+      {
+        "en": "The target's distance and size"
+      },
+      {
+        "en": "The target's colour and contrast"
+      },
+      {
+        "en": "The number of choices on screen"
+      },
+      {
+        "en": "The user's typing speed"
+      }
+    ],
+    "explanation": {
+      "en": "Fitts's law predicts pointing time from the distance to the target and the target's width: big, close targets are faster to hit. The number of choices affects decision time, which is Hick's law."
+    }
+  },
+  {
+    "id": "web-mobile-09",
+    "unit": "web-mobile",
+    "skill": "hci",
+    "difficulty": "medium",
+    "question": {
+      "en": "A file upload takes 30 seconds, and the app shows nothing while it runs, so users are unsure whether it is working. Which of Nielsen's usability heuristics does this mainly violate?"
+    },
+    "options": [
+      {
+        "en": "Visibility of system status"
+      },
+      {
+        "en": "Consistency and standards"
+      },
+      {
+        "en": "Recognition rather than recall"
+      },
+      {
+        "en": "Aesthetic and minimalist design"
+      }
+    ],
+    "explanation": {
+      "en": "The system should always keep users informed about what is going on through timely feedback, such as a progress bar. Nothing here is inconsistent or depends on users remembering information."
+    }
+  },
+  {
+    "id": "web-mobile-10",
+    "unit": "web-mobile",
+    "skill": "hci",
+    "difficulty": "easy",
+    "question": {
+      "en": "Which evaluation method has usability experts inspect an interface against a set of recognised usability principles, without involving real users?"
+    },
+    "options": [
+      {
+        "en": "Heuristic evaluation"
+      },
+      {
+        "en": "Think-aloud user testing"
+      },
+      {
+        "en": "Contextual inquiry"
+      },
+      {
+        "en": "A/B testing"
+      }
+    ],
+    "explanation": {
+      "en": "In a heuristic evaluation a few evaluators judge the interface against principles such as Nielsen's heuristics. Think-aloud testing, contextual inquiry and A/B testing all observe or measure real users."
+    }
+  },
+  {
+    "id": "networks-01",
+    "unit": "networks",
+    "skill": "protocols",
+    "difficulty": "easy",
+    "question": {
+      "en": "At which layer of the OSI model does a router mainly operate?"
+    },
+    "options": [
+      {
+        "en": "Network layer"
+      },
+      {
+        "en": "Data link layer"
+      },
+      {
+        "en": "Transport layer"
+      },
+      {
+        "en": "Physical layer"
+      }
+    ],
+    "explanation": {
+      "en": "Routers forward packets between networks using logical (IP) addresses, which is the job of layer 3, the network layer. Switches work mainly at the data link layer, using MAC addresses."
+    }
+  },
+  {
+    "id": "networks-02",
+    "unit": "networks",
+    "skill": "protocols",
+    "difficulty": "medium",
+    "question": {
+      "en": "A live video-call app needs low delay and can tolerate a few lost packets. Which transport protocol suits it better?"
+    },
+    "options": [
+      {
+        "en": "UDP, since it does not wait to resend lost data"
+      },
+      {
+        "en": "TCP, since it delivers every packet in order"
+      },
+      {
+        "en": "UDP, since it guarantees delivery of each packet"
+      },
+      {
+        "en": "TCP, since its header is smaller than UDP's"
+      }
+    ],
+    "explanation": {
+      "en": "UDP sends datagrams without connection setup or retransmission, so a lost packet never holds up newer ones, which suits real-time media. TCP's retransmission and in-order delivery add delay, and UDP does not guarantee delivery."
+    }
+  },
+  {
+    "id": "networks-03",
+    "unit": "networks",
+    "skill": "protocols",
+    "difficulty": "easy",
+    "question": {
+      "en": "What is the correct order of segments in the TCP three-way handshake that opens a connection?"
+    },
+    "options": [
+      {
+        "en": "SYN, SYN-ACK, ACK"
+      },
+      {
+        "en": "SYN, ACK, FIN"
+      },
+      {
+        "en": "ACK, SYN, SYN-ACK"
+      },
+      {
+        "en": "SYN, SYN-ACK, FIN"
+      }
+    ],
+    "explanation": {
+      "en": "The client sends SYN, the server replies with SYN-ACK, and the client confirms with ACK; then data can flow. FIN is used to close a connection, not to open one."
+    }
+  },
+  {
+    "id": "networks-04",
+    "unit": "networks",
+    "skill": "addressing",
+    "difficulty": "medium",
+    "question": {
+      "en": "How many usable host addresses does an IPv4 subnet with a /26 prefix provide?"
+    },
+    "options": [
+      {
+        "en": "62"
+      },
+      {
+        "en": "64"
+      },
+      {
+        "en": "30"
+      },
+      {
+        "en": "126"
+      }
+    ],
+    "explanation": {
+      "en": "A /26 leaves 32 - 26 = 6 host bits, giving 2^6 = 64 addresses. The network address and the broadcast address cannot be given to hosts, so 62 are usable."
+    }
+  },
+  {
+    "id": "networks-05",
+    "unit": "networks",
+    "skill": "addressing",
+    "difficulty": "hard",
+    "question": {
+      "en": "What is the broadcast address of the subnet that contains the host 192.168.10.77/27?"
+    },
+    "options": [
+      {
+        "en": "192.168.10.95"
+      },
+      {
+        "en": "192.168.10.64"
+      },
+      {
+        "en": "192.168.10.127"
+      },
+      {
+        "en": "192.168.10.255"
+      }
+    ],
+    "explanation": {
+      "en": "A /27 subnet has blocks of 32 addresses: .0, .32, .64, .96 and so on. Host .77 lies in the .64 block (.64 to .95), so .64 is the network address and .95 is the broadcast address."
+    }
+  },
+  {
+    "id": "networks-06",
+    "unit": "networks",
+    "skill": "addressing",
+    "difficulty": "medium",
+    "question": {
+      "en": "Which of these IPv4 addresses is a private address (RFC 1918) that is not routed on the public Internet?"
+    },
+    "options": [
+      {
+        "en": "172.20.5.9"
+      },
+      {
+        "en": "172.32.5.9"
+      },
+      {
+        "en": "8.8.8.8"
+      },
+      {
+        "en": "193.168.1.10"
+      }
+    ],
+    "explanation": {
+      "en": "The private ranges are 10.0.0.0/8, 172.16.0.0/12 (172.16.0.0 to 172.31.255.255) and 192.168.0.0/16. 172.20.5.9 is inside 172.16.0.0/12, while 172.32.5.9 is just outside it and 193.168.1.10 is not 192.168."
+    }
+  },
+  {
+    "id": "networks-07",
+    "unit": "networks",
+    "skill": "security",
+    "difficulty": "easy",
+    "question": {
+      "en": "In information security, what does the CIA triad stand for?"
+    },
+    "options": [
+      {
+        "en": "Confidentiality, integrity, availability"
+      },
+      {
+        "en": "Confidentiality, identity, authorisation"
+      },
+      {
+        "en": "Control, integrity, authentication"
+      },
+      {
+        "en": "Cryptography, inspection, access"
+      }
+    ],
+    "explanation": {
+      "en": "The CIA triad's three goals are confidentiality (only authorised people can read data), integrity (data is not changed improperly) and availability (systems and data are there when needed)."
+    }
+  },
+  {
+    "id": "networks-08",
+    "unit": "networks",
+    "skill": "security",
+    "difficulty": "medium",
+    "question": {
+      "en": "A login page builds its SQL query by joining the username and password typed by the user into the query string. What is the most effective defence against SQL injection here?"
+    },
+    "options": [
+      {
+        "en": "Use prepared (parameterised) statements"
+      },
+      {
+        "en": "Hash all passwords before storing them"
+      },
+      {
+        "en": "Show only a generic error message on failure"
+      },
+      {
+        "en": "Limit the password field to 20 characters"
+      }
+    ],
+    "explanation": {
+      "en": "Prepared statements send user input as data, never as part of the SQL code, so input like ' OR '1'='1 cannot change the query. Hashing passwords and hiding error details are good practice but do not stop injection."
+    }
+  },
+  {
+    "id": "networks-09",
+    "unit": "networks",
+    "skill": "security",
+    "difficulty": "hard",
+    "question": {
+      "en": "Alice wants Bob to be able to verify that a message really came from her and was not changed. Using public-key cryptography, she creates a digital signature with:"
+    },
+    "options": [
+      {
+        "en": "Her own private key"
+      },
+      {
+        "en": "Her own public key"
+      },
+      {
+        "en": "Bob's public key"
+      },
+      {
+        "en": "Bob's private key"
+      }
+    ],
+    "explanation": {
+      "en": "Alice signs (a hash of) the message with her private key, which only she has, and anyone, including Bob, verifies it with her public key. Encrypting with Bob's public key gives confidentiality, not proof of who sent the message."
+    }
+  },
+  {
+    "id": "se-design-01",
+    "unit": "se-design",
+    "skill": "process-models",
+    "difficulty": "easy",
+    "question": {
+      "en": "Which software process model completes each phase (requirements, design, implementation, testing) fully, in a fixed sequence, before the next phase begins?"
+    },
+    "options": [
+      {
+        "en": "Waterfall model"
+      },
+      {
+        "en": "Spiral model"
+      },
+      {
+        "en": "Incremental model"
+      },
+      {
+        "en": "Prototyping model"
+      }
+    ],
+    "explanation": {
+      "en": "The waterfall model is a linear sequence of phases, each signed off before the next starts. The spiral, incremental and prototyping models all repeat cycles of work."
+    }
+  },
+  {
+    "id": "se-design-02",
+    "unit": "se-design",
+    "skill": "process-models",
+    "difficulty": "medium",
+    "question": {
+      "en": "A large project uses new, unproven technology, and the team wants to identify and reduce risks explicitly in every cycle of development. Which process model fits best?"
+    },
+    "options": [
+      {
+        "en": "Spiral model"
+      },
+      {
+        "en": "Waterfall model"
+      },
+      {
+        "en": "V-model"
+      },
+      {
+        "en": "Code-and-fix model"
+      }
+    ],
+    "explanation": {
+      "en": "Boehm's spiral model is risk-driven: every loop includes a risk analysis step, and prototypes are used to resolve risks before committing to them. Waterfall and the V-model assume requirements and technology are well understood up front."
+    }
+  },
+  {
+    "id": "se-design-03",
+    "unit": "se-design",
+    "skill": "process-models",
+    "difficulty": "medium",
+    "question": {
+      "en": "In the middle of a Scrum sprint, a stakeholder asks a developer to add a new feature to the work in progress. According to Scrum, what should happen?"
+    },
+    "options": [
+      {
+        "en": "The Product Owner weighs it for the product backlog"
+      },
+      {
+        "en": "The developer adds it to the current sprint backlog"
+      },
+      {
+        "en": "The Scrum Master approves it and extends the sprint"
+      },
+      {
+        "en": "The team cancels the sprint and plans a new one"
+      }
+    ],
+    "explanation": {
+      "en": "Only the Product Owner manages and orders the product backlog, so new requests go to them and are normally planned into a later sprint. Sprints have a fixed length and are not extended to fit new scope."
+    }
+  },
+  {
+    "id": "se-design-04",
+    "unit": "se-design",
+    "skill": "requirements",
+    "difficulty": "easy",
+    "question": {
+      "en": "\"The system shall return search results within 2 seconds for 95% of queries\" is an example of what kind of requirement?"
+    },
+    "options": [
+      {
+        "en": "A non-functional requirement"
+      },
+      {
+        "en": "A functional requirement"
+      },
+      {
+        "en": "A use case scenario"
+      },
+      {
+        "en": "A design decision"
+      }
+    ],
+    "explanation": {
+      "en": "It constrains how well the system performs (its response time) rather than what it does, so it is a non-functional (performance) requirement. A functional requirement would be something like \"the system shall let users search by author\"."
+    }
+  },
+  {
+    "id": "se-design-05",
+    "unit": "se-design",
+    "skill": "requirements",
+    "difficulty": "medium",
+    "question": {
+      "en": "Which of these is the best-written requirement, in the sense that a test can verify it?"
+    },
+    "options": [
+      {
+        "en": "Lock an account after 3 failed login attempts"
+      },
+      {
+        "en": "Make the login page user-friendly and simple"
+      },
+      {
+        "en": "Keep user accounts very secure from attackers"
+      },
+      {
+        "en": "Respond quickly even during busy periods"
+      }
+    ],
+    "explanation": {
+      "en": "Only the first states a measurable condition that a tester can check with a clear pass or fail. Words like user-friendly, very secure and quickly are vague unless they are quantified."
+    }
+  },
+  {
+    "id": "se-design-06",
+    "unit": "se-design",
+    "skill": "requirements",
+    "difficulty": "medium",
+    "question": {
+      "en": "In an ATM use case diagram, \"Withdraw cash\" and \"Transfer funds\" both always require \"Authenticate customer\". Which relationship should link them to \"Authenticate customer\"?"
+    },
+    "options": [
+      {
+        "en": "«include»"
+      },
+      {
+        "en": "«extend»"
+      },
+      {
+        "en": "Generalization"
+      },
+      {
+        "en": "Association"
+      }
+    ],
+    "explanation": {
+      "en": "«include» is used when a use case always incorporates the behaviour of another, shared use case. «extend» is for optional or conditional behaviour that is added to a base use case only in some situations."
+    }
+  },
+  {
+    "id": "se-design-07",
+    "unit": "se-design",
+    "skill": "design-uml",
+    "difficulty": "easy",
+    "question": {
+      "en": "Which UML diagram shows how objects interact by exchanging messages in time order?"
+    },
+    "options": [
+      {
+        "en": "Sequence diagram"
+      },
+      {
+        "en": "Class diagram"
+      },
+      {
+        "en": "Deployment diagram"
+      },
+      {
+        "en": "Use case diagram"
+      }
+    ],
+    "explanation": {
+      "en": "A sequence diagram has a lifeline for each object and arrows for messages, ordered from top to bottom in time. A class diagram shows static structure, not interactions."
+    }
+  },
+  {
+    "id": "se-design-08",
+    "unit": "se-design",
+    "skill": "design-uml",
+    "difficulty": "hard",
+    "question": {
+      "en": "Module A calls module B and passes a flag that tells B which of its internal branches of logic to execute. What type of coupling is this?"
+    },
+    "options": [
+      {
+        "en": "Control coupling"
+      },
+      {
+        "en": "Data coupling"
+      },
+      {
+        "en": "Stamp coupling"
+      },
+      {
+        "en": "Common coupling"
+      }
+    ],
+    "explanation": {
+      "en": "Passing a flag that steers the other module's logic is control coupling, which makes A depend on how B works inside. Data coupling, the loosest kind, passes only the simple data B needs; common coupling shares global data."
+    }
+  },
+  {
+    "id": "se-design-09",
+    "unit": "se-design",
+    "skill": "design-uml",
+    "difficulty": "medium",
+    "question": {
+      "en": "A House is made up of Rooms, and a Room cannot exist without its House: when the house is deleted, its rooms are deleted too. Which UML class relationship models this?"
+    },
+    "options": [
+      {
+        "en": "Composition"
+      },
+      {
+        "en": "Aggregation"
+      },
+      {
+        "en": "Generalization"
+      },
+      {
+        "en": "Dependency"
+      }
+    ],
+    "explanation": {
+      "en": "Composition (a filled diamond) is a strong whole-part relationship in which the parts' lifetime is tied to the whole. Aggregation (a hollow diamond) is a weaker whole-part link in which the parts can exist on their own."
+    }
+  },
+  {
+    "id": "se-design-10",
+    "unit": "se-design",
+    "skill": "design-uml",
+    "difficulty": "medium",
+    "question": {
+      "en": "Several screens of an app must update automatically whenever a data source changes, and the data source should not depend on the screens' concrete classes. Which design pattern fits?"
+    },
+    "options": [
+      {
+        "en": "Observer"
+      },
+      {
+        "en": "Singleton"
+      },
+      {
+        "en": "Adapter"
+      },
+      {
+        "en": "Factory Method"
+      }
+    ],
+    "explanation": {
+      "en": "In the Observer pattern, observers register with a subject, which notifies them through a common interface when its state changes. Singleton limits a class to one instance, and Adapter converts one interface into another."
+    }
+  },
+  {
+    "id": "testing-pm-01",
+    "unit": "testing-pm",
+    "skill": "test-design",
+    "difficulty": "easy",
+    "question": {
+      "en": "Designing test cases only from a module's specification, without looking at its source code, is called:"
+    },
+    "options": [
+      {
+        "en": "Black-box testing"
+      },
+      {
+        "en": "White-box testing"
+      },
+      {
+        "en": "Path testing"
+      },
+      {
+        "en": "Mutation testing"
+      }
+    ],
+    "explanation": {
+      "en": "Black-box (functional) testing treats the module as a box you cannot see into and checks outputs against expected results for given inputs. White-box and path testing are based on the code's internal structure, and mutation testing changes the code itself."
+    }
+  },
+  {
+    "id": "testing-pm-02",
+    "unit": "testing-pm",
+    "skill": "test-design",
+    "difficulty": "medium",
+    "question": {
+      "en": "An input field accepts whole-number ages from 18 to 60 inclusive. Using boundary value analysis, which set of test values is the best choice?"
+    },
+    "options": [
+      {
+        "en": "17, 18, 60, 61"
+      },
+      {
+        "en": "18, 39, 60"
+      },
+      {
+        "en": "0, 18, 60, 100"
+      },
+      {
+        "en": "19, 30, 45, 59"
+      }
+    ],
+    "explanation": {
+      "en": "Boundary value analysis tests values just inside and just outside each boundary, where off-by-one errors usually hide: 17 and 18 at the lower edge, 60 and 61 at the upper edge. No other set has the values on both sides of each edge: 18, 39, 60 has no invalid value, 0 and 100 are too far from the edges to catch an off-by-one error, and 19 to 59 are all inside the range."
+    }
+  },
+  {
+    "id": "testing-pm-03",
+    "unit": "testing-pm",
+    "skill": "test-design",
+    "difficulty": "medium",
+    "question": {
+      "en": "A quantity field accepts only whole numbers; nothing else can be typed into it. Orders of 1-9 items get no discount, 10-49 items get 5% and 50-99 items get 10%; any other quantity is rejected. Using equivalence partitioning, how many partitions (valid and invalid) are there?"
+    },
+    "options": [
+      {
+        "en": "5"
+      },
+      {
+        "en": "3"
+      },
+      {
+        "en": "4"
+      },
+      {
+        "en": "6"
+      }
+    ],
+    "explanation": {
+      "en": "There are three valid partitions (1-9, 10-49, 50-99) and two invalid ones (less than 1, and more than 99), giving 5. Forgetting the invalid partitions gives 3. Non-numeric input needs no partition of its own here, because the field cannot receive it."
+    }
+  },
+  {
+    "id": "testing-pm-04",
+    "unit": "testing-pm",
+    "skill": "test-design",
+    "difficulty": "hard",
+    "question": {
+      "en": "What is the cyclomatic complexity V(G) of this function?\n\nint f(int a, int b) {\n    int r = 0;\n    if (a > 0)\n        r = a;\n    while (b > 0) {\n        if (b % 2 == 0)\n            r += b;\n        b--;\n    }\n    return r;\n}"
+    },
+    "options": [
+      {
+        "en": "4"
+      },
+      {
+        "en": "3"
+      },
+      {
+        "en": "5"
+      },
+      {
+        "en": "2"
+      }
+    ],
+    "explanation": {
+      "en": "For structured code, V(G) is the number of simple decisions plus 1. There are three decisions (the first if, the while and the inner if), so V(G) = 4, which is also the number of independent paths a basis-path test set must cover."
+    }
+  },
+  {
+    "id": "testing-pm-05",
+    "unit": "testing-pm",
+    "skill": "quality",
+    "difficulty": "easy",
+    "question": {
+      "en": "Which level of testing checks that separately tested modules work correctly together through their interfaces?"
+    },
+    "options": [
+      {
+        "en": "Integration testing"
+      },
+      {
+        "en": "Unit testing"
+      },
+      {
+        "en": "Acceptance testing"
+      },
+      {
+        "en": "Alpha testing"
+      }
+    ],
+    "explanation": {
+      "en": "Integration testing combines units and tests the interfaces and interactions between them. Unit testing checks each module on its own, and acceptance and alpha testing check the whole system from the user's point of view."
+    }
+  },
+  {
+    "id": "testing-pm-06",
+    "unit": "testing-pm",
+    "skill": "quality",
+    "difficulty": "medium",
+    "question": {
+      "en": "Barry Boehm summarised software validation with which question?"
+    },
+    "options": [
+      {
+        "en": "Are we building the right product?"
+      },
+      {
+        "en": "Are we building the product right?"
+      },
+      {
+        "en": "Is the code free of all defects?"
+      },
+      {
+        "en": "Is the product within its budget?"
+      }
+    ],
+    "explanation": {
+      "en": "Validation asks whether the software meets the customer's real needs, that is, whether it is the right product. \"Are we building the product right?\" is verification: checking that the software conforms to its specification."
+    }
+  },
+  {
+    "id": "testing-pm-07",
+    "unit": "testing-pm",
+    "skill": "quality",
+    "difficulty": "easy",
+    "question": {
+      "en": "After a bug in the payment module is fixed, the team reruns earlier test cases to make sure features that used to work have not been broken. What is this called?"
+    },
+    "options": [
+      {
+        "en": "Regression testing"
+      },
+      {
+        "en": "Smoke testing"
+      },
+      {
+        "en": "Stress testing"
+      },
+      {
+        "en": "Acceptance testing"
+      }
+    ],
+    "explanation": {
+      "en": "Regression testing re-executes existing tests after a change to catch new faults introduced into code that used to work. Stress testing checks behaviour under extreme load, and a smoke test is only a quick check that a build basically runs."
+    }
+  },
+  {
+    "id": "testing-pm-08",
+    "unit": "testing-pm",
+    "skill": "project-management",
+    "difficulty": "hard",
+    "question": {
+      "en": "A project has these activities:\n\nA: 3 days, no predecessor\nB: 4 days, after A\nC: 2 days, after A\nD: 5 days, after C\nE: 1 day, after B and D\n\nWhat are the critical path and the project's minimum duration?"
+    },
+    "options": [
+      {
+        "en": "A-C-D-E, 11 days"
+      },
+      {
+        "en": "A-B-E, 8 days"
+      },
+      {
+        "en": "A-C-D-E, 10 days"
+      },
+      {
+        "en": "A-B-D-E, 13 days"
+      }
+    ],
+    "explanation": {
+      "en": "Path A-B-E takes 3 + 4 + 1 = 8 days and A-C-D-E takes 3 + 2 + 5 + 1 = 11 days. The critical path is the longest path, so the project needs at least 11 days, and B has 3 days of slack."
+    }
+  },
+  {
+    "id": "testing-pm-09",
+    "unit": "testing-pm",
+    "skill": "project-management",
+    "difficulty": "medium",
+    "question": {
+      "en": "A key developer may leave in the middle of a project. The manager makes sure a second developer also learns that part of the system and that its documentation is kept up to date. Which risk strategy is this?"
+    },
+    "options": [
+      {
+        "en": "Risk mitigation"
+      },
+      {
+        "en": "Risk avoidance"
+      },
+      {
+        "en": "Risk transfer"
+      },
+      {
+        "en": "Risk acceptance"
+      }
+    ],
+    "explanation": {
+      "en": "Mitigation reduces the likelihood or impact of a risk that remains possible; here cross-training reduces the impact of losing the developer. Avoidance would remove the risk entirely, and transfer would shift it to a third party, for example through a contract or insurance."
+    }
+  },
+  {
+    "id": "testing-pm-10",
+    "unit": "testing-pm",
+    "skill": "project-management",
+    "difficulty": "hard",
+    "question": {
+      "en": "At a status review, a project's planned value (PV) is 100,000 birr, its earned value (EV) is 80,000 birr and its actual cost (AC) is 90,000 birr. What is the project's status?"
+    },
+    "options": [
+      {
+        "en": "Behind schedule and over budget"
+      },
+      {
+        "en": "Ahead of schedule and under budget"
+      },
+      {
+        "en": "Behind schedule but under budget"
+      },
+      {
+        "en": "Ahead of schedule but over budget"
+      }
+    ],
+    "explanation": {
+      "en": "SPI = EV / PV = 0.8, which is below 1, so the project is behind schedule. CPI = EV / AC ≈ 0.89, also below 1, so the work done has cost more than it was worth in the plan: the project is over budget."
+    }
+  },
+  {
+    "id": "systems-01",
+    "unit": "systems",
+    "skill": "processes",
+    "difficulty": "easy",
+    "question": {
+      "en": "Which of these is one of the four necessary conditions for a deadlock (the Coffman conditions)?"
+    },
+    "options": [
+      {
+        "en": "Circular wait"
+      },
+      {
+        "en": "Preemption of resources"
+      },
+      {
+        "en": "Starvation"
+      },
+      {
+        "en": "Thrashing"
+      }
+    ],
+    "explanation": {
+      "en": "Deadlock needs mutual exclusion, hold and wait, no preemption and circular wait at the same time. Allowing preemption actually prevents deadlock, and starvation and thrashing are different problems."
+    }
+  },
+  {
+    "id": "systems-02",
+    "unit": "systems",
+    "skill": "processes",
+    "difficulty": "hard",
+    "question": {
+      "en": "Four processes arrive at time 0 in the order P1, P2, P3, P4 with CPU burst times of 6, 8, 7 and 3 ms. Using non-preemptive Shortest Job First (SJF) scheduling, what is the average waiting time?"
+    },
+    "options": [
+      {
+        "en": "7 ms"
+      },
+      {
+        "en": "10.25 ms"
+      },
+      {
+        "en": "13 ms"
+      },
+      {
+        "en": "6 ms"
+      }
+    ],
+    "explanation": {
+      "en": "SJF runs P4 (3), P1 (6), P3 (7), then P2 (8). Their waiting times are 0, 3, 9 and 16 ms, which average 28 / 4 = 7 ms. FCFS order would give 10.25 ms, and 13 ms is the SJF average turnaround time."
+    }
+  },
+  {
+    "id": "systems-03",
+    "unit": "systems",
+    "skill": "processes",
+    "difficulty": "medium",
+    "question": {
+      "en": "Processes P1, P2 and P3 arrive at time 0 in that order with burst times of 10, 4 and 3 ms. Using Round Robin scheduling with a time quantum of 4 ms, at what time does P3 finish?"
+    },
+    "options": [
+      {
+        "en": "11 ms"
+      },
+      {
+        "en": "17 ms"
+      },
+      {
+        "en": "15 ms"
+      },
+      {
+        "en": "7 ms"
+      }
+    ],
+    "explanation": {
+      "en": "P1 runs from 0 to 4 (6 ms left), P2 runs from 4 to 8 and finishes, then P3 runs from 8 to 11 and finishes; P1 completes at 17 ms. Under FCFS, P3 would finish at 17 ms."
+    }
+  },
+  {
+    "id": "systems-04",
+    "unit": "systems",
+    "skill": "processes",
+    "difficulty": "medium",
+    "question": {
+      "en": "Two threads belong to the same process. What do they share?"
+    },
+    "options": [
+      {
+        "en": "The process's code, data and open files"
+      },
+      {
+        "en": "Their stacks and program counters"
+      },
+      {
+        "en": "Nothing; each has a private address space"
+      },
+      {
+        "en": "Only their CPU register contents"
+      }
+    ],
+    "explanation": {
+      "en": "Threads of one process share its address space (code, global data and heap) and resources such as open files, but each thread has its own stack, registers and program counter. Separate address spaces belong to separate processes."
+    }
+  },
+  {
+    "id": "systems-05",
+    "unit": "systems",
+    "skill": "memory",
+    "difficulty": "hard",
+    "question": {
+      "en": "A system has 3 page frames, initially empty, and uses FIFO page replacement. How many page faults occur for this reference string?\n\n1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5"
+    },
+    "options": [
+      {
+        "en": "9"
+      },
+      {
+        "en": "10"
+      },
+      {
+        "en": "12"
+      },
+      {
+        "en": "7"
+      }
+    ],
+    "explanation": {
+      "en": "With FIFO, references 1, 2, 3, 4, 1, 2 and 5 all fault, the next 1 and 2 are hits, 3 and 4 fault, and the final 5 is a hit: 9 faults. With 4 frames FIFO gives 10 faults on this string, the classic example of Belady's anomaly."
+    }
+  },
+  {
+    "id": "systems-06",
+    "unit": "systems",
+    "skill": "memory",
+    "difficulty": "medium",
+    "question": {
+      "en": "A paging system uses a page size of 1 KB (1024 bytes). Which page number and offset correspond to logical address 3100?"
+    },
+    "options": [
+      {
+        "en": "Page 3, offset 28"
+      },
+      {
+        "en": "Page 2, offset 1052"
+      },
+      {
+        "en": "Page 4, offset 28"
+      },
+      {
+        "en": "Page 31, offset 0"
+      }
+    ],
+    "explanation": {
+      "en": "Page number = 3100 div 1024 = 3, and offset = 3100 mod 1024 = 28. An offset can never be 1024 or more, so page 2 with offset 1052 is impossible."
+    }
+  },
+  {
+    "id": "systems-07",
+    "unit": "systems",
+    "skill": "memory",
+    "difficulty": "easy",
+    "question": {
+      "en": "What is the decimal value of the unsigned binary number 101101?"
+    },
+    "options": [
+      {
+        "en": "45"
+      },
+      {
+        "en": "43"
+      },
+      {
+        "en": "53"
+      },
+      {
+        "en": "41"
+      }
+    ],
+    "explanation": {
+      "en": "Adding the place values (powers of two) of the 1 bits gives 32 + 8 + 4 + 1 = 45."
+    }
+  },
+  {
+    "id": "systems-08",
+    "unit": "systems",
+    "skill": "memory",
+    "difficulty": "medium",
+    "question": {
+      "en": "What is the 8-bit two's complement representation of -5?"
+    },
+    "options": [
+      {
+        "en": "11111011"
+      },
+      {
+        "en": "10000101"
+      },
+      {
+        "en": "11111010"
+      },
+      {
+        "en": "00000101"
+      }
+    ],
+    "explanation": {
+      "en": "Write +5 as 00000101, invert every bit to get 11111010 (the one's complement), then add 1 to get 11111011. 10000101 is the sign-magnitude form, not two's complement."
+    }
+  },
+  {
+    "id": "systems-09",
+    "unit": "systems",
+    "skill": "ai",
+    "difficulty": "medium",
+    "question": {
+      "en": "Which uninformed search strategy always finds the shallowest goal first, but needs memory that grows exponentially with the depth of the search?"
+    },
+    "options": [
+      {
+        "en": "Breadth-first search"
+      },
+      {
+        "en": "Depth-first search"
+      },
+      {
+        "en": "Hill-climbing search"
+      },
+      {
+        "en": "Greedy best-first search"
+      }
+    ],
+    "explanation": {
+      "en": "Breadth-first search expands every node at one depth before the next, so it finds the shallowest goal, but it has to keep the whole frontier in memory. Depth-first search uses little memory but can miss shallow goals, and hill climbing and greedy search are informed (heuristic) methods."
+    }
+  },
+  {
+    "id": "systems-10",
+    "unit": "systems",
+    "skill": "ai",
+    "difficulty": "easy",
+    "question": {
+      "en": "A model is trained on emails already labelled \"spam\" or \"not spam\" so that it can classify new emails. What kind of machine learning is this?"
+    },
+    "options": [
+      {
+        "en": "Supervised learning"
+      },
+      {
+        "en": "Unsupervised learning"
+      },
+      {
+        "en": "Reinforcement learning"
+      },
+      {
+        "en": "Association rule mining"
+      }
+    ],
+    "explanation": {
+      "en": "Learning from examples that come with the correct labels is supervised learning, here a classification task. Unsupervised learning finds structure in unlabelled data, and reinforcement learning learns from rewards."
+    }
+  },
+  {
+    "id": "systems-11",
+    "unit": "systems",
+    "skill": "ai",
+    "difficulty": "hard",
+    "question": {
+      "en": "Which property of the heuristic h(n) guarantees that A* tree search returns an optimal (least-cost) solution?"
+    },
+    "options": [
+      {
+        "en": "It never overestimates the true remaining cost"
+      },
+      {
+        "en": "It never underestimates the true remaining cost"
+      },
+      {
+        "en": "It is always larger than the path cost g(n)"
+      },
+      {
+        "en": "It decreases by exactly one at every step"
+      }
+    ],
+    "explanation": {
+      "en": "A heuristic that never overestimates the real cost to reach the goal is called admissible, and with it A* tree search is optimal. A heuristic that overestimates can make A* skip the cheapest path."
+    }
+  }
+]

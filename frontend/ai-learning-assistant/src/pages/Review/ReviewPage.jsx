@@ -10,6 +10,8 @@ import { formatInterval, timeAgo } from "../../lib/format";
 import { celebrate } from "../../lib/celebrate";
 import { cn } from "../../lib/cn";
 import { Badge, Button, Card, EmptyState, ErrorState, PageHeader, Progress, Skeleton } from "../../components/ui";
+import { QuestionImage } from "../../components/prep/RoadSign";
+import QuestionText from "../../components/quizzes/QuestionText";
 
 const STATE_KEYS = ["new", "learning", "review", "relearning"];
 const STATE_TONE = ["info", "warning", "success", "warning"];
@@ -272,12 +274,15 @@ const ReviewPage = () => {
           {current.documentTitle && <span className="truncate">{current.documentTitle}</span>}
         </div>
         <p className="text-xs font-medium uppercase tracking-wide text-subtle">{t("question")}</p>
-        <p className="mt-2 text-lg font-medium leading-relaxed text-fg sm:text-xl">{current.question}</p>
+        {current.image && <QuestionImage name={current.image} size={120} className="mt-3 py-4" />}
+        <p className="mt-2 text-lg font-medium leading-relaxed text-fg sm:text-xl">
+          <QuestionText text={current.question} />
+        </p>
 
         {revealed ? (
           <div className="mt-6 border-t border-border pt-6 animate-in fade-in-0 slide-in-from-bottom-1 duration-200">
             <p className="text-xs font-medium uppercase tracking-wide text-subtle">{t("answer")}</p>
-            <p className="mt-2 text-base leading-relaxed text-fg">{current.answer}</p>
+            <p className="mt-2 whitespace-pre-line text-base leading-relaxed text-fg">{current.answer}</p>
           </div>
         ) : (
           <div className="mt-auto pt-8">

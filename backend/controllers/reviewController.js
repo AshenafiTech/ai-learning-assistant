@@ -51,6 +51,7 @@ const publicCard = (card, deck, intervals) => ({
     documentTitle: deck.documentId?.title || null,
     question: card.question,
     answer: card.answer,
+    ...(card.image ? { image: card.image } : {}),
     difficulty: card.difficulty,
     isStarred: card.isStarred,
     state: isNew(card) ? 0 : card.srs.state,

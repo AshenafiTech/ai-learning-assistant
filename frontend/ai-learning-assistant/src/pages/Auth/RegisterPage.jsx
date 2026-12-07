@@ -34,7 +34,7 @@ const RegisterPage = () => {
       if (token && user) {
         login(user, token);
         toast.success(t("register.welcome"));
-        navigate(location.state?.from || "/dashboard", { replace: true });
+        navigate(location.state?.from || "/start", { replace: true });
       } else {
         navigate("/login");
       }

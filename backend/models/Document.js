@@ -62,11 +62,16 @@ const documentSchema = new mongoose.Schema({
         enum: ['processing', 'ready', 'failed'],
         default: 'processing'
     },
-    // Where the document came from: an uploaded PDF or a topic added from the library
+    // Where the document came from: an uploaded PDF, a topic added from the library, or an exam
+    // prep track (one per user and track; holds its quizzes and decks, not listed with documents)
     sourceType: {
         type: String,
-        enum: ['pdf', 'library'],
+        enum: ['pdf', 'library', 'prep'],
         default: 'pdf',
+    },
+    prepTrack: {
+        type: String,
+        default: null,
     },
     libraryItemId: {
         type: mongoose.Schema.Types.ObjectId,
@@ -83,6 +88,11 @@ documentSchema.index({ userId: 1, uploadDate: -1 });
 documentSchema.index(
     { userId: 1, libraryItemId: 1 },
     { unique: true, partialFilterExpression: { libraryItemId: { $type: 'objectId' } } }
+);
+
+documentSchema.index(
+    { userId: 1, prepTrack: 1 },
+    { unique: true, partialFilterExpression: { prepTrack: { $type: 'string' } } }
 );
 
 const Document = mongoose.model('Document', documentSchema);

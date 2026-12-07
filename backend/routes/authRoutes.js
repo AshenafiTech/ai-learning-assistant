@@ -57,6 +57,11 @@ const updateProfileValidation = [
         .withMessage('Username must be 3-30 characters long'),
     emailField().optional({ values: 'falsy' }),
     body('language').optional().isIn(['en', 'am']).withMessage('Unsupported language'),
+    body('studyGoal').optional({ values: 'null' }).isIn(['driving', 'exit', 'notes', 'library']).withMessage('Unknown study goal'),
+    body('examDepartment')
+        .optional({ values: 'null' })
+        .matches(/^[a-z0-9-]{1,80}$/)
+        .withMessage('Unknown department'),
     validate,
 ];
 

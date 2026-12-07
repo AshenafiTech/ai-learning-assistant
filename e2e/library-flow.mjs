@@ -75,7 +75,8 @@ await step('chat about library topic', async () => {
 await step('adding again opens the same document', async () => {
   const before = page.url().split('?')[0];
   await page.goto(site + '/library/battle-of-adwa', { waitUntil: 'networkidle' });
-  await page.getByRole('button', { name: /start studying/i }).first().click();
+  // An added topic offers to continue instead of starting again
+  await page.getByRole('button', { name: /continue studying/i }).first().click();
   await page.waitForURL(/documents\//);
   if (page.url().split('?')[0] !== before) throw new Error('created a second document');
 });

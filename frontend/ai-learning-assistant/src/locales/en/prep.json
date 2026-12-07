@@ -1,0 +1,165 @@
+{
+  "start": {
+    "eyebrow": "Selam, {{name}}",
+    "title": "What are you preparing for?",
+    "subtitle": "Pick one to start. You can change it any time.",
+    "goals": {
+      "driving": {
+        "title": "Driver's license",
+        "body": "Theory test: road signs, rules and mock exams"
+      },
+      "exit": {
+        "title": "University exit exam",
+        "body": "Practice by department for the national exit exam"
+      },
+      "notes": {
+        "title": "My own notes",
+        "body": "Turn a PDF into flashcards, quizzes and answers"
+      },
+      "library": {
+        "title": "Ready-made topics",
+        "body": "High school, university and life skills, ready to study"
+      }
+    },
+    "continue": {
+      "driving": "Start with driving",
+      "exit": "Choose my department",
+      "notes": "Upload a PDF",
+      "library": "Browse topics"
+    },
+    "skip": "Skip for now",
+    "saveFailed": "Couldn't save your choice, but you can carry on."
+  },
+  "track": {
+    "change": "Change what I'm studying",
+    "changeDepartment": "Change department",
+    "streak_one": "{{count}}-day streak",
+    "streak_other": "{{count}}-day streak",
+    "readiness": "Ready to pass",
+    "readinessLabel": "{{value}} percent ready to pass",
+    "remaining_one": "{{count}} unit still to learn.",
+    "remaining_other": "{{count}} units still to learn.",
+    "allProficient": "Every unit is at Proficient or better. Take a mock exam to check.",
+    "notStarted": "Answer a few questions and Gobez shows how ready you are.",
+    "todayGoal": "Today's goal",
+    "todayValue": "{{done}} of {{goal}} questions",
+    "continue": "Continue: {{unit}}",
+    "start": "Start: {{unit}}",
+    "practiseAgain": "Practise my weakest unit",
+    "starting": "Getting your questions…",
+    "startFailed": "Couldn't start practice. Please try again.",
+    "mock": {
+      "title": "Full mock exam",
+      "body": "{{questions}} questions from every unit, {{minutes}} minutes.",
+      "last": "Last try: {{score}}%",
+      "passMark": "Pass mark: {{passMark}}%.",
+      "start": "Start",
+      "resume": "Resume",
+      "results": "See last results"
+    },
+    "unitsTitle": "Units",
+    "levelsLabel": "Mastery levels",
+    "levels": {
+      "mastered": "Mastered",
+      "proficient": "Proficient",
+      "familiar": "Familiar",
+      "attempted": "Attempted",
+      "not_started": "Not started"
+    },
+    "unitLabel": "Unit {{n}}",
+    "upNext": "Up next",
+    "masteredCount": "{{count}} of {{total}} mastered",
+    "practiseUnit": "Practise {{unit}}",
+    "skillLevel": "{{skill}}: {{level}}",
+    "draftTitle": "Practice questions, not official ones.",
+    "draftNote": "Gobez wrote these questions from road rules and safe-driving practice. A driving instructor hasn't checked them yet. If one looks wrong, use “Report a problem” on the question.",
+    "draftNoteExit": "Gobez wrote these questions from the main courses of the program. A lecturer in the field hasn't checked them yet. If one looks wrong, use “Report a problem” on the question.",
+    "englishOnly": "Questions are in English, like the real exam.",
+    "error": "Couldn't load this exam practice."
+  },
+  "exit": {
+    "back": "Change what I'm studying",
+    "eyebrow": "University exit exam",
+    "title": "Choose your department",
+    "subtitle": "Pick your department to practise for the national exit exam. Departments marked “Practice ready” have questions and timed mock exams now, and we're adding more.",
+    "search": "Search departments",
+    "searchPlaceholder": "Search, e.g. Nursing",
+    "fieldsLabel": "Fields",
+    "fields": {
+      "all": "All",
+      "health": "Health",
+      "engineering": "Engineering",
+      "business": "Business",
+      "natural": "Natural and computing sciences",
+      "social": "Social sciences",
+      "agriculture": "Agriculture",
+      "education": "Education",
+      "law": "Law"
+    },
+    "comingSoon": "Coming soon",
+    "ready": "Practice ready",
+    "selected": "Your department",
+    "savedTitle": "Saved: {{name}}",
+    "savedBody": "We'll show {{name}} practice here as soon as it's ready. Until then, upload your course notes and Gobez turns them into flashcards and quizzes.",
+    "readyBody": "{{count}} practice questions and timed mock exams are ready for {{name}}.",
+    "startPractice": "Start practising",
+    "uploadNotes": "Upload course notes",
+    "browseLibrary": "Browse ready-made topics",
+    "empty": "No department matches “{{query}}”.",
+    "missing": "Can't find yours? Pick the closest one for now. We'll keep adding departments.",
+    "saveFailed": "Couldn't save your department. Please try again."
+  },
+  "player": {
+    "report": "Report a problem",
+    "reportReasons": {
+      "wrong_answer": "The answer is wrong",
+      "unclear": "The question is unclear",
+      "translation": "The translation is wrong",
+      "other": "Something else"
+    },
+    "reported": "Thanks. We'll check this question.",
+    "reportFailed": "Couldn't send your report. Please try again.",
+    "backToTrack": "Back to exam prep"
+  },
+  "results": {
+    "byUnit": "By unit",
+    "passed": "You reached the {{passMark}}% pass mark.",
+    "notPassed": "The pass mark is {{passMark}}%. Practise your weak units and try again.",
+    "weakSpot": "Weak spot",
+    "practiseUnit": "Practise {{unit}}",
+    "backToTrack": "Back to exam prep"
+  },
+  "images": {
+    "no-entry": "Round red sign with a white horizontal bar",
+    "stop": "Red eight-sided sign with white letters",
+    "give-way": "Upside-down white triangle with a red border",
+    "warn-bend-right": "Triangle with a red border and a black arrow curving to the right",
+    "warn-pedestrian-crossing": "Triangle with a red border and a walking person",
+    "warn-roundabout": "Triangle with a red border and three arrows in a circle",
+    "warn-crossroads": "Triangle with a red border and a black cross",
+    "warn-road-narrows": "Triangle with a red border and two lines that come closer together",
+    "no-overtaking": "White circle with a red border and two cars, the left one red",
+    "speed-limit-60": "White circle with a red border and the number 60",
+    "no-parking": "Blue circle with a red border and one red diagonal line",
+    "no-stopping": "Blue circle with a red border and a red cross",
+    "keep-right": "Blue circle with a white arrow pointing down to the right",
+    "ahead-only": "Blue circle with a white arrow pointing up",
+    "one-way": "Blue square with a white arrow pointing up",
+    "hospital": "Blue square with a white letter H",
+    "light-red": "Traffic light with the red light on",
+    "light-amber": "Traffic light with the amber light on",
+    "marking-solid": "Road seen from above, with a solid white line down the middle",
+    "marking-zebra": "Road seen from above, with wide white stripes across it",
+    "warning-triangle": "Red triangle standing on the road"
+  },
+  "dashboard": {
+    "trackSummary": "{{readiness}}% ready to pass · {{done}} of {{goal}} questions today",
+    "open": "Continue",
+    "view": "View",
+    "exitSummary": "{{department}} · practice exams coming soon",
+    "exitNoDepartment": "Choose your department",
+    "chooseTitle": "What are you preparing for?",
+    "chooseBody": "Driver's license, the university exit exam, your own notes or ready-made topics.",
+    "choose": "Choose"
+  }
+}

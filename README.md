@@ -9,7 +9,8 @@ A study copilot that turns PDFs into actionable study materials so you stop rere
 
 ## What you get
 - PDF upload straight to Vercel Blob storage, with text extraction and chunking
-- AI-powered flashcards, quizzes, summaries, concept explanations and document chat (Gemini via the AI SDK)
+- AI-powered flashcards, quizzes, summaries, study guides, mind maps, concept explanations and document chat (Gemini via the AI SDK), and optional audio overviews
+- Exam prep: the driver's license theory test and university exit exam practice by department
 - Secure user accounts with JWT auth
 - Document viewer with direct PDF access
 - Flashcard study mode, quizzes with results, profile page, and a progress dashboard
@@ -46,7 +47,9 @@ UI strings live in `frontend/ai-learning-assistant/src/locales/<lang>/<namespace
   - `BLOB_READ_WRITE_TOKEN` - set automatically when the Blob store is connected to the Vercel project
   - `MAX_FILE_SIZE` (default 10 MB)
   - `FRONTEND_URLS` - comma-separated allowed origins
+  - `ADMIN_EMAILS` - comma-separated emails of the accounts that review question reports (unset: no admins)
   - Optional limits: `QUOTA_GENERATE_PER_DAY`, `QUOTA_CHAT_PER_DAY`, `QUOTA_AUDIO_PER_DAY`, `AI_GLOBAL_DAILY_BUDGET`
+  - Audio overviews (off by default): `AUDIO_OVERVIEWS=on`, optional `AUDIO_MODEL`, `AUDIO_VOICE`
 - Frontend
   - `VITE_API_BASE_URL` - backend URL
 
@@ -66,6 +69,21 @@ them, and the server sends the cited sources with a verbatim supporting quote (`
 chips that open the quote and jump to the page in the in-app PDF viewer. `POST /api/ai/chat` is the same without streaming.
 Summaries are saved per document and language (`StudyAsset`), so reopening one costs no AI quota.
 
+## Study guide, mind map and audio overview
+On a document's AI tab, next to the summary (all saved per document and language in `StudyAsset`, so reopening costs
+no quota; failed requests are refunded):
+- Study guide (`POST /api/ai/generate-study-guide`, `GET /api/ai/study-guide/:documentId`): overview, key terms, main ideas
+  and likely exam questions with model answers (hidden until opened), each linked to its PDF page. Pages the document
+  doesn't have are dropped. Uses the "generate" allowance.
+- Mind map (`POST /api/ai/generate-mind-map`, `GET /api/ai/mind-map/:documentId`): a central topic with 4-7 branches,
+  their sub-topics and details, drawn as nested lists (readable on phones and by screen readers). "Generate" allowance.
+- Audio overview (`POST /api/ai/generate-audio`, `GET /api/ai/audio/:documentId`): AI writes a 1-2 minute script, a Gemini
+  speech model reads it (`generateSpeech`, WAV 24 kHz mono, about 3-6 MB), and it's stored in Vercel Blob under `audio/` and
+  deleted with its document or account. **Off by default**: set `AUDIO_OVERVIEWS=on` (needs `GEMINI_API_KEY`; speech
+  doesn't go through the AI Gateway). Optional `AUDIO_MODEL` (default `gemini-3.8-flash-lite-tts`) and `AUDIO_VOICE`
+  (default `Kore`). Uses the "audio" allowance (`QUOTA_AUDIO_PER_DAY`, default 3). Checked on a preview (2026-12-07):
+  ~17 s to make, a 77 s / 3.5 MB recording for a library topic. On for `exam-prep` previews only so far.
+
 ## Quizzes
 Quizzes are generated with options (`POST /api/ai/generate-quiz`: question count, types `mcq`/`truefalse`/`short`,
 difficulty, topic, and `focus: 'weak'` to target questions the student missed and flashcards they keep forgetting); each
@@ -74,6 +92,24 @@ answer at once, exam attempts save answers (optional time limit) and grade on su
 a refresh, and quizzes can be retaken. Short answers are graded by AI in one batched call, with an automatic word-overlap
 fallback when AI is unavailable. Results offer "explain my mistake" (AI, citing pages, saved) and turning missed questions
 into a flashcard deck. Older completed quizzes are converted into an attempt the first time they're opened.
+
+## Exam prep
+New accounts are asked what they're preparing for (`/start`). Exam prep tracks live in `backend/prep/<id>/`
+(`track.json`: units → skills, mock exam format, daily goal; `questions.json`: the bank, first option correct). Every folder
+with a `track.json` is loaded and validated at startup and in tests, so a broken edit fails fast.
+- Driver's license theory test (`driving`): English and Amharic, with road signs the app draws.
+- University exit exam, by department (`exit-<department>`, the key from `frontend/.../src/lib/departments.js`):
+  English only, like the real exam (`"languages": ["en"]`; titles stay bilingual). Pilot banks: Nursing (units follow the
+  Ministry of Education's 2023 test blueprint for BSc Comprehensive Nursing) and Software Engineering (the Ministry's
+  competency focus areas). Mock exams are 50 questions in 75 minutes with a 50% pass mark: a practice format, not the
+  official one. Departments without a bank say practice is coming. To add one, create `backend/prep/exit-<department>/`.
+- Practice by unit with instant feedback, timed mock exams across every unit, per-skill mastery and readiness, results by
+  unit, and cards from missed questions (pictures and code kept). Students can report a question.
+- All questions are drafts (`"review": "draft"`) until a qualified reviewer checks them.
+- Question reports: accounts listed in `ADMIN_EMAILS` get "Question reports" in the sidebar (`/admin/reports`). Reports
+  are grouped by question, most reported first, with the question in every language and the correct answer marked
+  (never who reported it). Fix the question in the bank, deploy, then mark its reports fixed (or dismiss them). Everyone
+  else gets a 404 from `/api/admin/*`.
 
 ## AI models and quota
 The app uses `AI_MODEL` (default `gemini-3.5-flash-lite`) and falls back through `AI_MODEL_FALLBACKS`
@@ -99,6 +135,14 @@ Raise these if Gemini billing is enabled.
   - API: `node api.mjs <apiUrl> <file.pdf> --ai` (set `FRONTEND_ORIGIN` when testing a non-production frontend)
   - Library journey: `node library-flow.mjs <siteUrl> <apiUrl>`; review session: `node review-flow.mjs <siteUrl> <apiUrl>`
   - Browser: `npx playwright install chromium && node ui-smoke.mjs <siteUrl> <file.pdf>` (screenshots in `e2e/shots/`)
+  - Quizzes and Learn mode: `node quiz-flow.mjs <siteUrl> <apiUrl>` (`NO_AI=1` skips the one AI request)
+  - Exam prep: `node prep-api.mjs <apiUrl>` and `node prep-ui.mjs <siteUrl>` (`--report` on prep-api files a real
+    question report, which deleting the account doesn't remove: leave it off against shared databases)
+  - Study guide and mind map: `node study-tools-flow.mjs <siteUrl> <apiUrl>` (2 AI requests)
+  - Question report review: `ADMIN_EMAIL=<an address in ADMIN_EMAILS, without an account> node admin-reports.mjs <siteUrl>`
+  - Against a local stack, start the backend on a throwaway database (not the one in `.env`), seed the library
+    (`MONGODB_URI=... node scripts/library/seed.mjs`), and raise `REGISTER_LIMIT_PER_HOUR`: every flow signs up a new
+    account and the default allows 10 an hour per network
 - CI (GitHub Actions) runs backend tests and frontend lint + build on every pull request and push to `main`.
 
 ## Deploy

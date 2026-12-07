@@ -1,0 +1,757 @@
+[
+  {
+    "id": "signs-01", "unit": "signs", "skill": "prohibitory-signs", "image": "no-entry", "difficulty": "easy",
+    "question": { "en": "What does this sign mean?", "am": "ይህ ምልክት ምን ማለት ነው?" },
+    "options": [
+      { "en": "No entry for vehicles", "am": "ተሽከርካሪ መግባት ክልክል ነው" },
+      { "en": "No stopping", "am": "መቆም ክልክል ነው" },
+      { "en": "One-way road", "am": "አንድ አቅጣጫ መንገድ" },
+      { "en": "Road closed to all vehicles", "am": "መንገዱ ለሁሉም ተሽከርካሪ ዝግ ነው" }
+    ],
+    "explanation": { "en": "A red circle with a white horizontal bar means no vehicle may enter the road from this side. You often see it at the exit end of a one-way street.", "am": "ነጭ አግድም መስመር ያለበት ቀይ ክብ ምልክት ከዚህ አቅጣጫ ማንኛውም ተሽከርካሪ ወደ መንገዱ መግባት እንደማይችል ያሳያል። ብዙ ጊዜ በአንድ አቅጣጫ መንገድ መውጫ ላይ ይቀመጣል።" }
+  },
+  {
+    "id": "signs-02", "unit": "signs", "skill": "priority-signs", "image": "stop", "difficulty": "easy",
+    "question": { "en": "What must you do at this sign?", "am": "በዚህ ምልክት ላይ ምን ማድረግ አለብዎት?" },
+    "options": [
+      { "en": "Stop completely, then go when the way is clear", "am": "ሙሉ በሙሉ ቆመው መንገዱ ክፍት ሲሆን መቀጠል" },
+      { "en": "Slow down and continue if no one is coming", "am": "ፍጥነት ቀንሰው ማንም ካልመጣ መቀጠል" },
+      { "en": "Stop only if a traffic police officer is there", "am": "ትራፊክ ፖሊስ ካለ ብቻ መቆም" },
+      { "en": "Sound your horn and continue", "am": "ጡሩምባ ነፍተው መቀጠል" }
+    ],
+    "explanation": { "en": "A STOP sign means you must stop completely at the line, even when the road looks empty, and give way to traffic on the main road before moving on.", "am": "የቁም ምልክት መንገዱ ባዶ ቢመስልም በመስመሩ ላይ ሙሉ በሙሉ መቆም እንዳለብዎትና ከመቀጠልዎ በፊት በዋናው መንገድ ላሉ ተሽከርካሪዎች ቅድሚያ መስጠት እንዳለብዎት ያሳያል።" }
+  },
+  {
+    "id": "signs-03", "unit": "signs", "skill": "priority-signs", "image": "give-way", "difficulty": "easy",
+    "question": { "en": "What does this sign tell you?", "am": "ይህ ምልክት ምን ይነግርዎታል?" },
+    "options": [
+      { "en": "Give way to traffic on the road you are joining", "am": "ለሚገቡበት መንገድ ተሽከርካሪዎች ቅድሚያ ይስጡ" },
+      { "en": "You have priority over other traffic", "am": "ከሌሎች ተሽከርካሪዎች ቅድሚያ አለዎት" },
+      { "en": "The road narrows ahead", "am": "መንገዱ ወደፊት ይጠባል" },
+      { "en": "Stop for a police check", "am": "ለፖሊስ ፍተሻ ይቁሙ" }
+    ],
+    "explanation": { "en": "An upside-down triangle with a red border means give way: slow down, and stop if needed, so traffic on the other road can pass first.", "am": "ቀይ ጠርዝ ያለው የተገለበጠ ሦስት ማዕዘን ቅድሚያ ስጥ ማለት ነው፤ ፍጥነት ቀንሰው፣ ካስፈለገም ቆመው በሌላው መንገድ ያሉ ተሽከርካሪዎች መጀመሪያ እንዲያልፉ ያድርጉ።" }
+  },
+  {
+    "id": "signs-04", "unit": "signs", "skill": "warning-signs", "image": "warn-bend-right", "difficulty": "easy",
+    "question": { "en": "What does this warning sign show?", "am": "ይህ የማስጠንቀቂያ ምልክት ምን ያሳያል?" },
+    "options": [
+      { "en": "A bend to the right ahead", "am": "ወደፊት ወደ ቀኝ የሚታጠፍ መንገድ አለ" },
+      { "en": "Turn right now", "am": "አሁን ወደ ቀኝ ይታጠፉ" },
+      { "en": "No right turn", "am": "ወደ ቀኝ መታጠፍ ክልክል ነው" },
+      { "en": "Keep to the right", "am": "በቀኝ በኩል ይሂዱ" }
+    ],
+    "explanation": { "en": "Triangles with a red border warn of a danger ahead. This one shows a bend to the right, so slow down before you reach it.", "am": "ቀይ ጠርዝ ያላቸው ሦስት ማዕዘን ምልክቶች ወደፊት ስላለ አደጋ ያስጠነቅቃሉ። ይህኛው ወደ ቀኝ የሚታጠፍ መንገድ ያሳያል፤ ከመድረስዎ በፊት ፍጥነት ይቀንሱ።" }
+  },
+  {
+    "id": "signs-05", "unit": "signs", "skill": "warning-signs", "image": "warn-pedestrian-crossing", "difficulty": "easy",
+    "question": { "en": "This sign warns you of…", "am": "ይህ ምልክት የሚያስጠነቅቀው ስለ…" },
+    "options": [
+      { "en": "A pedestrian crossing ahead", "am": "ወደፊት ያለ የእግረኛ መሻገሪያ" },
+      { "en": "A path for pedestrians only", "am": "ለእግረኞች ብቻ የተፈቀደ መንገድ" },
+      { "en": "Pedestrians must not cross here", "am": "እግረኞች እዚህ መሻገር አይችሉም" },
+      { "en": "A bus stop ahead", "am": "ወደፊት ያለ የአውቶቡስ ማቆሚያ" }
+    ],
+    "explanation": { "en": "The triangle warns that a pedestrian crossing is ahead. Slow down and be ready to stop for people crossing.", "am": "ሦስት ማዕዘኑ ወደፊት የእግረኛ መሻገሪያ እንዳለ ያስጠነቅቃል። ፍጥነት ቀንሰው ለሚሻገሩ ሰዎች ለመቆም ዝግጁ ይሁኑ።" }
+  },
+  {
+    "id": "signs-06", "unit": "signs", "skill": "warning-signs", "image": "warn-roundabout", "difficulty": "easy",
+    "question": { "en": "What does this sign warn you about?", "am": "ይህ ምልክት ስለምን ያስጠነቅቃል?" },
+    "options": [
+      { "en": "A roundabout ahead", "am": "ወደፊት አደባባይ አለ" },
+      { "en": "U-turns are allowed", "am": "ወደ ኋላ መዞር (ዩ-ተርን) ተፈቅዷል" },
+      { "en": "Road works ahead", "am": "ወደፊት የመንገድ ሥራ አለ" },
+      { "en": "A one-way system", "am": "የአንድ አቅጣጫ መንገድ" }
+    ],
+    "explanation": { "en": "This triangle warns of a roundabout ahead. Slow down and get ready to give way to traffic already on it.", "am": "ይህ ሦስት ማዕዘን ወደፊት አደባባይ እንዳለ ያስጠነቅቃል። ፍጥነት ቀንሰው በአደባባዩ ውስጥ ላሉ ተሽከርካሪዎች ቅድሚያ ለመስጠት ይዘጋጁ።" }
+  },
+  {
+    "id": "signs-07", "unit": "signs", "skill": "warning-signs", "image": "warn-crossroads", "difficulty": "easy",
+    "question": { "en": "What does this sign mean?", "am": "ይህ ምልክት ምን ማለት ነው?" },
+    "options": [
+      { "en": "Crossroads ahead", "am": "ወደፊት መስቀለኛ መንገድ አለ" },
+      { "en": "Hospital ahead", "am": "ወደፊት ሆስፒታል አለ" },
+      { "en": "No entry ahead", "am": "ወደፊት መግባት ክልክል ነው" },
+      { "en": "First aid post ahead", "am": "ወደፊት የመጀመሪያ ዕርዳታ መስጫ አለ" }
+    ],
+    "explanation": { "en": "A cross inside a warning triangle means crossroads ahead. Slow down and watch for traffic coming from both sides.", "am": "በማስጠንቀቂያ ሦስት ማዕዘን ውስጥ ያለ መስቀል ወደፊት መስቀለኛ መንገድ እንዳለ ያሳያል። ፍጥነት ቀንሰው ከሁለቱም በኩል የሚመጡ ተሽከርካሪዎችን ይጠብቁ።" }
+  },
+  {
+    "id": "signs-08", "unit": "signs", "skill": "warning-signs", "image": "warn-road-narrows", "difficulty": "medium",
+    "question": { "en": "What does this sign warn you about?", "am": "ይህ ምልክት ስለምን ያስጠነቅቃል?" },
+    "options": [
+      { "en": "The road narrows ahead", "am": "መንገዱ ወደፊት ይጠባል" },
+      { "en": "A bridge is closed", "am": "ድልድዩ ተዘግቷል" },
+      { "en": "Two roads join into a motorway", "am": "ሁለት መንገዶች ወደ ፈጣን መንገድ ይገባሉ" },
+      { "en": "No overtaking", "am": "ማለፍ ክልክል ነው" }
+    ],
+    "explanation": { "en": "The two lines coming closer show that the road gets narrower ahead. Slow down and watch for oncoming traffic.", "am": "እየተቀራረቡ የሚሄዱት ሁለት መስመሮች መንገዱ ወደፊት እንደሚጠብ ያሳያሉ። ፍጥነት ቀንሰው ከፊት የሚመጡ ተሽከርካሪዎችን ይጠብቁ።" }
+  },
+  {
+    "id": "signs-09", "unit": "signs", "skill": "prohibitory-signs", "image": "no-overtaking", "difficulty": "easy",
+    "question": { "en": "What does this sign mean?", "am": "ይህ ምልክት ምን ማለት ነው?" },
+    "options": [
+      { "en": "Overtaking is not allowed", "am": "ማለፍ ክልክል ነው" },
+      { "en": "Two-way traffic ahead", "am": "ወደፊት ባለሁለት አቅጣጫ ትራፊክ አለ" },
+      { "en": "Parking for cars only", "am": "ለመኪናዎች ብቻ ማቆሚያ" },
+      { "en": "Keep a safe distance", "am": "ደህንነቱ የተጠበቀ ርቀት ይጠብቁ" }
+    ],
+    "explanation": { "en": "A red circle with two cars, one of them red, means you must not overtake other vehicles until the restriction ends.", "am": "አንዱ በቀይ የተሳለበት ሁለት መኪኖች ያሉት ቀይ ክብ ምልክት ክልከላው እስኪያበቃ ድረስ ሌሎች ተሽከርካሪዎችን ማለፍ እንደሌለብዎት ያሳያል።" }
+  },
+  {
+    "id": "signs-10", "unit": "signs", "skill": "prohibitory-signs", "image": "speed-limit-60", "difficulty": "easy",
+    "question": { "en": "What does this sign mean?", "am": "ይህ ምልክት ምን ማለት ነው?" },
+    "options": [
+      { "en": "The highest speed allowed is 60 km/h", "am": "የተፈቀደው ከፍተኛ ፍጥነት በሰዓት 60 ኪሎ ሜትር ነው" },
+      { "en": "The lowest speed allowed is 60 km/h", "am": "የተፈቀደው ዝቅተኛ ፍጥነት በሰዓት 60 ኪሎ ሜትር ነው" },
+      { "en": "The next town is 60 km away", "am": "የሚቀጥለው ከተማ 60 ኪሎ ሜትር ርቀት ላይ ነው" },
+      { "en": "The recommended speed for trucks", "am": "ለጭነት መኪናዎች የሚመከር ፍጥነት" }
+    ],
+    "explanation": { "en": "A number inside a red circle is a speed limit: you must not drive faster than that speed, in kilometres per hour.", "am": "በቀይ ክብ ውስጥ ያለ ቁጥር የፍጥነት ገደብ ነው፤ ከዚያ ፍጥነት (በሰዓት ኪሎ ሜትር) በላይ ማሽከርከር የለብዎትም።" }
+  },
+  {
+    "id": "signs-11", "unit": "signs", "skill": "prohibitory-signs", "image": "no-parking", "difficulty": "medium",
+    "question": { "en": "What does this sign mean?", "am": "ይህ ምልክት ምን ማለት ነው?" },
+    "options": [
+      { "en": "No parking (stopping briefly to let people in or out is allowed)", "am": "መኪና ማቆም ክልክል ነው (ሰው ለማውረድ ወይም ለመጫን ለአጭር ጊዜ መቆም ይቻላል)" },
+      { "en": "No stopping at all", "am": "በፍጹም መቆም ክልክል ነው" },
+      { "en": "Parking for buses", "am": "የአውቶቡስ ማቆሚያ" },
+      { "en": "End of all restrictions", "am": "የሁሉም ክልከላዎች መጨረሻ" }
+    ],
+    "explanation": { "en": "A blue circle with a red border and one red slash means no parking. A red cross instead of a slash would mean no stopping at all.", "am": "ቀይ ጠርዝና አንድ ቀይ ሰያፍ መስመር ያለበት ሰማያዊ ክብ መኪና ማቆም ክልክል ነው ማለት ነው። በሰያፍ መስመሩ ፋንታ ቀይ መስቀል (X) ቢኖር በፍጹም መቆም ክልክል ነው ማለት ይሆን ነበር።" }
+  },
+  {
+    "id": "signs-12", "unit": "signs", "skill": "prohibitory-signs", "image": "no-stopping", "difficulty": "medium",
+    "question": { "en": "What does this sign mean?", "am": "ይህ ምልክት ምን ማለት ነው?" },
+    "options": [
+      { "en": "No stopping at all", "am": "በፍጹም መቆም ክልክል ነው" },
+      { "en": "No parking for more than one hour", "am": "ከአንድ ሰዓት በላይ ማቆም ክልክል ነው" },
+      { "en": "Crossroads ahead", "am": "ወደፊት መስቀለኛ መንገድ አለ" },
+      { "en": "Stop before the line", "am": "ከመስመሩ በፊት ይቁሙ" }
+    ],
+    "explanation": { "en": "A red cross on a blue circle means you must not stop here at all, not even briefly, unless traffic forces you to.", "am": "በሰማያዊ ክብ ላይ ያለ ቀይ መስቀል (X) ትራፊኩ ካላስገደደዎት በስተቀር ለአጭር ጊዜም ቢሆን እዚህ መቆም እንደሌለብዎት ያሳያል።" }
+  },
+  {
+    "id": "signs-13", "unit": "signs", "skill": "mandatory-signs", "image": "keep-right", "difficulty": "medium",
+    "question": { "en": "What does this blue sign tell you to do?", "am": "ይህ ሰማያዊ ምልክት ምን እንዲያደርጉ ይነግርዎታል?" },
+    "options": [
+      { "en": "Pass on the right side of the sign", "am": "በምልክቱ ቀኝ በኩል ይለፉ" },
+      { "en": "Turn right at the next junction", "am": "በሚቀጥለው መገናኛ ወደ ቀኝ ይታጠፉ" },
+      { "en": "No right turn", "am": "ወደ ቀኝ መታጠፍ ክልክል ነው" },
+      { "en": "The road bends right", "am": "መንገዱ ወደ ቀኝ ይታጠፋል" }
+    ],
+    "explanation": { "en": "Blue circles give orders. A white arrow pointing down to the right means pass on the right side of the sign, for example around a traffic island.", "am": "ሰማያዊ ክብ ምልክቶች ትእዛዝ ይሰጣሉ። ወደ ታች ቀኝ የሚያመለክት ነጭ ቀስት ለምሳሌ በመንገድ መሃል ደሴት ዙሪያ በምልክቱ ቀኝ በኩል እንዲያልፉ ያዝዛል።" }
+  },
+  {
+    "id": "signs-14", "unit": "signs", "skill": "mandatory-signs", "image": "ahead-only", "difficulty": "medium",
+    "question": { "en": "What does this sign tell you?", "am": "ይህ ምልክት ምን ይነግርዎታል?" },
+    "options": [
+      { "en": "You must go straight ahead", "am": "ቀጥታ ብቻ መሄድ አለብዎት" },
+      { "en": "One-way road", "am": "አንድ አቅጣጫ መንገድ" },
+      { "en": "No entry ahead", "am": "ወደፊት መግባት ክልክል ነው" },
+      { "en": "Speed up", "am": "ፍጥነት ይጨምሩ" }
+    ],
+    "explanation": { "en": "A white arrow in a blue circle is an order: you must go in the direction shown, here straight ahead. A one-way road is shown by a blue rectangle instead.", "am": "በሰማያዊ ክብ ውስጥ ያለ ነጭ ቀስት ትእዛዝ ነው፤ በሚያሳየው አቅጣጫ (እዚህ ላይ ቀጥታ) መሄድ አለብዎት። የአንድ አቅጣጫ መንገድ ግን በሰማያዊ አራት ማዕዘን ይገለጻል።" }
+  },
+  {
+    "id": "signs-15", "unit": "signs", "skill": "information-signs", "image": "one-way", "difficulty": "medium",
+    "question": { "en": "What does this sign mean?", "am": "ይህ ምልክት ምን ማለት ነው?" },
+    "options": [
+      { "en": "One-way road: all traffic goes in the direction of the arrow", "am": "አንድ አቅጣጫ መንገድ፤ ሁሉም ተሽከርካሪ በቀስቱ አቅጣጫ ይሄዳል" },
+      { "en": "Go straight ahead only at the junction", "am": "በመገናኛው ቀጥታ ብቻ ይሂዱ" },
+      { "en": "Overtaking lane", "am": "የማለፊያ መስመር" },
+      { "en": "Motorway begins", "am": "ፈጣን መንገድ ይጀምራል" }
+    ],
+    "explanation": { "en": "A white arrow on a blue rectangle marks a one-way road. All traffic moves in the direction of the arrow.", "am": "በሰማያዊ አራት ማዕዘን ላይ ያለ ነጭ ቀስት የአንድ አቅጣጫ መንገድን ያሳያል። ሁሉም ተሽከርካሪዎች በቀስቱ አቅጣጫ ይንቀሳቀሳሉ።" }
+  },
+  {
+    "id": "signs-16", "unit": "signs", "skill": "information-signs", "image": "hospital", "difficulty": "easy",
+    "question": { "en": "What does this sign show?", "am": "ይህ ምልክት ምን ያሳያል?" },
+    "options": [
+      { "en": "A hospital nearby", "am": "በአቅራቢያ ሆስፒታል አለ" },
+      { "en": "A hotel nearby", "am": "በአቅራቢያ ሆቴል አለ" },
+      { "en": "A helicopter landing area", "am": "የሄሊኮፕተር ማረፊያ" },
+      { "en": "Heavy vehicles only", "am": "ለከባድ ተሽከርካሪዎች ብቻ" }
+    ],
+    "explanation": { "en": "Blue rectangles give information. A white H shows a hospital nearby, so drive carefully and keep the area quiet.", "am": "ሰማያዊ አራት ማዕዘን ምልክቶች መረጃ ይሰጣሉ። ነጭ H በአቅራቢያ ሆስፒታል እንዳለ ያሳያል፤ በጥንቃቄ ያሽከርክሩ፣ አካባቢውንም ጸጥ ያድርጉ።" }
+  },
+
+  {
+    "id": "signals-01", "unit": "signals", "skill": "lights-police", "image": "light-amber", "difficulty": "medium",
+    "question": { "en": "The traffic light changes from green to amber (yellow) as you approach. What should you do?", "am": "እየቀረቡ ሳለ የትራፊክ መብራቱ ከአረንጓዴ ወደ ቢጫ ይቀየራል። ምን ማድረግ አለብዎት?" },
+    "options": [
+      { "en": "Stop at the line, unless you are so close that stopping would be unsafe", "am": "መቆም አደገኛ እስኪሆን ድረስ ካልቀረቡ በስተቀር በመስመሩ ላይ ይቁሙ" },
+      { "en": "Speed up to get through before it turns red", "am": "ቀይ ከመሆኑ በፊት ለማለፍ ፍጥነት ይጨምሩ" },
+      { "en": "Stop suddenly wherever you are", "am": "ባሉበት ቦታ በድንገት ይቁሙ" },
+      { "en": "Continue, because amber means the same as green", "am": "ይቀጥሉ፤ ቢጫ እንደ አረንጓዴ ነው" }
+    ],
+    "explanation": { "en": "Amber means stop. Only go on if you are so close to the line that braking hard could cause a crash.", "am": "ቢጫ መብራት ቁም ማለት ነው። ለመስመሩ በጣም ቀርበው በኃይል ፍሬን መያዝ አደጋ ሊያስከትል የሚችል ከሆነ ብቻ ይቀጥሉ።" }
+  },
+  {
+    "id": "signals-02", "unit": "signals", "skill": "lights-police", "image": "light-red", "difficulty": "easy",
+    "question": { "en": "What does a red traffic light mean?", "am": "ቀይ የትራፊክ መብራት ምን ማለት ነው?" },
+    "options": [
+      { "en": "Stop and wait behind the line", "am": "ከመስመሩ ኋላ ቆመው ይጠብቁ" },
+      { "en": "Slow down and go if the way is clear", "am": "ፍጥነት ቀንሰው መንገዱ ክፍት ከሆነ ይሂዱ" },
+      { "en": "Turn right only", "am": "ወደ ቀኝ ብቻ ይታጠፉ" },
+      { "en": "Get ready to go", "am": "ለመሄድ ይዘጋጁ" }
+    ],
+    "explanation": { "en": "Red means stop. Wait behind the stop line until the light turns green.", "am": "ቀይ ቁም ማለት ነው። መብራቱ አረንጓዴ እስኪሆን ድረስ ከማቆሚያው መስመር ኋላ ይጠብቁ።" }
+  },
+  {
+    "id": "signals-03", "unit": "signals", "skill": "lights-police", "difficulty": "medium",
+    "question": { "en": "The light is green, but the junction ahead is blocked by traffic. What should you do?", "am": "መብራቱ አረንጓዴ ነው፤ ነገር ግን ከፊት ያለው መገናኛ በተሽከርካሪዎች ተዘግቷል። ምን ማድረግ አለብዎት?" },
+    "options": [
+      { "en": "Wait behind the line until there is space to get across", "am": "ለማለፍ ቦታ እስኪኖር ከመስመሩ ኋላ ይጠብቁ" },
+      { "en": "Drive into the junction and wait there", "am": "ወደ መገናኛው ገብተው እዚያ ይጠብቁ" },
+      { "en": "Sound your horn to clear the way", "am": "መንገድ እንዲከፈት ጡሩምባ ይንፉ" },
+      { "en": "Go around the traffic on the wrong side", "am": "በተቃራኒው መስመር ዞረው ይለፉ" }
+    ],
+    "explanation": { "en": "Green means go only if the way is clear. Don't enter a junction unless you can get out of it, or you will block other traffic.", "am": "አረንጓዴ መሄድ የሚቻለው መንገዱ ክፍት ሲሆን ብቻ ነው። መውጣት ካልቻሉ ወደ መገናኛ አይግቡ፤ አለበለዚያ ሌሎችን ይዘጋሉ።" }
+  },
+  {
+    "id": "signals-04", "unit": "signals", "skill": "lights-police", "difficulty": "easy",
+    "question": { "en": "A traffic police officer signals you to stop, but the traffic light is green. What should you do?", "am": "ትራፊክ ፖሊስ እንዲቆሙ ምልክት ይሰጣል፤ የትራፊክ መብራቱ ግን አረንጓዴ ነው። ምን ማድረግ አለብዎት?" },
+    "options": [
+      { "en": "Stop: the officer's signal comes before the traffic light", "am": "ይቁሙ፤ የፖሊሱ ምልክት ከትራፊክ መብራቱ ይቀድማል" },
+      { "en": "Go, because the light is green", "am": "መብራቱ አረንጓዴ ስለሆነ ይሂዱ" },
+      { "en": "Slow down and drive around the officer", "am": "ፍጥነት ቀንሰው ፖሊሱን ዞረው ይለፉ" },
+      { "en": "Sound your horn to warn the officer", "am": "ፖሊሱን ለማስጠንቀቅ ጡሩምባ ይንፉ" }
+    ],
+    "explanation": { "en": "Signals from a traffic police officer come before traffic lights and signs. Always follow the officer.", "am": "የትራፊክ ፖሊስ ምልክት ከትራፊክ መብራትና ከምልክቶች ይቀድማል። ሁልጊዜ የፖሊሱን ምልክት ይከተሉ።" }
+  },
+  {
+    "id": "signals-05", "unit": "signals", "skill": "road-markings", "image": "marking-solid", "difficulty": "medium",
+    "question": { "en": "There is a solid white line in the middle of the road. What does it mean?", "am": "በመንገዱ መሃል ያልተቆራረጠ ነጭ መስመር አለ። ምን ማለት ነው?" },
+    "options": [
+      { "en": "Don't cross or drive on it, for example to overtake", "am": "ለምሳሌ ለማለፍ መሻገር ወይም በላዩ ላይ መንዳት የለብዎትም" },
+      { "en": "You may cross it to overtake when the road is clear", "am": "መንገዱ ክፍት ሲሆን ለማለፍ መሻገር ይችላሉ" },
+      { "en": "It marks a parking area", "am": "የመኪና ማቆሚያ ቦታን ያሳያል" },
+      { "en": "It marks a bus lane", "am": "የአውቶቡስ መስመርን ያሳያል" }
+    ],
+    "explanation": { "en": "A solid centre line means you must not cross it. A broken line may be crossed when it is safe.", "am": "ያልተቆራረጠ የመሃል መስመር መሻገር እንደሌለብዎት ያሳያል። የተቆራረጠ መስመርን ደግሞ ደህንነቱ ሲረጋገጥ መሻገር ይቻላል።" }
+  },
+  {
+    "id": "signals-06", "unit": "signals", "skill": "road-markings", "difficulty": "medium",
+    "question": { "en": "What does a broken (dashed) line in the middle of the road mean?", "am": "በመንገዱ መሃል ያለ የተቆራረጠ መስመር ምን ማለት ነው?" },
+    "options": [
+      { "en": "You may cross it when it is safe, for example to overtake", "am": "ደህንነቱ ሲረጋገጥ ለምሳሌ ለማለፍ መሻገር ይችላሉ" },
+      { "en": "You must never cross it", "am": "በፍጹም መሻገር የለብዎትም" },
+      { "en": "The road ends soon", "am": "መንገዱ በቅርቡ ያበቃል" },
+      { "en": "Parking is allowed on it", "am": "በላዩ ላይ መኪና ማቆም ይፈቀዳል" }
+    ],
+    "explanation": { "en": "A broken centre line separates the two directions of traffic. You may cross it to overtake, but only when you can see the road ahead is clear.", "am": "የተቆራረጠ የመሃል መስመር ሁለቱን የትራፊክ አቅጣጫዎች ይለያል። ለማለፍ መሻገር ይችላሉ፤ ነገር ግን ከፊት ያለው መንገድ ክፍት መሆኑን ሲያዩ ብቻ።" }
+  },
+  {
+    "id": "signals-07", "unit": "signals", "skill": "road-markings", "image": "marking-zebra", "difficulty": "easy",
+    "question": { "en": "You see these white stripes across the road. What do they mark?", "am": "በመንገዱ ላይ እነዚህን ነጭ ሰንበሮች ያያሉ። ምንን ያመለክታሉ?" },
+    "options": [
+      { "en": "A pedestrian crossing, where you must give way to people crossing", "am": "ለሚሻገሩ ሰዎች ቅድሚያ መስጠት ያለብዎት የእግረኛ መሻገሪያ" },
+      { "en": "A place to park", "am": "መኪና ማቆሚያ ቦታ" },
+      { "en": "The start of a speed limit", "am": "የፍጥነት ገደብ መጀመሪያ" },
+      { "en": "A place where overtaking is allowed", "am": "ማለፍ የሚፈቀድበት ቦታ" }
+    ],
+    "explanation": { "en": "White stripes across the road mark a pedestrian (zebra) crossing. Slow down and give way to anyone crossing or waiting to cross.", "am": "በመንገዱ ላይ የሚያቋርጡ ነጭ ሰንበሮች የእግረኛ መሻገሪያን (ዜብራ) ያሳያሉ። ፍጥነት ቀንሰው ለሚሻገር ወይም ለመሻገር ለሚጠብቅ ሰው ቅድሚያ ይስጡ።" }
+  },
+
+  {
+    "id": "priority-01", "unit": "priority", "skill": "roundabouts", "difficulty": "easy",
+    "question": { "en": "You are about to enter a roundabout. Who has priority?", "am": "ወደ አደባባይ ሊገቡ ነው። ቅድሚያ ያለው ማን ነው?" },
+    "options": [
+      { "en": "Vehicles already driving on the roundabout", "am": "ቀድሞ በአደባባዩ ውስጥ የሚሽከረከሩ ተሽከርካሪዎች" },
+      { "en": "Vehicles entering the roundabout", "am": "ወደ አደባባዩ የሚገቡ ተሽከርካሪዎች" },
+      { "en": "The larger vehicle", "am": "ትልቁ ተሽከርካሪ" },
+      { "en": "Whoever sounds the horn first", "am": "መጀመሪያ ጡሩምባ የነፋ" }
+    ],
+    "explanation": { "en": "Give way to traffic already on the roundabout, which comes from your left. Enter only when there is a safe gap.", "am": "ከግራዎ በኩል ለሚመጡ፣ ቀድሞ በአደባባዩ ውስጥ ላሉ ተሽከርካሪዎች ቅድሚያ ይስጡ። የሚገቡት በቂ ክፍተት ሲኖር ብቻ ነው።" }
+  },
+  {
+    "id": "priority-02", "unit": "priority", "skill": "roundabouts", "difficulty": "medium",
+    "question": { "en": "Which way do you drive around a roundabout in Ethiopia?", "am": "በኢትዮጵያ አደባባይን በየትኛው አቅጣጫ ይዞራሉ?" },
+    "options": [
+      { "en": "Anticlockwise, keeping the centre island on your left", "am": "በሰዓት ተቃራኒ አቅጣጫ፣ የመሃሉን ደሴት በግራዎ አድርገው" },
+      { "en": "Clockwise, keeping the centre island on your right", "am": "በሰዓት አቅጣጫ፣ የመሃሉን ደሴት በቀኝዎ አድርገው" },
+      { "en": "Either way, whichever is shorter", "am": "በየትኛውም አቅጣጫ፣ አጭሩን መርጠው" },
+      { "en": "Straight across the centre island", "am": "በመሃሉ ደሴት ላይ ቀጥታ አቋርጠው" }
+    ],
+    "explanation": { "en": "Ethiopia drives on the right, so traffic goes around a roundabout anticlockwise, with the centre island on your left.", "am": "በኢትዮጵያ በቀኝ በኩል ስለሚነዳ ተሽከርካሪዎች አደባባዩን በሰዓት ተቃራኒ አቅጣጫ ይዞራሉ፤ የመሃሉ ደሴት በግራዎ በኩል ይሆናል።" }
+  },
+  {
+    "id": "priority-03", "unit": "priority", "skill": "roundabouts", "difficulty": "medium",
+    "question": { "en": "How should you leave a roundabout?", "am": "ከአደባባይ እንዴት መውጣት አለብዎት?" },
+    "options": [
+      { "en": "Signal right just before your exit", "am": "ከመውጫዎ ትንሽ ቀደም ብለው የቀኝ ምልክት በማሳየት" },
+      { "en": "Signal left just before your exit", "am": "ከመውጫዎ ትንሽ ቀደም ብለው የግራ ምልክት በማሳየት" },
+      { "en": "Without any signal", "am": "ምንም ምልክት ሳያሳዩ" },
+      { "en": "Stop on the roundabout first", "am": "መጀመሪያ በአደባባዩ ላይ ቆመው" }
+    ],
+    "explanation": { "en": "Your exit is to the right, so show drivers behind and around you that you are leaving by signalling right after you pass the exit before yours.", "am": "መውጫዎ በቀኝ በኩል ስለሆነ ከእርስዎ መውጫ በፊት ያለውን መውጫ እንዳለፉ የቀኝ ምልክት በማሳየት ከኋላና ከጎን ላሉ አሽከርካሪዎች እንደሚወጡ ያሳውቁ።" }
+  },
+  {
+    "id": "priority-04", "unit": "priority", "skill": "junctions", "difficulty": "medium",
+    "question": { "en": "You are turning left at a junction and a car is coming straight towards you from the other direction. Who should wait?", "am": "በመገናኛ ወደ ግራ እየታጠፉ ነው፤ ከተቃራኒ አቅጣጫ ቀጥታ ወደ እርስዎ የሚመጣ መኪና አለ። መጠበቅ ያለበት ማን ነው?" },
+    "options": [
+      { "en": "You: wait for the oncoming car to pass", "am": "እርስዎ፤ ከፊት የሚመጣው መኪና እስኪያልፍ ይጠብቁ" },
+      { "en": "The oncoming car must stop for you", "am": "ከፊት የሚመጣው መኪና ለእርስዎ መቆም አለበት" },
+      { "en": "Whoever is faster", "am": "ፈጣን የሆነው" },
+      { "en": "Neither: both can go at the same time", "am": "ማንም፤ ሁለቱም በአንድ ጊዜ መሄድ ይችላሉ" }
+    ],
+    "explanation": { "en": "When you turn left across oncoming traffic, give way to vehicles coming straight on. Turn only when there is a safe gap.", "am": "ተቃራኒውን ትራፊክ አቋርጠው ወደ ግራ ሲታጠፉ ቀጥታ ለሚመጡ ተሽከርካሪዎች ቅድሚያ ይስጡ። የሚታጠፉት በቂ ክፍተት ሲኖር ብቻ ነው።" }
+  },
+  {
+    "id": "priority-05", "unit": "priority", "skill": "junctions", "image": "give-way", "difficulty": "easy",
+    "question": { "en": "You are coming out of a side road with this sign onto a main road. What should you do?", "am": "ይህ ምልክት ካለበት የጎን መንገድ ወደ ዋና መንገድ እየወጡ ነው። ምን ማድረግ አለብዎት?" },
+    "options": [
+      { "en": "Let traffic on the main road pass, then join when there is a safe gap", "am": "በዋናው መንገድ ያሉ ተሽከርካሪዎችን አሳልፈው በቂ ክፍተት ሲኖር ይግቡ" },
+      { "en": "Join quickly: traffic on the main road will slow down for you", "am": "በፍጥነት ይግቡ፤ በዋናው መንገድ ያሉት ፍጥነት ይቀንሱልዎታል" },
+      { "en": "Sound your horn and pull out", "am": "ጡሩምባ ነፍተው ይውጡ" },
+      { "en": "Wait until there have been no cars at all for a minute", "am": "ለአንድ ደቂቃ ምንም መኪና እስከማይኖር ይጠብቁ" }
+    ],
+    "explanation": { "en": "Traffic on the main road has priority. Slow down, stop if needed, and pull out only into a gap that doesn't make others brake.", "am": "በዋናው መንገድ ያለ ትራፊክ ቅድሚያ አለው። ፍጥነት ቀንሰው፣ ካስፈለገ ቆመው፣ ሌሎች ፍሬን እንዲይዙ የማያስገድድ ክፍተት ሲያገኙ ብቻ ይግቡ።" }
+  },
+  {
+    "id": "priority-06", "unit": "priority", "skill": "junctions", "difficulty": "easy",
+    "question": { "en": "At a junction, a pedestrian is already crossing the road you are turning into. What should you do?", "am": "በመገናኛ ላይ ወደሚታጠፉበት መንገድ አንድ እግረኛ እየተሻገረ ነው። ምን ማድረግ አለብዎት?" },
+    "options": [
+      { "en": "Wait and let them finish crossing", "am": "ቆመው መሻገሩን እንዲጨርስ ይፍቀዱ" },
+      { "en": "Sound your horn so they hurry", "am": "እንዲፈጥን ጡሩምባ ይንፉ" },
+      { "en": "Drive around them", "am": "ዞረው ይለፉት" },
+      { "en": "Turn quickly before they reach the middle", "am": "መሃል ከመድረሱ በፊት በፍጥነት ይታጠፉ" }
+    ],
+    "explanation": { "en": "When you turn into a road, give way to pedestrians who are already crossing it.", "am": "ወደ አንድ መንገድ ሲታጠፉ ቀድሞ እየተሻገሩ ላሉ እግረኞች ቅድሚያ ይስጡ።" }
+  },
+  {
+    "id": "priority-07", "unit": "priority", "skill": "emergency-vehicles", "difficulty": "easy",
+    "question": { "en": "An ambulance with its siren and flashing lights comes up behind you. What should you do?", "am": "ሳይረንና የሚበራ መብራት ያለው አምቡላንስ ከኋላዎ እየመጣ ነው። ምን ማድረግ አለብዎት?" },
+    "options": [
+      { "en": "Move to the side of the road safely and let it pass", "am": "በደህንነት ወደ መንገዱ ዳር ገለል ብለው እንዲያልፍ ያድርጉ" },
+      { "en": "Speed up to stay ahead of it", "am": "ከፊቱ ለመቆየት ፍጥነት ይጨምሩ" },
+      { "en": "Stop immediately in your lane", "am": "ባሉበት መስመር ወዲያውኑ ይቁሙ" },
+      { "en": "Ignore it unless it sounds its horn", "am": "ጡሩምባ ካልነፋ በስተቀር ችላ ይበሉት" }
+    ],
+    "explanation": { "en": "Give way to emergency vehicles using sirens or flashing lights. Pull over when it is safe, without braking suddenly or blocking a junction.", "am": "ሳይረን ወይም የሚበራ መብራት ለሚጠቀሙ የአደጋ ጊዜ ተሽከርካሪዎች ቅድሚያ ይስጡ። በድንገት ፍሬን ሳይዙ ወይም መገናኛ ሳይዘጉ ደህንነቱ ሲረጋገጥ ወደ ዳር ይውጡ።" }
+  },
+  {
+    "id": "priority-08", "unit": "priority", "skill": "emergency-vehicles", "difficulty": "easy",
+    "question": { "en": "Which vehicles should you give way to when they use sirens or flashing lights?", "am": "ሳይረን ወይም የሚበራ መብራት ሲጠቀሙ ቅድሚያ መስጠት ያለብዎት ለየትኞቹ ተሽከርካሪዎች ነው?" },
+    "options": [
+      { "en": "Ambulances, fire engines and police vehicles", "am": "ለአምቡላንስ፣ ለእሳት አደጋ መኪናና ለፖሊስ ተሽከርካሪዎች" },
+      { "en": "Only buses", "am": "ለአውቶቡሶች ብቻ" },
+      { "en": "Only taxis", "am": "ለታክሲዎች ብቻ" },
+      { "en": "Any vehicle larger than yours", "am": "ከእርስዎ ለሚበልጥ ለማንኛውም ተሽከርካሪ" }
+    ],
+    "explanation": { "en": "Ambulances, fire engines and police vehicles on an emergency call need a clear road. Help them pass safely.", "am": "በአደጋ ጊዜ ጥሪ ላይ ያሉ አምቡላንሶች፣ የእሳት አደጋ መኪናዎችና የፖሊስ ተሽከርካሪዎች ክፍት መንገድ ያስፈልጋቸዋል። በደህንነት እንዲያልፉ ያግዙ።" }
+  },
+
+  {
+    "id": "speed-01", "unit": "speed", "skill": "overtaking", "difficulty": "easy",
+    "question": { "en": "On which side do you normally overtake another vehicle in Ethiopia?", "am": "በኢትዮጵያ ሌላን ተሽከርካሪ በአብዛኛው የሚያልፉት በየትኛው በኩል ነው?" },
+    "options": [
+      { "en": "The left side", "am": "በግራ በኩል" },
+      { "en": "The right side", "am": "በቀኝ በኩል" },
+      { "en": "Either side", "am": "በየትኛውም በኩል" },
+      { "en": "On the road shoulder", "am": "በመንገዱ ዳር (ትከሻ) ላይ" }
+    ],
+    "explanation": { "en": "Ethiopia drives on the right, so you overtake on the left, and only when the road ahead is clear and overtaking is allowed.", "am": "በኢትዮጵያ በቀኝ በኩል ስለሚነዳ የሚያልፉት በግራ በኩል ነው፤ ይህም ከፊት ያለው መንገድ ክፍት ሲሆንና ማለፍ ሲፈቀድ ብቻ ነው።" }
+  },
+  {
+    "id": "speed-02", "unit": "speed", "skill": "overtaking", "difficulty": "medium",
+    "question": { "en": "Where should you never overtake?", "am": "በፍጹም ማለፍ የሌለብዎት የት ነው?" },
+    "options": [
+      { "en": "Near the top of a hill, on a bend or at a pedestrian crossing", "am": "በዳገት አናት አጠገብ፣ በመታጠፊያ ወይም በእግረኛ መሻገሪያ" },
+      { "en": "On a straight, clear road", "am": "ቀጥ ባለና ክፍት በሆነ መንገድ" },
+      { "en": "When the vehicle in front is very slow", "am": "ከፊት ያለው ተሽከርካሪ በጣም ቀርፋፋ ሲሆን" },
+      { "en": "On a road with a broken centre line", "am": "የተቆራረጠ የመሃል መስመር ባለው መንገድ" }
+    ],
+    "explanation": { "en": "Don't overtake where you can't see far enough ahead: near hill tops and bends, at junctions, or at pedestrian crossings.", "am": "ወደፊት በበቂ ሁኔታ ማየት በማይችሉበት ቦታ አያልፉ፤ በዳገት አናትና በመታጠፊያዎች አጠገብ፣ በመገናኛዎች ወይም በእግረኛ መሻገሪያዎች።" }
+  },
+  {
+    "id": "speed-03", "unit": "speed", "skill": "overtaking", "difficulty": "easy",
+    "question": { "en": "Another driver starts to overtake you. What should you do?", "am": "ሌላ አሽከርካሪ እርስዎን ማለፍ ይጀምራል። ምን ማድረግ አለብዎት?" },
+    "options": [
+      { "en": "Keep your speed steady or slow down a little; don't speed up", "am": "ፍጥነትዎን ያስጠብቁ ወይም ትንሽ ይቀንሱ፤ አይጨምሩ" },
+      { "en": "Speed up so they can't pass", "am": "እንዳያልፍ ፍጥነት ይጨምሩ" },
+      { "en": "Move towards the middle of the road", "am": "ወደ መንገዱ መሃል ይጠጉ" },
+      { "en": "Brake hard", "am": "በኃይል ፍሬን ይያዙ" }
+    ],
+    "explanation": { "en": "Make it easy for others to overtake safely: keep to your side and don't speed up.", "am": "ሌሎች በደህንነት እንዲያልፉ ያመቻቹ፤ በራስዎ መስመር ይቆዩ፤ ፍጥነት አይጨምሩ።" }
+  },
+  {
+    "id": "speed-04", "unit": "speed", "skill": "following-distance", "difficulty": "medium",
+    "question": { "en": "What is a simple way to keep a safe distance from the vehicle in front on a dry road?", "am": "ደረቅ መንገድ ላይ ከፊት ካለው ተሽከርካሪ ደህንነቱ የተጠበቀ ርቀት ለመጠበቅ ቀላሉ መንገድ ምንድነው?" },
+    "options": [
+      { "en": "Leave a gap of at least two seconds", "am": "ቢያንስ የሁለት ሰከንድ ክፍተት መተው" },
+      { "en": "Stay one car length behind", "am": "የአንድ መኪና ርዝመት ርቀት መጠበቅ" },
+      { "en": "Stay close so others can't cut in", "am": "ሌሎች እንዳይገቡ መጠጋት" },
+      { "en": "Follow its tail lights as closely as you can", "am": "የኋላ መብራቶቹን በተቻለ መጠን ተጠግቶ መከተል" }
+    ],
+    "explanation": { "en": "Pick a fixed point. When the vehicle in front passes it, count two seconds. If you reach the point before you finish counting, you are too close.", "am": "አንድ ቋሚ ምልክት ይምረጡ። ከፊት ያለው ተሽከርካሪ ሲያልፈው ሁለት ሰከንድ ይቁጠሩ። ቆጥረው ሳይጨርሱ ምልክቱ ላይ ከደረሱ በጣም ተጠግተዋል።" }
+  },
+  {
+    "id": "speed-05", "unit": "speed", "skill": "following-distance", "difficulty": "medium",
+    "question": { "en": "How should your following distance change on a wet road?", "am": "እርጥብ መንገድ ላይ ከፊት ካለው ተሽከርካሪ ያለዎት ርቀት እንዴት መቀየር አለበት?" },
+    "options": [
+      { "en": "Make it at least twice as long", "am": "ቢያንስ በእጥፍ ማርዘም" },
+      { "en": "Keep it the same", "am": "እንዳለ ማቆየት" },
+      { "en": "Make it shorter so you can see better", "am": "በደንብ ለማየት ማሳጠር" },
+      { "en": "It doesn't matter if your tyres are new", "am": "ጎማዎ አዲስ ከሆነ ለውጥ የለውም" }
+    ],
+    "explanation": { "en": "Stopping takes much longer on a wet road. At least double your gap in the rain.", "am": "እርጥብ መንገድ ላይ ለማቆም በጣም ረጅም ጊዜ ይወስዳል። በዝናብ ጊዜ ክፍተትዎን ቢያንስ በእጥፍ ያርዝሙ።" }
+  },
+  {
+    "id": "speed-06", "unit": "speed", "skill": "speed-control", "difficulty": "medium",
+    "question": { "en": "The speed limit is 60 km/h, but it is raining heavily and you can't see far. How fast should you drive?", "am": "የፍጥነት ገደቡ በሰዓት 60 ኪሎ ሜትር ነው፤ ነገር ግን ኃይለኛ ዝናብ ስለሚዘንብ ሩቅ ማየት አይችሉም። በምን ያህል ፍጥነት ማሽከርከር አለብዎት?" },
+    "options": [
+      { "en": "Slower than 60, so you can stop within the distance you can see", "am": "ከ60 በታች፣ በሚያዩት ርቀት ውስጥ ማቆም በሚያስችል ፍጥነት" },
+      { "en": "Exactly 60, because that is the limit", "am": "ልክ 60፣ ገደቡ ስለሆነ" },
+      { "en": "Faster than 60, to get out of the rain quickly", "am": "ከዝናቡ በፍጥነት ለመውጣት ከ60 በላይ" },
+      { "en": "Any speed, as long as your lights are on", "am": "መብራት እስካበሩ ድረስ በማንኛውም ፍጥነት" }
+    ],
+    "explanation": { "en": "A speed limit is the most you may drive, not a target. Drive slowly enough to stop within the distance you can see to be clear.", "am": "የፍጥነት ገደብ ሊያሽከረክሩበት የሚችሉት ከፍተኛው ፍጥነት እንጂ ግብ አይደለም። ክፍት መሆኑን በሚያዩት ርቀት ውስጥ ማቆም በሚያስችል ፍጥነት ያሽከርክሩ።" }
+  },
+  {
+    "id": "speed-07", "unit": "speed", "skill": "speed-control", "difficulty": "easy",
+    "question": { "en": "Why should you drive more slowly near schools and markets?", "am": "በትምህርት ቤቶችና በገበያዎች አቅራቢያ ለምን ቀስ ብለው ማሽከርከር አለብዎት?" },
+    "options": [
+      { "en": "Children and other people may step into the road suddenly", "am": "ልጆችና ሌሎች ሰዎች በድንገት ወደ መንገዱ ሊገቡ ስለሚችሉ" },
+      { "en": "The road surface is always worse there", "am": "እዚያ የመንገዱ ገጽታ ሁልጊዜ የከፋ ስለሆነ" },
+      { "en": "Police checks are more common there", "am": "የፖሊስ ፍተሻ እዚያ ስለሚበዛ" },
+      { "en": "Your fuel will last longer", "am": "ነዳጅዎ ረጅም ጊዜ እንዲቆይ" }
+    ],
+    "explanation": { "en": "Near schools, markets and bus stops people may walk out without looking. Slow down so you can stop in time.", "am": "በትምህርት ቤቶች፣ በገበያዎችና በአውቶቡስ ማቆሚያዎች አቅራቢያ ሰዎች ሳያዩ ወደ መንገድ ሊገቡ ይችላሉ። በጊዜ ማቆም እንዲችሉ ፍጥነት ይቀንሱ።" }
+  },
+
+  {
+    "id": "hazards-01", "unit": "hazards", "skill": "pedestrians-animals", "difficulty": "easy",
+    "question": { "en": "Children are standing at the side of the road near a school. What should you do?", "am": "በትምህርት ቤት አቅራቢያ ልጆች በመንገዱ ዳር ቆመዋል። ምን ማድረግ አለብዎት?" },
+    "options": [
+      { "en": "Slow down and be ready to stop", "am": "ፍጥነት ቀንሰው ለመቆም ይዘጋጁ" },
+      { "en": "Sound your horn and keep your speed", "am": "ጡሩምባ ነፍተው ፍጥነትዎን ይጠብቁ" },
+      { "en": "Move towards the centre line at the same speed", "am": "በዚያው ፍጥነት ወደ መሃል መስመሩ ይጠጉ" },
+      { "en": "Flash your lights so they stay back", "am": "ወደኋላ እንዲቆሙ መብራት ብልጭ ያድርጉ" }
+    ],
+    "explanation": { "en": "Children can run into the road without warning. Slow down, watch them, and be ready to stop.", "am": "ልጆች ያለማስጠንቀቂያ ወደ መንገድ ሊሮጡ ይችላሉ። ፍጥነት ቀንሰው ይከታተሏቸው፤ ለመቆምም ይዘጋጁ።" }
+  },
+  {
+    "id": "hazards-02", "unit": "hazards", "skill": "pedestrians-animals", "image": "marking-zebra", "difficulty": "easy",
+    "question": { "en": "Someone is waiting to cross at this crossing. What should you do?", "am": "በዚህ መሻገሪያ ላይ አንድ ሰው ለመሻገር እየጠበቀ ነው። ምን ማድረግ አለብዎት?" },
+    "options": [
+      { "en": "Slow down and stop to let them cross", "am": "ፍጥነት ቀንሰው እንዲሻገር ይቁሙ" },
+      { "en": "Keep going; they should wait for a gap", "am": "ይቀጥሉ፤ እሱ ክፍተት መጠበቅ አለበት" },
+      { "en": "Sound your horn to tell them to wait", "am": "እንዲጠብቅ ጡሩምባ ይንፉ" },
+      { "en": "Wave them across without stopping", "am": "ሳይቆሙ እንዲሻገር በእጅ ይጠቁሙት" }
+    ],
+    "explanation": { "en": "At a zebra crossing, stop for people who are waiting to cross or already crossing. Stop far enough back that drivers in other lanes can see them too.", "am": "በእግረኛ መሻገሪያ ላይ ለመሻገር ለሚጠብቁ ወይም እየተሻገሩ ላሉ ሰዎች ይቁሙ። በሌሎች መስመሮች ያሉ አሽከርካሪዎችም እንዲያዩዋቸው በበቂ ርቀት ይቁሙ።" }
+  },
+  {
+    "id": "hazards-03", "unit": "hazards", "skill": "pedestrians-animals", "difficulty": "easy",
+    "question": { "en": "Animals are walking on the road ahead. What should you do?", "am": "ከፊትዎ እንስሳት በመንገዱ ላይ እየሄዱ ነው። ምን ማድረግ አለብዎት?" },
+    "options": [
+      { "en": "Slow down, give them plenty of room and pass carefully", "am": "ፍጥነት ቀንሰው በቂ ቦታ ሰጥተው በጥንቃቄ ይለፉ" },
+      { "en": "Sound your horn loudly and drive through", "am": "ጡሩምባ በኃይል ነፍተው አቋርጠው ይለፉ" },
+      { "en": "Speed up before they move", "am": "ከመንቀሳቀሳቸው በፊት ፍጥነት ይጨምሩ" },
+      { "en": "Flash your headlights to scare them away", "am": "ለማስፈራራት የፊት መብራት ብልጭ ያድርጉ" }
+    ],
+    "explanation": { "en": "Animals can move suddenly. Slow down, keep well clear and be ready to stop. A loud horn can make them panic.", "am": "እንስሳት በድንገት ሊንቀሳቀሱ ይችላሉ። ፍጥነት ቀንሰው በደንብ ይራቁ፤ ለመቆምም ይዘጋጁ። ከፍተኛ የጡሩምባ ድምፅ ሊያደናግጣቸው ይችላል።" }
+  },
+  {
+    "id": "hazards-04", "unit": "hazards", "skill": "night-driving", "difficulty": "easy",
+    "question": { "en": "You are driving at night with full-beam headlights and a car comes towards you. What should you do?", "am": "ማታ የፊት መብራትዎን ሙሉ (ረጅም) አድርገው እየነዱ ነው፤ ከፊትዎ መኪና ይመጣል። ምን ማድረግ አለብዎት?" },
+    "options": [
+      { "en": "Dip your headlights so you don't dazzle the other driver", "am": "የሌላውን አሽከርካሪ ዓይን እንዳያጥበረብሩ መብራትዎን ዝቅ (አጭር) ያድርጉ" },
+      { "en": "Keep full beam on so you can see better", "am": "በደንብ ለማየት ሙሉ መብራቱን ያቆዩ" },
+      { "en": "Switch off your lights", "am": "መብራትዎን ያጥፉ" },
+      { "en": "Flash your lights again and again", "am": "መብራትዎን ደጋግመው ብልጭ ያድርጉ" }
+    ],
+    "explanation": { "en": "Full beam dazzles oncoming drivers. Dip your headlights when a vehicle comes towards you or when you are close behind another vehicle.", "am": "ሙሉ (ረጅም) መብራት ከፊት የሚመጡ አሽከርካሪዎችን ዓይን ያጥበረብራል። ተሽከርካሪ ከፊትዎ ሲመጣ ወይም ከሌላ ተሽከርካሪ ኋላ ሲጠጉ መብራትዎን ዝቅ ያድርጉ።" }
+  },
+  {
+    "id": "hazards-05", "unit": "hazards", "skill": "night-driving", "difficulty": "medium",
+    "question": { "en": "The lights of an oncoming vehicle dazzle you at night. What should you do?", "am": "ማታ ከፊት የሚመጣ ተሽከርካሪ መብራት ዓይንዎን ያጥበረብራል። ምን ማድረግ አለብዎት?" },
+    "options": [
+      { "en": "Slow down and look towards the right edge of the road", "am": "ፍጥነት ቀንሰው ወደ መንገዱ የቀኝ ጠርዝ ይመልከቱ" },
+      { "en": "Look straight into the lights", "am": "በቀጥታ ወደ መብራቱ ይመልከቱ" },
+      { "en": "Switch on full beam to dazzle them back", "am": "የእሱንም ዓይን ለማጥበርበር ሙሉ መብራትዎን ያብሩ" },
+      { "en": "Speed up to pass them quickly", "am": "በፍጥነት ለማለፍ ፍጥነት ይጨምሩ" }
+    ],
+    "explanation": { "en": "Don't look into the lights. Slow down, look at the right edge of your lane, and stop if you can't see.", "am": "ወደ መብራቱ አይመልከቱ። ፍጥነት ቀንሰው ወደ መስመርዎ የቀኝ ጠርዝ ይመልከቱ፤ ማየት ካልቻሉም ይቁሙ።" }
+  },
+  {
+    "id": "hazards-06", "unit": "hazards", "skill": "bad-weather", "difficulty": "medium",
+    "question": { "en": "It is foggy and you can only see a short distance. What should you do?", "am": "ጭጋግ ስላለ ማየት የሚችሉት አጭር ርቀት ብቻ ነው። ምን ማድረግ አለብዎት?" },
+    "options": [
+      { "en": "Slow down, use dipped headlights and leave a bigger gap", "am": "ፍጥነት ቀንሰው ዝቅ ያለ የፊት መብራት ያብሩ፤ ክፍተትዎንም ያርዝሙ" },
+      { "en": "Use full-beam headlights", "am": "ሙሉ (ረጅም) መብራት ይጠቀሙ" },
+      { "en": "Follow the car in front closely to use its lights", "am": "መብራቱን ለመጠቀም ከፊት ያለውን መኪና ተጠግተው ይከተሉ" },
+      { "en": "Drive at your normal speed with hazard lights on", "am": "የአደጋ ጊዜ መብራት አብርተው በተለመደው ፍጥነት ይንዱ" }
+    ],
+    "explanation": { "en": "In fog, slow down, use dipped headlights (and fog lights if you have them) and leave a much bigger gap. Full beam reflects off the fog and makes it harder to see.", "am": "በጭጋግ ጊዜ ፍጥነት ቀንሰው ዝቅ ያለ የፊት መብራት (ካለዎት የጭጋግ መብራትም) ያብሩ፤ ክፍተትዎንም በእጅጉ ያርዝሙ። ሙሉ መብራት በጭጋጉ ላይ ተንጸባርቆ ማየትን ያከብዳል።" }
+  },
+  {
+    "id": "hazards-07", "unit": "hazards", "skill": "bad-weather", "difficulty": "hard",
+    "question": { "en": "Your car starts to slide (skid) on a wet road. What should you do?", "am": "መኪናዎ እርጥብ መንገድ ላይ መንሸራተት ይጀምራል። ምን ማድረግ አለብዎት?" },
+    "options": [
+      { "en": "Ease off the accelerator and steer gently where you want to go", "am": "እግርዎን ከነዳጅ መስጫው ቀስ ብለው አንስተው ወደሚፈልጉት አቅጣጫ በእርጋታ ይምሩ" },
+      { "en": "Brake as hard as you can", "am": "በተቻለ መጠን በኃይል ፍሬን ይያዙ" },
+      { "en": "Turn the steering wheel sharply the other way", "am": "መሪውን በኃይል ወደ ተቃራኒው ያዙሩ" },
+      { "en": "Speed up to regain grip", "am": "መያዣ እንዲያገኝ ፍጥነት ይጨምሩ" }
+    ],
+    "explanation": { "en": "Sudden braking or steering makes a skid worse. Take your foot off the accelerator, steer smoothly in the direction you want to go and avoid harsh braking.", "am": "ድንገተኛ ፍሬን ወይም መሪ ማዞር መንሸራተቱን ያባብሰዋል። እግርዎን ከነዳጅ መስጫው አንስተው ወደሚፈልጉት አቅጣጫ በእርጋታ ይምሩ፤ ኃይለኛ ፍሬን አይያዙ።" }
+  },
+  {
+    "id": "hazards-08", "unit": "hazards", "skill": "bad-weather", "difficulty": "medium",
+    "question": { "en": "You have to drive through water covering the road. What is the safest way?", "am": "መንገዱን የሸፈነ ውሃ አቋርጠው ማለፍ አለብዎት። በጣም አስተማማኙ መንገድ ምንድነው?" },
+    "options": [
+      { "en": "Drive slowly in a low gear, then test your brakes afterwards", "am": "በዝቅተኛ ማርሽ ቀስ ብለው ይለፉ፤ ከወጡ በኋላ ፍሬንዎን ይሞክሩ" },
+      { "en": "Drive through fast so you don't get stuck", "am": "እንዳይጣበቁ በፍጥነት ይለፉ" },
+      { "en": "Switch off the engine and roll through", "am": "ሞተሩን አጥፍተው ተንሸራተው ይለፉ" },
+      { "en": "Brake firmly while you are in the water", "am": "በውሃው ውስጥ ሳሉ ፍሬን አጥብቀው ይያዙ" }
+    ],
+    "explanation": { "en": "Go slowly so you don't push up a wave and lose control. If the water looks deep or is flowing fast, don't drive in. Test your brakes gently once you are out.", "am": "ማዕበል እንዳይፈጠርና ቁጥጥር እንዳያጡ ቀስ ብለው ይሂዱ። ውሃው ጥልቅ ከመሰለ ወይም በፍጥነት የሚፈስ ከሆነ አይግቡ። ከወጡ በኋላ ፍሬንዎን ቀስ ብለው ይሞክሩ።" }
+  },
+
+  {
+    "id": "vehicle-01", "unit": "vehicle", "skill": "tyres-brakes", "difficulty": "medium",
+    "question": { "en": "When is the best time to check your tyre pressure?", "am": "የጎማ ንፋስ (ግፊት) ለመፈተሽ የተሻለው ጊዜ መቼ ነው?" },
+    "options": [
+      { "en": "When the tyres are cold, before a journey", "am": "ጎማዎቹ ሳይሞቁ፣ ከጉዞ በፊት" },
+      { "en": "Right after a long drive", "am": "ረጅም መንገድ ከተነዱ በኋላ ወዲያውኑ" },
+      { "en": "Only when a tyre looks flat", "am": "ጎማው የተነፈሰ ሲመስል ብቻ" },
+      { "en": "Once a year, at service time", "am": "በዓመት አንድ ጊዜ በሰርቪስ ጊዜ" }
+    ],
+    "explanation": { "en": "Tyres heat up as you drive, which raises the pressure. Check them cold, using the pressures in your vehicle's manual.", "am": "ሲነዱ ጎማዎች ይሞቃሉ፤ ይህም ግፊቱን ይጨምራል። በተሽከርካሪዎ መመሪያ መጽሐፍ ላይ ያለውን ግፊት በመጠቀም ጎማዎቹ ሳይሞቁ ይፈትሹ።" }
+  },
+  {
+    "id": "vehicle-02", "unit": "vehicle", "skill": "tyres-brakes", "difficulty": "easy",
+    "question": { "en": "Why are worn, smooth tyres dangerous?", "am": "ያለቁና ለስላሳ የሆኑ ጎማዎች ለምን አደገኛ ናቸው?" },
+    "options": [
+      { "en": "They grip the road badly, especially when it is wet", "am": "በተለይ እርጥብ ሲሆን መንገዱን በደንብ አይይዙም" },
+      { "en": "They make the engine overheat", "am": "ሞተሩ እንዲግል ያደርጋሉ" },
+      { "en": "They use less fuel", "am": "አነስተኛ ነዳጅ ይጠቀማሉ" },
+      { "en": "They make the horn quieter", "am": "የጡሩምባውን ድምፅ ይቀንሳሉ" }
+    ],
+    "explanation": { "en": "The tread pushes water away and keeps grip. Smooth tyres take longer to stop and can slide on wet roads, so replace them in time.", "am": "የጎማ ጥርስ ውሃን ገፍቶ መያዣን ይጠብቃል። ለስላሳ ጎማዎች ለማቆም ረጅም ጊዜ ይወስዳሉ፤ እርጥብ መንገድ ላይም ሊንሸራተቱ ይችላሉ፤ ስለዚህ በጊዜ ይቀይሯቸው።" }
+  },
+  {
+    "id": "vehicle-03", "unit": "vehicle", "skill": "tyres-brakes", "difficulty": "medium",
+    "question": { "en": "The brake pedal feels soft and goes down further than usual. What should you do?", "am": "የፍሬን ፔዳሉ ልል ሆኖ ከወትሮው በላይ ወደ ታች ይወርዳል። ምን ማድረግ አለብዎት?" },
+    "options": [
+      { "en": "Stop driving and have the brakes checked before you go on", "am": "መንዳት አቁመው ከመቀጠልዎ በፊት ፍሬኑን ያስፈትሹ" },
+      { "en": "Keep driving, but brake earlier", "am": "መንዳት ቀጥለው ፍሬን ቀደም ብለው ይያዙ" },
+      { "en": "Pump the pedal and ignore it", "am": "ፔዳሉን ደጋግመው ተጭነው ችላ ይበሉት" },
+      { "en": "Add engine oil", "am": "የሞተር ዘይት ይጨምሩ" }
+    ],
+    "explanation": { "en": "A soft or sinking brake pedal can mean air or a leak in the brake system. Don't drive until a mechanic has checked it.", "am": "ልል ወይም የሚሰምጥ የፍሬን ፔዳል በፍሬን ሲስተሙ ውስጥ አየር ወይም ፍሳሽ መኖሩን ሊያሳይ ይችላል። መካኒክ እስኪፈትሸው ድረስ አይንዱ።" }
+  },
+  {
+    "id": "vehicle-04", "unit": "vehicle", "skill": "warning-lights", "difficulty": "medium",
+    "question": { "en": "The engine temperature warning light comes on while you are driving. What should you do?", "am": "እየነዱ ሳለ የሞተር ሙቀት ማስጠንቀቂያ መብራት ይበራል። ምን ማድረግ አለብዎት?" },
+    "options": [
+      { "en": "Stop safely, switch off the engine and let it cool before checking", "am": "በደህንነት ቆመው ሞተሩን ያጥፉ፤ ከመፈተሽዎ በፊት እንዲቀዘቅዝ ይጠብቁ" },
+      { "en": "Drive faster so air cools the engine", "am": "ሞተሩ በአየር እንዲቀዘቅዝ ፍጥነት ይጨምሩ" },
+      { "en": "Open the radiator cap straight away", "am": "የራዲያተሩን ክዳን ወዲያውኑ ይክፈቱ" },
+      { "en": "Ignore it until you get home", "am": "ቤት እስኪደርሱ ችላ ይበሉት" }
+    ],
+    "explanation": { "en": "An overheating engine can be badly damaged. Stop when it is safe and let it cool. Never open a hot radiator cap: the hot coolant can burn you.", "am": "የሚግል ሞተር ክፉኛ ሊበላሽ ይችላል። ደህንነቱ ሲረጋገጥ ቆመው እንዲቀዘቅዝ ይተዉት። የሞቀ ራዲያተር ክዳን በፍጹም አይክፈቱ፤ የሚፈላው ውሃ ሊያቃጥልዎ ይችላል።" }
+  },
+  {
+    "id": "vehicle-05", "unit": "vehicle", "skill": "warning-lights", "difficulty": "medium",
+    "question": { "en": "The oil pressure warning light comes on while you are driving. What should you do?", "am": "እየነዱ ሳለ የዘይት ግፊት ማስጠንቀቂያ መብራት ይበራል። ምን ማድረግ አለብዎት?" },
+    "options": [
+      { "en": "Stop as soon as it is safe and switch off the engine", "am": "ደህንነቱ እንደተረጋገጠ ቆመው ሞተሩን ያጥፉ" },
+      { "en": "Keep driving to the next town", "am": "እስከሚቀጥለው ከተማ መንዳት ይቀጥሉ" },
+      { "en": "Rev the engine to raise the pressure", "am": "ግፊቱን ለመጨመር ሞተሩን ያስጓሩ" },
+      { "en": "Turn off the radio", "am": "ሬዲዮውን ያጥፉ" }
+    ],
+    "explanation": { "en": "Low oil pressure can wreck the engine within minutes. Stop safely, switch off and check the oil level before you go on.", "am": "ዝቅተኛ የዘይት ግፊት በደቂቃዎች ውስጥ ሞተሩን ሊያበላሽ ይችላል። በደህንነት ቆመው ሞተሩን ያጥፉ፤ ከመቀጠልዎ በፊት የዘይቱን መጠን ይፈትሹ።" }
+  },
+  {
+    "id": "vehicle-06", "unit": "vehicle", "skill": "vehicle-checks", "difficulty": "easy",
+    "question": { "en": "Which of these should you check regularly before driving?", "am": "ከማሽከርከርዎ በፊት በየጊዜው መፈተሽ ያለብዎት የትኞቹን ነው?" },
+    "options": [
+      { "en": "Lights, tyres, brakes and fluid levels", "am": "መብራቶችን፣ ጎማዎችን፣ ፍሬንንና የፈሳሾችን መጠን" },
+      { "en": "Only the radio and air conditioning", "am": "ሬዲዮውንና አየር ማቀዝቀዣውን ብቻ" },
+      { "en": "Only the fuel level", "am": "የነዳጁን መጠን ብቻ" },
+      { "en": "Nothing, if the car started easily", "am": "መኪናው በቀላሉ ከተነሳ ምንም" }
+    ],
+    "explanation": { "en": "A quick check of lights, tyres, brakes and fluid levels (oil, coolant, brake fluid) catches problems before they cause a crash or a breakdown.", "am": "መብራቶችን፣ ጎማዎችን፣ ፍሬንንና የፈሳሾችን (ዘይት፣ የማቀዝቀዣ ውሃ፣ የፍሬን ዘይት) መጠን በአጭሩ መፈተሽ ችግሮች አደጋ ወይም ብልሽት ከማስከተላቸው በፊት ለመያዝ ይረዳል።" }
+  },
+  {
+    "id": "vehicle-07", "unit": "vehicle", "skill": "vehicle-checks", "difficulty": "easy",
+    "question": { "en": "Why must your brake lights and indicators always work?", "am": "የፍሬን መብራቶችና የአቅጣጫ ማሳያዎች (ፍሬቻ) ሁልጊዜ ለምን መሥራት አለባቸው?" },
+    "options": [
+      { "en": "So other road users know when you slow down or turn", "am": "ፍጥነት ሲቀንሱ ወይም ሲታጠፉ ሌሎች የመንገድ ተጠቃሚዎች እንዲያውቁ" },
+      { "en": "So the car looks newer", "am": "መኪናው አዲስ እንዲመስል" },
+      { "en": "To save battery power", "am": "የባትሪ ኃይል ለመቆጠብ" },
+      { "en": "They only matter at night", "am": "የሚጠቅሙት ማታ ብቻ ነው" }
+    ],
+    "explanation": { "en": "Brake lights and indicators tell drivers behind you what you are about to do. Broken ones are a common cause of rear-end crashes.", "am": "የፍሬን መብራቶችና የአቅጣጫ ማሳያዎች ከኋላዎ ላሉ አሽከርካሪዎች ምን ሊያደርጉ እንደሆነ ይነግራሉ። የተበላሹ መብራቶች ከኋላ ለሚደርሱ ግጭቶች የተለመደ ምክንያት ናቸው።" }
+  },
+
+  {
+    "id": "emergencies-01", "unit": "emergencies", "skill": "at-the-scene", "difficulty": "medium",
+    "question": { "en": "You are the first to arrive at a crash. What should you do first?", "am": "አደጋ በደረሰበት ቦታ መጀመሪያ የደረሱት እርስዎ ነዎት። መጀመሪያ ምን ማድረግ አለብዎት?" },
+    "options": [
+      { "en": "Make the scene safe: park safely, switch on hazard lights and warn other traffic", "am": "ቦታውን አስተማማኝ ያድርጉ፤ በደህንነት አቁመው የአደጋ ጊዜ መብራት ያብሩ፣ ሌሎች ተሽከርካሪዎችንም ያስጠንቅቁ" },
+      { "en": "Pull all injured people out of the cars at once", "am": "የተጎዱትን ሁሉ ወዲያውኑ ከመኪናዎቹ ጎትተው ያውጡ" },
+      { "en": "Leave quickly so you don't get involved", "am": "ጣልቃ እንዳይገቡ በፍጥነት ይሂዱ" },
+      { "en": "Take photos to share online", "am": "በኢንተርኔት ለማጋራት ፎቶ ያንሱ" }
+    ],
+    "explanation": { "en": "First stop more crashes from happening: park safely, switch on hazard lights and put out a warning triangle. Then call for help and check on the injured.", "am": "መጀመሪያ ተጨማሪ አደጋ እንዳይደርስ ይከላከሉ፤ በደህንነት አቁመው የአደጋ ጊዜ መብራት ያብሩ፣ የማስጠንቀቂያ ሦስት ማዕዘን ያስቀምጡ። ከዚያም እርዳታ ይጥሩ፤ የተጎዱትንም ይመልከቱ።" }
+  },
+  {
+    "id": "emergencies-02", "unit": "emergencies", "skill": "at-the-scene", "difficulty": "medium",
+    "question": { "en": "After a crash, an injured person is still in a car. There is no fire or other danger. What should you do?", "am": "ከአደጋ በኋላ የተጎዳ ሰው አሁንም መኪናው ውስጥ ነው። እሳት ወይም ሌላ አደጋ የለም። ምን ማድረግ አለብዎት?" },
+    "options": [
+      { "en": "Leave them where they are, keep them calm and call for help", "am": "ባለበት ተዉት፣ አረጋጉትና እርዳታ ይጥሩ" },
+      { "en": "Pull them out straight away", "am": "ወዲያውኑ ጎትተው ያውጡት" },
+      { "en": "Give them water to drink", "am": "የሚጠጣ ውሃ ይስጡት" },
+      { "en": "Take off their helmet or clothing", "am": "የራስ ቁሩን ወይም ልብሱን ያውልቁለት" }
+    ],
+    "explanation": { "en": "Moving an injured person can make neck or back injuries worse. Only move them if they are in danger, for example from fire.", "am": "የተጎዳን ሰው ማንቀሳቀስ የአንገት ወይም የጀርባ ጉዳትን ሊያባብስ ይችላል። ያንቀሳቅሱት ለምሳሌ እንደ እሳት ያለ አደጋ ካለ ብቻ ነው።" }
+  },
+  {
+    "id": "emergencies-03", "unit": "emergencies", "skill": "at-the-scene", "difficulty": "easy",
+    "question": { "en": "Someone is hurt in a crash you are involved in. What must you do?", "am": "እርስዎ በተሳተፉበት አደጋ ሰው ተጎድቷል። ምን ማድረግ አለብዎት?" },
+    "options": [
+      { "en": "Stop, help as far as you safely can and report it to the police", "am": "መቆም፣ በደህንነት በሚችሉት መጠን መርዳትና ለፖሊስ ማሳወቅ" },
+      { "en": "Drive away if your car still works", "am": "መኪናዎ እየሠራ ከሆነ መሄድ" },
+      { "en": "Only exchange phone numbers", "am": "ስልክ ቁጥር መለዋወጥ ብቻ" },
+      { "en": "Move the vehicles and leave", "am": "ተሽከርካሪዎቹን አንቀሳቅሶ መሄድ" }
+    ],
+    "explanation": { "en": "Drivers involved in a crash must stop, help injured people and report it to the traffic police. Leaving the scene is a serious offence.", "am": "በአደጋ የተሳተፉ አሽከርካሪዎች መቆም፣ የተጎዱትን መርዳትና ለትራፊክ ፖሊስ ማሳወቅ አለባቸው። ቦታውን ጥሎ መሄድ ከባድ ጥፋት ነው።" }
+  },
+  {
+    "id": "emergencies-04", "unit": "emergencies", "skill": "first-aid", "difficulty": "easy",
+    "question": { "en": "Someone is bleeding heavily from a wound on the arm. What should you do?", "am": "አንድ ሰው ከክንዱ ቁስል በብዛት እየደማ ነው። ምን ማድረግ አለብዎት?" },
+    "options": [
+      { "en": "Press firmly on the wound with a clean cloth", "am": "በንጹህ ጨርቅ ቁስሉን አጥብቀው ይጫኑ" },
+      { "en": "Wash the wound with water first", "am": "መጀመሪያ ቁስሉን በውሃ ያጥቡ" },
+      { "en": "Give them food to keep their strength up", "am": "ጥንካሬ እንዲኖረው ምግብ ይስጡት" },
+      { "en": "Don't touch them until the ambulance arrives", "am": "አምቡላንስ እስኪመጣ አይንኩት" }
+    ],
+    "explanation": { "en": "Firm, steady pressure on the wound with a clean pad slows the bleeding. Keep pressing until help arrives.", "am": "በንጹህ ጨርቅ ቁስሉን አጥብቆና ሳያቋርጡ መጫን የደም መፍሰሱን ይቀንሳል። እርዳታ እስኪደርስ ድረስ መጫንዎን ይቀጥሉ።" }
+  },
+  {
+    "id": "emergencies-05", "unit": "emergencies", "skill": "first-aid", "difficulty": "medium",
+    "question": { "en": "An injured person does not respond to you. What should you check first?", "am": "የተጎዳ ሰው መልስ አይሰጥዎትም። መጀመሪያ ምን መፈተሽ አለብዎት?" },
+    "options": [
+      { "en": "Whether they are breathing normally", "am": "በተለመደው ሁኔታ እየተነፈሰ መሆኑን" },
+      { "en": "Whether they have their ID card", "am": "መታወቂያ ካርድ መያዙን" },
+      { "en": "Whether their car still works", "am": "መኪናው አሁንም እየሠራ መሆኑን" },
+      { "en": "Whether their legs are bleeding", "am": "እግሩ እየደማ መሆኑን" }
+    ],
+    "explanation": { "en": "Breathing comes first. If they are not breathing normally, call for help immediately and start CPR if you have been trained.", "am": "መተንፈስ ይቀድማል። በተለመደው ሁኔታ የማይተነፍስ ከሆነ ወዲያውኑ እርዳታ ይጥሩ፤ ሥልጠና ካለዎትም የልብ መታሸት (CPR) ይጀምሩ።" }
+  },
+  {
+    "id": "emergencies-06", "unit": "emergencies", "skill": "breakdowns", "difficulty": "easy",
+    "question": { "en": "Your car breaks down on the road. What should you do?", "am": "መኪናዎ መንገድ ላይ ይበላሻል። ምን ማድረግ አለብዎት?" },
+    "options": [
+      { "en": "Move off the road if you can, switch on hazard lights and put a warning triangle well behind the car", "am": "ከቻሉ ከመንገዱ ያውጡት፤ የአደጋ ጊዜ መብራት አብርተው የማስጠንቀቂያ ሦስት ማዕዘን ከመኪናው ኋላ በበቂ ርቀት ያስቀምጡ" },
+      { "en": "Stay inside with the lights off", "am": "መብራቶቹን አጥፍተው ውስጥ ይቆዩ" },
+      { "en": "Leave the car in the lane and walk away", "am": "መኪናውን በመስመሩ ላይ ትተው ይሂዱ" },
+      { "en": "Stand behind the car to warn traffic", "am": "ትራፊክን ለማስጠንቀቅ ከመኪናው ኋላ ይቁሙ" }
+    ],
+    "explanation": { "en": "Get the car out of the way if possible. Make it visible with hazard lights and a warning triangle placed well behind it, and wait somewhere safe away from traffic.", "am": "ከተቻለ መኪናውን ከመንገድ ያውጡት። በአደጋ ጊዜ መብራትና ከኋላ በበቂ ርቀት በተቀመጠ የማስጠንቀቂያ ሦስት ማዕዘን እንዲታይ ያድርጉ፤ ከትራፊክ ርቀው ደህንነቱ በተጠበቀ ቦታ ይጠብቁ።" }
+  },
+  {
+    "id": "emergencies-07", "unit": "emergencies", "skill": "breakdowns", "image": "warning-triangle", "difficulty": "easy",
+    "question": { "en": "What is this used for?", "am": "ይህ ለምን ያገለግላል?" },
+    "options": [
+      { "en": "Warning other drivers of a stopped vehicle or obstruction", "am": "የቆመ ተሽከርካሪ ወይም እንቅፋት መኖሩን ለሌሎች አሽከርካሪዎች ለማስጠንቀቅ" },
+      { "en": "Marking a parking space", "am": "የመኪና ማቆሚያ ቦታን ለማመልከት" },
+      { "en": "Showing a pedestrian crossing", "am": "የእግረኛ መሻገሪያን ለማሳየት" },
+      { "en": "Directing traffic at a junction", "am": "በመገናኛ ትራፊክን ለመምራት" }
+    ],
+    "explanation": { "en": "A red warning triangle is placed on the road behind a broken-down or crashed vehicle so approaching traffic is warned in time.", "am": "ቀይ የማስጠንቀቂያ ሦስት ማዕዘን ከተበላሸ ወይም አደጋ ከደረሰበት ተሽከርካሪ ኋላ በመንገዱ ላይ ይቀመጣል፤ የሚመጡ ተሽከርካሪዎች በጊዜ እንዲያውቁ ያደርጋል።" }
+  },
+
+  {
+    "id": "responsibility-01", "unit": "responsibility", "skill": "alcohol-drugs", "difficulty": "easy",
+    "question": { "en": "How does alcohol affect your driving?", "am": "አልኮል በአነዳድዎ ላይ ምን ተጽእኖ ያሳድራል?" },
+    "options": [
+      { "en": "It slows your reactions and makes you misjudge speed and distance", "am": "ምላሽዎን ያዘገያል፤ ፍጥነትንና ርቀትን በተሳሳተ መንገድ እንዲገምቱ ያደርጋል" },
+      { "en": "It makes you more alert", "am": "የበለጠ ንቁ ያደርግዎታል" },
+      { "en": "It only matters if you feel drunk", "am": "ችግር የሚሆነው እንደሰከሩ ሲሰማዎት ብቻ ነው" },
+      { "en": "It improves your night vision", "am": "የማታ እይታዎን ያሻሽላል" }
+    ],
+    "explanation": { "en": "Even a small amount of alcohol slows your reactions and affects your judgement, often before you feel it. If you are going to drive, the safest choice is not to drink at all.", "am": "ትንሽ አልኮል እንኳን ብዙውን ጊዜ ሳይሰማዎት ምላሽዎን ያዘገያል፤ ውሳኔዎንም ይጎዳል። የሚያሽከረክሩ ከሆነ ጭራሽ አለመጠጣት በጣም አስተማማኙ ምርጫ ነው።" }
+  },
+  {
+    "id": "responsibility-02", "unit": "responsibility", "skill": "alcohol-drugs", "difficulty": "medium",
+    "question": { "en": "You have taken a medicine whose label says it may cause drowsiness. What should you do?", "am": "እንቅልፍ ሊያመጣ እንደሚችል የተጻፈበት መድኃኒት ወስደዋል። ምን ማድረግ አለብዎት?" },
+    "options": [
+      { "en": "Don't drive until you are sure it doesn't affect you", "am": "እንደማይጎዳዎት እስኪያረጋግጡ ድረስ አያሽከርክሩ" },
+      { "en": "Drive with the window open", "am": "መስኮቱን ከፍተው ያሽከርክሩ" },
+      { "en": "Drink coffee and drive", "am": "ቡና ጠጥተው ያሽከርክሩ" },
+      { "en": "Drive short distances only", "am": "አጭር ርቀት ብቻ ያሽከርክሩ" }
+    ],
+    "explanation": { "en": "Medicines that cause drowsiness can affect your driving as much as alcohol. Read the label and ask a pharmacist or doctor if you are unsure.", "am": "እንቅልፍ የሚያመጡ መድኃኒቶች እንደ አልኮል አነዳድን ሊጎዱ ይችላሉ። መለያውን ያንብቡ፤ እርግጠኛ ካልሆኑ ፋርማሲስት ወይም ሐኪም ይጠይቁ።" }
+  },
+  {
+    "id": "responsibility-03", "unit": "responsibility", "skill": "phones-tiredness", "difficulty": "easy",
+    "question": { "en": "Your phone rings while you are driving. What should you do?", "am": "እየነዱ ሳለ ስልክዎ ይጠራል። ምን ማድረግ አለብዎት?" },
+    "options": [
+      { "en": "Let it ring, or stop somewhere safe before answering", "am": "ይጥራ ይተውት፤ ወይም ከመመለስዎ በፊት ደህንነቱ በተጠበቀ ቦታ ይቁሙ" },
+      { "en": "Answer quickly and keep the call short", "am": "በፍጥነት መልሰው ጥሪውን ያሳጥሩ" },
+      { "en": "Answer it while you wait at a red light", "am": "በቀይ መብራት ሲጠብቁ ይመልሱ" },
+      { "en": "Send a text instead of talking", "am": "ከማውራት ይልቅ መልዕክት ይላኩ" }
+    ],
+    "explanation": { "en": "Holding or using a phone while driving takes your eyes and mind off the road. Stop somewhere safe before you call or text.", "am": "እየነዱ ስልክ መያዝ ወይም መጠቀም ዓይንዎንና አእምሮዎን ከመንገዱ ያነሳል። ከመደወልዎ ወይም መልዕክት ከመጻፍዎ በፊት ደህንነቱ በተጠበቀ ቦታ ይቁሙ።" }
+  },
+  {
+    "id": "responsibility-04", "unit": "responsibility", "skill": "phones-tiredness", "difficulty": "easy",
+    "question": { "en": "You feel very tired on a long journey. What should you do?", "am": "ረጅም ጉዞ ላይ በጣም ደክሞዎታል። ምን ማድረግ አለብዎት?" },
+    "options": [
+      { "en": "Stop somewhere safe and rest", "am": "ደህንነቱ በተጠበቀ ቦታ ቆመው ያርፉ" },
+      { "en": "Open the window and keep going", "am": "መስኮቱን ከፍተው ይቀጥሉ" },
+      { "en": "Turn up the music", "am": "ሙዚቃውን ከፍ ያድርጉ" },
+      { "en": "Drive faster to arrive sooner", "am": "ቶሎ ለመድረስ ፍጥነት ይጨምሩ" }
+    ],
+    "explanation": { "en": "Tiredness causes many serious crashes, and fresh air or music won't fix it. Stop in a safe place and rest, and plan breaks on long journeys.", "am": "ድካም ለብዙ ከባድ አደጋዎች ምክንያት ነው፤ ንጹህ አየርና ሙዚቃ አያስተካክሉትም። ደህንነቱ በተጠበቀ ቦታ ቆመው ያርፉ፤ በረጅም ጉዞዎች ላይ እረፍቶችን አስቀድመው ያቅዱ።" }
+  },
+  {
+    "id": "responsibility-05", "unit": "responsibility", "skill": "seatbelts-children", "difficulty": "easy",
+    "question": { "en": "Who should wear a seatbelt?", "am": "የደህንነት ቀበቶ ማሰር ያለበት ማን ነው?" },
+    "options": [
+      { "en": "The driver and every passenger, on every trip", "am": "አሽከርካሪውና እያንዳንዱ ተሳፋሪ፣ በእያንዳንዱ ጉዞ" },
+      { "en": "Only the driver", "am": "አሽከርካሪው ብቻ" },
+      { "en": "Only on long journeys", "am": "በረጅም ጉዞዎች ላይ ብቻ" },
+      { "en": "Only passengers in the front", "am": "ከፊት የተቀመጡ ተሳፋሪዎች ብቻ" }
+    ],
+    "explanation": { "en": "In a crash, seatbelts save the lives of everyone in the vehicle, on short trips as well as long ones.", "am": "በአደጋ ጊዜ የደህንነት ቀበቶ በተሽከርካሪው ውስጥ ላሉ ሁሉ ሕይወት ያድናል፤ በአጭር ጉዞም በረጅምም።" }
+  },
+  {
+    "id": "responsibility-06", "unit": "responsibility", "skill": "seatbelts-children", "difficulty": "medium",
+    "question": { "en": "Where is the safest place for a young child to sit in a car?", "am": "ለትንሽ ልጅ በመኪና ውስጥ በጣም አስተማማኙ መቀመጫ የት ነው?" },
+    "options": [
+      { "en": "In the back, in a suitable child seat or with a seatbelt that fits", "am": "ከኋላ ወንበር፣ ተስማሚ በሆነ የልጆች መቀመጫ ወይም በሚመጥነው ቀበቶ ታስሮ" },
+      { "en": "On an adult's lap in the front", "am": "ከፊት በአዋቂ ጭን ላይ" },
+      { "en": "In the front seat without a belt", "am": "ከፊት ወንበር ላይ ያለ ቀበቶ" },
+      { "en": "Standing between the front seats", "am": "በፊት ወንበሮቹ መካከል ቆሞ" }
+    ],
+    "explanation": { "en": "Children are safest in the back, held by a child seat or belt that fits their size. Holding a child on your lap won't protect them in a crash.", "am": "ልጆች ከኋላ፣ መጠናቸውን በሚመጥን የልጆች መቀመጫ ወይም ቀበቶ ሲታሰሩ ደህንነታቸው የበለጠ ይጠበቃል። ልጅን ጭን ላይ መያዝ በአደጋ ጊዜ አይከላከለውም።" }
+  },
+  {
+    "id": "responsibility-07", "unit": "responsibility", "skill": "licence", "difficulty": "easy",
+    "question": { "en": "What should you carry whenever you drive?", "am": "በሚያሽከረክሩበት ጊዜ ሁሉ ምን መያዝ አለብዎት?" },
+    "options": [
+      { "en": "Your valid driving licence", "am": "የሚሠራ መንጃ ፈቃድዎን" },
+      { "en": "Your school certificate", "am": "የትምህርት ቤት ሰርተፊኬትዎን" },
+      { "en": "Your birth certificate", "am": "የልደት ሰርተፊኬትዎን" },
+      { "en": "Nothing; the police can look you up", "am": "ምንም፤ ፖሊስ መረጃዎን ፈልጎ ማግኘት ይችላል" }
+    ],
+    "explanation": { "en": "You need a valid driving licence for the type of vehicle you drive, and you must show it to the traffic police when asked.", "am": "ለሚያሽከረክሩት ተሽከርካሪ ዓይነት የሚሠራ መንጃ ፈቃድ ሊኖርዎት ይገባል፤ ትራፊክ ፖሊስ ሲጠይቅም ማሳየት አለብዎት።" }
+  },
+  {
+    "id": "responsibility-08", "unit": "responsibility", "skill": "licence", "difficulty": "medium",
+    "question": { "en": "Can you drive a type of vehicle that your licence does not cover?", "am": "መንጃ ፈቃድዎ የማይሸፍነውን ዓይነት ተሽከርካሪ ማሽከርከር ይችላሉ?" },
+    "options": [
+      { "en": "No: your licence must cover the type of vehicle you drive", "am": "አይችሉም፤ ፈቃድዎ የሚያሽከረክሩትን የተሽከርካሪ ዓይነት መሸፈን አለበት" },
+      { "en": "Yes, for short distances", "am": "አዎ፣ ለአጭር ርቀት" },
+      { "en": "Yes, if the owner allows it", "am": "አዎ፣ ባለቤቱ ከፈቀደ" },
+      { "en": "Yes, but only at night", "am": "አዎ፣ ማታ ብቻ" }
+    ],
+    "explanation": { "en": "Each licence covers certain types of vehicle. Driving another type, such as a truck on a car licence, is not allowed.", "am": "እያንዳንዱ መንጃ ፈቃድ የተወሰኑ የተሽከርካሪ ዓይነቶችን ይሸፍናል። ሌላ ዓይነት (ለምሳሌ በአውቶሞቢል ፈቃድ የጭነት መኪና) ማሽከርከር አይፈቀድም።" }
+  }
+]

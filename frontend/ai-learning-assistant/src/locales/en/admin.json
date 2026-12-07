@@ -1,0 +1,51 @@
+{
+  "title": "Question reports",
+  "subtitle": "What students reported about exam prep questions. Fix a question in backend/prep/<track>/questions.json, deploy, then mark its reports fixed.",
+  "filters": {
+    "status": "Status",
+    "track": "Track",
+    "reason": "Reason",
+    "allTracks": "All tracks",
+    "allReasons": "All reasons"
+  },
+  "status": {
+    "open": "Open",
+    "fixed": "Fixed",
+    "dismissed": "Dismissed"
+  },
+  "reportCount_one": "{{count}} report",
+  "reportCount_other": "{{count}} reports",
+  "questionCount_one": "{{count}} question",
+  "questionCount_other": "{{count}} questions",
+  "options": "Options",
+  "correct": "Correct answer",
+  "explanation": "Explanation",
+  "removed": "This question is no longer in the question bank.",
+  "whatStudentsSaid": "What students said",
+  "noNote": "No note",
+  "reportMeta": "{{language}} · {{when}}",
+  "languages": {
+    "en": "English",
+    "am": "Amharic"
+  },
+  "markFixed": "Mark fixed",
+  "dismiss": "Dismiss",
+  "reopen": "Reopen",
+  "done": {
+    "fixed_one": "Marked {{count}} report fixed.",
+    "fixed_other": "Marked {{count}} reports fixed.",
+    "dismissed_one": "Dismissed {{count}} report.",
+    "dismissed_other": "Dismissed {{count}} reports.",
+    "open_one": "Reopened {{count}} report.",
+    "open_other": "Reopened {{count}} reports."
+  },
+  "updateFailed": "Couldn't update the reports. Please try again.",
+  "empty": {
+    "open": "No open reports",
+    "fixed": "No fixed reports",
+    "dismissed": "No dismissed reports"
+  },
+  "emptyHint": "Reports appear here when a student uses “Report a problem” on an exam prep question.",
+  "truncated": "Showing the 2,000 most recent reports. Filter by track or reason to see the rest.",
+  "error": "Couldn't load the reports."
+}

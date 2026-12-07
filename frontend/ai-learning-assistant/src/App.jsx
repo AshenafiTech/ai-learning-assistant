@@ -5,6 +5,7 @@ import ProtectedRoute from "./components/auth/ProtectedRoute";
 import PublicOrAppLayout from "./components/layout/PublicLayout";
 import RouteErrorBoundary from "./components/layout/RouteErrorBoundary";
 import { PageSpinner } from "./components/ui";
+import { exitTrackFor, usePrepTracks } from "./components/prep/usePrepTracks";
 
 // Each page is its own chunk, so visitors only download what they open
 const LandingPage = lazy(() => import("./pages/LandingPage"));
@@ -25,12 +26,31 @@ const LibraryPage = lazy(() => import("./pages/Library/LibraryPage"));
 const LibraryTopicPage = lazy(() => import("./pages/Library/LibraryTopicPage"));
 const ReviewPage = lazy(() => import("./pages/Review/ReviewPage"));
 const LearnPage = lazy(() => import("./pages/Learn/LearnPage"));
+const StartPage = lazy(() => import("./pages/Prep/StartPage"));
+const PrepTrackPage = lazy(() => import("./pages/Prep/PrepTrackPage"));
+const ExitExamPage = lazy(() => import("./pages/Prep/ExitExamPage"));
+const ReportsPage = lazy(() => import("./pages/Admin/ReportsPage"));
 
-/** Login/register: signed-in users continue to where they were going (default: dashboard). */
-const PublicOnly = ({ children }) => {
+/** /prep: straight to what the student is preparing for, or ask them first. */
+const PrepHome = () => {
+  const { user } = useAuth();
+  const exit = user?.studyGoal === "exit";
+  // Exit exam students go straight to their department's practice once there is one
+  const { data: tracks, isPending } = usePrepTracks({ enabled: exit });
+  if (exit && isPending) return <PageSpinner />;
+  const exitTrack = exit ? exitTrackFor(tracks, user?.examDepartment) : null;
+  const to = exitTrack ? `/prep/${exitTrack.id}` : { driving: "/prep/driving", exit: "/prep/exit" }[user?.studyGoal] || "/start";
+  return <Navigate to={to} replace />;
+};
+
+/**
+ * Login/register: signed-in users continue to where they were going (default: `fallback`). This
+ * also runs right after signing in, so it decides where a new account lands.
+ */
+const PublicOnly = ({ children, fallback = "/dashboard" }) => {
   const { isAuthenticated } = useAuth();
   const location = useLocation();
-  return isAuthenticated ? <Navigate to={location.state?.from || "/dashboard"} replace /> : children;
+  return isAuthenticated ? <Navigate to={location.state?.from || fallback} replace /> : children;
 };
 
 const App = () => {
@@ -43,7 +63,7 @@ const App = () => {
         <Routes>
           <Route path="/" element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <LandingPage />} />
           <Route path="/login" element={<PublicOnly><LoginPage /></PublicOnly>} />
-          <Route path="/register" element={<PublicOnly><RegisterPage /></PublicOnly>} />
+          <Route path="/register" element={<PublicOnly fallback="/start"><RegisterPage /></PublicOnly>} />
           <Route path="/privacy" element={<PrivacyPage />} />
 
           {/* The library works for visitors and signed-in users */}
@@ -64,6 +84,11 @@ const App = () => {
             <Route path="/quizzes/:quizId" element={<QuizTakePage />} />
             <Route path="/quizzes/:quizId/results" element={<QuizResultPage />} />
             <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/start" element={<StartPage />} />
+            <Route path="/prep" element={<PrepHome />} />
+            <Route path="/prep/exit" element={<ExitExamPage />} />
+            <Route path="/prep/:track" element={<PrepTrackPage />} />
+            <Route path="/admin/reports" element={<ReportsPage />} />
           </Route>
 
           <Route path="*" element={<NotFoundPage />} />
